@@ -18,7 +18,7 @@ Chart and data:
   * frequency box of omega* = (kappa/s) omega_2 (r, 1) (s = 1 + 10^-6; the torus's frequency is s omega* = kappa omega),
     r = (A + sqrt 5)/D from a sqrt 5 enclosure at 10^-110;
   * gamma = (9/40) |kappa omega_2| / s (P2: IsDiophantine (9/40) 1 ![r, 1], scaled by isDiophantine_smul_rP), tau = 1.
-Usage: python3 -I lg00_gen.py HPTORUS.pkl L [--out results/lg00_cert_L.json]
+Usage: python3 -I lg00_gen.py HPTORUS.pkl L [RHO MU CUTFULL CUTLOW KCAP]  (report results/lg00_dryrun_L<L>.json)
 """
 import os, sys, math, json, time, pickle
 import numpy as np
@@ -44,6 +44,7 @@ TP = 2 * math.pi
 GAMMA_DIR = F(9, 40)
 PIN_HALVINGS, PIN_ORDER = 8, 60
 EXP_HALV, EXP_ORDER = 12, 30
+WIT_DIGITS = 6                 # witnesses truncated at L + 6 digits: at L + 2 their radii dominate the invariance rows
 
 
 def log(*a):
@@ -96,13 +97,16 @@ class TorusData:
         V = [vf(self.V[j][0]) + 1j * vf(self.V[j][1]) for j in range(2)]
         return U, V
 
-    def kept(self, rho, L):
+    def kept(self, rho, L, kcap=None):
+        """the kept set; kcap (optional) caps |k|_1 (excludes cut-edge values of the numerical torus)."""
         U, V = self.floats()
         ell = float(self.chart.ell)
         w = np.exp(TP * rho * (np.abs(self.k1) + np.abs(self.k2)))
         Amp = np.max([np.abs(U[0]) / TP, np.abs(U[1]) / TP, np.abs(V[0]) / ell, np.abs(V[1]) / ell], axis=0) * w
         ref = Amp.max()
         mask = Amp >= 10.0 ** (-L) * ref
+        if kcap is not None:
+            mask &= (np.abs(self.k1) + np.abs(self.k2)) <= kcap
         return mask, ref
 
     def mant(self, x, extra=0):
@@ -251,13 +255,13 @@ def torsion_witness(B, T):
     return rows, Cm
 
 
-def run(pkl, L, rho, mu, cutFull, cutLow, out):
+def run(pkl, L, rho, mu, cutFull, cutLow, out, kcap=None):
     t0 = time.time()
     T = TorusData(pkl)
     ch = T.chart
     B = A.FixedB(PB)
     rho, mu = F(rho), F(mu)
-    mask, ref = T.kept(float(rho), L)
+    mask, ref = T.kept(float(rho), L, kcap)
     emb, nhalf = build_embedding(B, T, mask)
     log("embedding: L %s, %d half keys (support %d)" % (L, nhalf, 2 * nhalf + 1))
     expr = ch.hamexpr()
@@ -265,7 +269,7 @@ def run(pkl, L, rho, mu, cutFull, cutLow, out):
     J["prog"] = [tuple(op) if op[0] != "char" else ("char", tuple(op[1])) for op in J["prog"]]
     keys = char_keys(J["prog"])
     log("jet: %d slots, %d char keys (+- pairs)" % (len(J["prog"]), len(keys)))
-    wit = M.Witnesses([], [], char_witnesses(B, T, keys, float(rho), L + 2, mask))
+    wit = M.Witnesses([], [], char_witnesses(B, T, keys, float(rho), L + WIT_DIGITS, mask))
     log("char witnesses: sizes %s" % [len(w[1][0]) for w in wit.charWit])
     gi = gram_inverse(B, T)
     kappa = ch.kappa
@@ -313,7 +317,7 @@ def run(pkl, L, rho, mu, cutFull, cutLow, out):
     c.radius = [up3(F(info["action"][j][0]) * F(101, 100) + mu + F(1, 10 ** 12)) for j in range(2)]
     log("domain: rhoH %s, centre %s, radius %s, iota %.3e" % (float(rhoH), [float(x) for x in c.centre],
                                                             [float(x) for x in c.radius], float(iota)))
-    rep = dict(L=L, rho=str(rho), mu=str(mu), cutFull=cutFull, cutLow=cutLow, PB=PB, support=2 * nhalf + 1,
+    rep = dict(L=L, rho=str(rho), mu=str(mu), cutFull=cutFull, cutLow=cutLow, kcap=kcap, PB=PB, support=2 * nhalf + 1,
                char_keys=[list(k) for k in keys], jet_slots=len(J["prog"]),
                remainder=[str(x) for x in ch.remainder_bound(rhoH, c.centre, c.radius)])
     rb = ch.remainder_bound(rhoH, c.centre, c.radius)
@@ -426,5 +430,6 @@ if __name__ == "__main__":
     mu = F(sys.argv[4]) if len(sys.argv) > 4 else F(1, 10 ** 5)
     cutFull = int(sys.argv[5]) if len(sys.argv) > 5 else 60
     cutLow = int(sys.argv[6]) if len(sys.argv) > 6 else 30
+    kcap = int(sys.argv[7]) if len(sys.argv) > 7 else None
     out = os.path.join(HERE, "results", "lg00_dryrun_L%d.json" % L)
-    run(pkl, L, rho, mu, cutFull, cutLow, out)
+    run(pkl, L, rho, mu, cutFull, cutLow, out, kcap)
