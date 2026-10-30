@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""LG00-PREP P1, part 2: the invariant torus of the Taylor model h_K in multiprecision (mixed-precision Newton).
+"""LG00-PREP P1, part 2: the invariant torus of h~ (sqrt form) or of the Taylor model h_K, in multiprecision
+(mixed-precision Newton).
 
 Untrusted tooling.  The double-precision torus of lg00_torus.py (for the exact h; h_K differs by ~1e-23 relative)
 is the start.  Each step:
   * residual E = X_{h_K}(K) - d_omega K on the N x N grid in 520-bit fixed point (numpy object arrays of Python ints,
     scripts/spin_orbit/hpfft.py read-only for the FFTs; e^{i u_j} by mpmath; h_K and its gradient from the exact
-    action-angle table of lg00_chart, no square root anywhere);
+    action-angle table of lg00_chart; the sqrt form evaluates sqrt((2I_1)(2I_2)) by an exact integer square root,
+    the Taylor form uses T_K);
   * correction by the double-precision Haro-Luque frame of the current torus (lg00_torus.newton_step's formulas,
     1/3 cut), added to the fixed-point Fourier coefficients.  Double-precision noise is never injected: the starting
     coefficients below 1e-14 of their maximum (the double solve's own accuracy) and each correction's coefficients below 1e-15 of its maximum are
     dropped (they are rounding noise; the true values there are far smaller and are filled in by later steps).
 The frequency omega = omega_2 (r, 1) is evaluated at 520 bits from r = (A + sqrt 5)/D (lg00_cf.json).
-Output (results/lg00_hptorus.npz): the Fourier coefficients of u and v (2 pi chart; complex, as int mantissas at
-2^-520, |k_i| < N/3), I0 (fixed point), the residual history, and e^{i u_j} coefficients for the char witnesses.
-Usage: python3 -I lg00_hptorus.py [N] [steps]
+Output (results/lg00_hptorus_sqrt_N{N}.pkl, Taylor form: results/lg00_hptorus_N{N}.pkl): the Fourier coefficients
+of u and v (2 pi chart; complex, as int mantissas at 2^-520, |k_i| < N/3), I0 (fixed point), the residual history, the
+chart (s, kappa, ell, K, form).
+Usage: python3 -I lg00_hptorus.py [N] [steps] [sqrt|taylor] [start.pkl]   (start: a warm start of the same N)
 """
 import os, sys, math, json, time, pickle
 import numpy as np
@@ -55,7 +58,7 @@ def omega_exact():
 
 
 class HPModel:
-    """h_K(phi, I) and its gradient on a grid, fixed point; the chart's exact table and Taylor polynomial."""
+    """h~(phi, I) (sqrt form) or h_K(phi, I) and the gradient on a grid, fixed point; the chart's exact table."""
 
     def __init__(self, chart):
         self.ch = chart
@@ -94,11 +97,17 @@ class HPModel:
                 lst[k] = (mulfx(pc, c) - mulfx(ps, s), mulfx(pc, s) + mulfx(ps, c))
                 lst[-k] = (lst[k][0], -lst[k][1])
             cis.append(lst)
-        x = [mulfx(I[j] - self.Ic[j], self.invIc[j]) for j in range(2)]
-        T1, dT1 = self.taylor(x[0]); T2, dT2 = self.taylor(x[1])
-        S12 = mulfx(self.two_s1s2, mulfx(T1, T2))
-        dS1 = mulfx(self.two_s1s2, mulfx(mulfx(dT1, self.invIc[0]), T2))
-        dS2 = mulfx(self.two_s1s2, mulfx(T1, mulfx(dT2, self.invIc[1])))
+        if self.ch.form == "sqrt":
+            # S = sqrt((2I_1)(2I_2)) (the product is at 2^{2P}, its integer root at 2^P); dS/dI_1 = 2I_2/S
+            S12 = np.vectorize(math.isqrt, otypes=[object])(twoI[0] * twoI[1])
+            dS1 = (twoI[1] << P) // S12
+            dS2 = (twoI[0] << P) // S12
+        else:
+            x = [mulfx(I[j] - self.Ic[j], self.invIc[j]) for j in range(2)]
+            T1, dT1 = self.taylor(x[0]); T2, dT2 = self.taylor(x[1])
+            S12 = mulfx(self.two_s1s2, mulfx(T1, T2))
+            dS1 = mulfx(self.two_s1s2, mulfx(mulfx(dT1, self.invIc[0]), T2))
+            dS2 = mulfx(self.two_s1s2, mulfx(T1, mulfx(dT2, self.invIc[1])))
         z = lambda: np.zeros(sh, dtype=object)
         acc = {g: [z(), z(), z(), z(), z()] for g in ("A", "B")}
         for m1, m2, k1, k2, C in self.terms:
@@ -148,7 +157,7 @@ def cut_mask(N):
 
 
 class HPTorus:
-    def __init__(self, N, chart, npz):
+    def __init__(self, N, chart, npz, start=None):
         d = np.load(npz)
         assert d["u"].shape[0] <= N or True
         self.N = N
@@ -178,6 +187,10 @@ class HPTorus:
                 im = np.vectorize(lambda x: int(round(x * 2.0 ** 60)) << (P - 60), otypes=[object])(C.imag)
                 dst[j] = [re, im]
         self.I0 = [fx(F(float(x)).limit_denominator(10 ** 18)) for x in d["I0"]]
+        if start is not None:
+            st = pickle.load(open(start, "rb"))
+            assert st["N"] == N and st["P"] == P
+            self.U, self.V, self.I0 = st["U"], st["V"], list(st["I0"])
         self.symmetrize()
         th = np.arange(N) / N
         self.cis_grid = []
@@ -257,7 +270,7 @@ class HPTorus:
             self.I0[j] += int(round(dI0[j] * 2.0 ** 200)) << (P - 200)
         self.symmetrize()
         self.hist.append(dict(err=err, energy=energy, seconds=round(time.time() - t, 1)))
-        log("  hp step: |E| before = %.3e  <h_K(K)> = %.17e  (%.0f s)" % (err, energy, time.time() - t))
+        log("  hp step: |E| before = %.3e  <h(K)> = %.17e  (%.0f s)" % (err, energy, time.time() - t))
         return err
 
 
@@ -300,9 +313,12 @@ def correction(N, om, u, v, I0, E, chart):
 def main():
     N = int(sys.argv[1]) if len(sys.argv) > 1 else 128
     steps = int(sys.argv[2]) if len(sys.argv) > 2 else 4
+    form = sys.argv[3] if len(sys.argv) > 3 else "sqrt"
+    start = sys.argv[4] if len(sys.argv) > 4 else None
     d = np.load(os.path.join(HERE, "results", "lg00_torus_N128.npz"))
-    chart = CH.default_chart(d["I0"])
-    T = HPTorus(N, chart, os.path.join(HERE, "results", "lg00_torus_N128.npz"))
+    chart = CH.default_chart(d["I0"], form=form)
+    T = HPTorus(N, chart, os.path.join(HERE, "results", "lg00_torus_N128.npz"), start)
+    print("form", form, "start", start)
     print("omega =", [mp.nstr(x, 30) for x in T.om_mp])
     for i in range(steps):
         T.step()
@@ -310,10 +326,10 @@ def main():
     err = max(float(np.abs(flt(e)).max()) for e in E)
     T.hist.append(dict(err=err, final=True))
     print("final |E| = %.3e" % err)
-    out = os.path.join(HERE, "results", "lg00_hptorus_N%d.pkl" % N)
+    out = os.path.join(HERE, "results", ("lg00_hptorus_sqrt_N%d.pkl" if form == "sqrt" else "lg00_hptorus_N%d.pkl") % N)
     with open(out, "wb") as f:
         pickle.dump(dict(N=N, P=P, U=T.U, V=T.V, I0=T.I0, hist=T.hist, s=[str(x) for x in chart.s],
-                         kappa=str(chart.kappa), ell=str(chart.ell), K=chart.K,
+                         kappa=str(chart.kappa), ell=str(chart.ell), K=chart.K, form=form,
                          Q=[[str(x) for x in r] for r in chart.Q]), f)
     print("saved", out)
 

@@ -1,0 +1,7 @@
+form sqrt start scripts/sjs/lg00/results/lg00_hptorus_N512.pkl
+omega = ['-0.00014567321457810442442082881272', '-0.00025923437515169406']
+  hp step: |E| before = 1.755e-27  <h(K)> = -1.69867157646070233e-07  (317 s)
+  hp step: |E| before = 5.097e-41  <h(K)> = -1.69867157646070233e-07  (359 s)
+  hp step: |E| before = 9.528e-55  <h(K)> = -1.69867157646070233e-07  (260 s)
+final |E| = 7.171e-60
+saved /home/scott/KAM-dev-worktrees/lg00-prep/scripts/sjs/lg00/results/lg00_hptorus_sqrt_N512.pkl

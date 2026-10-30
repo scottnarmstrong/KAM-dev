@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LG00-PREP P1, part 1: the exact chart, the Taylor model h_K and its HamExpr.
+"""LG00-PREP P1, part 1: the exact chart and the HamExpr of h~ (sqrt node) or of its Taylor model h_K.
 
 Untrusted tooling; every number of the emitted certificate is exact (Fractions).
 1. Normal modes with a RATIONAL matrix Q (the double-precision normal-mode matrix of lg00_model rounded at 10^-24):
@@ -11,11 +11,19 @@ Untrusted tooling; every number of the emitted certificate is exact (Fractions).
 3. The certificate's chart: phi = 2 pi theta (period-1 angles), I = I_c + ell a with I_c = (s_1^2, s_2^2) rational
    squares, time scale c = 2 pi kappa, so  h~(theta, a) = (kappa / ell) h(2 pi theta, I_c + ell a)  has the time-c flow
    of h and the frequency omega~ = kappa omega (no pi anywhere).
-4. sqrt(2 I_1) sqrt(2 I_2) = 2 s_1 s_2 sqrt(1 + x_1) sqrt(1 + x_2), x_j = ell a_j / s_j^2, is replaced by
-   2 s_1 s_2 T_K(x_1) T_K(x_2), T_K the degree-K Taylor polynomial of sqrt(1 + x).  The certified Hamiltonian is
-       h_K = (kappa/ell) [ A(theta, a) + 2 s_1 s_2 T_K(x_1) T_K(x_2) B(theta, a) ]
-   with A (even m) and B (odd m, the factor sqrt(4 I_1 I_2) removed) trigonometric polynomials with polynomial
-   coefficients.  `remainder_bound` bounds |h - h_K| on a domain |Im theta_j| <= rho_H, |a_j - c_j| <= r_j.
+4. The factor sqrt(2 I_1) sqrt(2 I_2) of the odd-m terms has two forms (`Chart(form=...)`):
+   * form "sqrt" (default): the landed `HamExpr.sqrt` node (KAM/Certificate/Expr/Sqrt.lean, D45); since
+     2 I_j = 2 s_j^2 (1 + x_j), x_j = ell a_j / s_j^2, the certified Hamiltonian is h~ itself,
+         h~ = (kappa/ell) [ A(theta, a) + 2 s_1 s_2 sqrt(1 + x_1) sqrt(1 + x_2) B(theta, a) ]
+     (sqrtE is the principal root; the ball pass certifies Re(1 + x_j) > 0 on the domain).  Two roots of the linear
+     factors, not one root of their product: the ball pass's derivative bounds are tighter (largest 5157 against
+     6115 on the dry run's domain; the Taylor form gives 4791);
+   * form "taylor": 2 s_1 s_2 sqrt(1 + x_1) sqrt(1 + x_2), x_j = ell a_j / s_j^2, is replaced by
+     2 s_1 s_2 T_K(x_1) T_K(x_2), T_K the degree-K Taylor polynomial of sqrt(1 + x); the certified Hamiltonian is
+         h_K = (kappa/ell) [ A(theta, a) + 2 s_1 s_2 T_K(x_1) T_K(x_2) B(theta, a) ]
+     and `remainder_bound` bounds |h~ - h_K| on a domain |Im theta_j| <= rho_H, |a_j - c_j| <= r_j.
+   A (even m) and B (odd m, the factor sqrt(4 I_1 I_2) removed) are trigonometric polynomials with polynomial
+   coefficients.
 """
 import os, sys, math
 import numpy as np
@@ -129,21 +137,29 @@ def taylor_expr(x_expr, K):
 
 
 class Chart:
-    """kappa, ell, s = (s1, s2) (I_c = s^2), K: the scaled chart and the Taylor model."""
+    """kappa, ell, s = (s1, s2) (I_c = s^2); form "sqrt" (exact h~) or "taylor" (h_K, degree K)."""
 
-    def __init__(self, kappa, ell, s, K=19, qdigits=24):
+    def __init__(self, kappa, ell, s, K=19, qdigits=24, form="sqrt"):
+        assert form in ("sqrt", "taylor")
         self.kappa, self.ell, self.s, self.K = F(kappa), F(ell), [F(x) for x in s], K
+        self.form = form
         self.Ic = [x * x for x in self.s]
         self.Q = rational_Q(qdigits)
         self.Hp = H_prime(self.Q)
         self.table = aa_table(self.Hp)
 
     def hamexpr(self):
-        """HamExpr tuple (scripts/spin_orbit/adv_jet.py format) of h_K in (theta, a)."""
+        """HamExpr tuple (scripts/spin_orbit/adv_jet.py format, plus ("sqrt", e)) of h~ or h_K in (theta, a)."""
         kap, ell = self.kappa, self.ell
         twoI = [("add", ("const", 2 * self.Ic[j]), ("mul", ("const", 2 * ell), ("action", j))) for j in range(2)]
         x = [("mul", ("const", ell / self.Ic[j]), ("action", j)) for j in range(2)]
-        s12 = ("mul", ("const", 2 * self.s[0] * self.s[1]), ("mul", taylor_expr(x[0], self.K), taylor_expr(x[1], self.K)))
+        if self.form == "sqrt":
+            # the operands 1 + x_j = I_j / I_c,j, in this slot order (lg00_gen keys the witnesses by it)
+            r = [("sqrt", ("add", ("const", F(1)), x[j])) for j in range(2)]
+            s12 = ("mul", ("const", 2 * self.s[0] * self.s[1]), ("mul", r[0], r[1]))
+        else:
+            s12 = ("mul", ("const", 2 * self.s[0] * self.s[1]),
+                   ("mul", taylor_expr(x[0], self.K), taylor_expr(x[1], self.K)))
         groups = {}
         for (m1, m2, k1, k2), C in sorted(self.table.items()):
             groups.setdefault((m1, m2), []).append(((k1, k2), C))
@@ -170,7 +186,7 @@ class Chart:
     def remainder_bound(self, rhoH, centre, radius):
         """sup |h~ - h~_K| over |Im theta_j| <= rhoH, |a_j - centre_j| <= radius_j (complex), exact rationals except
         the cosh, bounded by exp: |cos(2 pi k.theta)| <= e^{2 pi rhoH |k|_1} <= (1 + 2 pi_up rhoH/64)^{64 |k|_1}
-        with a crude rational upper bound.  Returns (bound, x_max)."""
+        with a crude rational upper bound.  Returns (bound, x_max, tail); the bound is 0 for the sqrt form."""
         Kt = self.K
         b = binom_half(Kt + 1)
         xmax = max((abs(F(centre[j])) + F(radius[j])) * self.ell / self.Ic[j] for j in range(2))
@@ -194,13 +210,15 @@ class Chart:
                 r *= (2 * Imax[j]) ** e
             Bmax += r
         bound = abs(self.kappa / self.ell) * 2 * self.s[0] * self.s[1] * prod_err * Bmax
+        if self.form == "sqrt":
+            return F(0), xmax, F(0)
         return bound, xmax, tail
 
 
-def default_chart(I0, kappa=F(160000), ell=F(3, 1000), K=19):
+def default_chart(I0, kappa=F(160000), ell=F(3, 1000), K=19, form="sqrt"):
     """rational squares s_j^2 near the torus's mean actions I0 (s_j = rounded sqrt at 10^-7)."""
     s = [F(round(math.sqrt(float(x)) * 10 ** 7), 10 ** 7) for x in I0]
-    return Chart(kappa, ell, s, K)
+    return Chart(kappa, ell, s, K, form=form)
 
 
 if __name__ == "__main__":

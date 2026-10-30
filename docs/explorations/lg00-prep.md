@@ -4,7 +4,39 @@
 lemma, in Lean) of `docs/explorations/sjs-lg00-scout.md` §5. No certificate is run in the kernel: P4 waits for the
 owner and for the v2 certifier (SHARP2-C6).
 
-⟨SUMMARY⟩
+**P2 is proved.** LG00's two frequency ratios are Diophantine with τ = 1 at near-optimal constants:
+- `isDiophantine_rP : IsDiophantine (9/40) 1 ![rP, 1]` for Γ′ (infimum 0.22510);
+- `isDiophantine_rPP : IsDiophantine (7/100) 1 ![rPP, 1]` for Γ″ (infimum 0.07179);
+- scaled versions of both, and LG00's eq. (51) as an identity.
+
+The proof is Legendre's theorem, the explicit convergents and a golden tail; it uses the standard axioms only and
+three files (862 lines).
+
+**P1 is a working generator and dry run.**
+- **Data.** It emits every `TorusCertificate` field for the sharp certifier:
+  - **the Hamiltonian (11) itself**, through the landed `sqrt` node: h̃ = (κ/ℓ)·[A + 2s₁s₂√(1+x₁)√(1+x₂)·B] =
+    (κ/ℓ)·H(11)∘Ψ in an explicit canonical chart Ψ. This is the default since the orchestrator's note that `sqrt`
+    had landed (§5). The degree-19 Taylor model h_K remains an option (`form="taylor"`);
+  - a multiprecision torus of h̃, with residual 7·10⁻⁶⁰ rad/yr;
+  - 24 character witnesses, two square-root and two reciprocal witnesses, the Gram and torsion inverses, the
+    frequency box and the parameters.
+- **The dry run** runs every check of `checkTorusCertificateSharp` in exact arithmetic through the SO track's
+  mirror of the landed checker (extended here by the `sqrt` primitive), plus an exact transcription of `sharpTest`.
+  - At L = 8 and L = 18 all seven landed sub-checks pass in both forms, and the sharp test fails as it must.
+  - The sharp threshold on the generator's own data is 9.1·10⁻³³ (10^−32.04) for h̃ and 1.32·10⁻³² (10^−31.88) for
+    h_K. The `sqrt` ball rule is looser than the Taylor polynomial's, which raises M from 4800 to 5170.
+  - **An independent 520-bit computation of the truncation error puts L = 36 at 2.7·10⁻³³, 0.53 orders inside the
+    threshold for h̃** (0.69 for h_K), with witnesses at L + 6 digits.
+  - ⟨SUM36⟩
+- **Two findings were needed to get there.**
+  - **Exact reversibility of the data.** The landed packed product does not merge its four real parts, so
+    complex-coefficient witnesses lose all cancellation (radii 1–100).
+  - **Noise control of the multiprecision Newton.** With both, convergence becomes quadratic.
+
+**The certified statement** (§5) is then a theorem about LG00's (11) itself, in the explicit canonical chart Ψ (normal
+modes with a rational matrix, action–angle variables, a time scale): a KAM torus at LG00's frequency ratio Γ′ on the
+energy level of the Jupiter–Saturn data. With the Taylor model it would only be about a polynomial within 10⁻²² of
+(11).
 
 ## 1. P2: LG00's frequency directions are Diophantine (Lean, proved)
 
@@ -46,7 +78,7 @@ owner and for the v2 certifier (SHARP2-C6).
 
 `scripts/sjs/lg00/`, untrusted Python. Every number emitted is exact.
 
-1. **`lg00_chart.py`: the exact chart and the Taylor model.**
+1. **`lg00_chart.py`: the exact chart and the `HamExpr`.**
    - **Normal modes.** η = QY, ξ = Q⁻ᵀX with Q rational: the double-precision normal-mode matrix, whose entries
      are dyadic. This is exactly symplectic for any invertible Q, so H′ = H(11)∘T is an exact rational polynomial
      (69 monomials). Its quadratic part is diagonal up to 10⁻²⁰.
@@ -56,22 +88,22 @@ owner and for the v2 certifier (SHARP2-C6).
      parameters are κ = 160000, ℓ = 3/1000 and I_c = (s₁², s₂²) with s = (253/10000, 91141/5000000), rational
      squares near the torus's mean actions.
    - **The square root.** √(2I₁)√(2I₂) = 2s₁s₂√(1+x₁)√(1+x₂), with x_j = ℓa_j/s_j², is rational up to the two
-     square roots, which are replaced by their degree-19 Taylor polynomials T₁₉:
-
-     h_K(θ, a) = (κ/ℓ)·[A(θ, a) + 2s₁s₂ T₁₉(x₁)T₁₉(x₂)·B(θ, a)]
-
-     where A collects the terms with even m and B those with odd m, divided by √(4I₁I₂). The `HamExpr` uses only
-     `const`, `action`, `cosMode`, `add`, `mul` and `pow`.
-   - **The remainder bound** (`Chart.remainder_bound`, exact rationals except one exp bound): |√(1+x) − T_K(x)| ≤
+     square roots. A collects the terms with even m and B those with odd m, divided by √(4I₁I₂). Two forms:
+     - **sqrt (default):** h̃(θ, a) = (κ/ℓ)·[A(θ, a) + 2s₁s₂ `sqrt`(1+x₁)`sqrt`(1+x₂)·B(θ, a)], exactly
+       (κ/ℓ)·H(11)∘Ψ (§5). The `HamExpr` uses `const`, `action`, `cosMode`, `add`, `mul`, `pow` and `sqrt`.
+     - **taylor (option):** the two roots are replaced by their degree-19 Taylor polynomials T₁₉,
+       h_K(θ, a) = (κ/ℓ)·[A(θ, a) + 2s₁s₂ T₁₉(x₁)T₁₉(x₂)·B(θ, a)], without `sqrt`.
+   - **The Taylor form's remainder bound** (`Chart.remainder_bound`, exact rationals except one exp bound): |√(1+x) − T_K(x)| ≤
      |binom(1/2, K+1)| x^{K+1}/(1−x) for complex |x| ≤ x_max, times the majorant of B on the certificate's domain.
      On the dry run's domain (ρ_H = 0.0076, action radii 0.0106 and 0.0121, x_max = 0.109) it is
      **|h̃ − h̃_K| ≤ 1.40·10⁻²²**, in the scaled units where h̃ ≈ −9.06 on the torus: **1.5·10⁻²³ relative**. The
      factor |√(1+x) − T₁₉(x)| alone is ≤ 4.6·10⁻²⁴.
-2. **`lg00_hptorus.py`: the multiprecision torus of h_K** (not of h: the two differ by the remainder, far above the
-   certificate's error).
+2. **`lg00_hptorus.py`: the multiprecision torus of h̃ or of h_K** (each form needs its own torus: they differ by
+   the remainder, far above the certificate's error).
    - **Method.** A mixed-precision Newton iteration on a 256 × 256 grid, starting from the double-precision torus.
-     The residual X_{h_K}(K) − ∂_ω K is computed in 520-bit fixed point (`scripts/spin_orbit/hpfft.py`, read-only;
-     e^{iu} by mpmath; no square root needed). Corrections come from the double-precision Haro–Luque frame.
+     The residual X_h(K) − ∂_ω K is computed in 520-bit fixed point (`scripts/spin_orbit/hpfft.py`, read-only;
+     e^{iu} by mpmath; √((2I₁)(2I₂)) by an exact integer square root in the sqrt form). Corrections come from the
+     double-precision Haro–Luque frame.
    - **Exact frequency.** ω = ω₂(r′, 1) is computed at 520 bits from r′ = (A + √5)/D.
    - **Two clean-ups:**
      - **Double-precision noise is never injected.** Starting coefficients below 10⁻¹⁷ of their maximum and
@@ -85,14 +117,18 @@ owner and for the v2 certifier (SHARP2-C6).
      goes 1.5·10⁻¹⁷ → 1.2·10⁻³⁰ → 2.2·10⁻⁴³ → 1.9·10⁻⁵⁴ → 8·10⁻⁶⁰ rad/yr. The last value is the 520-bit floor:
      3·10⁻⁵⁶ relative to |ω|. ⟨h_K(K)⟩ = −1.69867157646070233·10⁻⁷, inside LG00's (52). The run takes 35 s per step
      at N = 256 and 150 s at N = 512.
+   - **The torus of h̃** (sqrt form) starts from that of h_K (warm start). Its residual for h̃ is 1.8·10⁻²⁷, the
+     remainder's gradient, and three steps reach the floor at both N: 1.8·10⁻²⁷ → 5·10⁻⁴¹ → 5·10⁻⁵⁵ (N = 256) or
+     1·10⁻⁵⁴ (N = 512) → 7·10⁻⁶⁰. ⟨h̃(K)⟩ agrees with ⟨h_K(K)⟩ to all 18 printed digits.
 3. **`lg00_gen.py`: the certificate fields and the dry run**, as the Python objects of the SO track's mirror of
    the landed checker (`scripts/spin_orbit/sofx_*.py`, imported read-only).
 
    | Field | Content |
    |---|---|
-   | `ham` | h_K above; its jet comes from `adv_jet.py`, the mirror of the landed compiler |
+   | `ham` | h̃ (default) or h_K above; its jet comes from `adv_jet.py`, the mirror of the landed compiler, plus the `sqrt` node of `lg00_sqrtmirror.py` (7 816 slots for h̃, 8 588 for h_K) |
    | `emb` | angles θ + u/2π (`angleDeg` −1) and actions (I₀ − I_c + v)/ℓ (`actionDeg` 0), at `CertFixed 192`, truncated to the kept set {k : max over components of \|c_k\| e^{2πρ\|k\|₁} ≥ 10^{−L} × the largest} |
-   | `wit.charWit` | one character witness E_k = exp(i k·u) per ± pair of the jet's 24 modes, computed from the embedding's own truncated u at 520 bits and truncated at L + 2 digits; `pinHalvings` 8, `pinOrder` 60 |
+   | `wit.charWit` | one character witness E_k = exp(i k·u) per ± pair of the jet's 24 modes, computed from the embedding's own truncated u at 520 bits and truncated at L + 6 digits (L + 2 in the first Taylor runs); `pinHalvings` 8, `pinOrder` 60 |
+   | `wit.sqrtWit`, `wit.invWit` | sqrt form only: W_j ≈ √(1 + x_j) along the embedding, keyed by the slot of the j-th `sqrt` (2745 and 2772), anchor 1, margin sup\|W_j − 1\| × 1.1 (rounded up); Q_j ≈ 1/W_j for the node's `inv`; exact integer roots and quotients at 520 bits, truncated at L + 6 digits |
    | `gramInv` | (DK̃ᵀDK̃)⁻¹ from double precision at 48 bits |
    | `torsInv` | the inverse of the mirror's own averaged extended torsion, at 40 bits (as SO-DATA-1) |
    | `freqBox` | as in §1 |
@@ -207,36 +243,81 @@ The L = 18 run's 2.6·10⁻¹⁴ was mostly witness radius: its own truncation e
 
 ## 5. What the certified statement would say
 
-**With the Taylor model (no Lean change).** Suppose `checkTorusCertificateSharp c = true` holds in the kernel. Then
-`checkTorusCertificateSharp_sound`, with `hω : FreqEncloses 2 c.freqBox ω*` and `hdio` from `isDiophantine_smul_rP`,
-gives `CertifiedTorus c ω*`. That is: there are K∞ and s∞ ∈ (1, 2) such that
-- K∞ is analytic on the strip T_{ρ∞}, primary, and real on real angles;
-- it is invariant for the flow of the polynomial h_K with frequency s∞ω*, where ω* = (κ/s)ω₂(r′, 1), r′ is LG00's
-  noble ratio of Γ′, and s∞ lies within disp of s;
-- h_K(K∞(θ)) = E₀ (the energy level of LG00's initial data, in the scaled chart);
-- K∞ lies within disp of the emitted torus, with the ball and DK bounds of `CertifiedTorus`.
+The orchestrator reported during this package that the `sqrt` node had already landed (LOCK-SQRT, D45:
+`KAM/Certificate/Expr/{Sqrt,BallSqrt,DiffCalculusSqrt,DiffNodeSqrt}.lean`, `Model/SqrtWitness.lean`, the `.sqrt`
+steps of `Ball.lean` and `Compose.lean`; on `main` and on `sharp-v2`, not on this branch's base ab5a54e9). The
+generator therefore emits the **sqrt form by default**; the Taylor form remains as an option (`Chart(form="taylor")`).
 
-**What this is and is not about.**
-- It is a theorem about **h_K**, a polynomial in (cos 2πθ, sin 2πθ, a) with explicit rational coefficients. On the
-  certificate's domain D, h_K differs from (κ/ℓ)·H(11)∘Ψ by at most the remainder bound of §2. Here Ψ is the
-  explicit canonical chart (θ, a) ↦ (ξ, η) = (Q⁻ᵀX, QY), with X_j = √(2(I_cj + ℓa_j)) cos 2πθ_j and Y_j likewise with
-  sin.
-- **It does not give a torus of LG00's (11) itself.** That remainder is far above the theorem's threshold: about
-  10⁻²² relative, against T ≈ 10⁻³¹. A second a-posteriori argument with h = H(11)∘Ψ would need h's hypotheses (the
-  analyticity domain and the five derivative bounds) proved in Lean by hand, not by the certifier.
-- **The honest claim** is therefore: "a formally verified KAM torus of a degree-19 Taylor model of LG00's secular
-  Sun–Jupiter–Saturn Hamiltonian, within 10⁻²² of it on the domain, at LG00's frequency ratio Γ′ and on the energy
-  level of the Jupiter–Saturn initial data."
+**The sqrt form (default).** The `HamExpr` is
 
-**With a `sqrt` node** (P3, SO-owned path, about 0.8–1.5k Lean lines):
-- **The certified Hamiltonian becomes (κ/ℓ)·H(11)∘Ψ exactly.** There is no remainder, and the theorem is about
-  LG00's model, written in the explicit canonical chart Ψ.
-- **Stating it in LG00's own (ξ, η)** additionally needs the transport Ψ∘K∞, invariant for H(11), with the frequency
-  rescaled by the time scale (P6, about 0.2–0.4k lines).
-- **The cost falls.** About 74 instead of 194 model×model products per stage (scout §4), and no K = 19 Horner chains
-  in the ball arithmetic.
-- **The data changes little.** The torus is then that of h, which the double-precision solve already approximates;
-  the same multiprecision step applies.
+  h̃(θ, a) = (κ/ℓ)·[A(θ, a) + 2s₁s₂·`sqrt`(1 + x₁)·`sqrt`(1 + x₂)·B(θ, a)],  x_j = ℓa_j/s_j²,
+
+with A and B as in §2: `const`, `action`, `cosMode`, `add`, `mul`, `pow` and two `sqrt`s. It is the Taylor form with
+T₁₉(x_j) replaced by the exact root, and 2s₁s₂√(1+x₁)√(1+x₂) = √(2I₁)√(2I₂) because 2I_j = 2s_j²(1 + x_j).
+- **It is (κ/ℓ)·H(11)∘Ψ exactly** on the certificate's domain D. Ψ is the explicit canonical chart (θ, a) ↦ (ξ, η) =
+  (Q⁻ᵀX, QY), with X_j = √(2(I_c,j + ℓa_j)) cos 2πθ_j and Y_j likewise with sin.
+  - Every odd-m term of the action–angle table carries √(2I₁)√(2I₂): the total degree of H(11) is even, so m₁ and
+    m₂ are both odd or both even.
+  - `sqrtE` is the principal root. On D the ball pass certifies Re(1 + x_j) > 0 (in fact |x_j| ≤ 0.11), so
+    `sqrtE`(1 + x_j) is the principal √(1 + x_j) and s_j√2·√(1 + x_j) is the principal √(2I_j).
+  - The identity c.ham.eval = (κ/ℓ)·H(11)∘Ψ on D is a finite algebraic identity (69 monomials). Its Lean proof is
+    part of the transport P6; nothing numerical enters it.
+- **No new premise.** The sharp soundness theorem `checkTorusCertificateSharp_sound`
+  (`KAM/CertificateSharp/Sound.lean`) is generic in the `HamExpr`. Its analyticity premise
+  `c.ham.NonvanishingOn c.D` comes from the ball pass (`HamExpr.nonvanishingOn_of_balls`), whose `sqrt` case is the
+  positivity of the operand. The `sqrt` slot's composition is certified by its witness (`sqrtWitness_sound`).
+- **The statement.** Suppose `checkTorusCertificateSharp c = true` holds in the kernel, with
+  `hω : FreqEncloses 2 c.freqBox ω*` and `hdio` from `isDiophantine_smul_rP`. Then `CertifiedTorus c ω*` holds: there
+  are K∞ and s∞ ∈ (1, 2) such that
+  - K∞ is analytic on the strip T_{ρ∞}, primary, and real on real angles;
+  - it is invariant for the flow of **h̃ = (κ/ℓ)·H(11)∘Ψ** with frequency s∞ω*, where ω* = (κ/s)ω₂(r′, 1), r′ is
+    LG00's noble ratio of Γ′, and s∞ lies within disp of s;
+  - h̃(K∞(θ)) = E₀ (the energy level of LG00's initial data, in the scaled chart);
+  - K∞ lies within disp of the emitted torus, with the ball and DK bounds of `CertifiedTorus`.
+- **The honest claim** is then: "a formally verified KAM torus of LG00's secular Sun–Jupiter–Saturn Hamiltonian (11),
+  in an explicit canonical chart, at LG00's frequency ratio Γ′ and on the energy level of the Jupiter–Saturn initial
+  data". The remaining gap to LG00's own coordinates is only the transport Ψ∘K∞, with the frequency rescaled by the
+  time scale (P6, about 0.2–0.4k lines), and it is exact.
+- **What changes in the data** (measured, §3):
+  - the jet has 7 816 slots instead of 8 588: each Taylor chain of degree 19 becomes a `sqrt` node of five
+    operations (`sqrt`, `inv`, w², w³, w⁵);
+  - four new witnesses: for each root, the square-root witness W_j ≈ √(1 + x_j) along the torus, keyed by its slot,
+    with anchor 1 and margin sup|W_j − 1| × 1.1, and the reciprocal witness Q_j ≈ 1/W_j of the node's `inv`;
+  - the torus is that of h̃ itself (`lg00_hptorus.py`, sqrt form, exact integer square roots in 520-bit fixed point).
+    It differs from the Taylor torus by about 10⁻²² relative, and the Newton step from it converges to the 520-bit
+    floor in three steps: 1.8·10⁻²⁷ → 5·10⁻⁴¹ → 5·10⁻⁵⁵ → 7·10⁻⁶⁰;
+  - **the derivative bounds of `checkHamBounds` grow**, because `ballSqrt` returns the radius R/s ≈ r/s, twice
+    the true radius of √ near the anchor, and the w⁵ of the third derivative compounds it. On the dry run's domain
+    (the third-derivative row sum dominates M; thresholds on the L = 18 run's other parameters):
+
+    | Form of √(2I₁)√(2I₂) | Jet slots | Largest bound | M | Sharp threshold |
+    |---|---:|---:|---:|---:|
+    | Taylor T₁₉(x₁)T₁₉(x₂) (option) | 8 588 | 4 791 | 4 800 | 10^−31.88 |
+    | **2s₁s₂ √(1+x₁) √(1+x₂) (default)** | **7 816** | **5 157** | **5 170** | **10^−32.04** |
+    | √((2I₁)(2I₂)), one root | 7 875 | 6 115 | 6 130 | 10^−32.41 |
+
+    One root of the product puts both factors' spread (x₁ + x₂ ≈ 0.165) into one ball; two roots keep them apart.
+    The exact form costs 0.16 orders of threshold against the Taylor form;
+- **The mirror.** The SO Python mirror has no `sqrt`. `lg00_sqrtmirror.py` adds it in-process by wrapping three
+  mirror functions, without editing them:
+  - the jet node, transcribed from `DiffNodeSqrt.lean`; it agrees op for op with sharp-v2's
+    `scripts/spin_orbit/lock_jet.py` (itself checked against a Lean-printed jet) on the LG00 expression: 7 816 slots,
+    identical program and derivative tables;
+  - `ballSqrt` (without `ballRound`, like the mirror's other ball steps); the five bounds of `checkHamBounds` agree
+    with sharp-v2's floating-point `scripts/spin_orbit/lock_balls.py` to 10⁻⁷ relative in both forms (5156.47 and
+    4790.57);
+  - the `.sqrt` compose step with `sqrtWitnessRadius`.
+
+  On the toy expressions of `KAM/Certificate/Tests/Sqrt.lean` it reproduces the Lean outcomes: √I passes
+  `checkHamBounds` at M = 2 and fails at M = 1/4; ½√(I⁴) passes at M = 1000 (bound 805); the balls fail closed when
+  the domain contains I = 0.
+
+**The Taylor form (option).** The `HamExpr` is the polynomial h_K of §2, and the same theorem holds for h_K. On D,
+h_K differs from h̃ by at most the remainder bound of §2: about 10⁻²² relative, against T ≈ 10⁻³¹. **So it does not
+give a torus of (11) itself**: a second a-posteriori argument would need h̃'s hypotheses (the analyticity domain and
+the five derivative bounds) proved in Lean by hand. The claim would be "a formally verified KAM torus of a degree-19
+Taylor model of LG00's Hamiltonian, within 10⁻²² of it on the domain". With the `sqrt` node there is no reason to use
+this form, except as a cross-check: the two forms share everything except the factor √((2I₁)(2I₂)).
 
 ## 6. What L = 18 under route A would need
 
@@ -262,7 +343,14 @@ Route A (`iso_g1_v2A`; its certifier is SHARP2-C6, not landed) needs L ≈ 16–
 ```
 python3 -I scripts/sjs/lg00/lg00_cf.py --json scripts/sjs/lg00/results/lg00_cf.json       # P2 data
 nice -n 5 lake build KAM.Planetary.LG00.Frequency                                       # P2 (Lean)
-python3 -I scripts/sjs/lg00/lg00_chart.py                                                # exact chart, h_K
-python3 -I scripts/sjs/lg00/lg00_hptorus.py 256 10                                       # the torus of h_K (6 min)
-python3 -I scripts/sjs/lg00/lg00_gen.py scripts/sjs/lg00/results/lg00_hptorus_N256.pkl L RHO MU CUTFULL CUTLOW
+python3 -I scripts/sjs/lg00/lg00_chart.py                                                # exact chart, HamExpr
+python3 -I scripts/sjs/lg00/lg00_hptorus.py 256 10 taylor                                # torus of h_K (6 min)
+python3 -I scripts/sjs/lg00/lg00_hptorus.py 256 4 sqrt scripts/sjs/lg00/results/lg00_hptorus_N256.pkl
+                                                                 # torus of h~, warm start (4 min); N = 512: 15 min
+python3 -I scripts/sjs/lg00/lg00_gen.py scripts/sjs/lg00/results/lg00_hptorus_sqrt_N256.pkl L RHO MU CUTFULL CUTLOW [KCAP]
+                     # dry run of the pickle's form: results/lg00_dryrun_sqrt_L<L>.json (Taylor: lg00_dryrun_L<L>.json)
 ```
+
+The runs of §3: `L = 8`: `58/10000 1/100000 25 15`; `L = 18`: `… 48 24`; `L = 36`: `… 90 30 90` on the N = 512
+torus. The sqrt-form torus can also start cold (`lg00_hptorus.py N steps sqrt`); the warm start saves the first two
+steps.

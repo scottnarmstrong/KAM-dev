@@ -23,12 +23,16 @@ the SO mirror `scripts/spin_orbit/{sofx_*,adv_jet,hpfft,toy_arith}.py` was impor
   there is no `KAM/Root`.
 - **Python (P1, `scripts/sjs/lg00/`):**
   - `lg00_cf.py`: exact continued fractions of Γ′ and Γ″ (`results/lg00_cf.json`, P2's data).
-  - `lg00_chart.py`: rational symplectic Q, exact H′ = H(11)∘T, the action–angle table, the Taylor model h_K with
-    its `HamExpr`, and the remainder bound.
-  - `lg00_hptorus.py`: the multiprecision torus of h_K (520-bit residuals, double-precision Haro–Luque corrections,
-    noise control, exact reversibility).
-  - `lg00_gen.py`: every `TorusCertificate` field as SO-mirror objects, and the dry run of
-    `checkTorusCertificateSharp`.
+  - `lg00_chart.py`: rational symplectic Q, exact H′ = H(11)∘T, the action–angle table, and the `HamExpr` in two
+    forms: **sqrt** (default; the landed `HamExpr.sqrt` of (2I₁)(2I₂), so the Hamiltonian is h̃ = (κ/ℓ)·H(11)∘Ψ
+    itself) and **taylor** (h_K, K = 19, with its remainder bound).
+  - `lg00_hptorus.py`: the multiprecision torus of h̃ (sqrt form: exact integer square roots) or of h_K (520-bit
+    residuals, double-precision Haro–Luque corrections, noise control, exact reversibility, optional warm start).
+  - `lg00_sqrtmirror.py`: the `sqrt` primitive for the SO mirror, which has none: the jet node (`DiffNodeSqrt.lean`),
+    `ballSqrt`, the `.sqrt` compose step with `sqrtWitnessRadius`, installed in-process by wrapping three mirror
+    functions (no SO file edited); and the square-root and reciprocal witnesses along the torus.
+  - `lg00_gen.py`: every `TorusCertificate` field as SO-mirror objects (for the sqrt form also `wit.sqrtWit` and
+    `wit.invWit`), and the dry run of `checkTorusCertificateSharp`.
   - `lg00_sharp.py`: an exact mirror of `sharpTest` (ConstantsQ.lean, `cRRQ`).
 - **Results:** `results/lg00_dryrun_L{8,18,36}.{json,log}` and `results/lg00_hptorus_N*.log`. The torus pickles
   (13–50 MB) are not committed; `lg00_hptorus.py 256 8` rebuilds them in 6 minutes.
@@ -89,9 +93,15 @@ the SO mirror `scripts/spin_orbit/{sofx_*,adv_jet,hpfft,toy_arith}.py` was impor
 - **The truncation-error table** that predicts a 0.69-order sharp margin at L = 36 is an independent high-precision
   computation calibrated to the mirror at L = 12 (the factor 2π of the angle rows). Only the mirror's own run at
   L = 36 is the check.
-- **The certified statement is about h_K**, not LG00's (11) (§5 of the document). The remainder bound
-  (1.4·10⁻²² absolute, 1.5·10⁻²³ relative) uses a floating-point bound for e^{2πρ_H|k|} (rational, rounded up,
-  plus 10⁻⁹).
+- **The sqrt form is checked in Python only.**
+  - Its mirror (`lg00_sqrtmirror.py`) is my transcription of the Lean. The jet node agrees op for op with sharp-v2's
+    Lean-checked `lock_jet.py` (7 816 slots), the ham bounds agree with sharp-v2's `lock_balls.py` to 10⁻⁷, and the
+    toy outcomes of `Tests/Sqrt.lean` are reproduced. `sqrtWitnessRadius` has no independent check.
+  - This branch's Lean (base ab5a54e9) has no `sqrt`; the kernel run needs sharp-v2 or later.
+- **The identity c.ham.eval = (κ/ℓ)·H(11)∘Ψ** that makes the sqrt-form theorem a theorem about (11) is not proved in
+  Lean here (P6); it is algebraic (69 monomials, principal roots, Re 2I_j > 0 on D).
+- **The Taylor form** (option) gives a theorem about h_K, not (11). Its remainder bound (1.4·10⁻²² absolute,
+  1.5·10⁻²³ relative) uses a floating-point bound for e^{2πρ_H|k|} (rational, rounded up, plus 10⁻⁹).
 - **Parameters** (ρ, μ, κ, ℓ) are the scout's optimum. They were not re-optimized on the checker's actual M and σ's,
   so the threshold might improve.
 - **Kernel cost of the full certificate:** not measured here; the scout's estimate stands. Note the Python mirror's

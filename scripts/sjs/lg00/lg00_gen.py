@@ -10,7 +10,10 @@ without the kernel, every sub-check of `checkTorusCertificateSharp` (KAM/Certifi
 and reports every margin.  Products of genuine models take the landed packed route with generated advice
 (sofx_packed.PackedEngine: advice from the exact product, then the landed packed check).
 Chart and data:
-  * h_K = (kappa/ell) [A + 2 s1 s2 T_K(x1) T_K(x2) B] (lg00_chart), jet by the mirror of the landed compiler;
+  * the Hamiltonian of the torus pickle's chart form (lg00_chart): sqrt form h~ = (kappa/ell) [A + sqrt(2I_1) sqrt(2I_2) B]
+    = (kappa/ell) [A + 2 s1 s2 sqrt(1 + x1) sqrt(1 + x2) B] (the landed `HamExpr.sqrt`, mirrored by lg00_sqrtmirror.py,
+    with two square-root and two reciprocal witnesses), or the
+    Taylor form h_K = (kappa/ell) [A + 2 s1 s2 T_K(x1) T_K(x2) B]; jet by the mirror of the landed compiler;
   * embedding K~(theta) = (theta + u/(2 pi), (I0 - I_c + v)/ell): angles stored at angleDeg -1 (the RealPoly holds u),
     actions at actionDeg 0; truncation: the kept set {k : max_comp |c_k| e^{2 pi rho |k|_1} >= 10^-L ref};
   * character witnesses E_k ~ exp(i k.u(theta)) for every char key of the jet (one per +-pair), same truncation;
@@ -18,7 +21,8 @@ Chart and data:
   * frequency box of omega* = (kappa/s) omega_2 (r, 1) (s = 1 + 10^-6; the torus's frequency is s omega* = kappa omega),
     r = (A + sqrt 5)/D from a sqrt 5 enclosure at 10^-110;
   * gamma = (9/40) |kappa omega_2| / s (P2: IsDiophantine (9/40) 1 ![r, 1], scaled by isDiophantine_smul_rP), tau = 1.
-Usage: python3 -I lg00_gen.py HPTORUS.pkl L [RHO MU CUTFULL CUTLOW KCAP]  (report results/lg00_dryrun_L<L>.json)
+Usage: python3 -I lg00_gen.py HPTORUS.pkl L [RHO MU CUTFULL CUTLOW KCAP]
+(report results/lg00_dryrun_sqrt_L<L>.json for a sqrt-form torus, results/lg00_dryrun_L<L>.json for a Taylor one)
 """
 import os, sys, math, json, time, pickle
 import numpy as np
@@ -38,6 +42,9 @@ import hpfft                  # noqa: E402
 import lg00_chart as CH       # noqa: E402
 import lg00_sharp as SH       # noqa: E402
 import lg00_data as D         # noqa: E402
+import lg00_sqrtmirror as SQ  # noqa: E402
+
+SQ.install()                  # the sqrt primitive for the mirror (wraps adv_jet / toy_arith / sofx_model in-process)
 
 PB = 192                       # CertFixed precision of the certificate
 TP = 2 * math.pi
@@ -71,7 +78,8 @@ def pi_enclosure(B, k=72, j=21):
 
 def toy_ops(prog):
     tr = {"const": lambda o: ("C", o[1], o[2], o[3]), "action": lambda o: ("A", o[1]),
-          "char": lambda o: ("X", list(o[1])), "add": lambda o: ("+", o[1], o[2]), "mul": lambda o: ("*", o[1], o[2])}
+          "char": lambda o: ("X", list(o[1])), "add": lambda o: ("+", o[1], o[2]), "mul": lambda o: ("*", o[1], o[2]),
+          "inv": lambda o: ("I", o[1]), "sqrt": lambda o: ("S", o[1])}
     return [tr[o[0]](o) for o in prog]
 
 
@@ -82,7 +90,7 @@ class TorusData:
         self.d = d
         self.N, self.P = d["N"], d["P"]
         self.U, self.V, self.I0 = d["U"], d["V"], d["I0"]
-        self.chart = CH.Chart(F(d["kappa"]), F(d["ell"]), [F(x) for x in d["s"]], d["K"])
+        self.chart = CH.Chart(F(d["kappa"]), F(d["ell"]), [F(x) for x in d["s"]], d["K"], form=d.get("form", "taylor"))
         k = np.fft.fftfreq(self.N, 1 / self.N).astype(int)
         self.k1, self.k2 = np.meshgrid(k, k, indexing="ij")
 
@@ -296,6 +304,25 @@ def run(pkl, L, rho, mu, cutFull, cutLow, out, kcap=None):
     c.freqBox = box
     c.cfgFull, c.cfgLow = cfgFull, cfgLow
     c.DKc = C.dkCache(B, 2, c.emb, c.weight, c.piEnc)
+    sqinfo = {}
+    if ch.form == "sqrt":
+        # the two square-root nodes sqrt(1 + x_j) (slot order j = 1, 2, as lg00_chart emits them): witnesses
+        # W_j ~ sqrt(I_j / I_c,j) keyed by their slots, anchor 1, margin sup|W_j - 1| * 1.1; the reciprocal witnesses
+        # Q_j ~ 1/W_j of the nodes' invs, in the order of the inv slots
+        slots = [i for i, op in enumerate(J["prog"]) if op[0] == "sqrt"]
+        invs = [i for i, op in enumerate(J["prog"]) if op[0] == "inv"]
+        assert len(slots) == 2 and invs == [sl + 1 for sl in slots]
+        Ws, Qs, sqinfo = SQ.sqrt_inv_witnesses(B, T, mask, float(rho), L + WIT_DIGITS, T.mant, ch.Ic)
+        c.wit.invWit, c.wit.sqrtWit, margins = Qs, [], []
+        for sl, Wp in zip(slots, Ws):
+            ad = M.supBound(B, c.weight, M.model_add(B, c.weight, M.Model(0, Wp, B.ofInt(0)),
+                                                      M.constModel(B, 2, F(-1), F(0), 0)))
+            margins.append(up3(F(C.val(B, ad)) * F(11, 10)))
+            c.wit.sqrtWit.append((sl, (Wp, F(1), margins[-1])))
+        sqinfo.update(slots=slots, anchor="1", margins=[str(m) for m in margins])
+        log("sqrt witnesses: slots %s, terms %s, inv witnesses %s terms, anchor 1, margins %s; x ranges %s"
+            % (slots, sqinfo["W_terms"], sqinfo["Q_terms"], [float(m) for m in margins],
+               [sqinfo["x1_range"], sqinfo["x2_range"]]))
     # provisional parameters (generous), measured, then tightened
     big = F(10) ** 12
     c.params = dict(tau=1, rho=rho, rhoInf=rho / 1000, M=big, sK=big, sB=big, sT=big, mu=mu, gbar=gamma,
@@ -317,11 +344,15 @@ def run(pkl, L, rho, mu, cutFull, cutLow, out, kcap=None):
     c.radius = [up3(F(info["action"][j][0]) * F(101, 100) + mu + F(1, 10 ** 12)) for j in range(2)]
     log("domain: rhoH %s, centre %s, radius %s, iota %.3e" % (float(rhoH), [float(x) for x in c.centre],
                                                             [float(x) for x in c.radius], float(iota)))
-    rep = dict(L=L, rho=str(rho), mu=str(mu), cutFull=cutFull, cutLow=cutLow, kcap=kcap, PB=PB, support=2 * nhalf + 1,
+    rep = dict(form=ch.form, sqrt_witness=sqinfo,
+               L=L, rho=str(rho), mu=str(mu), cutFull=cutFull, cutLow=cutLow, kcap=kcap, PB=PB, support=2 * nhalf + 1,
                char_keys=[list(k) for k in keys], jet_slots=len(J["prog"]),
                remainder=[str(x) for x in ch.remainder_bound(rhoH, c.centre, c.radius)])
     rb = ch.remainder_bound(rhoH, c.centre, c.radius)
-    log("Taylor remainder |h - h_K| <= %.3e on D (x_max %.4f)" % (float(rb[0]), float(rb[1])))
+    if ch.form == "taylor":
+        log("Taylor remainder |h - h_K| <= %.3e on D (x_max %.4f)" % (float(rb[0]), float(rb[1])))
+    else:
+        log("sqrt form: the certified Hamiltonian is h~ itself (x_max %.4f on D)" % float(rb[1]))
     checks = {}
 
     def do(name, f):
@@ -341,8 +372,15 @@ def run(pkl, L, rho, mu, cutFull, cutLow, out, kcap=None):
     t = time.time()
     n, W, pe = 2, c.weight, c.piEnc
     d1 = [M.getD(c.jet["d1"], a) for a in range(n + n)]
-    ms = M.compose(B, n, c.jetOps, c.emb, c.wit, W, c.cfgFull, pe, d1 + [c.jet["v0"]])
+    cinfo = {}
+    ms = M.compose(B, n, c.jetOps, c.emb, c.wit, W, c.cfgFull, pe, d1 + [c.jet["v0"]], cinfo)
     log("cfgFull compose: %.0fs, %d products generated" % (time.time() - t, len(c.cfgFull.generated)))
+    if ch.form == "sqrt":
+        sw = [(sl, None if r is None else float(C.val(B, r)), {k: float(C.val(B, v)) for k, v in inf.items()})
+              for sl, r, inf in cinfo.get("sqrtWit", [])]
+        iw = [(sl, float(C.val(B, r))) for sl, r in cinfo.get("invWit", [])]
+        rep["sqrt_compose"] = dict(sqrtWit=sw, invWit=iw)
+        log("sqrt slot (radius, sups):", sw, " inv slot radius:", iw)
     DKm = C.dkModels(B, n, c.DKc)
     sups = []
     for a in range(n + n):
@@ -431,5 +469,6 @@ if __name__ == "__main__":
     cutFull = int(sys.argv[5]) if len(sys.argv) > 5 else 60
     cutLow = int(sys.argv[6]) if len(sys.argv) > 6 else 30
     kcap = int(sys.argv[7]) if len(sys.argv) > 7 else None
-    out = os.path.join(HERE, "results", "lg00_dryrun_L%d.json" % L)
+    form = pickle.load(open(pkl, "rb")).get("form", "taylor")
+    out = os.path.join(HERE, "results", ("lg00_dryrun_sqrt_L%d.json" if form == "sqrt" else "lg00_dryrun_L%d.json") % L)
     run(pkl, L, rho, mu, cutFull, cutLow, out, kcap)
