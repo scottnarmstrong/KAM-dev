@@ -105,7 +105,8 @@ def emit_chain(S, P, root):
             act = set(s["live"]) | {x for x in range(s["start"], s["stop"]) if prog[x][0] in CHN.FALLIBLE}
             cost = C_CALL * sum(calls.get(x, 0) + 200 for x in act) + 0.5
             body = seg_head(j)[:-1] + [seg_head(j)[-1] + " := by", "  rw [segOk_eq_fast]", "  decide +kernel"]
-            segkeys.append(st.piece("S%d" % j, "segment", cost, [], [], body, X))
+            segkeys.append(st.piece("S%d" % j, "segment", cost, [], [], body, X,
+                                    mem=ES.M_SEG * (cost - 0.5) / (C_CALL * 40000) + 0.1))
         elif kind == "P":
             _, a, b = prog[i]
             d = st.parts("p%d" % j, cfgx, [0, i], book.get((0, i)), slot_poly(a), slot_poly(b),

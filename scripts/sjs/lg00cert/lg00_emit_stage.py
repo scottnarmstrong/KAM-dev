@@ -33,7 +33,7 @@ import sofx_check as C           # noqa: E402
 import sofx_packed as PK         # noqa: E402
 
 ENV = os.environ.get
-GROUP = int(ENV("LG00_GROUP", "4"))                  # shards per group
+GROUP = int(ENV("LG00_GROUP", "1"))                  # shards per group (4 in the products of frozen modules)
 CHUNK_SLOTS = int(ENV("LG00_CHUNK", "1500"))         # product slots per decode chunk
 BIN = float(ENV("LG00_BIN", "30"))                   # estimated kernel seconds per module
 BIN_MAX = int(ENV("LG00_BIN_MAX", "16"))             # pieces per module
@@ -46,6 +46,17 @@ C_HEAD = float(ENV("LG00_C_HEAD", "4.5"))
 C_PROD = float(ENV("LG00_C_PROD", "12"))
 C_ENTRY = float(ENV("LG00_C_ENTRY", "3"))
 FROZEN = ENV("LG00_FROZEN")                          # JSON {tag: {module index: [piece keys]}}: passed modules kept
+MEMB = float(ENV("LG00_MEMB", "3.5"))                # memory weight (GB, above the import base) per module
+GROUP_FROZEN = 4                                     # the group size of the products in frozen modules
+# memory weights (GB of charged kernel memory, accumulated over the declarations of a module; L = 20 run)
+M_SHARD, M_CHUNK, M_FINAL, M_SMALL, M_SEG = 1.2, 0.3, 2.0, 0.3, 1.2
+
+
+def frozen_keys(tag):
+    if not FROZEN:
+        return set()
+    import json
+    return {k for ks in json.load(open(FROZEN)).get(tag, {}).values() for k in ks}
 
 W_ = "lg00Cert.weight"
 CFG = "lg00Cert.cfgLow"
@@ -122,6 +133,8 @@ class Stage:
         self.data = ED.Packer(root, self.ns + ".D", imps, "# LG00 %s stage literals (products, chunks, matrices)"
                               % tag, chain=True)
         self.pieces = []          # (key, kind, cost, data names, piece deps, extra imports, body)
+        self.mem = {}             # piece key -> memory weight (GB)
+        self.frozen = frozen_keys(tag)
         self.files, self.mods = [], []
 
     # ---- literals
@@ -148,8 +161,9 @@ class Stage:
         return "[]" if not parts else (parts[0] if len(parts) == 1 else "(" + " ++ ".join(parts) + ")")
 
     # ---- pieces
-    def piece(self, key, kind, cost, data, deps, body, extra=()):
+    def piece(self, key, kind, cost, data, deps, body, extra=(), mem=None):
         self.pieces.append((key, kind, cost, list(data), list(deps), list(extra), body))
+        self.mem[key] = mem if mem is not None else (M_FINAL if kind == "decide" and cost >= C_PROD else M_SMALL)
         return key
 
     def chunked_part(self, pid, cfg, key, q, P, adv, Apoly, Bpoly, ctx, extra=()):
@@ -175,7 +189,8 @@ class Stage:
             cthm = "lg00%sCk_%s_%d_%d" % (self.tag, pid, q, ci)
             body = ["theorem %s :" % cthm] + by_decide(LL.wrap("chunkOk %s %s %s %d %d %d %s = true" % (
                 cfg, W_, LL.key(key), q, D, lo, cn), indent="    "))
-            pcs.append(self.piece("C%s_%d_%d" % (pid, q, ci), "chunk", C_SLOT * ln, [cn], [], body, list(extra)))
+            pcs.append(self.piece("C%s_%d_%d" % (pid, q, ci), "chunk", C_SLOT * ln, [cn], [], body, list(extra),
+                                  mem=M_CHUNK * ln / 1500))
             cnames.append(cn)
             cthms.append(cthm)
             lo += ln
@@ -223,7 +238,8 @@ class Stage:
         for q in range(4):
             ns_q = EO.nshards(advs[q])
             empty = not xs[q] or not ys[q]
-            gs = [list(range(ns_q))] if empty else [list(range(x, min(x + GROUP, ns_q))) for x in range(0, ns_q, GROUP)]
+            gsz = GROUP_FROZEN if any(k.startswith("G%s_" % pid) for k in self.frozen) else GROUP
+            gs = [list(range(ns_q))] if empty else [list(range(x, min(x + gsz, ns_q))) for x in range(0, ns_q, gsz)]
             groups.append(gs)
             gl_q = "[" + ", ".join(LL.key(g) for g in gs) + "]"
             cv = "lg00%sCv_%s_%d" % (self.tag, pid, q)
@@ -237,7 +253,7 @@ class Stage:
                     LL.wrap(Apoly, indent="      ") + LL.wrap(Bpoly, indent="      ") + \
                     ["      %d %s = true := by" % (q, LL.key(g)), "  decide +kernel"]
                 deps.append(self.piece("G%s_%d_%d" % (pid, q, gi), "group", C_HEAD if empty else C_SHARD * len(g),
-                                       list(ctx), [], body, list(extra)))
+                                       list(ctx), [], body, list(extra), mem=M_SMALL if empty else M_SHARD * len(g)))
                 names.append(gthm)
             chain = "AllP.nil"
             for nm in reversed(names):
@@ -308,15 +324,17 @@ class Stage:
         assert taken <= set(bykey), "frozen pieces missing: %s" % sorted(taken - set(bykey))[:5]
         bins = {i: [bykey[k] for k in ks] for i, ks in frozen.items()}
         free = (i for i in range(10 ** 6) if i not in bins)
-        cur, cost = [], 0.0
+        cur, cost, mem = [], 0.0, 0.0
         for p in self.pieces:
             if p[0] in taken:
                 continue
-            if cur and (cost + p[2] > BIN or len(cur) >= BIN_MAX):
+            m = self.mem.get(p[0], M_SMALL)
+            if cur and (cost + p[2] > BIN or mem + m > MEMB or len(cur) >= BIN_MAX):
                 bins[next(free)] = cur
-                cur, cost = [], 0.0
+                cur, cost, mem = [], 0.0, 0.0
             cur.append(p)
             cost += p[2]
+            mem += m
         if cur:
             bins[next(free)] = cur
         home = {}
