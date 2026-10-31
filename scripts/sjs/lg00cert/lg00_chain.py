@@ -27,19 +27,26 @@ def plan(S, name, wanted, budget=30000):
     prods = S["prods"].get(name, {})
     n = len(prog)
     kind = {}
+    own = {tuple(k) for k, _ in S["c"].wit.charWit}
     for i, op in enumerate(prog):
         if op[0] == "mul" and i in live and (0, i) in prods:
             kind[i] = "P"
-        elif op[0] == "char" and len(metas[i + 1][3]) > len(metas[i][3]):
-            kind[i] = "X"
+        elif op[0] == "char" and any(tuple(e[0]) in own for e in
+                                     metas[i + 1][3][:len(metas[i + 1][3]) - len(metas[i][3])]):
+            kind[i] = "X"                         # a witness certified here (reflections are cheap shifts)
         elif op[0] == "sqrt":
             kind[i] = "Q"
         elif op[0] == "inv":
             kind[i] = "I"
 
+    calls = S.get("calls", {}).get(name)
+
     def cost(i):
+        """the backend calls of the slot (SO-CSPLIT's work proxy; recorded by the generator), or a terms proxy."""
         if i not in live and prog[i][0] not in FALLIBLE:
             return 0
+        if calls is not None:
+            return 200 + calls.get(i, 0)
         return 50 + nterms(pairs.get(i)) + sum(nterms(pairs.get(a)) for a in deps(prog[i]))
     segs = []
     start, acc = 0, 0

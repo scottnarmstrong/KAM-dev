@@ -88,41 +88,46 @@ def emit(S, P, root):
                                                                        indent="  "))
     files += leaf.write()
     files += comp.write(extra_imports=leaf.names())
-    # the checkpoint
-    body = []
+    # the checkpoint: its lists in chained modules K<i> (segments, caches, metas, ledger index), then Ckpt
+    kp = ED.Packer(root, ns + ".K", DATA + comp.names(), "# LG00 %s checkpoint lists" % name, chain=True)
     segs = ["⟨%d, %d, %s, %s, %s⟩" % (s["start"], s["stop"], LL.key(s["live"]), LL.key(s["imports"]),
                                       LL.key(s["exports"])) for s in P["segs"]]
     parts = []
-    for i in range(0, len(segs), 60):
-        nm = "lg00Segs%s_%d" % (tag, i // 60)
-        body += ["noncomputable def %s : List SegSpec :=" % nm] + LL.wrap("[" + ", ".join(segs[i:i + 60]) + "]", indent="  ")
-        body.append("")
+    for i in range(0, len(segs), 40):
+        nm = "lg00Segs%s_%d" % (tag, i // 40)
+        kp.add(nm, ["noncomputable def %s : List SegSpec :=" % nm] +
+               LL.wrap("[" + ", ".join(segs[i:i + 40]) + "]", indent="  "))
         parts.append(nm)
     clines, cnames = cache_defs(S, tag, P["metas"])
-    body += clines
+    blk = []
+    for line in clines:                               # one cache definition per packer entry
+        if line == "" and blk:
+            kp.add(blk[0].split()[2], blk)
+            blk = []
+        elif line:
+            blk.append(line)
     metas = ["⟨%d, %d, %d, %s⟩" % (ln, ne, ni, cn) for (ln, ne, ni, cache), cn in zip(P["metas"], cnames)]
     mparts = []
     for i in range(0, len(metas), 40):
         nm = "lg00Metas%s_%d" % (tag, i // 40)
-        body += ["noncomputable def %s : List (ComposeMeta LGF) :=" % nm] + LL.wrap("[" + ", ".join(metas[i:i + 40]) + "]",
-                                                                    indent="  ")
-        body.append("")
+        kp.add(nm, ["noncomputable def %s : List (ComposeMeta LGF) :=" % nm] +
+               LL.wrap("[" + ", ".join(metas[i:i + 40]) + "]", indent="  "))
         mparts.append(nm)
     led = ["(%d, lg00L%s_%d)" % (e, tag, e) for e in P["ledger"]]
     lparts = []
     for i in range(0, len(led), 200):
         nm = "lg00Ledger%s_%d" % (tag, i // 200)
-        body += ["noncomputable def %s : List (ℕ × (CertModel LGF × LGF)) :=" % nm] + LL.wrap(
-            "[" + ", ".join(led[i:i + 200]) + "]", indent="  ")
-        body.append("")
+        kp.add(nm, ["noncomputable def %s : List (ℕ × (CertModel LGF × LGF)) :=" % nm] +
+               LL.wrap("[" + ", ".join(led[i:i + 200]) + "]", indent="  "))
         lparts.append(nm)
+    files += kp.write()
     join = lambda ps: ps[0] if len(ps) == 1 else "(" + " ++ ".join(ps) + ")"
-    body += ["/-- The checkpoint of the %s chain (generated). -/" % name,
-             "noncomputable def lg00Ckpt%s : ComposeCkpt LGF where" % tag]
+    body = ["/-- The checkpoint of the %s chain (generated). -/" % name,
+            "noncomputable def lg00Ckpt%s : ComposeCkpt LGF where" % tag]
     body += ["  segs :="] + LL.wrap(join(parts), indent="    ")
     body += ["  metas :="] + LL.wrap(join(mparts), indent="    ")
     body += ["  ledger :="] + LL.wrap(join(lparts), indent="    ")
-    files.append(LL.write(root, ns + ".Ckpt", LL.module(DATA + comp.names(), "# LG00 %s checkpoint (generated)" % name,
+    files.append(LL.write(root, ns + ".Ckpt", LL.module(kp.names()[-1:], "# LG00 %s checkpoint (generated)" % name,
                                                         body, cap=1460)))
     wanted = "d1Slots 2 lg00Jet" if name == "cfgFull" else "torsionSlots 2 lg00Jet"
     chk = ["theorem lg00Plan%s : lg00Ckpt%s.planOk lg00Jet.prog.ops.length = true := by" % (tag, tag),
@@ -137,7 +142,7 @@ def emit(S, P, root):
     # regular segments
     nreg = 0
     for j, s in enumerate(P["segs"]):
-        if s["kind"] != "R":
+        if s["kind"] not in ("R", "X", "Q", "I"):       # witness one-op segments: plain decides (pilot)
             continue
         nreg += 1
         body = ["theorem lg00Seg%s_%d :" % (tag, j),
@@ -146,6 +151,9 @@ def emit(S, P, root):
         files.append(LL.write(root, ns + ".S%d" % j, LL.module(
             [ns + ".Ckpt"], "# LG00 %s segment %d: ops [%d, %d) (generated)" % (name, j, s["start"], s["stop"]),
             body)))
+    import lg00_emit_oneop as EO
+    pf, npt = EO.emit(S, P, root, ns, tag, name)
+    files += pf
     print("%s: %d segments (%d regular), ledger %d slots, %d leaf / %d pair modules" % (
         name, len(P["segs"]), nreg, len(P["ledger"]), len(leaf.names()), len(comp.names())))
     return files

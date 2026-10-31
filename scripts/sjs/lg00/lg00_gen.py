@@ -393,6 +393,19 @@ def run(pkl, L, rho, mu, cutFull, cutLow, out, kcap=None):
                                                                pe, a)))
         sups.append(M.supBound(B, W, m))
     rows = [C.val(B, x) for x in sups]
+    if os.environ.get("LG00_DIAG"):
+        for a in range(n + n):
+            x = C.msGet(ms[:n + n], C.swapNat(n, a), B)
+            lhs = x if a < n else M.negM(B, x)
+            m = M.addMixed(B, W, pe, lhs, M.negM(B, C.dkFreqModel(B, n, DKm, c.freqBox, c.params["s"], W,
+                                                                   c.cfgFull, pe, a)))
+            mag = lambda t: abs(float(B.val(t[1][0]))) + abs(float(B.val(t[1][1])))
+            top = sorted(m.poly, key=lambda t: -mag(t))[:6]
+            z = [t for t in m.poly if all(v == 0 for v in t[0])]
+            log("DIAG row %d: deg %d, poly %.3e, rad %.3e; zero mode %s; top %s" % (
+                a, m.deg, float(B.val(M.supNormUp(B, W, m.poly))), float(B.val(m.rad)),
+                ["%.3e%+.3ei" % (float(B.val(cc[0])), float(B.val(cc[1]))) for _, cc in z],
+                [(tuple(k), "%.2e" % mag((k, cc))) for k, cc in top]))
     e0m = M.toDeg(B, W, pe, 0, ms[-1])
     zc = C.zeroModeBall(B, n, e0m)[0]
     E0 = F(C.val(B, zc[0])).limit_denominator(10 ** 70)

@@ -35,4 +35,30 @@ theorem forall_lt_of_range {P : ℕ → Prop} {m : ℕ} (h : ∀ j, 0 ≤ j → 
     ∀ j < m, P j :=
   fun j hj => h j (Nat.zero_le j) hj
 
+/-- A property of every member of a literal list, as nested conjunctions (`⟨t₀, t₁, …, trivial⟩`). -/
+def AllP {β : Type} (p : β → Prop) : List β → Prop
+  | [] => True
+  | g :: gs => p g ∧ AllP p gs
+
+theorem AllP.nil {β : Type} {p : β → Prop} : AllP p [] := trivial
+
+theorem AllP.cons {β : Type} {p : β → Prop} {g : β} {gs : List β} (h : p g) (t : AllP p gs) :
+    AllP p (g :: gs) := ⟨h, t⟩
+
+/-- A property of the four elements of `Fin 4`. -/
+theorem forall_fin4 {P : Fin 4 → Prop} (h₀ : P 0) (h₁ : P 1) (h₂ : P 2) (h₃ : P 3) : ∀ q, P q := by
+  intro q
+  match q with
+  | 0 => exact h₀
+  | 1 => exact h₁
+  | 2 => exact h₂
+  | 3 => exact h₃
+
+theorem AllP.mem {β : Type} {p : β → Prop} : ∀ {gs : List β}, AllP p gs → ∀ g ∈ gs, p g
+  | [], _, g, hg => absurd hg (by simp)
+  | _ :: _, h, g, hg => by
+    rcases List.mem_cons.mp hg with rfl | hg'
+    · exact h.1
+    · exact AllP.mem h.2 g hg'
+
 end KAM.LG00Cert

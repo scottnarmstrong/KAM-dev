@@ -53,7 +53,8 @@ class Packer:
         self.mods, self.cur, self.where = [], [], {}
 
     def add(self, name, lines):
-        if self.cur and len(self.cur) + len(lines) + 40 > DATA_CAP:
+        room = DATA_CAP - (200 if self.chain else 40)          # composites also import every leaf module
+        if self.cur and len(self.cur) + len(lines) > room:
             self.flush()
         self.cur += lines + [""]
         self.where[name] = len(self.mods)

@@ -146,6 +146,17 @@ def to_coef(re, im):
     return np.vectorize(lambda x: x // (N * N), otypes=[object])(R), np.vectorize(lambda x: x // (N * N), otypes=[object])(I)
 
 
+def neg_index(A):
+    """A[-k1, -k2] in standard FFT order."""
+    return np.roll(np.flip(np.roll(np.flip(A, 0), 1, 0), 1), 1, 1)
+
+
+def hermitian_half(A, sign):
+    """(A_k + sign A_{-k}) / 2, exact integers (floor): sign -1 for imaginary parts, +1 for real parts."""
+    B = neg_index(A)
+    return np.vectorize(lambda x, y: (int(x) + sign * int(y)) // 2, otypes=[object])(A, B)
+
+
 def flt(a):
     return np.vectorize(lambda x: float(F(int(x), ONE)) if x else 0.0, otypes=[float])(a)
 
@@ -210,6 +221,10 @@ class HPTorus:
         for j in range(2):
             self.U[j][0] = np.zeros_like(self.U[j][0])
             self.V[j][1] = np.zeros_like(self.V[j][1])
+            # exact Hermitian symmetry (u, v real): the double-precision corrections are Hermitian only to ~1e-17,
+            # and the grid sees only the real part, i.e. (X_k + conj X_{-k})/2; the stored coefficients must be that
+            self.U[j][1] = hermitian_half(self.U[j][1], -1)
+            self.V[j][0] = hermitian_half(self.V[j][0], +1)
 
     def grid_state(self):
         N = self.N

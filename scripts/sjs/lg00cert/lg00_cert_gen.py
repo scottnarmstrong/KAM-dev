@@ -25,16 +25,35 @@ import lg00_lean as LL          # noqa: E402
 import lg00_emit_data as ED     # noqa: E402
 import lg00_prune as PR         # noqa: E402
 
-REC = {"live": {}, "pairs": {}, "metas": {}, "prods": {}}
+REC = {"live": {}, "pairs": {}, "metas": {}, "prods": {}, "calls": {}}
 _orig_step = M.composeStep
 _orig_pp = M.polyProduct
+CNT = [0]
+import sofx_arith as A          # noqa: E402
+
+
+def _wrap(cls):
+    """count every backend call (SO-CSPLIT's work proxy: kernel time and memory grow with it)."""
+    for nm in ("ofInt", "ofRatUp", "ofRatDown", "add", "neg", "mul", "abs", "addErr", "mulErr", "upAdd", "upMul",
+               "ble", "blt", "beq"):
+        f = getattr(cls, nm)
+
+        def g(self, *a, _f=f):
+            CNT[0] += 1
+            return _f(self, *a)
+        setattr(cls, nm, g)
+
+
+_wrap(A.FixedB)
 
 
 def _step(B, n, K, wit, W, cfg, pe, st, op):
     name = cfg.root().name
+    c0 = CNT[0]
     r = _orig_step(B, n, K, wit, W, cfg, pe, st, op)
     if r is not None and name in REC["live"]:
         i = len(st.slots) - 1
+        REC["calls"][name][i] = CNT[0] - c0
         if i in REC["live"][name]:
             REC["pairs"][name][i] = st.slots[i]
         REC["metas"][name].append((len(st.slots), st.nExp, st.nInv, st.cache))
@@ -61,6 +80,7 @@ def prepare_live(pkl):
     for which in ("cfgFull", "cfgLow"):
         REC["live"][which] = PR.live_set(prog, PR.wanted_of(J, which))
         REC["pairs"][which] = {}
+        REC["calls"][which] = {}
         REC["metas"][which] = [(0, 0, 0, [])]
     return J, prog
 
@@ -72,6 +92,7 @@ def generate(pkl, L, rho, mu, cutFull, cutLow, kcap, outdir):
     rep = G.run(pkl, L, F(rho), F(mu), cutFull, cutLow, os.path.join(outdir, "dryrun.json"), kcap)
     S = dict(G.LAST)
     S.update(J=J, prog=prog, live=REC["live"], pairs=REC["pairs"], metas=REC["metas"], prods=REC["prods"],
+             calls=REC["calls"],
              advice={nm: list(cfg.generated) for nm, cfg in (("cfgFull", S["c"].cfgFull),
                                                                ("cfgLow", S["c"].cfgLow))},
              args=dict(pkl=pkl, L=L, rho=str(rho), mu=str(mu), cutFull=cutFull, cutLow=cutLow, kcap=kcap,
