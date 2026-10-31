@@ -37,12 +37,15 @@ GROUP = int(ENV("LG00_GROUP", "4"))                  # shards per group
 CHUNK_SLOTS = int(ENV("LG00_CHUNK", "1500"))         # product slots per decode chunk
 BIN = float(ENV("LG00_BIN", "30"))                   # estimated kernel seconds per module
 BIN_MAX = int(ENV("LG00_BIN_MAX", "16"))             # pieces per module
-# cost model (kernel seconds, calibrated on the L = 8 pilot; recalibrate on the target data)
-C_SHARD = float(ENV("LG00_C_SHARD", "2.5"))
-C_SLOT = float(ENV("LG00_C_SLOT", "0.0015"))
-C_HEAD = float(ENV("LG00_C_HEAD", "1.5"))
-C_PROD = float(ENV("LG00_C_PROD", "3.0"))
-C_ENTRY = float(ENV("LG00_C_ENTRY", "1.5"))
+# cost model (kernel seconds; calibrated on the L = 20 run: product parts ran 2.5-3.1x the L = 8 values, residual and
+# radius checks 5-9x, a product segment's final check 25 s; kernel memory accumulates over the declarations of a
+# module, about 80 MB per kernel second, so BIN = 30 keeps a module near 4 GB charged)
+C_SHARD = float(ENV("LG00_C_SHARD", "7.5"))
+C_SLOT = float(ENV("LG00_C_SLOT", "0.0045"))
+C_HEAD = float(ENV("LG00_C_HEAD", "4.5"))
+C_PROD = float(ENV("LG00_C_PROD", "12"))
+C_ENTRY = float(ENV("LG00_C_ENTRY", "3"))
+FROZEN = ENV("LG00_FROZEN")                          # JSON {tag: {module index: [piece keys]}}: passed modules kept
 
 W_ = "lg00Cert.weight"
 CFG = "lg00Cert.cfgLow"
@@ -290,25 +293,39 @@ class Stage:
 
     # ---- modules
     def flush(self):
-        """pack the pieces into modules K<i> and write them with the data modules."""
+        """pack the pieces into modules T<i> and write them with the data modules. Modules listed in LG00_FROZEN
+        (already passed) keep their number and pieces; the other pieces are packed, in order, into the free numbers."""
         self.files += self.leaf.write()
         self.files += self.data.write(extra_imports=self.leaf.names(), agg=self.ns + ".VAll")
         where = self.data.where
         dmod = lambda n: "%s%d" % (self.data.prefix, where[n])
-        bins, cur, cost = [], [], 0.0
+        frozen = {}
+        if FROZEN:
+            import json
+            frozen = {int(k): v for k, v in json.load(open(FROZEN)).get(self.tag, {}).items()}
+        bykey = {p[0]: p for p in self.pieces}
+        taken = {k for ks in frozen.values() for k in ks}
+        assert taken <= set(bykey), "frozen pieces missing: %s" % sorted(taken - set(bykey))[:5]
+        bins = {i: [bykey[k] for k in ks] for i, ks in frozen.items()}
+        free = (i for i in range(10 ** 6) if i not in bins)
+        cur, cost = [], 0.0
         for p in self.pieces:
+            if p[0] in taken:
+                continue
             if cur and (cost + p[2] > BIN or len(cur) >= BIN_MAX):
-                bins.append(cur)
+                bins[next(free)] = cur
                 cur, cost = [], 0.0
             cur.append(p)
             cost += p[2]
         if cur:
-            bins.append(cur)
+            bins[next(free)] = cur
         home = {}
-        for bi, bn in enumerate(bins):
+        for bi in bins:
+            for p in bins[bi]:
+                home[p[0]] = "%s.T%d" % (self.ns, bi)
+        for bi in sorted(bins):
+            bn = bins[bi]
             mod = "%s.T%d" % (self.ns, bi)
-            for p in bn:
-                home[p[0]] = mod
             imps = set()
             for p in bn:
                 imps |= {dmod(n) for n in p[3]}

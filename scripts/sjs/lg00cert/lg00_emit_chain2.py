@@ -155,7 +155,7 @@ def emit_chain(S, P, root):
                 vk = st.dec("Xv%d_%d" % (j, jj), vthm, (
                     "((polyProductParts %s [1, %d] (itemsPoly (%s.terms.filterMap (derivItem %d))) %s.negP %s).map "
                     "(expResidualOf lg00Cert.weight %s %s (%s.supNormUp lg00Cert.weight) %d)) = some %s" % (
-                        cfgw_x, jj, g0x, jj, Ep, d["R"], g0x, Ep, Ep, jj, fx(rs))), ES.C_PROD, d["data"], (), X)
+                        cfgw_x, jj, g0x, jj, Ep, d["R"], g0x, Ep, Ep, jj, fx(rs))), ES.C_PROD * 2, d["data"], (), X)
                 body = ["theorem %s :" % th] + LL.wrap(
                     "expResidualUp lg00Cert.weight %s (charPhaseModel 2 lg00Cert.emb lg00Cert.weight lg00Cert.piEnc "
                     "%s).poly %s (%s.supNormUp lg00Cert.weight) %d = %s :=" % (cfgw_x, KEY, Ep, Ep, jj, fx(rs)),
