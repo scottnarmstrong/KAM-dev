@@ -24,11 +24,11 @@ All three results are proved, sorry-free, with only `[propext, Classical.choice,
 |---|---:|---|
 | `KAM/LG00Cert/Physical/Defs.lean` | 31 | `lg00H11Field`: Hamilton's equations of (11) in LG00's (momentum ξ, position η) order |
 | `KAM/LG00Cert/Physical/Poly.lean` | 298 | verified sparse rational polynomials in 7 variables: sorted merge, `mul`, `pow`, the reduction modulo `x₂²+x₃²=1`, `x₄²+x₅²=1`, `x₆²=2`, the zero check and its soundness `Poly.eval_eq_of_check` |
-| `KAM/LG00Cert/Physical/Reify.lean` | 420 | the environment `lg00Env θ a` (`σ_j = √(1+(ℓ/I_c,j)a_j)`, `cos/sin 2πθ_j`, `√2`); `reify` of `HamExpr` with soundness `reify_sound` and `reify_nonvanishing`; `rhsPoly` (the table at `ξ = Q⁻ᵀX`, `η = QY`) with `eval_rhsPoly`; the check `hamCheck` |
+| `KAM/LG00Cert/Physical/Reify.lean` | 419 | the environment `lg00Env θ a` (`σ_j = √(1+(ℓ/I_c,j)a_j)`, `cos/sin 2πθ_j`, `√2`); `reify` of `HamExpr` with soundness `reify_sound` and `reify_nonvanishing`; `rhsPoly` (the table at `ξ = Q⁻ᵀX`, `η = QY`) with `eval_rhsPoly`; the check `hamCheck` |
 | `KAM/LG00Cert/Physical/HamIdentity.lean` | 50 | `hamCheck_eq_true` (`decide +kernel`) and `lg00_ham_identity` |
 | `KAM/LG00Cert/Physical/Positivity.lean` | 72 | `lg00Cert_D_act_pos`, `lg00_positive_actions`, `lg00_realRestriction_mem_positivePhase` |
 | `KAM/LG00Cert/Physical/Chart.lean` | 204 | `lg00Psi` (the chart on the whole phase space; `= lg00Chart` on `lg00PositivePhase`), its explicit derivative `lg00dPsi` (`lg00Psi_fderiv_apply`), `analyticAt_lg00Psi`, `lg00Psi_add_int` |
-| `KAM/LG00Cert/Physical/Transport.lean` | 226 | `transport_algebra`, `Q⁻ᵀQᵀ = 1` (exact, `decide +kernel` on ℚ), `lg00dPsi_transport`, `lg00Hc = (κ/ℓ) H₁₁∘Ψ`, `lg00_transport` |
+| `KAM/LG00Cert/Physical/Transport.lean` | 225 | `transport_algebra`, `Q⁻ᵀQᵀ = 1` (exact, `decide +kernel` on ℚ), `lg00dPsi_transport`, `lg00Hc = (κ/ℓ) H₁₁∘Ψ`, `lg00_transport` |
 | `KAM/LG00Cert/Physical/Orbits.lean` | 211 | holomorphy of `lg00Cert.H` on the square-root domain, the real/complex field bridge `lg00_hamField_real`, `lg00_physical_orbits` |
 
 ## Exact statements
