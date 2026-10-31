@@ -1,0 +1,119 @@
+{
+  "date": "2026-10-31",
+  "base_commit": "bbf13193ed4dd15dfe141e2f7cd9902b48b818ea",
+  "code_commit": "5f3371abbc1d34bbca4bc4f8f96b0994130546bb",
+  "python": "3.13.13",
+  "branch": "certifier-tooling",
+  "python_tests": {
+    "count": 15,
+    "status": "completed",
+    "wall_seconds": 1.877285610884428,
+    "peak_rss_mib": 55.06640625
+  },
+  "constant_comparison": {
+    "cases": 32,
+    "arithmetic": "exact Fractions",
+    "status": "completed",
+    "monotonicity_trials": 6423,
+    "violations": 0
+  },
+  "lean_checks": [
+    {
+      "module": "KAM.CertificateSharp.V2.FrameB",
+      "status": "completed",
+      "wall_seconds": 4.186469311825931,
+      "cpu_seconds": 1.9648539999999999,
+      "peak_rss_mib": 1647.97265625
+    },
+    {
+      "module": "KAM.CertificateSharp.V2.RouteAll",
+      "status": "completed",
+      "wall_seconds": 2.0138665391132236,
+      "cpu_seconds": 1.762433,
+      "peak_rss_mib": 1770.70703125
+    },
+    {
+      "module": "KAM.CertificateSharp.V2.RouteBEngine",
+      "status": "completed",
+      "wall_seconds": 1.7514795763418078,
+      "cpu_seconds": 1.681327,
+      "peak_rss_mib": 1780.83984375
+    },
+    {
+      "module": "KAM.CertificateSharp.V2.RouteBFrozen",
+      "status": "completed",
+      "wall_seconds": 1.7583603039383888,
+      "cpu_seconds": 1.748923,
+      "peak_rss_mib": 1786.5390625
+    },
+    {
+      "module": "KAM.CertificateSharp.V2.RouteBRefined",
+      "status": "completed",
+      "wall_seconds": 10.980591487139463,
+      "cpu_seconds": 4.282105,
+      "peak_rss_mib": 1637.875
+    },
+    {
+      "module": "KAM.CertificateSharp.V2.Tests.FrameB",
+      "status": "completed",
+      "wall_seconds": 13.838460274972022,
+      "cpu_seconds": 13.648382,
+      "peak_rss_mib": 2212.23828125
+    },
+    {
+      "module": "KAM.CertificateSharp.V2.Tests.RouteBToy",
+      "status": "completed",
+      "wall_seconds": 6.8341882498934865,
+      "cpu_seconds": 6.598801,
+      "peak_rss_mib": 2225.94140625
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "validation_method": "Sequential direct Lean compilation at repository options into a private overlay; existing main dependency artifacts read-only.",
+  "resource_limits": {
+    "cpu_count": 1,
+    "nice_increment": 15,
+    "lean_rss_cutoff_mib": 3072,
+    "lean_address_space_mib": 16384,
+    "lean_cpu_seconds": 40,
+    "lean_wall_seconds": 60
+  },
+  "diagnostic_cutoff": {
+    "status": "rss_limit",
+    "peak_rss_mib": 3118.23046875,
+    "resolution": "Split probes and use module-mode imports; successful axiom probes under 1.8 GiB."
+  },
+  "skipped": [
+    "Full guarded Lake integration build",
+    "ABI hash re-elaboration (frozen sources and manifest unchanged)",
+    "Heavy application replay",
+    "Remote GitHub Actions execution"
+  ],
+  "source_lint": "Source checks pass; ABI elaboration step explicitly omitted.",
+  "source_sha256": {
+    ".github/workflows/certifier-tooling.yml": "0c80440ab0a4a8af42067ba3c46fad6b75cc3bb2e9f4073a96848af464927c80",
+    ".gitignore": "106dd828dad19e62629086d059dce9f5f609d2d016c8873732d544dab0f59e15",
+    "KAM/CertificateSharp/V2/FrameB.lean": "e89c34928107190c10eb424b187dbb7f1aa56eff98f59232baea5a96d3a3a9a2",
+    "KAM/CertificateSharp/V2/RouteAll.lean": "d774c0163876ae543ef9872707e3a87a9fcdacdf3d3511dc450478b52110a1b9",
+    "KAM/CertificateSharp/V2/RouteBEngine.lean": "b82a3afed0b78f8fd25a5aec6bded960452fb3f2a13d50c4955d2cc159f7db0d",
+    "KAM/CertificateSharp/V2/RouteBRefined.lean": "12ec9f077fadea302e5fce9889ec780acfa198aa39a3e567671e6da9dcd46936",
+    "KAM/CertificateSharp/V2/Tests/FrameB.lean": "bc774b1897b4800b5e2c27916ea47ddeca29d9347ac87b44df052a4145d4a90d",
+    "KAM/Root/CertificateSharp.lean": "3d66041efb1eac2e20380f5386a1721ec0f808fb43f2d84a2ea9707538419997",
+    "KAM/Sharp2/ModConstantsB/Data.lean": "1bbed4bd4630597b147536a083a18f45f74b6d0dc26c25015ac0e81517da83b7",
+    "lake-manifest.json": "b81a9c8327d0857988c0f93b08b92dcc3a09258345dafab3cae4793dd1db4e88",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "scripts/apost_sharp/check_modconstb_v2.py": "1642a5f1030c57d32477b977f769ae6de18a1862283a81eb268044c2e5620de6",
+    "scripts/apost_sharp/smalldiv.py": "86159a8fa8dcf6cc71b77a35af14779eb9e1ae6ba080883133de6da59302cc1f",
+    "scripts/apost_sharp/thresholds_v2.py": "bb4dff23bbe4d6e222c7f67fa426c00bfcac9b38de3b1de31a9dab48be68c832",
+    "scripts/certifier/bounded_run.py": "8d91f0f7cd3ecf7242190a6c70e8e5da2b3c259ba7e23abd8ba6ba486a9a64c5",
+    "scripts/certifier/compare_routes.py": "c5c5b6a340f83967d13cb4671f3c8abefaead245638d1ef4926135af75fe1863",
+    "scripts/certifier/requirements.txt": "f2982a4635e1d3870cb9fc239e2aff396f7d9e8fbf844d3e790ddcdcc7385db9",
+    "scripts/certifier/tests/test_tooling.py": "9fd3054e06b8500a9dece5d5511ec265384f68b80a3710911a5defde02ae99d1",
+    "scripts/certifier/v2_adapter.py": "efbf89352570165578a7d7877b4b4c067ce58408c1e387ae926aadedf9f304b3"
+  },
+  "local_raw_receipts": "/home/scott/kam-audits/v2-implementation-20261031-5f3371ab"
+}
