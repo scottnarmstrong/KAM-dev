@@ -280,7 +280,7 @@ def emit_chain(S, P, root):
     subs, sub_ths = [], []
     for q, lo in enumerate(range(0, nseg, RANGE)):
         hi = min(nseg, lo + RANGE)
-        th = "lg00Segs%s_%d" % (tag, q)
+        th = "lg00SegsOk%s_%d" % (tag, q)
         body = ["theorem %s : ∀ j, %d ≤ j → j < %d → %s.segOk %s j = true :=" % (th, lo, hi, Ck, ARGS)] \
             if len("theorem %s : ∀ j, %d ≤ j → j < %d → %s.segOk %s j = true :=" % (th, lo, hi, Ck, ARGS)) <= 100 \
             else ["theorem %s :" % th] + LL.wrap("∀ j, %d ≤ j → j < %d → %s.segOk %s j = true :=" % (
