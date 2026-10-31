@@ -12,7 +12,7 @@ public import KAM.CertificateSharp.V2.RouteARefinedEngine
 # The engines of route B and the combined v2 engine
 
 * `routeBRefined`: the refined bounds are computed from the certificate's models (the disc pass
-  `checkHamClaim`, the frame majorants `checkFrameMajorants` of C4), then `refinedBCore`;
+  `checkHamClaim`, the tangent and normal majorants `checkFrameB`), then `refinedBCore`;
 * `routeABV2`: the minimum over the landed sharp engine, the two forms of route A and the two
   forms of route B. The witness names the route; `checkTorusCertificateV2 routeABV2 c (Sum.inl ())`
   is the landed certifier (`checkTorusCertificateV2_routeABV2_sharp`, `rfl`). The engine
@@ -36,7 +36,7 @@ variable {n : ℕ} {α : Type} [CertArith α]
 
 /-- The test of route B at the refined data. -/
 def refinedBTest (c : TorusCertificate n α) (w : RefinedBWit) : Bool :=
-  checkHamClaim c w.R && checkFrameMajorants c (w.R.frame c.freqBox) &&
+  checkHamClaim c w.R && checkFrameB c w.R &&
     refinedBCore n c.params c.freqBox w
 
 /-- **The engine of route B at the refined data.** -/
@@ -47,8 +47,15 @@ def routeBRefined : EngineV2 where
     intro n α _ _ c w ωstar hω hdio B h
     simp only [refinedBTest, Bool.and_eq_true] at h
     obtain ⟨⟨hH, hF⟩, hc⟩ := h
-    exact refinedBCore_sound c w hω hdio B (checkHamClaim_sound B.hs hH) (frameFacts_of B hF hω)
-      hc
+    exact refinedBCore_sound_of_frame c w hω hdio B (checkHamClaim_sound B.hs hH)
+      (checkFrameB_sound B.hs hF) hc
+
+/-- The unused sup torsion claim cannot affect route-B acceptance. The base torsion
+invertibility check is still part of the complete certificate check. -/
+theorem checkTorusCertificateV2_routeBRefined_bT (c : TorusCertificate n α)
+    (w : RefinedBWit) (bT : ℚ) :
+    checkTorusCertificateV2 routeBRefined c { w with R := { w.R with bT := bT } } =
+      checkTorusCertificateV2 routeBRefined c w := rfl
 
 /-- The minimum over the landed sharp engine, route A (frozen, refined) and route B (frozen,
 refined). -/

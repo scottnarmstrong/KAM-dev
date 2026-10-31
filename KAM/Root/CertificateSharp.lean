@@ -64,6 +64,7 @@ public import KAM.CertificateSharp.V2.BaseCorner
 public import KAM.CertificateSharp.V2.BaseTrig
 public import KAM.CertificateSharp.V2.ClassicalQ
 public import KAM.CertificateSharp.V2.Engine
+public import KAM.CertificateSharp.V2.FrameB
 public import KAM.CertificateSharp.V2.HamClaim
 public import KAM.CertificateSharp.V2.HamTrig
 public import KAM.CertificateSharp.V2.RefinedFacts
@@ -94,6 +95,7 @@ public import KAM.CertificateSharp.V2.RouteBQWf
 public import KAM.CertificateSharp.V2.RouteBRefined
 public import KAM.CertificateSharp.V2.SmallDivQ
 public import KAM.CertificateSharp.V2.StepBQ
+public import KAM.CertificateSharp.V2.Tests.FrameB
 public import KAM.CertificateSharp.V2.Tests.FrameFacts
 public import KAM.CertificateSharp.V2.Tests.Frozen
 public import KAM.CertificateSharp.V2.Tests.L1Toy

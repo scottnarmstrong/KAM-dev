@@ -6,6 +6,7 @@ Authors: Scott Armstrong, Zohar Komargodski
 module
 
 public import KAM.CertificateSharp.V2.RouteBCore
+public import KAM.CertificateSharp.V2.FrameB
 public import KAM.Iso.Sharp2.RouteB
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -13,8 +14,8 @@ import Mathlib.Tactic.Positivity
 /-!
 # Route B at the refined data
 
-`refinedBCore_sound` concludes `CertifiedTorus` from `BaseFacts`, `HamFacts`, `FrameFacts` and the
-numerical test `refinedBCore`, through the route-B branch `iso_g1_branch_B` (as stage 2 of route A
+`refinedBCore_sound_of_frame` concludes `CertifiedTorus` from `BaseFacts`, `HamFacts`, `FrameFactsB`
+and the numerical test `refinedBCore`, through the route-B branch `iso_g1_branch_B` (as stage 2 of A
 goes through `iso_g1_branch_A`: the wrapper's `max {C₂♯, c2B}` would leave a useless displacement
 near a refined threshold).
 
@@ -69,12 +70,12 @@ variable {α : Type} [CertArith α]
 
 /-- `RefHypB` from the claimed bounds, for numbers with `M₁ = d_X`, `M₂ = d_{2X}`,
 `c_Th = 2 d_X`, `c_DTh = 2 d_{2X}` and the initial values `b_L, b_N, b_{Nᵀ}` of the claim. -/
-theorem refHypB_of {N : NumB n} {c : TorusCertificate n α} {R : RefClaim} {ωstar : Fin n → ℝ}
+theorem refHypB_of_frame {N : NumB n} {c : TorusCertificate n α} {R : RefClaim}
     (hn : 1 ≤ n) (hρ : N.ρ = c.params.rho) (hρ0 : (0 : ℝ) < c.params.rho)
     (hM1 : N.M1 = R.dx) (hM2 : N.M2 = R.d2x) (hcTh : N.cTh = 2 * R.dx)
     (hcDTh : N.cDTh = 2 * R.d2x) (hopen : IsOpen c.D)
     (hdiff : DifferentiableOn ℂ (fderiv ℂ (hamiltonianVectorFieldℂ c.H)) c.D)
-    (hH : HamFacts c R) (hF : FrameFacts c R ωstar) :
+    (hH : HamFacts c R) (hF : FrameFactsB c R) :
     RefHypB N ⟨R.bL, R.bN, R.bNt⟩ c.D c.H c.K N.ρ := by
   have h00 : (0 : Fin n → ℂ) ∈ complexStrip n c.params.rho := fun i => by simpa using hρ0
   have j0 : Fin n := ⟨0, hn⟩
@@ -93,6 +94,16 @@ theorem refHypB_of {N : NumB n} {c : TorusCertificate n α} {R : RefClaim} {ωst
       tangentT := fun θ hθ => (norm_le_iff_forall_rowSum hbL).2 fun j => hF.bL θ (hs θ hθ) j
       normal := fun θ hθ => (norm_le_iff_forall_rowSum hbN).2 fun r => hF.bN θ (hs θ hθ) r
       normalT := fun θ hθ => (norm_le_iff_forall_rowSum hbNt).2 fun j => hF.bNt θ (hs θ hθ) j }
+
+/-- Compatibility with the original, stronger frame contract. -/
+theorem refHypB_of {N : NumB n} {c : TorusCertificate n α} {R : RefClaim} {ωstar : Fin n → ℝ}
+    (hn : 1 ≤ n) (hρ : N.ρ = c.params.rho) (hρ0 : (0 : ℝ) < c.params.rho)
+    (hM1 : N.M1 = R.dx) (hM2 : N.M2 = R.d2x) (hcTh : N.cTh = 2 * R.dx)
+    (hcDTh : N.cDTh = 2 * R.d2x) (hopen : IsOpen c.D)
+    (hdiff : DifferentiableOn ℂ (fderiv ℂ (hamiltonianVectorFieldℂ c.H)) c.D)
+    (hH : HamFacts c R) (hF : FrameFacts c R ωstar) :
+    RefHypB N ⟨R.bL, R.bN, R.bNt⟩ c.D c.H c.K N.ρ :=
+  refHypB_of_frame hn hρ hρ0 hM1 hM2 hcTh hcDTh hopen hdiff hH hF.toFrameFactsB
 
 /-- **`finalB` gives the smallness, the two displacements and the room of the ray.** -/
 theorem finalB_sound [LawfulCertArith α] {c : TorusCertificate n α} {Q : NumBQ}
@@ -157,10 +168,11 @@ theorem finalB_sound [LawfulCertArith α] {c : TorusCertificate n α} {Q : NumBQ
 variable [LawfulCertArith α]
 
 /-- **Soundness of route B at the refined data**, through `iso_g1_branch_B`. -/
-theorem refinedBCore_sound (c : TorusCertificate n α) (w : RefinedBWit) {ωstar : Fin n → ℝ}
+theorem refinedBCore_sound_of_frame (c : TorusCertificate n α) (w : RefinedBWit)
+    {ωstar : Fin n → ℝ}
     (hω : FreqEncloses n c.freqBox ωstar)
     (hdio : IsDiophantine (c.params.γ : ℝ) (c.params.tau : ℝ) ωstar) (B : BaseFacts c ωstar)
-    (hH : HamFacts c w.R) (hF : FrameFacts c w.R ωstar)
+    (hH : HamFacts c w.R) (hF : FrameFactsB c w.R)
     (h : refinedBCore n c.params c.freqBox w = true) : CertifiedTorus c ωstar := by
   have S := checkStatic_sound B.hs
   obtain ⟨hω0, hν1, hν2⟩ := checkStatic_freq B.hs hω
@@ -197,7 +209,7 @@ theorem refinedBCore_sound (c : TorusCertificate n α) (w : RefinedBWit) {ωstar
       dio := hdio }
   have hSv := (hIS.setting S.hs1.le).toStanding
   have hRef : RefHypB (Q.toNum n) ⟨w.R.bL, w.R.bN, w.R.bNt⟩ c.D c.H c.K (Q.toNum n).ρ :=
-    refHypB_of (NumBQ.one_le_n hN) rfl hρ0 rfl rfl
+    refHypB_of_frame (NumBQ.one_le_n hN) rfl hρ0 rfl rfl
       (by show ((2 * w.R.dx : ℚ) : ℝ) = _; push_cast; ring)
       (by show ((2 * w.R.d2x : ℚ) : ℝ) = _; push_cast; ring) hopen
       (differentiableOn_fderiv_ham hSv) hH hF
@@ -218,6 +230,14 @@ theorem refinedBCore_sound (c : TorusCertificate n α) (w : RefinedBWit) {ωstar
     (fun t ht => ⟨t, ht, rfl⟩) hCt S.hγ S.hγγbar hdio S.he0 B.hE B.hEn hsm
   exact ⟨Kinf, sinf, h1, ray_lt_of_disp hroom (h11.trans hd3), h3, h4, h5, h6, h7, h8, h9,
     fun θ hθ => (h10 θ hθ).trans hd2, h11.trans hd3⟩
+
+/-- The original soundness interface remains available to existing consumers. -/
+theorem refinedBCore_sound (c : TorusCertificate n α) (w : RefinedBWit) {ωstar : Fin n → ℝ}
+    (hω : FreqEncloses n c.freqBox ωstar)
+    (hdio : IsDiophantine (c.params.γ : ℝ) (c.params.tau : ℝ) ωstar) (B : BaseFacts c ωstar)
+    (hH : HamFacts c w.R) (hF : FrameFacts c w.R ωstar)
+    (h : refinedBCore n c.params c.freqBox w = true) : CertifiedTorus c ωstar :=
+  refinedBCore_sound_of_frame c w hω hdio B hH hF.toFrameFactsB h
 
 end KAM.CertificateSharp.V2
 
