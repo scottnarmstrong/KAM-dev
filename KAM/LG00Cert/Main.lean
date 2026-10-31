@@ -12,7 +12,7 @@ public import KAM.LG00Cert.Model
 # LG00-CERT: the final theorem (DRAFT)
 
 A KAM invariant torus of Locatelli–Giorgilli's secular Sun–Jupiter–Saturn Hamiltonian (11)
-(Celest. Mech. Dyn. Astron. 78 (2000) 47–74), with frequency on the direction `Γ′` of LG00
+(Celest. Mech. Dyn. Astron. 78 (2000) 47–74), with frequency inside the segment `Γ′` of LG00
 eq. (51), from the certificate `lg00Cert` (`KAM/LG00Cert/Data/Cert.lean`). The model and the
 chart are `KAM/LG00Cert/Model.lean`; the binders and the coefficients are mapped to the paper in
 `docs/campaign/handoffs/LG00-STATEMENT.md` (audit AUDIT-LG00-STMT-1).
@@ -28,25 +28,32 @@ namespace KAM.LG00Cert
 
 open KAM KAM.Certificate KAM.Planetary.LG00
 
-/-- **A KAM torus of LG00's secular Sun–Jupiter–Saturn model, with frequency on LG00's direction
-`Γ′`** (eq. (51)) (DRAFT: the body is `sorry` until the kernel run completes).
+/-- **A KAM torus of LG00's secular Sun–Jupiter–Saturn model with frequency inside LG00's segment
+`Γ′`** (eq. (51)): a torus of LG00's family `T′` (working draft, final approval by the owner; the
+body is `sorry` until the kernel run completes).
 
 1. The certificate's Hamiltonian is exactly LG00's (11) in the chart `Ψ`, scaled by `κ/ℓ`: at every
    real point with positive actions, `lg00Cert.H (θ, a) = (κ/ℓ) H₁₁(ξ(θ, a), η(θ, a))`.
-2. `CertifiedTorus lg00Cert lg00OmegaStar`: an analytic, primary, real torus `K∞` on the strip
-   `T_{ρ∞}`, invariant for the flow of `lg00Cert.H` with frequency `s∞ ω*` (`1 < s∞ < σ_ω`,
-   `|s∞ ω* − s ω*| ≤ disp`), on the energy level `E₀`, within `disp` of the emitted torus. Its
-   frequency lies on the direction `(r′, 1)` of LG00's `Γ′`; it is not identified with LG00's
-   torus `T′` itself.
+2. There are `K∞`, `s∞` with `lg00TorusWith lg00Cert lg00OmegaStar K∞ s∞` (the landed
+   `CertifiedTorus` with its witnesses named, `lg00_certifiedTorus_iff`): an analytic, primary,
+   real torus `K∞` on the strip `T_{ρ∞}`, invariant for the flow of `lg00Cert.H` with frequency
+   `s∞ ω*` (`1 < s∞ < σ_ω`, `|s∞ ω* − s ω*| ≤ disp`), on the energy level `E₀`, within `disp` of
+   the emitted torus; and its physical frequency `ω₂ = (s∞ / s) ω₂,centre` rad/yr (with
+   `ω₂,centre = −0.000259234375151694060`; the frequency vector is `ω₂ (r′, 1)`) lies in LG00's
+   segment `Γ′`: `|1 + ω₂ / 0.000259234375151694060| ≤ 5·10⁻¹⁰` (eq. (51)).
 
 It is obtained from a passing kernel check of the v2 certifier at route A refined
 (`checkTorusCertificateV2 routeV2All lg00Cert w`, `checkTorusCertificateV2_sound`), with
-`FreqEncloses` of the certificate's box and the Diophantine premise `isDiophantine_smul_rP`. -/
+`FreqEncloses` of the certificate's box and the Diophantine premise `isDiophantine_smul_rP`; the
+window follows from the displacement clause with `disp = 10⁻¹⁰` (`|s∞/s − 1| ≤ 2.4·10⁻¹²`). -/
 theorem lg00_kamTorus :
     (∀ θ a : Fin 2 → ℝ, (∀ j, 0 < lg00Act a j) →
       lg00Cert.H (fun j => (θ j : ℂ), fun j => (a j : ℂ)) =
         ((((lg00Kappa / lg00Ell : ℚ) : ℝ) * lg00H11 (lg00Xi θ a) (lg00Eta θ a) : ℝ) : ℂ)) ∧
-    CertifiedTorus lg00Cert lg00OmegaStar := by
+    ∃ (Kinf : (Fin 2 → ℂ) → (Fin 2 → ℂ) × (Fin 2 → ℂ)) (sinf : ℝ),
+      lg00TorusWith lg00Cert lg00OmegaStar Kinf sinf ∧
+      |1 + (sinf / (lg00Cert.params.s : ℝ)) * (-0.000259234375151694060 : ℝ) /
+        0.000259234375151694060| ≤ 5e-10 := by
   sorry
 
 end KAM.LG00Cert

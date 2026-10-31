@@ -6,6 +6,7 @@ Authors: Scott Armstrong, Zohar Komargodski
 module
 
 public import KAM.Planetary.LG00.Frequency
+public import KAM.Certificate.Defs
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
@@ -17,7 +18,9 @@ Locatelli–Giorgilli's secular Sun–Jupiter–Saturn Hamiltonian (11) (Celest.
 polynomial (`lg00H11`); the certificate's chart (the scales `κ`, `ℓ`, the reference actions, the
 normal-mode matrices, the total formula helpers `lg00X`, `lg00Y`, `lg00Xi`, `lg00Eta` and the source
 chart `lg00Chart` on `lg00PositivePhase`); the reference frequency `lg00OmegaStar` on LG00's
-direction `Γ′` (eq. (51)). The binders are mapped to the paper in
+direction `Γ′` (eq. (51)); `lg00TorusWith`, the landed `CertifiedTorus` with its witnesses named
+(`lg00_certifiedTorus_iff`), for the window clause of the final theorem. The binders are mapped to
+the paper in
 `docs/campaign/handoffs/LG00-STATEMENT.md` (audit: AUDIT-LG00-STMT-1, PASS WITH CHANGES).
 
 Split from the generated draft `Main.lean` (LG00-SPLIT, 2026-10-31); hand-maintained from here on
@@ -148,5 +151,36 @@ Sect. 4.3), `s = 1 + 10⁻⁶` the certificate's ray scalar. A torus at frequenc
 is offset by `1/s` and is not a point of `Γ′`. -/
 def lg00OmegaStar : Fin 2 → ℝ :=
   fun i => ((-12961718757584703 / 312500312500000 : ℚ) : ℝ) * ![rP, 1] i
+
+/-! ### The certified torus with its witnesses named -/
+
+section TorusWith
+
+open KAM.Torus KAM.Certificate
+
+variable {α : Type} [CertArith α]
+
+/-- The certified torus with its witnesses `K∞`, `s∞` named: the body of the landed
+`CertifiedTorus` (`KAM/Certificate/Defs.lean`) verbatim at `n = 2`, so that
+`lg00_certifiedTorus_iff` is `Iff.rfl`. A window clause on `s∞` can then be attached to the same
+witness. -/
+def lg00TorusWith (c : TorusCertificate 2 α) (ωstar : Fin 2 → ℝ)
+    (Kinf : (Fin 2 → ℂ) → (Fin 2 → ℂ) × (Fin 2 → ℂ)) (sinf : ℝ) : Prop :=
+  1 < sinf ∧ sinf < c.params.σω ∧ DifferentiableOn ℂ Kinf (complexStrip 2 c.params.rhoInf) ∧
+    IsPrimaryOnStrip Kinf c.params.rhoInf ∧ IsRealOnReals Kinf ∧
+    (∀ θ ∈ complexStrip 2 c.params.rhoInf, invarianceError c.H Kinf (sinf • ωstar) θ = 0) ∧
+    (∀ θ ∈ complexStrip 2 c.params.rhoInf, c.H (Kinf θ) = ((c.params.E0 : ℝ) : ℂ)) ∧
+    (∀ θ ∈ complexStrip 2 c.params.rhoInf, Metric.ball (Kinf θ) ((c.params.μ : ℝ) / 2) ⊆ c.D) ∧
+    (∀ θ ∈ complexStrip 2 c.params.rhoInf,
+      ‖fderiv ℂ Kinf θ‖ ≤ (c.params.σK : ℝ) - (c.params.μ : ℝ) / 2) ∧
+    (∀ θ ∈ complexStrip 2 c.params.rhoInf, ‖Kinf θ - c.K θ‖ ≤ c.params.disp) ∧
+    ‖sinf • ωstar - (c.params.s : ℝ) • ωstar‖ ≤ c.params.disp
+
+/-- `lg00TorusWith` is the landed `CertifiedTorus` with its witnesses named. -/
+theorem lg00_certifiedTorus_iff (c : TorusCertificate 2 α) (ωstar : Fin 2 → ℝ) :
+    CertifiedTorus c ωstar ↔ ∃ Kinf sinf, lg00TorusWith c ωstar Kinf sinf :=
+  Iff.rfl
+
+end TorusWith
 
 end KAM.LG00Cert
