@@ -13,15 +13,39 @@ outputs deleted after each check); (5) frames, `checkHamClaim`, `refinedCore`, f
 
 ### Status
 
-- (1) DONE (03fd74d2): `KAM/LG00Cert/Main.lean` (DRAFT, body `sorry`), `LG00-STATEMENT.md`; printed
-  `LG00-STATEMENT READY`.
-- (2) Gram split: DONE at L = 8. `lg00_checkGram : checkGram lg00Cert = true`, axioms
-  `[propext, Classical.choice, Quot.sound]`. 124 one-piece modules: 423 s user + 137 s system, max RSS 2.96 GB.
-  Torsion split: emitted and mirror-checked (the stage matrices recomputed from the recorded products equal the
-  mirror's torsion matrix); kernel probe pending. Product segments with memoized parts, the witness memo and the
-  `cfgLow` plan split: in progress.
-- (3) L = 20 generation (`lg00_cert_gen.py`, N256h torus, `PB = 128`, `WD = 4`, cut 48/24) started; output in the
-  session scratchpad (`gen_L20/state.pkl`), regenerable.
+- (1) DONE (03fd74d2): the final statement; audit AUDIT-LG00-STMT-1 PASS WITH CHANGES; LG00-SPLIT (9ec65616:
+  `Model.lean`, owner LG00-PHYS from then on; theorem-only `Main.lean`) and LG00-WINDOW (cc1c89d5: the eq. (51)
+  window on the same witness, `lg00TorusWith`, `lg00_certifiedTorus_iff := Iff.rfl`) DONE.
+- (d) disp at L = 20: route A refined needs disp ≥ 1.36·10⁻¹² (coefficient 1.68·10⁵ × err); the L = 20 data use
+  disp = 10⁻¹⁰ (`LG00_DISP=1/10000000000` in `lg00_emit_cert.py`): |s∞/s − 1| ≤ 2.4·10⁻¹², inside `Γ′`.
+- (2) splits, probed at L = 8:
+  - Gram: DONE (`lg00_checkGram`, standard axioms). Unpacked 124 modules 423 s; packed 8 modules, 22–40 s each,
+    ≤ 3.0 GB.
+  - torsion stages: emitted, mirror-checked; kernel probe running (all modules so far pass, ~35 s, ≤ 2.8 GB).
+  - chains (`lg00_emit_chain2.py`): product segments with parts (`segOk_of_partsSegOk`), X segments (residuals,
+    radius, one-op check), Q/I segments, regular segments, the plan in chunks (`planOk_of_parts`), sub-assemblies,
+    `lg00SegsAll<Tag>`, `lg00Compose<Tag>`. Probed at L = 8 (cfgLow): X pieces, P parts, regular segments pass
+    (≤ 3.6 GB); Q/I and the plan chunks being re-probed after two fixes (below).
+  - final pieces (`lg00_emit_final.py`): static, embedding, invariance rows, energy, the invariance/energy
+    templates, the torsion close (`lg00TMs_eq`, `lg00TorsionModels`, `lg00_checkTorsion`), the four frames, the
+    claim parts, the route witness `lg00RW` (checked by SO's exact refinedCore mirror before emission), refinedCore
+    in six parts, `lg00_check`. Built only at L = 20 (the refined route does not pass at L = 8).
+- (3) L = 20 state generated (`gen_L20/state.pkl`, 745 s, err 8.1·10⁻¹⁸, all landed checks pass); the L = 20 data
+  emit (289 files, 34 MB). The jet modules do not import `Format`, so the jet bridge is not rebuilt; the domain is
+  unchanged, so the ball checkpoints are reused.
+- (4) runner `run_shards.py` written (bottom-up, ≤ 2 shards, cap, disk/memory gates, ledger, cleanup).
+
+### Fixes and design signals in T1
+
+- Stage data in one packer put definitions in modules that did not import their parts: leaves (term lists) now go
+  to independent modules `V<i>`, composites to chained `D<i>`.
+- At L = 20 the composites import ~280 leaf modules and overflowed the line cap: packers now route more than 40
+  leaf imports through one aggregator module (`Data.Leaves`, `<Tag>.LAll`, `<Tag>.VAll`).
+- A wrapped `by decide` / `+kernel` across lines ends the tactic block: `LL.wrap` keeps `by decide +kernel` on one
+  line; the `sqrt`/`inv` steps use `composeStep_sqrt_of`/`composeStep_inv_of` (no `have` in a wrapped term).
+- The plan scans are memory-bound (about 5 kB of kernel memory per segment test: one 2-chunk module was killed at
+  7.5 GB): chunks are now cut at 250 000 segment tests.
+- Regular-segment cost estimates count only live and fallible slots.
 
 ### The product memo (Kernel/PartMemo.lean, Kernel/DecodeChunks.lean)
 

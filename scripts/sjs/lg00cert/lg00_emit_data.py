@@ -67,9 +67,15 @@ class Packer:
     def names(self):
         return ["%s%d" % (self.prefix, i) for i in range(len(self.mods))]
 
-    def write(self, extra_imports=()):
+    def write(self, extra_imports=(), agg=None):
+        """write the modules; with `agg`, more than 40 extra imports go through one aggregator module `agg`."""
         self.flush()
         out = []
+        extra_imports = list(extra_imports)
+        if agg is not None and len(extra_imports) > 40:
+            out.append(LL.write(self.root, agg, LL.module(extra_imports, "%s: the leaf modules (generated)" % self.doc,
+                                                          [], cap=DATA_CAP + 60)))
+            extra_imports = [agg]
         for i, body in enumerate(self.mods):
             name = "%s%d" % (self.prefix, i)
             prev = ["%s%d" % (self.prefix, i - 1)] if (self.chain and i > 0) else []   # composites: chained

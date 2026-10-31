@@ -11,9 +11,9 @@ in pieces (Kernel/PartMemo.lean, Kernel/DecodeChunks.lean):
 The stages assemble the products:
   Gram     (Kernel/GramTwo.lean) the entries G_ab (a <= b), the entries of B G, gramCheck and checkGram
   Torsion  (Kernel/StageTwo.lean) the entries and the matrices of the ten product stages [4,0] .. [4,9]
-Pieces are packed in emission (topological) order into modules <Tag>.K<i> of at most BIN estimated kernel seconds
+Pieces are packed in emission (topological) order into modules <Tag>.T<i> of at most BIN estimated kernel seconds
 (several kernel runs per module: the peak memory is the largest run's, the import cost is paid once); the literals
-(results, chunks, stage matrices) are in data modules <Tag>.D<i>.
+(results, chunks, stage matrices) are in data modules <Tag>.D<i>; the theorem modules are <Tag>.T<i>.
 Usage: python3 -I lg00_emit_stage.py STATE.pkl gram|torsion [ROOT]
 """
 import os, sys, pickle
@@ -95,15 +95,18 @@ class Stage:
         self.pe = c.piEnc
         self.adv = {tuple(k): a for k, a in S["advice"]["cfgLow"]}
         self.rec = S["stage"]["cfgLow"]
-        self.data = ED.Packer(root, self.ns + ".D", ["KAM.LG00Cert.FormatK", "KAM.LG00Cert.FormatQ",
-                                                     "KAM.LG00Cert.Data.Cert", "KAM.LG00Cert.Kernel.DecodeChunks"],
-                              "# LG00 %s stage literals (products, chunks, matrices)" % tag)
+        imps = ["KAM.LG00Cert.FormatK", "KAM.LG00Cert.FormatQ", "KAM.LG00Cert.Data.Cert",
+                "KAM.LG00Cert.Kernel.DecodeChunks"]
+        # leaves (term lists, independent) in V<i>; composites (models, chunks, matrices) in chained D<i>
+        self.leaf = ED.Packer(root, self.ns + ".V", imps, "# LG00 %s stage literals: term lists" % tag)
+        self.data = ED.Packer(root, self.ns + ".D", imps, "# LG00 %s stage literals (products, chunks, matrices)"
+                              % tag, chain=True)
         self.pieces = []          # (key, kind, cost, data names, piece deps, extra imports, body)
         self.files, self.mods = [], []
 
     # ---- literals
     def model_def(self, name, m):
-        expr = "⟨%s, ⟨%s⟩, %s⟩" % (ED.z(m.deg), ED.term_list_defs(self.data, name + "t", m.poly), ED.fx(m.rad))
+        expr = "⟨%s, ⟨%s⟩, %s⟩" % (ED.z(m.deg), ED.term_list_defs(self.leaf, name + "t", m.poly), ED.fx(m.rad))
         self.data.add(name, ["noncomputable def %s : CertModel LGF :=" % name] + LL.wrap(expr, indent="  "))
         return name
 
@@ -119,7 +122,7 @@ class Stage:
         parts = []
         for i in range(0, len(terms), ED.TERMS_PER_DEF):
             nm = "%s_%d" % (name, i // ED.TERMS_PER_DEF)
-            self.data.add(nm, ["noncomputable def %s : List (CertKey × ℤ) := [" % nm] +
+            self.leaf.add(nm, ["noncomputable def %s : List (CertKey × ℤ) := [" % nm] +
                           LL.wrap(", ".join(kterm(k, v) for k, v in terms[i:i + ED.TERMS_PER_DEF]) + "]"))
             parts.append(nm)
         return "[]" if not parts else (parts[0] if len(parts) == 1 else "(" + " ++ ".join(parts) + ")")
@@ -129,8 +132,8 @@ class Stage:
         self.pieces.append((key, kind, cost, list(data), list(deps), list(extra), body))
         return key
 
-    def chunked_part(self, pid, key, q, P, adv, Apoly, Bpoly, ctx):
-        """real part q in chunks; returns (Lean term of the part, theorem, data names, pieces)."""
+    def chunked_part(self, pid, cfg, key, q, P, adv, Apoly, Bpoly, ctx):
+        """real part q in chunks; returns (Lean term of the part, theorem, data names, piece)."""
         comb = PK.combined(adv)
         degs = PK.slotDegs(adv)
         box = PK.InBox(adv)
@@ -151,14 +154,14 @@ class Stage:
                           LL.wrap("(%d, %s, %s)" % (ln, tl, nat_expr(r)), indent="  "))
             cthm = "lg00%sCk_%s_%d_%d" % (self.tag, pid, q, ci)
             body = ["theorem %s :" % cthm] + by_decide(LL.wrap("chunkOk %s %s %s %d %d %d %s = true" % (
-                CFG, W_, LL.key(key), q, D, lo, cn), indent="    "))
+                cfg, W_, LL.key(key), q, D, lo, cn), indent="    "))
             pcs.append(self.piece("C%s_%d_%d" % (pid, q, ci), "chunk", C_SLOT * ln, [cn], [], body))
             cnames.append(cn)
             cthms.append(cthm)
             lo += ln
         cs = "[" + ", ".join(cnames) + "]"
         hthm = "lg00%sHd_%s_%d" % (self.tag, pid, q)
-        body = ["theorem %s :" % hthm, "    partHeadOk %s %s" % (CFG, LL.key(key))] + \
+        body = ["theorem %s :" % hthm] + LL.wrap("partHeadOk %s %s" % (cfg, LL.key(key)), indent="    ") + \
             LL.wrap(Apoly, indent="      ") + LL.wrap(Bpoly, indent="      ") + \
             by_decide(LL.wrap("%d %d %d %d (chunksLen %s) = true" % (q, P, D, degs.index(D), cs),
                               indent="      "))
@@ -168,35 +171,27 @@ class Stage:
         chain = "ChunksOk.nil"
         for t in reversed(cthms):
             chain = "(ChunksOk.cons %s %s)" % (t, chain)
-        body = ["theorem %s :" % rthm, "    realPart %s %s %s" % (W_, CFG, LL.key(key))] + \
+        body = ["theorem %s :" % rthm] + LL.wrap("realPart %s %s %s" % (W_, cfg, LL.key(key)), indent="    ") + \
             LL.wrap(Apoly, indent="      ") + LL.wrap(Bpoly, indent="      ") + \
             LL.wrap("%d = some (%s) :=" % (q, part), indent="      ") + \
             LL.wrap("realPart_of_chunks %s %s" % (hthm, chain), indent="  ")
         pk = self.piece("R%s_%d" % (pid, q), "part", 0.2, list(ctx) + cnames, list(pcs), body)
         return "(%s)" % part, rthm, cnames, pk
 
-    def product(self, pid, key, Aexpr, Bexpr, ctx=()):
-        """the pieces of one product (`ctx`: data definitions the operands read); returns (theorem, result def,
-        piece key)."""
-        a, b, r = self.rec[tuple(key)]
-        Aexpr, Bexpr = "(%s)" % Aexpr, "(%s)" % Bexpr
-        adv = self.adv.get(tuple(key), ("direct",))
-        mname = self.model_def("lg00%sPm_%s" % (self.tag, pid), r)
-        thm = "lg00%sP_%s" % (self.tag, pid)
-        stmt = ["    CertModel.mul %s %s %s" % (W_, CFG, LL.key(key))] + LL.wrap(Aexpr, indent="      ") + \
-            LL.wrap(Bexpr, indent="      ")
-        head = ["theorem %s :" % thm] + stmt + ["      = %s :=" % mname]
-        if adv[0] != "packed" or M.isConst(a.poly) or M.isConst(b.poly):
-            body = head + ["  CertModel.eq_of_segBeq (by decide +kernel)"]
-            pk = self.piece("M%s" % pid, "product", C_PROD, [mname] + list(ctx), [], body)
-            return thm, mname, pk
+    def parts(self, pid, cfg, key, adv, Apoly, Bpoly, apoly, bpoly, ctx=()):
+        """the shard groups and chunked real parts of a packed product (`cfg`, `key`: the Lean config and key;
+        `adv`: its advice; `Apoly`, `Bpoly`: the Lean operand polynomials, `apoly`, `bpoly` their values).
+        Returns None unless packed with nonconstant factors, else a dict: the Lean arguments `G`, `R`, `hcov`,
+        `hg`, `hR`, the piece keys `deps` and the data names `data`."""
+        if adv is None or adv[0] != "packed" or M.isConst(apoly) or M.isConst(bpoly):
+            return None
         _, P, rr, ii, ri, ir = adv
-        ma, mb = PK.toMants(self.B, P, a.poly), PK.toMants(self.B, P, b.poly)
+        ma, mb = PK.toMants(self.B, P, apoly), PK.toMants(self.B, P, bpoly)
         xs = [ma[0], ma[1], ma[0], ma[1]]
         ys = [mb[0], mb[1], mb[1], mb[0]]
         advs = [rr, ii, ri, ir]
         groups, gproofs, rnames, rproofs, deps, rdata = [], [], [], [], [], []
-        Apoly, Bpoly = "(%s).poly" % Aexpr, "(%s).poly" % Bexpr
+        Apoly, Bpoly = "(%s)" % Apoly, "(%s)" % Bpoly
         for q in range(4):
             ns_q = EO.nshards(advs[q])
             if not xs[q] or not ys[q]:
@@ -210,7 +205,7 @@ class Stage:
             names = []
             for gi, g in enumerate(gs):
                 gthm = "lg00%sPg_%s_%d_%d" % (self.tag, pid, q, gi)
-                body = ["theorem %s :" % gthm, "    groupOk %s %s" % (CFG, LL.key(key))] + \
+                body = ["theorem %s :" % gthm] + LL.wrap("groupOk %s %s" % (cfg, LL.key(key)), indent="    ") + \
                     LL.wrap(Apoly, indent="      ") + LL.wrap(Bpoly, indent="      ") + \
                     ["      %d %s = true := by" % (q, LL.key(g)), "  decide +kernel"]
                 deps.append(self.piece("G%s_%d_%d" % (pid, q, gi), "group", C_SHARD * len(g), list(ctx), [], body))
@@ -219,30 +214,47 @@ class Stage:
             for nm in reversed(names):
                 chain = "(AllP.cons %s %s)" % (nm, chain)
             gproofs.append("AllP.mem " + chain)
-            rn, rthm, cn, pk = self.chunked_part(pid, key, q, P, advs[q], Apoly, Bpoly, ctx)
+            rn, rthm, cn, pk = self.chunked_part(pid, cfg, key, q, P, advs[q], Apoly, Bpoly, ctx)
             deps.append(pk)
             rnames.append(rn)
             rdata += cn
             rproofs.append(rthm)
         gl = "![" + ", ".join("[" + ", ".join(LL.key(g) for g in gs) + "]" for gs in groups) + "]"
-        body = head + ["  mul_eq_of_parts"] + LL.wrap("(G := %s)" % gl, indent="    ") + \
-            LL.wrap("(R := ![%s])" % ", ".join(rnames), indent="    ") + [
-                "    (forall_fin4 (by decide +kernel) (by decide +kernel) (by decide +kernel)",
-                "      (by decide +kernel))",
-                "    (forall_fin4"]
-        for q in range(4):
-            body += LL.wrap("(" + gproofs[q] + ")" + (")" if q == 3 else ""), indent="      ")
-        body += ["    (forall_fin4"]
-        for q in range(4):
-            body += LL.wrap(rproofs[q] + (")" if q == 3 else ""), indent="      ")
-        body += ["    (by decide +kernel)"]
-        pk = self.piece("M%s" % pid, "product", C_PROD, [mname] + rdata + list(ctx), deps, body)
+        return dict(G=gl, R="![%s]" % ", ".join(rnames),
+                    hcov="(forall_fin4 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel))",
+                    hg="(forall_fin4 %s)" % " ".join("(%s)" % g for g in gproofs),
+                    hR="(forall_fin4 %s)" % " ".join(rproofs), deps=deps, data=rdata)
+
+    def parts_args(self, d):
+        """the Lean arguments (G := ..) (R := ..) hcov hg hR as lines."""
+        return (LL.wrap("(G := %s)" % d["G"], indent="    ") + LL.wrap("(R := %s)" % d["R"], indent="    ") +
+                LL.wrap(d["hcov"], indent="    ") + LL.wrap(d["hg"], indent="    ") + LL.wrap(d["hR"], indent="    "))
+
+    def product(self, pid, key, Aexpr, Bexpr, ctx=()):
+        """the pieces of one stage product (`ctx`: data definitions the operands read); returns (theorem, result
+        def, piece key)."""
+        a, b, r = self.rec[tuple(key)]
+        Aexpr, Bexpr = "(%s)" % Aexpr, "(%s)" % Bexpr
+        mname = self.model_def("lg00%sPm_%s" % (self.tag, pid), r)
+        thm = "lg00%sP_%s" % (self.tag, pid)
+        stmt = ["    CertModel.mul %s %s %s" % (W_, CFG, LL.key(key))] + LL.wrap(Aexpr, indent="      ") + \
+            LL.wrap(Bexpr, indent="      ")
+        head = ["theorem %s :" % thm] + stmt + ["      = %s :=" % mname]
+        d = self.parts(pid, CFG, key, self.adv.get(tuple(key)), "%s.poly" % Aexpr, "%s.poly" % Bexpr, a.poly,
+                       b.poly, ctx)
+        if d is None:
+            body = head + ["  CertModel.eq_of_segBeq (by decide +kernel)"]
+            pk = self.piece("M%s" % pid, "product", C_PROD, [mname] + list(ctx), [], body)
+            return thm, mname, pk
+        body = head + ["  mul_eq_of_parts"] + self.parts_args(d) + ["    (by decide +kernel)"]
+        pk = self.piece("M%s" % pid, "product", C_PROD, [mname] + d["data"] + list(ctx), d["deps"], body)
         return thm, mname, pk
 
     # ---- modules
     def flush(self):
         """pack the pieces into modules K<i> and write them with the data modules."""
-        self.files += self.data.write()
+        self.files += self.leaf.write()
+        self.files += self.data.write(extra_imports=self.leaf.names(), agg=self.ns + ".VAll")
         where = self.data.where
         dmod = lambda n: "%s%d" % (self.data.prefix, where[n])
         bins, cur, cost = [], [], 0.0
@@ -256,7 +268,7 @@ class Stage:
             bins.append(cur)
         home = {}
         for bi, bn in enumerate(bins):
-            mod = "%s.K%d" % (self.ns, bi)
+            mod = "%s.T%d" % (self.ns, bi)
             for p in bn:
                 home[p[0]] = mod
             imps = set()

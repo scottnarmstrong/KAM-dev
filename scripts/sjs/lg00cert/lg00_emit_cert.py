@@ -46,6 +46,10 @@ def used_keys(S, name):
 
 def emit(S, root):
     c = S["c"]
+    if os.environ.get("LG00_DISP"):
+        # the displacement bound of the route actually used (route A refined); the generator's value is the sharp
+        # route's minimum (orchestrator item (d), LG00-STATEMENT.md)
+        c.params["disp"] = F(os.environ["LG00_DISP"])
     C = LL.Coeffs("lgD")
     files = []
     imp = [FMT]
@@ -106,7 +110,7 @@ def emit(S, root):
         books[name] = ED_book(pa, "lg00Book%s" % name[3:], entries)
     files += pl.write()
     leaves += pl.names()
-    files += pa.write(extra_imports=leaves)
+    files += pa.write(extra_imports=leaves, agg=NSD + ".Leaves")
     # ---- the certificate
     p = c.params
     body = []

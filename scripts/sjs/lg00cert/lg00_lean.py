@@ -144,8 +144,10 @@ def hamexpr(e, C, depth=0):
 
 
 def wrap(text, indent="  ", width=WIDTH):
-    """break a long one-line term at spaces into lines of <= width (no token is split)."""
+    """break a long one-line term at spaces into lines of <= width (no token is split; `by decide +kernel` is kept
+    on one line: a tactic continued on a less indented line ends the tactic block)."""
     out, line = [], indent
+    text = text.replace("by decide +kernel", "by\x00decide\x00+kernel")
     for tok in text.split(" "):
         if len(line) + len(tok) + 1 > width and line.strip():
             out.append(line.rstrip())
@@ -153,7 +155,7 @@ def wrap(text, indent="  ", width=WIDTH):
         line += tok + " "
     if line.strip():
         out.append(line.rstrip())
-    return out
+    return [l.replace("\x00", " ") for l in out]
 
 
 def slpop(o, C):

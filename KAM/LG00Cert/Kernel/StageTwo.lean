@@ -64,4 +64,20 @@ theorem matMulEntry_eq_of_list [DecidableEq α] {W : CertWeight} {cfg : ModelCon
   rw [matMulEntry_eq_of_products W cfg pe key m A B i j h, ofFn_getD_eq hlen]
   exact CertModel.eq_of_segBeq hE
 
+/-- Equality of lists of models (tail-recursive, by `CertModel.segBeq`). -/
+def modelsBeq [DecidableEq α] : List (CertModel α) → List (CertModel α) → Bool
+  | [], [] => true
+  | a :: as, b :: bs => a.segBeq b && modelsBeq as bs
+  | _, _ => false
+
+omit [CertArith α] in
+theorem eq_of_modelsBeq [DecidableEq α] :
+    ∀ {l l' : List (CertModel α)}, modelsBeq l l' = true → l = l'
+  | [], [], _ => rfl
+  | a :: as, b :: bs, h => by
+    simp only [modelsBeq, Bool.and_eq_true] at h
+    rw [CertModel.eq_of_segBeq h.1, eq_of_modelsBeq h.2]
+  | [], _ :: _, h => absurd h (by simp [modelsBeq])
+  | _ :: _, [], h => absurd h (by simp [modelsBeq])
+
 end KAM.LG00Cert

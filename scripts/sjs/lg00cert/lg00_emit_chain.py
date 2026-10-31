@@ -72,7 +72,8 @@ def cache_defs(S, tag, metas):
     return lines, names
 
 
-def emit(S, P, root):
+def emit(S, P, root, theorems=True):
+    """the ledger and checkpoint modules; with `theorems`, also the pilot's plan and segment modules."""
     name = P["name"]
     tag = tag_of(name)
     ns = "KAM.LG00Cert." + tag
@@ -87,7 +88,7 @@ def emit(S, P, root):
         comp.add(nm, ["noncomputable def %s : CertModel LGF × LGF :=" % nm] + LL.wrap("(%s, %s)" % (expr, ED.fx(nrm)),
                                                                        indent="  "))
     files += leaf.write()
-    files += comp.write(extra_imports=leaf.names())
+    files += comp.write(extra_imports=leaf.names(), agg=ns + ".LAll")
     # the checkpoint: its lists in chained modules K<i> (segments, caches, metas, ledger index), then Ckpt
     kp = ED.Packer(root, ns + ".K", DATA + comp.names(), "# LG00 %s checkpoint lists" % name, chain=True)
     segs = ["⟨%d, %d, %s, %s, %s⟩" % (s["start"], s["stop"], LL.key(s["live"]), LL.key(s["imports"]),
@@ -129,6 +130,8 @@ def emit(S, P, root):
     body += ["  ledger :="] + LL.wrap(join(lparts), indent="    ")
     files.append(LL.write(root, ns + ".Ckpt", LL.module(kp.names()[-1:], "# LG00 %s checkpoint (generated)" % name,
                                                         body, cap=1460)))
+    if not theorems:
+        return files
     wanted = "d1Slots 2 lg00Jet" if name == "cfgFull" else "torsionSlots 2 lg00Jet"
     chk = ["theorem lg00Plan%s : lg00Ckpt%s.planOk lg00Jet.prog.ops.length = true := by" % (tag, tag),
            "  decide +kernel", "",
