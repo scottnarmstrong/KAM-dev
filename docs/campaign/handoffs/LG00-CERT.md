@@ -41,6 +41,13 @@ outputs deleted after each check); (5) frames, `checkHamClaim`, `refinedCore`, f
   `$SCRATCH/run20/{ledger.tsv,run.out,<module>.log}` (`$SCRATCH` = this session's scratchpad). A rerun of the same
   command skips the modules already passed. The L = 8 validation of every split passed (chain T257–T280 incl. the
   plan chunks; torsion 64/64, 2311 s, ≤ 3.08 GB; Gram 8/8).
+- Run history (ledgers `$SCRATCH/run20{,b,c,d,e}/ledger.tsv`, notes `run20e/NOTES.txt`): run20 → run20e, each a
+  rerun after fixes (passed modules skipped; passed generated modules are frozen by `LG00_FROZEN` so re-emission
+  keeps them byte-identical). Current list `run20e/list.txt`, 5183 modules; at 2026-10-31 ~19:40 3743 rows passed,
+  Low family in progress (Low modules moved to the front of the list; ready modules are taken in list order).
+- EXCEPTION (orchestrator-approved): `Low.T1898` (regular segment 1156 of cfgLow, alone 6.83 GB charged in a probe,
+  not cheaply splittable) built ALONE under a 7150 MiB charged cap (charged 6.39 GB, RSS 7.60 GB, 31 s); every
+  other module at 5900 MiB, ≤ 2 at a time.
 - After the run: `lg00_emit_main.py --final` writes the proved `Main.lean` (conjunct 1 `lg00_ham_identity`
   from LG00-PHYS, merged at 75930ab8; conjunct 2 `checkTorusCertificateV2_sound` + `lg00_freqEncloses` +
   `lg00_diophantine` + `lg00_window`) and `PhysicalTorus.lean` (`lg00_physical_torus :=
@@ -59,6 +66,14 @@ outputs deleted after each check); (5) frames, `checkHamClaim`, `refinedCore`, f
 - The plan scans are memory-bound (about 5 kB of kernel memory per segment test: one 2-chunk module was killed at
   7.5 GB): chunks are now cut at 250 000 segment tests.
 - Regular-segment cost estimates count only live and fallible slots.
+- `decide +kernel` blocks in one declaration share its 200 000 heartbeats (Full.T16 etc. timed out): every heavy
+  decide is its own theorem.
+- Kernel memory accumulates across the declarations of a module (~80 MB per kernel second at L = 20) and a regular
+  segment's memory grows with its program position (~2.4 GB at the start, ~5.3 GB past slot 7000): the packer
+  weighs memory as well as time, product shards are single-group, segments past slot 6000 are singletons.
+- Assembly theorem names clashed with the K0 definitions (`lg00SegsFull_k`): renamed `lg00SegsOk<Tag>_<q>`.
+- The runner's memory gate reads `memory.stat` anon + shmem (not `memory.current`, which counts file cache).
+- `run_shards.py` deletes only `.setup.json`: deleting `.c` files makes lake rebuild the dependency chain.
 
 ### The product memo (Kernel/PartMemo.lean, Kernel/DecodeChunks.lean)
 
