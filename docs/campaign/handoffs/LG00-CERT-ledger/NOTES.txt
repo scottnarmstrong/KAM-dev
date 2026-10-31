@@ -1,0 +1,1 @@
+EXCEPTION (orchestrator-approved): KAM.LG00Cert.Low.T1898 (regular segment 1156 of cfgLow, 13 live ops at slots 7592-7660) built ALONE (no other Lean process) under a 7150 MiB (7.50 GB) charged cap instead of 5900 MiB: user 31.37 s, max RSS 7.60 GB, sampled charged peak 6.39 GB (limits: charged <= 7.5 GB, RSS < 9.5 GB).

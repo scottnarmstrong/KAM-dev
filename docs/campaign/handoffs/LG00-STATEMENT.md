@@ -1,5 +1,11 @@
 # LG00-STATEMENT: the final theorem of LG00-CERT (draft; audited)
 
+**PROVED (LG00-CERT-T1, 2026-10-31).** `lg00_kamTorus` has a proof with the statement unchanged; it depends on
+`[propext, Classical.choice, Quot.sound]` only, and so does `lg00_physical_torus` (`KAM/LG00Cert/PhysicalTorus.lean`).
+Conjunct 1 is `lg00_ham_identity` (LG00-PHYS); conjunct 2 is the kernel check `lg00_check` with
+`checkTorusCertificateV2_sound` and the window `lg00_window`. Details: `LG00-CERT.md`, section LG00-CERT-T1.
+The statement's final approval is the owner's. The draft notes below are kept as written.
+
 Audit: `/home/scott/kam-tools/audits/AUDIT-LG00-STMT-1.md`, **PASS WITH CHANGES** (all 69 coefficients against the
 page image; orientation, exact `Q⁻ᵀ`, the `2πκ` clock, the frequency direction and the Diophantine premise verified;
 no positive-action conjunct needed: `CertifiedTorus`'s domain clause forces it). Changes applied (LG00-SPLIT):

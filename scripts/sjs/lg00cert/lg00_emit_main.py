@@ -61,7 +61,7 @@ def emit(root, final=False):
         ["KAM.LG00Cert.Final.Check", "KAM.LG00Cert.Final.Freq", "KAM.LG00Cert.Physical.HamIdentity",
          "KAM.CertificateSharp.V2.RouteAll"] if final else [])
     text = LL.module(imps,
-                     "# LG00-CERT: the final theorem (DRAFT)\n\n"
+                     "# LG00-CERT: the final theorem%s\n\n" % ("" if final else " (DRAFT)") +
                      "A KAM invariant torus of Locatelli–Giorgilli's secular Sun–Jupiter–Saturn Hamiltonian (11)\n"
                      "(Celest. Mech. Dyn. Astron. 78 (2000) 47–74), with frequency inside the segment `Γ′` of LG00\n"
                      "eq. (51), from the certificate `lg00Cert` (`KAM/LG00Cert/Data/Cert.lean`). The model and the\n"
