@@ -40,8 +40,10 @@ def mem():
 
 
 def clean(m):
+    """delete the module's setup file (1.7 MB; not a tracked artifact). The `.c` and `.c.hash` files are tracked by
+    lake: deleting them makes every later build that imports the module rebuild it."""
     base = os.path.join(ROOT, ".lake", "build", "ir", *m.split("."))
-    for ext in (".c", ".c.hash", ".setup.json"):
+    for ext in (".setup.json",):
         try:
             os.remove(base + ext)
         except OSError:
