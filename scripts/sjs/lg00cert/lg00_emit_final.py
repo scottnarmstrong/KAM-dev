@@ -188,8 +188,9 @@ def emit(S, root):
         "    lg00TStage_6 lg00TStage_7 lg00TStage_8 lg00TStage_9", "",
         "theorem lg00_checkTorsion : checkTorsion lg00Cert = true :=",
         "  (checkTorsion_eq_of lg00GramCheck lg00TorsionModels).trans (by decide +kernel)"]
-    files.append(write(root, "Torsion", [low_c, gram] + stages + ["KAM.LG00Cert.Pilot.JetBridge",
-                                                                    "KAM.LG00Cert.Kernel.StageTwo"],
+    files.append(write(root, "Torsion", [low_c, gram] + stages + base + ["KAM.LG00Cert.Pilot.JetBridge",
+                                                                           "KAM.LG00Cert.Kernel.StageTwo",
+                                                                           "KAM.CertificateSharp.Kernel.Stage"],
                        "the torsion", body))
     # ---- frames
     files.append(write(root, "FrameL", [NSF + ".Wit"], "the frame bound of L", [

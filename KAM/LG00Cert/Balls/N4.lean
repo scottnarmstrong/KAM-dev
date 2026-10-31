@@ -12,13 +12,13 @@ public import KAM.LG00Cert.Balls.BCoeffs
 # LG00 disc-pass checkpoints (new balls), part 4 (generated)
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace KAM.LG00Cert
 
 open KAM KAM.Certificate
 
-def lg00BN7_0 : List (CC ℚ × ℚ) := [
+noncomputable def lg00BN7_0 : List (CC ℚ × ℚ) := [
   (⟨qe 0 0, qe 0 0⟩, qb
     [146842353720727751819193448877757834380843693654049787929362428540720861613139204740662578,
     5248365]
@@ -553,7 +553,7 @@ def lg00BN7_0 : List (CC ℚ × ℚ) := [
     [143683640329580086824678208458410818089426611079788166431288878903122562200091848347746304,
     8543948])]
 
-def lg00BN7_1 : List (CC ℚ × ℚ) := [
+noncomputable def lg00BN7_1 : List (CC ℚ × ℚ) := [
   (⟨qe 0 0, qe 0 0⟩, qb
     [116478002758723709390449386534186623418707630770476795882152332329416669212132330721135762,
     1561287]
@@ -798,7 +798,7 @@ def lg00BN7_1 : List (CC ℚ × ℚ) := [
     438681800045893403133204813092366813788399426964411941384192356097588654988191569494336447288062
     309)]
 
-def lg00BN8_0 : List (CC ℚ × ℚ) := [
+noncomputable def lg00BN8_0 : List (CC ℚ × ℚ) := [
   (⟨qe 0 0, qe 0 0⟩, qb
     [951100253678439185135143142762035970037073717534404784841179817399961078645356736316333850,
     5798497]

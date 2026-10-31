@@ -11,7 +11,7 @@ public import Mathlib.Data.Rat.Defs
 # LG00 disc pass: long rationals (generated)
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace KAM.LG00Cert
 

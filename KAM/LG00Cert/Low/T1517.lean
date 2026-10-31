@@ -1,0 +1,72 @@
+/-
+Copyright (c) 2026 Scott Armstrong, Zohar Komargodski. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong, Zohar Komargodski
+-/
+module
+
+public import KAM.LG00Cert.Data.Cert
+public import KAM.LG00Cert.FormatK
+public import KAM.LG00Cert.FormatQ
+public import KAM.LG00Cert.Kernel.DecodeChunks
+public import KAM.LG00Cert.Kernel.Ranges
+public import KAM.LG00Cert.Kernel.PlanSplit
+public import KAM.LG00Cert.Kernel.SegFast
+public import KAM.LG00Cert.Kernel.WitMemo
+public import KAM.LG00Cert.Low.Ckpt
+public import KAM.LG00Cert.Low.D22
+public import KAM.LG00Cert.Low.T1516
+public import Mathlib.Data.Fin.VecNotation
+
+/-!
+# LG00 Low stage, module 1517 (generated)
+
+Pieces: Cp957_2_2 (chunk), Cp957_2_3 (chunk), Cp957_2_4 (chunk), Cp957_2_5 (chunk), Hp957_2 (head),
+  Rp957_2 (part), Cvp957_3 (decide).
+-/
+
+@[expose] public noncomputable section
+
+namespace KAM.LG00Cert
+
+open KAM KAM.Certificate
+
+theorem lg00LowCk_p957_2_2 :
+    chunkOk lg00Cert.cfgLow lg00Cert.weight [0, 6236] 2 87 3000 lg00LowCh_p957_2_2 = true := by
+  decide +kernel
+
+theorem lg00LowCk_p957_2_3 :
+    chunkOk lg00Cert.cfgLow lg00Cert.weight [0, 6236] 2 87 4500 lg00LowCh_p957_2_3 = true := by
+  decide +kernel
+
+theorem lg00LowCk_p957_2_4 :
+    chunkOk lg00Cert.cfgLow lg00Cert.weight [0, 6236] 2 87 6000 lg00LowCh_p957_2_4 = true := by
+  decide +kernel
+
+theorem lg00LowCk_p957_2_5 :
+    chunkOk lg00Cert.cfgLow lg00Cert.weight [0, 6236] 2 87 7500 lg00LowCh_p957_2_5 = true := by
+  decide +kernel
+
+theorem lg00LowHd_p957_2 :
+    partHeadOk lg00Cert.cfgLow [0, 6236]
+      ((lg00CkptLow.slotPair lg00Cert.weight 5152).1.poly)
+      ((lg00CkptLow.slotPair lg00Cert.weight 6214).1.poly)
+      2 128 87 0 (chunksLen [lg00LowCh_p957_2_0, lg00LowCh_p957_2_1, lg00LowCh_p957_2_2,
+        lg00LowCh_p957_2_3, lg00LowCh_p957_2_4, lg00LowCh_p957_2_5]) = true := by
+  decide +kernel
+
+theorem lg00LowPrt_p957_2 :
+    realPart lg00Cert.weight lg00Cert.cfgLow [0, 6236]
+      ((lg00CkptLow.slotPair lg00Cert.weight 5152).1.poly)
+      ((lg00CkptLow.slotPair lg00Cert.weight 6214).1.poly)
+      2 = some (chunksPart lg00Cert.weight 128 87 [lg00LowCh_p957_2_0, lg00LowCh_p957_2_1,
+        lg00LowCh_p957_2_2, lg00LowCh_p957_2_3, lg00LowCh_p957_2_4, lg00LowCh_p957_2_5]) :=
+  realPart_of_chunks lg00LowHd_p957_2 (ChunksOk.cons lg00LowCk_p957_2_0 (ChunksOk.cons
+    lg00LowCk_p957_2_1 (ChunksOk.cons lg00LowCk_p957_2_2 (ChunksOk.cons lg00LowCk_p957_2_3
+    (ChunksOk.cons lg00LowCk_p957_2_4 (ChunksOk.cons lg00LowCk_p957_2_5 ChunksOk.nil))))))
+
+theorem lg00LowCv_p957_3 :
+    coverOk lg00Cert.cfgLow [0, 6236] 3 [[0]] = true := by
+  decide +kernel
+
+end KAM.LG00Cert

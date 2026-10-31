@@ -20,7 +20,7 @@ public import KAM.LG00Cert.Kernel.Bridges
 # LG00: `checkHamBounds` (generated)
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace KAM.LG00Cert
 

@@ -26,7 +26,7 @@ namespace KAM.LG00Cert
 open KAM KAM.Certificate
 
 /-- The precision of the certificate's fixed-point backend. -/
-abbrev lgP : ℕ := 96
+abbrev lgP : ℕ := 128
 
 /-- The certificate's backend. -/
 abbrev LGF : Type := CertFixed lgP

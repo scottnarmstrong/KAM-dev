@@ -12,7 +12,7 @@ public import KAM.LG00Cert.Data.Cert
 # LG00: a part of the disc-pass bounds (generated)
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace KAM.LG00Cert
 

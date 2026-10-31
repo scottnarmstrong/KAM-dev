@@ -1,0 +1,52 @@
+/-
+Copyright (c) 2026 Scott Armstrong, Zohar Komargodski. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong, Zohar Komargodski
+-/
+module
+
+public import KAM.LG00Cert.Data.Cert
+public import KAM.LG00Cert.FormatK
+public import KAM.LG00Cert.FormatQ
+public import KAM.LG00Cert.Kernel.DecodeChunks
+public import KAM.LG00Cert.Kernel.Ranges
+public import KAM.LG00Cert.Torsion.D0
+public import KAM.LG00Cert.Torsion.D1
+public import KAM.LG00Cert.Torsion.D3
+
+/-!
+# LG00 Torsion stage, module 106 (generated)
+
+Pieces: Gs1_10_3_2_2 (group), Cs1_10_3_2_0 (chunk), Cs1_10_3_2_1 (chunk), Cs1_10_3_2_2 (chunk).
+-/
+
+@[expose] public noncomputable section
+
+namespace KAM.LG00Cert
+
+open KAM KAM.Certificate
+
+theorem lg00TorsionPg_s1_10_3_2_2 :
+    groupOk lg00Cert.cfgLow [4, 1, 1, 0, 3]
+      ((modelMatrixEntry (modelMatTranspose (2 + 2) 2 (dkwModels 2 lg00Cert.emb lg00Cert.freqBox
+        lg00Cert.params.s lg00Cert.weight lg00Cert.cfgLow lg00Cert.piEnc)) 1 3).poly)
+      ((modelMatrixEntry (dkModels 2 lg00Cert.emb lg00Cert.weight lg00Cert.piEnc) 3 0).poly)
+      2 [2] = true := by
+  decide +kernel
+
+theorem lg00TorsionCk_s1_10_3_2_0 :
+    chunkOk lg00Cert.cfgLow lg00Cert.weight [4, 1, 1, 0, 3] 2 84 0 lg00TorsionCh_s1_10_3_2_0 = true
+    := by
+  decide +kernel
+
+theorem lg00TorsionCk_s1_10_3_2_1 :
+    chunkOk lg00Cert.cfgLow lg00Cert.weight [4, 1, 1, 0, 3] 2 84 1500 lg00TorsionCh_s1_10_3_2_1 =
+      true := by
+  decide +kernel
+
+theorem lg00TorsionCk_s1_10_3_2_2 :
+    chunkOk lg00Cert.cfgLow lg00Cert.weight [4, 1, 1, 0, 3] 2 84 3000 lg00TorsionCh_s1_10_3_2_2 =
+      true := by
+  decide +kernel
+
+end KAM.LG00Cert

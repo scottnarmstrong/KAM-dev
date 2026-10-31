@@ -54,7 +54,7 @@ public import KAM.LG00Cert.Kernel.Bridges
 The chained chunk theorems and the landed pass of the literal jet.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace KAM.LG00Cert
 

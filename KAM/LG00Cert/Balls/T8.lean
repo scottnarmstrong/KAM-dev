@@ -16,7 +16,7 @@ public import KAM.LG00Cert.Kernel.BallSplit
 Ops `[1600, 1800)` from the checkpoint.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace KAM.LG00Cert
 

@@ -6,68 +6,7 @@ Authors: Scott Armstrong, Zohar Komargodski
 module
 
 public import KAM.LG00Cert.Format
-public import KAM.LG00Cert.Full.L0
-public import KAM.LG00Cert.Full.L1
-public import KAM.LG00Cert.Full.L2
-public import KAM.LG00Cert.Full.L3
-public import KAM.LG00Cert.Full.L4
-public import KAM.LG00Cert.Full.L5
-public import KAM.LG00Cert.Full.L6
-public import KAM.LG00Cert.Full.L7
-public import KAM.LG00Cert.Full.L8
-public import KAM.LG00Cert.Full.L9
-public import KAM.LG00Cert.Full.L10
-public import KAM.LG00Cert.Full.L11
-public import KAM.LG00Cert.Full.L12
-public import KAM.LG00Cert.Full.L13
-public import KAM.LG00Cert.Full.L14
-public import KAM.LG00Cert.Full.L15
-public import KAM.LG00Cert.Full.L16
-public import KAM.LG00Cert.Full.L17
-public import KAM.LG00Cert.Full.L18
-public import KAM.LG00Cert.Full.L19
-public import KAM.LG00Cert.Full.L20
-public import KAM.LG00Cert.Full.L21
-public import KAM.LG00Cert.Full.L22
-public import KAM.LG00Cert.Full.L23
-public import KAM.LG00Cert.Full.L24
-public import KAM.LG00Cert.Full.L25
-public import KAM.LG00Cert.Full.L26
-public import KAM.LG00Cert.Full.L27
-public import KAM.LG00Cert.Full.L28
-public import KAM.LG00Cert.Full.L29
-public import KAM.LG00Cert.Full.L30
-public import KAM.LG00Cert.Full.L31
-public import KAM.LG00Cert.Full.L32
-public import KAM.LG00Cert.Full.L33
-public import KAM.LG00Cert.Full.L34
-public import KAM.LG00Cert.Full.L35
-public import KAM.LG00Cert.Full.L36
-public import KAM.LG00Cert.Full.L37
-public import KAM.LG00Cert.Full.L38
-public import KAM.LG00Cert.Full.L39
-public import KAM.LG00Cert.Full.L40
-public import KAM.LG00Cert.Full.L41
-public import KAM.LG00Cert.Full.L42
-public import KAM.LG00Cert.Full.L43
-public import KAM.LG00Cert.Full.L44
-public import KAM.LG00Cert.Full.L45
-public import KAM.LG00Cert.Full.L46
-public import KAM.LG00Cert.Full.L47
-public import KAM.LG00Cert.Full.L48
-public import KAM.LG00Cert.Full.L49
-public import KAM.LG00Cert.Full.L50
-public import KAM.LG00Cert.Full.L51
-public import KAM.LG00Cert.Full.L52
-public import KAM.LG00Cert.Full.L53
-public import KAM.LG00Cert.Full.L54
-public import KAM.LG00Cert.Full.L55
-public import KAM.LG00Cert.Full.L56
-public import KAM.LG00Cert.Full.L57
-public import KAM.LG00Cert.Full.L58
-public import KAM.LG00Cert.Full.L59
-public import KAM.LG00Cert.Full.L60
-public import KAM.LG00Cert.Full.L61
+public import KAM.LG00Cert.Full.LAll
 public import KAM.LG00Cert.Full.P1
 
 /-!
@@ -80,776 +19,1205 @@ namespace KAM.LG00Cert
 
 open KAM KAM.Certificate
 
-noncomputable def lg00LFull_5336 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5336m_0⟩, ⟨37696627412301199059⟩⟩, ⟨47147942488658898693785893472⟩)
+noncomputable def lg00LFull_3093 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3093m_0⟩, ⟨13465263360983212051⟩⟩, ⟨1598773368558699772686928733860616476547⟩)
 
-noncomputable def lg00LFull_5337 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5337m_0⟩, ⟨37696627412301199646⟩⟩, ⟨47147942488658898693785893472⟩)
+noncomputable def lg00LFull_3118 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3118m_0⟩, ⟨3329380223551282209⟩⟩, ⟨532924456186233257563468618850315277534⟩)
 
-noncomputable def lg00LFull_5338 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5338m_0⟩, ⟨37696627412301199646⟩⟩, ⟨47147942488658898693785893480⟩)
+noncomputable def lg00LFull_3120 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3120m_0⟩, ⟨4488421120327744234⟩⟩, ⟨532924456186233257562309577953538825824⟩)
 
-noncomputable def lg00LFull_5351 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5351m_0⟩, ⟨0⟩⟩, ⟨39614081257132168796771975168⟩)
+noncomputable def lg00LFull_3122 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3122m_0⟩, ⟨13465263360983212051⟩⟩, ⟨1598773368558699772686928733860616476547⟩)
 
-noncomputable def lg00LFull_5352 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5352m_0⟩, ⟨37696627412301199059⟩⟩, ⟨47147942488658898693785893472⟩)
+noncomputable def lg00LFull_3147 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3147m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_5382 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5382m_0⟩, ⟨14336495790135279341⟩⟩, ⟨17889120494461395976412290858⟩)
+noncomputable def lg00LFull_3148 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3148m_0⟩, ⟨2244210560163877293⟩⟩, ⟨266462228093116628781154788976769413147⟩)
 
-noncomputable def lg00LFull_5383 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5383m_0⟩, ⟨14336495790135279564⟩⟩, ⟨17226148604066080412676906640⟩)
+noncomputable def lg00LFull_3149 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3149m_0⟩, ⟨2244210560163881720⟩⟩, ⟨266462228093116628781154788976769413147⟩)
 
-noncomputable def lg00LFull_5384 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5384m_0⟩, ⟨14336495790135279564⟩⟩, ⟨17226148604066080412676906640⟩)
+noncomputable def lg00LFull_3150 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3150m_0⟩, ⟨6732631680491615629⟩⟩, ⟨799386684279349886343464366930308238505⟩)
 
-noncomputable def lg00LFull_5397 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5397m_0⟩, ⟨43789677542537618964⟩⟩, ⟨34116381723472408417759369011⟩)
+noncomputable def lg00LFull_3163 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3163m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_5398 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5398m_0⟩, ⟨43789677542537619355⟩⟩, ⟨33517012295813240633015507062⟩)
+noncomputable def lg00LFull_3164 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3164m_0⟩, ⟨2244210560163877293⟩⟩, ⟨266462228093116628781154788976769413147⟩)
 
-noncomputable def lg00LFull_5399 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5399m_0⟩, ⟨102696041047342293995⟩⟩, ⟨66099553707483588036514129285⟩)
+noncomputable def lg00LFull_3165 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3165m_0⟩, ⟨2244210560163881720⟩⟩, ⟨266462228093116628781154788976769413135⟩)
 
-noncomputable def lg00LFull_5412 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5412m_0⟩, ⟨1⟩⟩, ⟨17500661879312820981888439872⟩)
+noncomputable def lg00LFull_3166 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3166m_0⟩, ⟨6732631680491615629⟩⟩, ⟨799386684279349886343464366930308238501⟩)
 
-noncomputable def lg00LFull_5413 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5413m_0⟩, ⟨64957234494689626078⟩⟩, ⟨98875821218902670994382267128⟩)
+noncomputable def lg00LFull_3179 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3179m_0⟩, ⟨4488421120327754586⟩⟩, ⟨532879293825820739006491683915566866982⟩)
 
-noncomputable def lg00LFull_5415 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5415m_0⟩, ⟨64957234494689627324⟩⟩, ⟨98875821218902670994382267128⟩)
+noncomputable def lg00LFull_3180 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3180m_0⟩, ⟨4488421120327763440⟩⟩, ⟨532629612121277022632359038706279620428⟩)
 
-noncomputable def lg00LFull_5417 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5417m_0⟩, ⟨64957234494689627324⟩⟩, ⟨98875821218902670994382267128⟩)
+noncomputable def lg00LFull_3181 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3181m_0⟩, ⟨13465263360983231258⟩⟩, ⟨1597888836363831067897077116118838860214⟩)
 
-noncomputable def lg00LFull_5442 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5442m_0⟩, ⟨64957234494689626078⟩⟩, ⟨98875821218902670994382267128⟩)
+noncomputable def lg00LFull_3194 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3194m_0⟩, ⟨1148888836464568⟩⟩, ⟨136399650442874475013926625466483004⟩)
 
-noncomputable def lg00LFull_5444 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5444m_0⟩, ⟨64957234494689627324⟩⟩, ⟨98875821218902670994382267128⟩)
+noncomputable def lg00LFull_3195 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3195m_0⟩, ⟨1148888836464570⟩⟩, ⟨136335740102171922152368532012099967⟩)
 
-noncomputable def lg00LFull_5446 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5446m_0⟩, ⟨64957234494689627324⟩⟩, ⟨98875821218902670994382267128⟩)
+noncomputable def lg00LFull_3196 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3196m_0⟩, ⟨3446666509369351⟩⟩, ⟨409007220306515766457105596036298712⟩)
 
-noncomputable def lg00LFull_5473 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5473m_0⟩, ⟨32478617247344814908⟩⟩, ⟨49437910609451335497191133612⟩)
+noncomputable def lg00LFull_3209 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3209m_0⟩, ⟨1⟩⟩, ⟨812654145094777488999877871419032292⟩)
 
-noncomputable def lg00LFull_5474 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5474m_0⟩, ⟨32478617247344814908⟩⟩, ⟨49437910609451335497191133612⟩)
+noncomputable def lg00LFull_3210 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3210m_0⟩, ⟨1819205263981594372⟩⟩, ⟨404997743000161779648614821577525778989⟩)
 
-noncomputable def lg00LFull_5489 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5489m_0⟩, ⟨32478617247344814908⟩⟩, ⟨49437910609451335497191133614⟩)
+noncomputable def lg00LFull_3212 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3212m_0⟩, ⟨1819205263981603119⟩⟩, ⟨404997743000161779648614821577525778989⟩)
 
-noncomputable def lg00LFull_5490 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5490m_0⟩, ⟨32478617247344814908⟩⟩, ⟨49437910609451335497191133614⟩)
+noncomputable def lg00LFull_3214 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3214m_0⟩, ⟨1819205263981603119⟩⟩, ⟨404997743000161779648614821577525778989⟩)
 
-noncomputable def lg00LFull_5503 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5503m_0⟩, ⟨64957234494689628570⟩⟩, ⟨98873290217545446578264887758⟩)
+noncomputable def lg00LFull_3239 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3239m_0⟩, ⟨1819205263981594372⟩⟩, ⟨404997743000161779648614821577525778989⟩)
 
-noncomputable def lg00LFull_5520 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5520m_0⟩, ⟨14348365043833104527⟩⟩, ⟨21608749263981370495617790839⟩)
+noncomputable def lg00LFull_3241 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3241m_0⟩, ⟨1819205263981603119⟩⟩, ⟨404997743000161779648614821577525778989⟩)
 
-noncomputable def lg00LFull_5533 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5533m_0⟩, ⟨58138042586370723216⟩⟩, ⟨52836407905195643581687147508⟩)
+noncomputable def lg00LFull_3243 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3243m_0⟩, ⟨1819205263981603119⟩⟩, ⟨404997743000161779648614821577525778989⟩)
 
-noncomputable def lg00LFull_5534 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5534m_0⟩, ⟨58138042586370723882⟩⟩, ⟨54340868642979455877146448737⟩)
+noncomputable def lg00LFull_3268 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3268m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_5535 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5535m_0⟩, ⟨117044406091175398522⟩⟩, ⟨85501610238235795272511989179⟩)
+noncomputable def lg00LFull_3269 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3269m_0⟩, ⟨909602631990805933⟩⟩, ⟨202498871500080889824307410788762889720⟩)
 
-noncomputable def lg00LFull_5548 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5548m_0⟩, ⟨1⟩⟩, ⟨201113952181625652081075656⟩)
+noncomputable def lg00LFull_3270 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3270m_0⟩, ⟨909602631990810307⟩⟩, ⟨202498871500080889824307410788762889720⟩)
 
-noncomputable def lg00LFull_5549 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5549m_0⟩, ⟨162230059577463140905⟩⟩, ⟨129340460272989399617886557783⟩)
+noncomputable def lg00LFull_3271 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3271m_0⟩, ⟨909602631990810307⟩⟩, ⟨202498871500080889824307410788762889725⟩)
 
-noncomputable def lg00LFull_5551 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5551m_0⟩, ⟨165440424655809709538⟩⟩, ⟨129340460269779034539539990793⟩)
+noncomputable def lg00LFull_3284 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3284m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_5553 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5553m_0⟩, ⟨496321273967429125318⟩⟩, ⟨388021380809337103618619972147⟩)
+noncomputable def lg00LFull_3285 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3285m_0⟩, ⟨909602631990805933⟩⟩, ⟨202498871500080889824307410788762889720⟩)
 
-noncomputable def lg00LFull_5578 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5578m_0⟩, ⟨162230059577463140905⟩⟩, ⟨129340460272989399617886557783⟩)
+noncomputable def lg00LFull_3286 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3286m_0⟩, ⟨909602631990810307⟩⟩, ⟨202498871500080889824307410788762889725⟩)
 
-noncomputable def lg00LFull_5580 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5580m_0⟩, ⟨165440424655809709538⟩⟩, ⟨129340460269779034539539990793⟩)
+noncomputable def lg00LFull_3287 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3287m_0⟩, ⟨909602631990810307⟩⟩, ⟨202498871500080889824307410788762889720⟩)
 
-noncomputable def lg00LFull_5582 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5582m_0⟩, ⟨496321273967429125318⟩⟩, ⟨388021380809337103618619972147⟩)
+noncomputable def lg00LFull_3300 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3300m_0⟩, ⟨1819205263981611866⟩⟩, ⟨404052996872954259408662944869517011192⟩)
 
-noncomputable def lg00LFull_5608 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5608m_0⟩, ⟨82720212327904855590⟩⟩, ⟨64670230134889517269769995455⟩)
+noncomputable def lg00LFull_3301 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3301m_0⟩, ⟨1819205263981620614⟩⟩, ⟨389078768864095355282398367506491777992⟩)
 
-noncomputable def lg00LFull_5609 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5609m_0⟩, ⟨82720212327904856339⟩⟩, ⟨64670230134889517269769995455⟩)
+noncomputable def lg00LFull_3302 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3302m_0⟩, ⟨1819205263981620614⟩⟩, ⟨389078768864095355282398367506491777992⟩)
 
-noncomputable def lg00LFull_5610 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5610m_0⟩, ⟨248160636983714564229⟩⟩, ⟨194010690404668551809309986137⟩)
+noncomputable def lg00LFull_3315 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3315m_0⟩, ⟨4344582153737536⟩⟩, ⟨964949626152870406871354219992922270⟩)
 
-noncomputable def lg00LFull_5624 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5624m_0⟩, ⟨82720212327904855590⟩⟩, ⟨64670230134889517269769995455⟩)
+noncomputable def lg00LFull_3316 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3316m_0⟩, ⟨4344582153737557⟩⟩, ⟨929188535823376984608799530314854099⟩)
 
-noncomputable def lg00LFull_5625 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5625m_0⟩, ⟨82720212327904856339⟩⟩, ⟨64670230134889517269769995450⟩)
+noncomputable def lg00LFull_3317 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3317m_0⟩, ⟨4344582153737557⟩⟩, ⟨929188535823376984608799530314854099⟩)
 
-noncomputable def lg00LFull_5626 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5626m_0⟩, ⟨248160636983714564229⟩⟩, ⟨194010690404668551809309986130⟩)
+noncomputable def lg00LFull_3330 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3330m_0⟩, ⟨5493470990202104⟩⟩, ⟨1086668960779212330619309983791608256⟩)
 
-noncomputable def lg00LFull_5654 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5654m_0⟩, ⟨419956447268938557⟩⟩, ⟨328317477220845103264513874⟩)
+noncomputable def lg00LFull_3331 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3331m_0⟩, ⟨5493470990202127⟩⟩, ⟨1051086377109079809694806251999928232⟩)
 
-noncomputable def lg00LFull_5655 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5655m_0⟩, ⟨419956447268938561⟩⟩, ⟨328249885955218715455482170⟩)
+noncomputable def lg00LFull_3332 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3332m_0⟩, ⟨7791248663106908⟩⟩, ⟨1320140106045288487132040974637348340⟩)
 
-noncomputable def lg00LFull_5656 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5656m_0⟩, ⟨1259869341806810866⟩⟩, ⟨984749657865656146366446210⟩)
+noncomputable def lg00LFull_3345 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3345m_0⟩, ⟨1⟩⟩, ⟨376770595271771280002100534983396832⟩)
 
-noncomputable def lg00LFull_5669 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5669m_0⟩, ⟨58557999033639661773⟩⟩, ⟨53071827981381871227514332008⟩)
+noncomputable def lg00LFull_3346 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3346m_0⟩, ⟨1699871258921034537⟩⟩, ⟨424668419101402901670091222115873945966⟩)
 
-noncomputable def lg00LFull_5670 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5670m_0⟩, ⟨58557999033639662443⟩⟩, ⟨54643227890854468225244839350⟩)
+noncomputable def lg00LFull_3348 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3348m_0⟩, ⟨1699871258921043466⟩⟩, ⟨424668419101402901670091222115873945966⟩)
 
-noncomputable def lg00LFull_5671 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5671m_0⟩, ⟨118304275432982209388⟩⟩, ⟨86207627491603305838083455340⟩)
+noncomputable def lg00LFull_3350 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3350m_0⟩, ⟨1699871258921043466⟩⟩, ⟨424668419101402901670091222115873945966⟩)
 
-noncomputable def lg00LFull_5684 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5684m_0⟩, ⟨1⟩⟩, ⟨768778911674369682715224861⟩)
+noncomputable def lg00LFull_3375 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3375m_0⟩, ⟨1699871258921034537⟩⟩, ⟨424668419101402901670091222115873945966⟩)
 
-noncomputable def lg00LFull_5685 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5685m_0⟩, ⟨175321227033275061769⟩⟩, ⟨129314980739257487676560772780⟩)
+noncomputable def lg00LFull_3377 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3377m_0⟩, ⟨1699871258921043466⟩⟩, ⟨424668419101402901670091222115873945966⟩)
 
-noncomputable def lg00LFull_5689 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5689m_0⟩, ⟨921433591578215952304⟩⟩, ⟨387944941822302552551291552639⟩)
+noncomputable def lg00LFull_3379 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3379m_0⟩, ⟨1699871258921043466⟩⟩, ⟨424668419101402901670091222115873945966⟩)
 
-noncomputable def lg00LFull_5714 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5714m_0⟩, ⟨175321227033275061769⟩⟩, ⟨129314980739257487676560772780⟩)
+noncomputable def lg00LFull_3404 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3404m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_5716 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5716m_0⟩, ⟨921433591578215952304⟩⟩, ⟨387944941822302552551291552639⟩)
+noncomputable def lg00LFull_3405 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3405m_0⟩, ⟨849935629460526198⟩⟩, ⟨212334209550701450835045611057936973204⟩)
 
-noncomputable def lg00LFull_5718 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5718m_0⟩, ⟨921433591578215952304⟩⟩, ⟨387944941822302552551291552639⟩)
+noncomputable def lg00LFull_3406 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3406m_0⟩, ⟨849935629460530662⟩⟩, ⟨212334209550701450835045611057936973204⟩)
 
-noncomputable def lg00LFull_5743 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5743m_0⟩, ⟨0⟩⟩, ⟨39614081257132168796771975168⟩)
+noncomputable def lg00LFull_3407 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3407m_0⟩, ⟨849935629460530662⟩⟩, ⟨212334209550701450835045611057936973204⟩)
 
-noncomputable def lg00LFull_5744 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5744m_0⟩, ⟨153572265263035993329⟩⟩, ⟨64657490303717092091881925522⟩)
+noncomputable def lg00LFull_3420 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3420m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_5745 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5745m_0⟩, ⟨460716795789107977500⟩⟩, ⟨193972470911151276275645776370⟩)
+noncomputable def lg00LFull_3421 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3421m_0⟩, ⟨849935629460526198⟩⟩, ⟨212334209550701450835045611057936973204⟩)
 
-noncomputable def lg00LFull_5776 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5776m_0⟩, ⟨921433591578215955000⟩⟩, ⟨387933787462510124818159199262⟩)
+noncomputable def lg00LFull_3422 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3422m_0⟩, ⟨849935629460530662⟩⟩, ⟨212334209550701450835045611057936973220⟩)
 
-noncomputable def lg00LFull_5777 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5777m_0⟩, ⟨921433591578215955000⟩⟩, ⟨387933787462510124818159199262⟩)
+noncomputable def lg00LFull_3423 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3423m_0⟩, ⟨849935629460530662⟩⟩, ⟨212334209550701450835045611057936973220⟩)
 
-noncomputable def lg00LFull_5790 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5790m_0⟩, ⟨2980332124477284636⟩⟩, ⟨1254783944582041971831386508⟩)
+noncomputable def lg00LFull_3436 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3436m_0⟩, ⟨1699871258921052396⟩⟩, ⟨424657548341850054296894392176460392184⟩)
 
-noncomputable def lg00LFull_5805 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5805m_0⟩, ⟨61538331158116946409⟩⟩, ⟨54075088901752382116111418908⟩)
+noncomputable def lg00LFull_3437 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3437m_0⟩, ⟨1699871258921061324⟩⟩, ⟨420159901945658991627376695319640660670⟩)
 
-noncomputable def lg00LFull_5806 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5806m_0⟩, ⟨67498995407071512276⟩⟩, ⟨57653228358776372378721291948⟩)
+noncomputable def lg00LFull_3438 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3438m_0⟩, ⟨1699871258921061324⟩⟩, ⟨420159901945658991627376695319640660670⟩)
 
-noncomputable def lg00LFull_5807 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5807m_0⟩, ⟨127245271806414059221⟩⟩, ⟨89144097177946352665421904146⟩)
+noncomputable def lg00LFull_3451 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3451m_0⟩, ⟨1882147205886389⟩⟩, ⟨470193265443531006908684780526642665⟩)
 
-noncomputable def lg00LFull_5820 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5820m_0⟩, ⟨1⟩⟩, ⟨142648190235756997001279366⟩)
+noncomputable def lg00LFull_3452 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3452m_0⟩, ⟨1882147205886399⟩⟩, ⟨465213339726696657649625670947904637⟩)
 
-noncomputable def lg00LFull_5821 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5821m_0⟩, ⟨90091774380255240395⟩⟩, ⟨99000773648429783252435595231⟩)
+noncomputable def lg00LFull_3453 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3453m_0⟩, ⟨1882147205886399⟩⟩, ⟨465213339726696657649625670947904637⟩)
 
-noncomputable def lg00LFull_5823 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5823m_0⟩, ⟨270275323140765722403⟩⟩, ⟨297002320945289349757306785505⟩)
+noncomputable def lg00LFull_3466 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3466m_0⟩, ⟨7375618196088493⟩⟩, ⟨1532106468754817841797066427589923173⟩)
 
-noncomputable def lg00LFull_5852 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5852m_0⟩, ⟨270275323140765722403⟩⟩, ⟨297002320945289349757306785505⟩)
+noncomputable def lg00LFull_3467 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3467m_0⟩, ⟨7375618196088526⟩⟩, ⟨1510628364023384625003754840501775749⟩)
 
-noncomputable def lg00LFull_5854 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5854m_0⟩, ⟨90091774380255241613⟩⟩, ⟨99000773648429783252435595231⟩)
+noncomputable def lg00LFull_3468 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3468m_0⟩, ⟨9673395868993307⟩⟩, ⟨1724477174853587532375615657829564712⟩)
 
-noncomputable def lg00LFull_5880 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5880m_0⟩, ⟨45045887190127621416⟩⟩, ⟨49500386824214891626217797656⟩)
+noncomputable def lg00LFull_3481 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3481m_0⟩, ⟨1⟩⟩, ⟨5694465655857443542274182872603416⟩)
 
-noncomputable def lg00LFull_5881 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5881m_0⟩, ⟨135137661570382862420⟩⟩, ⟨148501160472644674878653392795⟩)
+noncomputable def lg00LFull_3482 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3482m_0⟩, ⟨3122043754861827021⟩⟩, ⟨555513047733676087462068128536342795747⟩)
 
-noncomputable def lg00LFull_5882 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5882m_0⟩, ⟨45045887190127622025⟩⟩, ⟨49500386824214891626217797663⟩)
+noncomputable def lg00LFull_3484 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3484m_0⟩, ⟨3310221830656770561⟩⟩, ⟨555513047733676087461879950460547862929⟩)
 
-noncomputable def lg00LFull_5895 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5895m_0⟩, ⟨0⟩⟩, ⟨39614081257132168796771975168⟩)
+noncomputable def lg00LFull_3486 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3486m_0⟩, ⟨9930665491970290220⟩⟩, ⟨1666539143201028262385639851381643587822⟩)
 
-noncomputable def lg00LFull_5896 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5896m_0⟩, ⟨45045887190127621416⟩⟩, ⟨49500386824214891626217797656⟩)
+noncomputable def lg00LFull_3511 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3511m_0⟩, ⟨3122043754861827021⟩⟩, ⟨555513047733676087462068128536342795747⟩)
 
-noncomputable def lg00LFull_5926 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5926m_0⟩, ⟨162207833207767528⟩⟩, ⟨178244444593143316230694468⟩)
+noncomputable def lg00LFull_3513 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3513m_0⟩, ⟨3310221830656770561⟩⟩, ⟨555513047733676087461879950460547862929⟩)
 
-noncomputable def lg00LFull_5927 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5927m_0⟩, ⟨486623499623299022⟩⟩, ⟨534659003915912978419124378⟩)
+noncomputable def lg00LFull_3515 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3515m_0⟩, ⟨9930665491970290220⟩⟩, ⟨1666539143201028262385639851381643587822⟩)
 
-noncomputable def lg00LFull_5928 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5928m_0⟩, ⟨162207833207767531⟩⟩, ⟨178219667971970992806374872⟩)
+noncomputable def lg00LFull_3540 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3540m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_5941 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5941m_0⟩, ⟨61700538991324713937⟩⟩, ⟨54188490437846509052471652684⟩)
+noncomputable def lg00LFull_3541 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3541m_0⟩, ⟨1655110915328390648⟩⟩, ⟨277756523866838043730939975230273931729⟩)
 
-noncomputable def lg00LFull_5942 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5942m_0⟩, ⟨67985618906694811298⟩⟩, ⟨58068517147337732850181484264⟩)
+noncomputable def lg00LFull_3542 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3542m_0⟩, ⟨1655110915328395485⟩⟩, ⟨277756523866838043730939975230273931729⟩)
 
-noncomputable def lg00LFull_5943 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5943m_0⟩, ⟨127407479639621826752⟩⟩, ⟨89310129361303028794884402509⟩)
+noncomputable def lg00LFull_3543 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3543m_0⟩, ⟨4965332745985155314⟩⟩, ⟨833269571600514131192819925690821794176⟩)
 
-noncomputable def lg00LFull_5956 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5956m_0⟩, ⟨1⟩⟩, ⟨32330959066207139995174574⟩)
+noncomputable def lg00LFull_3556 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3556m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_5957 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5957m_0⟩, ⟨132010407568944354455⟩⟩, ⟨111715329512962553714445175350⟩)
+noncomputable def lg00LFull_3557 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3557m_0⟩, ⟨1655110915328390648⟩⟩, ⟨277756523866838043730939975230273931729⟩)
 
-noncomputable def lg00LFull_5959 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5959m_0⟩, ⟨396031222706833064750⟩⟩, ⟨335145988538887661143335525839⟩)
+noncomputable def lg00LFull_3558 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3558m_0⟩, ⟨1655110915328395485⟩⟩, ⟨277756523866838043730939975230273931697⟩)
 
-noncomputable def lg00LFull_5961 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5961m_0⟩, ⟨132010407568944355840⟩⟩, ⟨111715329512962553714445175350⟩)
+noncomputable def lg00LFull_3559 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3559m_0⟩, ⟨4965332745985155314⟩⟩, ⟨833269571600514131192819925690821794131⟩)
 
-noncomputable def lg00LFull_5986 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_5986m_0⟩, ⟨132010407568944354455⟩⟩, ⟨111715329512962553714445175350⟩)
+noncomputable def lg00LFull_3572 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3572m_0⟩, ⟨3310221830656781296⟩⟩, ⟨555509189282720343190718857412925553258⟩)
 
-noncomputable def lg00LFull_5988 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5988m_0⟩, ⟨396031222706833064750⟩⟩, ⟨335145988538887661143335525839⟩)
+noncomputable def lg00LFull_3573 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3573m_0⟩, ⟨3310221830656790970⟩⟩, ⟨555394828773159735143347557615134296712⟩)
 
-noncomputable def lg00LFull_5990 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_5990m_0⟩, ⟨132010407568944355840⟩⟩, ⟨111715329512962553714445175350⟩)
+noncomputable def lg00LFull_3574 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3574m_0⟩, ⟨9930665491970310628⟩⟩, ⟨1666184486319479205430042672845402888908⟩)
 
-noncomputable def lg00LFull_6016 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6016m_0⟩, ⟨66005203784472178613⟩⟩, ⟨55857664756481276857222587731⟩)
+noncomputable def lg00LFull_3587 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3587m_0⟩, ⟨55395008278198⟩⟩, ⟨9296185484153028577588353872158536⟩)
 
-noncomputable def lg00LFull_6017 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6017m_0⟩, ⟨198015611353416533760⟩⟩, ⟨167572994269443830571667762974⟩)
+noncomputable def lg00LFull_3588 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3588m_0⟩, ⟨55395008278199⟩⟩, ⟨9294271714715100150049744845534419⟩)
 
-noncomputable def lg00LFull_6018 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6018m_0⟩, ⟨66005203784472179305⟩⟩, ⟨55857664756481276857222587731⟩)
+noncomputable def lg00LFull_3589 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3589m_0⟩, ⟨166185024807763⟩⟩, ⟨27882815144145300450149234536601977⟩)
 
-noncomputable def lg00LFull_6031 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6031m_0⟩, ⟨0⟩⟩, ⟨39614081257132168796771975168⟩)
+noncomputable def lg00LFull_3602 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3602m_0 ++ lg00LFull_3602m_1⟩, ⟨7431013204366691⟩⟩,
+    ⟨1539971910929179510352851815516739071⟩)
 
-noncomputable def lg00LFull_6032 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6032m_0⟩, ⟨66005203784472178613⟩⟩, ⟨55857664756481276857222587731⟩)
+noncomputable def lg00LFull_3603 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3603m_0 ++ lg00LFull_3603m_1⟩, ⟨7431013204366725⟩⟩,
+    ⟨1519240321833901788591980682683285802⟩)
 
-noncomputable def lg00LFull_6033 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6033m_0⟩, ⟨198015611353416533760⟩⟩, ⟨167572994269443830571667762970⟩)
+noncomputable def lg00LFull_3604 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3604m_0 ++ lg00LFull_3604m_1⟩, ⟨9839580893801070⟩⟩,
+    ⟨1745049032648745471650235395609472081⟩)
 
-noncomputable def lg00LFull_6062 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6062m_0⟩, ⟨53870024849517462⟩⟩, ⟨45588037204152256825638347⟩)
+noncomputable def lg00LFull_3617 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3617m_0 ++ lg00LFull_3617m_1⟩, ⟨5655453712509⟩⟩,
+    ⟨1035171746351835889300370510923986⟩)
 
-noncomputable def lg00LFull_6063 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6063m_0⟩, ⟨161610074548548183⟩⟩, ⟨136757529005923372952288218⟩)
+noncomputable def lg00LFull_3618 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3618m_0 ++ lg00LFull_3618m_1⟩, ⟨5651123643633⟩⟩,
+    ⟨1007294255432643696535206180411050⟩)
 
-noncomputable def lg00LFull_6064 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6064m_0⟩, ⟨53870024849517462⟩⟩, ⟨45585843001974457650762850⟩)
+noncomputable def lg00LFull_3619 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3619m_0 ++ lg00LFull_3619m_1⟩, ⟨7806564367960⟩⟩,
+    ⟨1146057302482015047270478072535835⟩)
 
-noncomputable def lg00LFull_6077 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6077m_0⟩, ⟨61754409016174231399⟩⟩, ⟨54225986499731518468477382753⟩)
+noncomputable def lg00LFull_3620 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3620m_0 ++ lg00LFull_3620m_1⟩, ⟨44586079239749⟩⟩,
+    ⟨9239831465575077062117110893101009⟩)
 
-noncomputable def lg00LFull_6078 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6078m_0⟩, ⟨68147228981243359481⟩⟩, ⟨58181038431948240280893445445⟩)
+noncomputable def lg00LFull_3649 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3649m_0 ++ lg00LFull_3649m_1⟩, ⟨5655453733001⟩⟩,
+    ⟨1035171746351849298552735196323713⟩)
 
-noncomputable def lg00LFull_6079 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6079m_0⟩, ⟨127461349664471344214⟩⟩, ⟨89348895688880760991225721250⟩)
+noncomputable def lg00LFull_3650 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3650m_0 ++ lg00LFull_3650m_1⟩, ⟨5651123664125⟩⟩,
+    ⟨1007294255432658003979450255550797⟩)
 
-noncomputable def lg00LFull_6092 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6092m_0⟩, ⟨1⟩⟩, ⟨125656385657639307155180⟩)
+noncomputable def lg00LFull_3651 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3651m_0 ++ lg00LFull_3651m_1⟩, ⟨7806564388452⟩⟩,
+    ⟨1146057302482028093358953251824452⟩)
 
-noncomputable def lg00LFull_6093 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6093m_0⟩, ⟨194513889084134050819⟩⟩, ⟨144670955291793244635832027668⟩)
+noncomputable def lg00LFull_3669 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3669m_0⟩, ⟨5⟩⟩, ⟨2041694201525630780780247644590609269⟩)
 
-noncomputable def lg00LFull_6095 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6095m_0⟩, ⟨584735419547020025387⟩⟩, ⟨434012865874185981612878211611⟩)
+noncomputable def lg00LFull_3670 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3670m_0⟩, ⟨6156⟩⟩, ⟨250404316491066641366713459497812699⟩)
 
-noncomputable def lg00LFull_6097 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6097m_0⟩, ⟨584735419547020025387⟩⟩, ⟨434012865874185981612878211611⟩)
+noncomputable def lg00LFull_3671 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3671m_0⟩, ⟨0⟩⟩, ⟨340282366920938463463374607431768211456⟩)
 
-noncomputable def lg00LFull_6122 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6122m_0⟩, ⟨194513889084134050819⟩⟩, ⟨144670955291793244635832027668⟩)
+noncomputable def lg00LFull_3672 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3672m_0⟩, ⟨12310⟩⟩, ⟨250404316491066641366713459497812699⟩)
 
-noncomputable def lg00LFull_6124 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6124m_0⟩, ⟨584735419547020025387⟩⟩, ⟨434012865874185981612878211611⟩)
+noncomputable def lg00LFull_3673 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3673m_0⟩, ⟨9⟩⟩, ⟨2041694201525630780780247644590609269⟩)
 
-noncomputable def lg00LFull_6126 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6126m_0⟩, ⟨584735419547020025387⟩⟩, ⟨434012865874185981612878211611⟩)
+noncomputable def lg00LFull_3674 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3674m_0⟩, ⟨2790085⟩⟩, ⟨182517799192506754382843639813091⟩)
 
-noncomputable def lg00LFull_6151 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6151m_0⟩, ⟨0⟩⟩, ⟨39614081257132168796771975168⟩)
+noncomputable def lg00LFull_3675 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3675m_0⟩, ⟨6193⟩⟩, ⟨1502425898946399848200280756987217⟩)
 
-noncomputable def lg00LFull_6152 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6152m_0⟩, ⟨97455903257836672376⟩⟩, ⟨72335477645697663602146368718⟩)
+noncomputable def lg00LFull_3676 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3676m_0⟩, ⟨6230⟩⟩, ⟨1502425898946399848200280756987217⟩)
 
-noncomputable def lg00LFull_6153 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6153m_0⟩, ⟨292367709773510014433⟩⟩, ⟨217006432937092990806439105871⟩)
+noncomputable def lg00LFull_3677 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3677m_0⟩, ⟨12423⟩⟩, ⟨3004851797892799696400561513974098⟩)
 
-noncomputable def lg00LFull_6154 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6154m_0⟩, ⟨292367709773510014433⟩⟩, ⟨217006432937092990806439105871⟩)
+noncomputable def lg00LFull_3681 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3681m_0⟩, ⟨1⟩⟩, ⟨574747467834669868944001330456747241⟩)
 
-noncomputable def lg00LFull_6168 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6168m_0⟩, ⟨97455903257836672376⟩⟩, ⟨72335477645697663602146368718⟩)
+noncomputable def lg00LFull_3682 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3682m_0⟩, ⟨5983936030811811678⟩⟩, ⟨681339357746829718190667346484570915031⟩)
 
-noncomputable def lg00LFull_6169 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6169m_0⟩, ⟨292367709773510014433⟩⟩, ⟨217006432937092990806439105876⟩)
+noncomputable def lg00LFull_3684 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3684m_0⟩, ⟨198663309876218481468⟩⟩, ⟨681339357746829717997987972639164257221⟩)
 
-noncomputable def lg00LFull_6170 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6170m_0⟩, ⟨292367709773510014433⟩⟩, ⟨217006432937092990806439105876⟩)
+noncomputable def lg00LFull_3686 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3686m_0⟩, ⟨993316549381092359296⟩⟩, ⟨3406696788734148589989939863195821284210⟩)
 
-noncomputable def lg00LFull_6198 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6198m_0⟩, ⟨309131404184525⟩⟩, ⟨229449083179183860381894⟩)
+noncomputable def lg00LFull_3711 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3711m_0⟩, ⟨5983936030811811678⟩⟩, ⟨681339357746829718190667346484570915031⟩)
 
-noncomputable def lg00LFull_6199 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6199m_0⟩, ⟨927394212547681⟩⟩, ⟨688346246259474068030200⟩)
+noncomputable def lg00LFull_3713 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3713m_0⟩, ⟨198663309876218481468⟩⟩, ⟨681339357746829717997987972639164257221⟩)
 
-noncomputable def lg00LFull_6200 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6200m_0⟩, ⟨927394212547681⟩⟩, ⟨688346246259474068030200⟩)
+noncomputable def lg00LFull_3715 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3715m_0⟩, ⟨993316549381092359296⟩⟩, ⟨3406696788734148589989939863195821284210⟩)
 
-noncomputable def lg00LFull_6213 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6213m_0⟩, ⟨61754718147578415924⟩⟩, ⟨54226144112513997791171998839⟩)
+noncomputable def lg00LFull_3740 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3740m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_6214 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6214m_0⟩, ⟨68148156375455907162⟩⟩, ⟨58181512366901265927369480311⟩)
+noncomputable def lg00LFull_3741 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3741m_0⟩, ⟨99331654938109246730⟩⟩, ⟨340669678873414858998993986319582128867⟩)
 
-noncomputable def lg00LFull_6215 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6215m_0⟩, ⟨127462277058683891895⟩⟩, ⟨89349368207664393187370344926⟩)
+noncomputable def lg00LFull_3742 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3742m_0⟩, ⟨99331654938109250903⟩⟩, ⟨340669678873414858998993986319582128867⟩)
 
-noncomputable def lg00LFull_6228 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6228m_0⟩, ⟨60217597439646⟩⟩, ⟨44726879436688009399532⟩)
+noncomputable def lg00LFull_3743 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3743m_0⟩, ⟨496658274690546189817⟩⟩, ⟨1703348394367074294994969931597910642338⟩)
 
-noncomputable def lg00LFull_6229 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6229m_0⟩, ⟨68198529946940⟩⟩, ⟨47842229578906326912908⟩)
+noncomputable def lg00LFull_3756 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3756m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_6230 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6230m_0⟩, ⟨127475723028858⟩⟩, ⟨74469087443798258982458⟩)
+noncomputable def lg00LFull_3757 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3757m_0⟩, ⟨99331654938109246730⟩⟩, ⟨340669678873414858998993986319582128867⟩)
 
-noncomputable def lg00LFull_6231 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6231m_0⟩, ⟨288988856497831⟩⟩, ⟨212853995742555043198338⟩)
+noncomputable def lg00LFull_3758 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3758m_0⟩, ⟨99331654938109250903⟩⟩, ⟨340669678873414858998993986319582128854⟩)
 
-noncomputable def lg00LFull_6232 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6232m_0⟩, ⟨509688035770650⟩⟩, ⟨411003229584826759711522⟩)
+noncomputable def lg00LFull_3759 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3759m_0⟩, ⟨496658274690546189817⟩⟩, ⟨1703348394367074294994969931597910642363⟩)
 
-noncomputable def lg00LFull_6291 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6291m_0⟩, ⟨477597087101535⟩⟩, ⟨348651513362203437876592⟩)
+noncomputable def lg00LFull_3772 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3772m_0 ++ lg00LFull_3772m_1⟩, ⟨198663309876218493460⟩⟩,
+    ⟨681338399607035544622181678815079126442⟩)
 
-noncomputable def lg00LFull_6292 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6292m_0⟩, ⟨487479880834704⟩⟩, ⟨336271883607385664599118⟩)
+noncomputable def lg00LFull_3773 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3773m_0 ++ lg00LFull_3773m_1⟩, ⟨198663309876218501806⟩⟩,
+    ⟨681334807007366151029206321862195108556⟩)
 
-noncomputable def lg00LFull_6293 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6293m_0⟩, ⟨696722131317766⟩⟩, ⟨327239213674875178699872⟩)
+noncomputable def lg00LFull_3774 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3774m_0 ++ lg00LFull_3774m_1⟩, ⟨993316549381092379634⟩⟩,
+    ⟨3406674035036830755146031609310975540442⟩)
 
-noncomputable def lg00LFull_6294 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6294m_0⟩, ⟨586039607232746⟩⟩, ⟨334632849638824152151926⟩)
+noncomputable def lg00LFull_3787 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3787m_0 ++ lg00LFull_3787m_1⟩, ⟨335548489732777221⟩⟩,
+    ⟨1150801681133404883469683201179801668⟩)
 
-noncomputable def lg00LFull_6295 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6295m_0⟩, ⟨4327302751208140⟩⟩, ⟨3391515345251917892905112⟩)
+noncomputable def lg00LFull_3788 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3788m_0 ++ lg00LFull_3788m_1⟩, ⟨335548489732777235⟩⟩,
+    ⟨1150795613121178415719580287429739024⟩)
 
-noncomputable def lg00LFull_6340 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6340m_0⟩, ⟨1⟩⟩, ⟨101426309087510919700503095⟩)
+noncomputable def lg00LFull_3789 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3789m_0 ++ lg00LFull_3789m_1⟩, ⟨1677742448663830604⟩⟩,
+    ⟨5753978065605892078597901437148692905⟩)
 
-noncomputable def lg00LFull_6341 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6341m_0⟩, ⟨1⟩⟩, ⟨475368975085586025561263703⟩)
+noncomputable def lg00LFull_3802 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3802m_0⟩, ⟨1⟩⟩, ⟨60825482969268286164422985904929057614⟩)
 
-noncomputable def lg00LFull_6343 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6343m_0⟩, ⟨0⟩⟩, ⟨79228162514264337593543950336⟩)
+noncomputable def lg00LFull_3803 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3803m_0⟩, ⟨3329380223551282209⟩⟩, ⟨532924456186233257563468618850315277534⟩)
 
-noncomputable def lg00LFull_6344 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6344m_0⟩, ⟨641⟩⟩, ⟨4938712673817690589630298⟩)
+noncomputable def lg00LFull_3805 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3805m_0⟩, ⟨4488421120327744234⟩⟩, ⟨532924456186233257562309577953538825824⟩)
 
-noncomputable def lg00LFull_6345 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6345m_0⟩, ⟨5⟩⟩, ⟨475368975085586025561263703⟩)
+noncomputable def lg00LFull_3807 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3807m_0⟩, ⟨13465263360983212051⟩⟩, ⟨1598773368558699772686928733860616476547⟩)
 
-noncomputable def lg00LFull_6346 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6346m_0⟩, ⟨642⟩⟩, ⟨106365021761328610290133393⟩)
+noncomputable def lg00LFull_3832 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3832m_0⟩, ⟨3329380223551282209⟩⟩, ⟨532924456186233257563468618850315277534⟩)
 
-noncomputable def lg00LFull_6348 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6348m_0⟩, ⟨1282⟩⟩, ⟨106365021761328610290133393⟩)
+noncomputable def lg00LFull_3834 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3834m_0⟩, ⟨4488421120327744234⟩⟩, ⟨532924456186233257562309577953538825824⟩)
 
-noncomputable def lg00LFull_6349 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6349m_0⟩, ⟨9⟩⟩, ⟨475368975085586025561263703⟩)
+noncomputable def lg00LFull_3836 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3836m_0⟩, ⟨13465263360983212051⟩⟩, ⟨1598773368558699772686928733860616476547⟩)
 
-noncomputable def lg00LFull_6350 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6350m_0⟩, ⟨732249812⟩⟩, ⟨142656266597058628377040⟩)
+noncomputable def lg00LFull_3861 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3861m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_6353 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6353m_0⟩, ⟨1296⟩⟩, ⟨1276380261135943323481698⟩)
+noncomputable def lg00LFull_3862 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3862m_0⟩, ⟨2244210560163877293⟩⟩, ⟨266462228093116628781154788976769413147⟩)
 
-noncomputable def lg00LFull_6357 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6357m_0⟩, ⟨1⟩⟩, ⟨1001538512359949385374667856⟩)
+noncomputable def lg00LFull_3863 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3863m_0⟩, ⟨2244210560163881720⟩⟩, ⟨266462228093116628781154788976769413147⟩)
 
-noncomputable def lg00LFull_6360 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6360m_0⟩, ⟨75393254824602396945⟩⟩, ⟨94295884977317797387571786859⟩)
+noncomputable def lg00LFull_3864 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3864m_0⟩, ⟨6732631680491615629⟩⟩, ⟨799386684279349886343464366930308238505⟩)
 
-noncomputable def lg00LFull_6362 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6362m_0⟩, ⟨75393254824602396945⟩⟩, ⟨94295884977317797387571786859⟩)
+noncomputable def lg00LFull_3877 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3877m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_6387 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6387m_0⟩, ⟨75393254824602395772⟩⟩, ⟨94295884977317797387571786859⟩)
+noncomputable def lg00LFull_3878 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3878m_0⟩, ⟨2244210560163877293⟩⟩, ⟨266462228093116628781154788976769413147⟩)
 
-noncomputable def lg00LFull_6389 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6389m_0⟩, ⟨75393254824602396945⟩⟩, ⟨94295884977317797387571786859⟩)
+noncomputable def lg00LFull_3879 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3879m_0⟩, ⟨2244210560163881720⟩⟩, ⟨266462228093116628781154788976769413135⟩)
 
-noncomputable def lg00LFull_6391 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6391m_0⟩, ⟨75393254824602396945⟩⟩, ⟨94295884977317797387571786859⟩)
+noncomputable def lg00LFull_3880 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3880m_0⟩, ⟨6732631680491615629⟩⟩, ⟨799386684279349886343464366930308238501⟩)
 
-noncomputable def lg00LFull_6416 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6416m_0⟩, ⟨0⟩⟩, ⟨39614081257132168796771975168⟩)
+noncomputable def lg00LFull_3893 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3893m_0⟩, ⟨4488421120327754586⟩⟩, ⟨532879293825820739006491683915566866982⟩)
 
-noncomputable def lg00LFull_6417 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6417m_0⟩, ⟨37696627412301199059⟩⟩, ⟨47147942488658898693785893472⟩)
+noncomputable def lg00LFull_3894 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3894m_0⟩, ⟨4488421120327763440⟩⟩, ⟨532629612121277022632359038706279620428⟩)
 
-noncomputable def lg00LFull_6448 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6448m_0⟩, ⟨75393254824602398118⟩⟩, ⟨94075919232297900804038427190⟩)
+noncomputable def lg00LFull_3895 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3895m_0⟩, ⟨13465263360983231258⟩⟩, ⟨1597888836363831067897077116118838860214⟩)
 
-noncomputable def lg00LFull_6449 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6449m_0⟩, ⟨75393254824602399292⟩⟩, ⟨90589459960394417302109670965⟩)
+noncomputable def lg00LFull_3908 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3908m_0⟩, ⟨802305405606972159⟩⟩, ⟨95252189246729187101990355606076160407⟩)
 
-noncomputable def lg00LFull_6450 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6450m_0⟩, ⟨75393254824602399292⟩⟩, ⟨90589459960394417302109670965⟩)
+noncomputable def lg00LFull_3909 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3909m_0⟩, ⟨802305405606973742⟩⟩, ⟨95207558634790983847591298025089695293⟩)
 
-noncomputable def lg00LFull_6463 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6463m_0⟩, ⟨953060703198969139⟩⟩, ⟨1189231874206937290607137810⟩)
+noncomputable def lg00LFull_3910 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3910m_0⟩, ⟨2406916216820886325⟩⟩, ⟨285622675904372951542773894075269084735⟩)
 
-noncomputable def lg00LFull_6464 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6464m_0⟩, ⟨953060703198969154⟩⟩, ⟨1145158868828867403921088778⟩)
+noncomputable def lg00LFull_3923 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3923m_0 ++ lg00LFull_3923m_1⟩, ⟨1137853895339749380⟩⟩,
+    ⟨96349855239447714671145891384626234395⟩)
 
-noncomputable def lg00LFull_6465 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6465m_0⟩, ⟨953060703198969154⟩⟩, ⟨1145158868828867403921088778⟩)
+noncomputable def lg00LFull_3924 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3924m_0 ++ lg00LFull_3924m_1⟩, ⟨1137853895339750977⟩⟩,
+    ⟨96305230718093011765930154707352515235⟩)
 
-noncomputable def lg00LFull_6478 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6478m_0⟩, ⟨1⟩⟩, ⟨532741568353067081138943101⟩)
+noncomputable def lg00LFull_3925 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3925m_0 ++ lg00LFull_3925m_1⟩, ⟨4084658665484716929⟩⟩,
+    ⟨291111036348016080732589121263393150344⟩)
 
-noncomputable def lg00LFull_6479 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6479m_0⟩, ⟨64957234494689626078⟩⟩, ⟨98875821218902670994382267128⟩)
+noncomputable def lg00LFull_3938 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3938m_0⟩, ⟨1⟩⟩, ⟨697273627506490216942416205868911556690⟩)
 
-noncomputable def lg00LFull_6481 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6481m_0⟩, ⟨64957234494689627324⟩⟩, ⟨98875821218902670994382267128⟩)
+noncomputable def lg00LFull_3939 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3939m_0⟩, ⟨1819205263981594372⟩⟩, ⟨404997743000161779648614821577525778989⟩)
 
-noncomputable def lg00LFull_6483 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6483m_0⟩, ⟨64957234494689627324⟩⟩, ⟨98875821218902670994382267128⟩)
+noncomputable def lg00LFull_3941 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3941m_0⟩, ⟨1819205263981603119⟩⟩, ⟨404997743000161779648614821577525778989⟩)
 
-noncomputable def lg00LFull_6508 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6508m_0⟩, ⟨64957234494689626078⟩⟩, ⟨98875821218902670994382267128⟩)
+noncomputable def lg00LFull_3943 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3943m_0⟩, ⟨1819205263981603119⟩⟩, ⟨404997743000161779648614821577525778989⟩)
 
-noncomputable def lg00LFull_6510 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6510m_0⟩, ⟨64957234494689627324⟩⟩, ⟨98875821218902670994382267128⟩)
+noncomputable def lg00LFull_3968 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3968m_0⟩, ⟨1819205263981594372⟩⟩, ⟨404997743000161779648614821577525778989⟩)
 
-noncomputable def lg00LFull_6538 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6538m_0⟩, ⟨32478617247344814285⟩⟩, ⟨49437910609451335497191133612⟩)
+noncomputable def lg00LFull_3970 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3970m_0⟩, ⟨1819205263981603119⟩⟩, ⟨404997743000161779648614821577525778989⟩)
 
-noncomputable def lg00LFull_6539 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6539m_0⟩, ⟨32478617247344814908⟩⟩, ⟨49437910609451335497191133612⟩)
+noncomputable def lg00LFull_3972 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3972m_0⟩, ⟨1819205263981603119⟩⟩, ⟨404997743000161779648614821577525778989⟩)
 
-noncomputable def lg00LFull_6540 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6540m_0⟩, ⟨32478617247344814908⟩⟩, ⟨49437910609451335497191133612⟩)
+noncomputable def lg00LFull_3997 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3997m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_6554 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6554m_0⟩, ⟨32478617247344814285⟩⟩, ⟨49437910609451335497191133612⟩)
+noncomputable def lg00LFull_3998 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_3998m_0⟩, ⟨909602631990805933⟩⟩, ⟨202498871500080889824307410788762889720⟩)
 
-noncomputable def lg00LFull_6555 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6555m_0⟩, ⟨32478617247344814908⟩⟩, ⟨49437910609451335497191133614⟩)
+noncomputable def lg00LFull_3999 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_3999m_0⟩, ⟨909602631990810307⟩⟩, ⟨202498871500080889824307410788762889720⟩)
 
-noncomputable def lg00LFull_6556 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6556m_0⟩, ⟨32478617247344814908⟩⟩, ⟨49437910609451335497191133614⟩)
+noncomputable def lg00LFull_4000 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4000m_0⟩, ⟨909602631990810307⟩⟩, ⟨202498871500080889824307410788762889725⟩)
 
-noncomputable def lg00LFull_6586 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6586m_0⟩, ⟨436781794281151379⟩⟩, ⟨657796776626464565087676072⟩)
+noncomputable def lg00LFull_4013 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4013m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_6599 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6599m_0⟩, ⟨1389842497480120510⟩⟩, ⟨1846844014796083785860528481⟩)
+noncomputable def lg00LFull_4014 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4014m_0⟩, ⟨909602631990805933⟩⟩, ⟨202498871500080889824307410788762889720⟩)
 
-noncomputable def lg00LFull_6600 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6600m_0⟩, ⟨1389842497480120533⟩⟩, ⟨1799739029937647879900565779⟩)
+noncomputable def lg00LFull_4015 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4015m_0⟩, ⟨909602631990810307⟩⟩, ⟨202498871500080889824307410788762889725⟩)
 
-noncomputable def lg00LFull_6601 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6601m_0⟩, ⟨1389842497480120533⟩⟩, ⟨1776228477941309952374351968⟩)
+noncomputable def lg00LFull_4016 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4016m_0⟩, ⟨909602631990810307⟩⟩, ⟨202498871500080889824307410788762889720⟩)
 
-noncomputable def lg00LFull_6614 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6614m_0⟩, ⟨1⟩⟩, ⟨136004954694298161546342560⟩)
+noncomputable def lg00LFull_4029 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4029m_0⟩, ⟨1819205263981611866⟩⟩, ⟨404052996872954259408662944869517011192⟩)
 
-noncomputable def lg00LFull_6619 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6619m_0⟩, ⟨90091774380255241613⟩⟩, ⟨99000773648429783252435595231⟩)
+noncomputable def lg00LFull_4030 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4030m_0⟩, ⟨1819205263981620614⟩⟩, ⟨389078768864095355282398367506491777992⟩)
 
-noncomputable def lg00LFull_6644 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6644m_0⟩, ⟨90091774380255240395⟩⟩, ⟨99000773648429783252435595231⟩)
+noncomputable def lg00LFull_4031 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4031m_0⟩, ⟨1819205263981620614⟩⟩, ⟨389078768864095355282398367506491777992⟩)
 
-noncomputable def lg00LFull_6646 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6646m_0⟩, ⟨270275323140765722403⟩⟩, ⟨297002320945289349757306785505⟩)
+noncomputable def lg00LFull_4044 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4044m_0⟩, ⟨3727739010026590039⟩⟩, ⟨827946218265056516699018066421168762948⟩)
 
-noncomputable def lg00LFull_6648 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6648m_0⟩, ⟨90091774380255241613⟩⟩, ⟨99000773648429783252435595231⟩)
+noncomputable def lg00LFull_4045 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4045m_0⟩, ⟨3727739010026607965⟩⟩, ⟨797262482350899555659143777121901069946⟩)
 
-noncomputable def lg00LFull_6673 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6673m_0⟩, ⟨0⟩⟩, ⟨39614081257132168796771975168⟩)
+noncomputable def lg00LFull_4046 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4046m_0⟩, ⟨3727739010026607965⟩⟩, ⟨797262482350899555659143777121901069946⟩)
 
-noncomputable def lg00LFull_6674 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6674m_0⟩, ⟨45045887190127621416⟩⟩, ⟨49500386824214891626217797656⟩)
+noncomputable def lg00LFull_4059 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4059m_0 ++ lg00LFull_4059m_1⟩, ⟨4865592905366339419⟩⟩,
+    ⟨921337795649518324433777960647331035301⟩)
 
-noncomputable def lg00LFull_6675 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6675m_0⟩, ⟨135137661570382862420⟩⟩, ⟨148501160472644674878653392795⟩)
+noncomputable def lg00LFull_4060 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4060m_0 ++ lg00LFull_4060m_1⟩, ⟨4865592905366358942⟩⟩,
+    ⟨891044718835433457115502714943584972287⟩)
 
-noncomputable def lg00LFull_6706 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6706m_0⟩, ⟨270275323140765724840⟩⟩, ⟨296954699403865539005163291815⟩)
+noncomputable def lg00LFull_4061 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4061m_0 ++ lg00LFull_4061m_1⟩, ⟨7812397675511324894⟩⟩,
+    ⟨1080805213182777938083659997440258094238⟩)
 
-noncomputable def lg00LFull_6707 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6707m_0⟩, ⟨90091774380255244050⟩⟩, ⟨98984899801288513001721097362⟩)
+noncomputable def lg00LFull_4074 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4074m_0⟩, ⟨1⟩⟩, ⟨97104609739046537812650128840796984465⟩)
 
-noncomputable def lg00LFull_6720 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6720m_0⟩, ⟨154653690103057163⟩⟩, ⟨169943464206138436421785455⟩)
+noncomputable def lg00LFull_4075 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4075m_0⟩, ⟨1699871258921034537⟩⟩, ⟨424668419101402901670091222115873945966⟩)
 
-noncomputable def lg00LFull_6735 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6735m_0⟩, ⟨1544496187583177673⟩⟩, ⟨2006110986941255077222457706⟩)
+noncomputable def lg00LFull_4077 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4077m_0⟩, ⟨1699871258921043466⟩⟩, ⟨424668419101402901670091222115873945966⟩)
 
-noncomputable def lg00LFull_6736 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6736m_0⟩, ⟨1853803567789288459⟩⟩, ⟨2277999161617974025884515678⟩)
+noncomputable def lg00LFull_4079 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4079m_0⟩, ⟨1699871258921043466⟩⟩, ⟨424668419101402901670091222115873945966⟩)
 
-noncomputable def lg00LFull_6737 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6737m_0⟩, ⟨1544496187583177698⟩⟩, ⟨1944170435884566604606058578⟩)
+noncomputable def lg00LFull_4104 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4104m_0⟩, ⟨1699871258921034537⟩⟩, ⟨424668419101402901670091222115873945966⟩)
 
-noncomputable def lg00LFull_6750 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6750m_0⟩, ⟨1⟩⟩, ⟨1854701681128643079385487⟩)
+noncomputable def lg00LFull_4106 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4106m_0⟩, ⟨1699871258921043466⟩⟩, ⟨424668419101402901670091222115873945966⟩)
 
-noncomputable def lg00LFull_6751 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6751m_0⟩, ⟨132010407568944354455⟩⟩, ⟨111715329512962553714445175350⟩)
+noncomputable def lg00LFull_4108 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4108m_0⟩, ⟨1699871258921043466⟩⟩, ⟨424668419101402901670091222115873945966⟩)
 
-noncomputable def lg00LFull_6753 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6753m_0⟩, ⟨396031222706833064750⟩⟩, ⟨335145988538887661143335525839⟩)
+noncomputable def lg00LFull_4133 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4133m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_6755 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6755m_0⟩, ⟨132010407568944355840⟩⟩, ⟨111715329512962553714445175350⟩)
+noncomputable def lg00LFull_4134 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4134m_0⟩, ⟨849935629460526198⟩⟩, ⟨212334209550701450835045611057936973204⟩)
 
-noncomputable def lg00LFull_6782 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6782m_0⟩, ⟨396031222706833064750⟩⟩, ⟨335145988538887661143335525839⟩)
+noncomputable def lg00LFull_4135 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4135m_0⟩, ⟨849935629460530662⟩⟩, ⟨212334209550701450835045611057936973204⟩)
 
-noncomputable def lg00LFull_6784 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6784m_0⟩, ⟨132010407568944355840⟩⟩, ⟨111715329512962553714445175350⟩)
+noncomputable def lg00LFull_4136 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4136m_0⟩, ⟨849935629460530662⟩⟩, ⟨212334209550701450835045611057936973204⟩)
 
-noncomputable def lg00LFull_6810 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6810m_0⟩, ⟨66005203784472178613⟩⟩, ⟨55857664756481276857222587731⟩)
+noncomputable def lg00LFull_4149 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4149m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_6811 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6811m_0⟩, ⟨198015611353416533760⟩⟩, ⟨167572994269443830571667762974⟩)
+noncomputable def lg00LFull_4150 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4150m_0⟩, ⟨849935629460526198⟩⟩, ⟨212334209550701450835045611057936973204⟩)
 
-noncomputable def lg00LFull_6812 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6812m_0⟩, ⟨66005203784472179305⟩⟩, ⟨55857664756481276857222587731⟩)
+noncomputable def lg00LFull_4151 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4151m_0⟩, ⟨849935629460530662⟩⟩, ⟨212334209550701450835045611057936973220⟩)
 
-noncomputable def lg00LFull_6825 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6825m_0⟩, ⟨0⟩⟩, ⟨39614081257132168796771975168⟩)
+noncomputable def lg00LFull_4152 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4152m_0⟩, ⟨849935629460530662⟩⟩, ⟨212334209550701450835045611057936973220⟩)
 
-noncomputable def lg00LFull_6826 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6826m_0⟩, ⟨66005203784472178613⟩⟩, ⟨55857664756481276857222587731⟩)
+noncomputable def lg00LFull_4165 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4165m_0⟩, ⟨1699871258921052396⟩⟩, ⟨424657548341850054296894392176460392184⟩)
 
-noncomputable def lg00LFull_6843 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6843m_0⟩, ⟨132010407568944358610⟩⟩, ⟨111709725972378070795692350421⟩)
+noncomputable def lg00LFull_4166 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4166m_0⟩, ⟨1699871258921061324⟩⟩, ⟨420159901945658991627376695319640660670⟩)
 
-noncomputable def lg00LFull_6856 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6856m_0⟩, ⟨3090314315956572⟩⟩, ⟨2615208817924356035297614⟩)
+noncomputable def lg00LFull_4167 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4167m_0⟩, ⟨1699871258921061324⟩⟩, ⟨420159901945658991627376695319640660670⟩)
 
-noncomputable def lg00LFull_6857 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6857m_0⟩, ⟨9270942947865517⟩⟩, ⟨7845248835176023096153621⟩)
+noncomputable def lg00LFull_4180 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4180m_0⟩, ⟨485083422622676053⟩⟩, ⟨121182316549645074217623959499645201222⟩)
 
-noncomputable def lg00LFull_6871 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6871m_0⟩, ⟨1547586501899134245⟩⟩, ⟨2008027735064555006360909760⟩)
+noncomputable def lg00LFull_4181 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4181m_0⟩, ⟨485083422622678601⟩⟩, ⟨119898846583222055493081659568587020743⟩)
 
-noncomputable def lg00LFull_6872 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6872m_0⟩, ⟨1863074510737153976⟩⟩, ⟨2283742130866382481669662767⟩)
+noncomputable def lg00LFull_4182 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4182m_0⟩, ⟨485083422622678601⟩⟩, ⟨119898846583222055493081659568587020743⟩)
 
-noncomputable def lg00LFull_6873 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6873m_0⟩, ⟨1547586501899134270⟩⟩, ⟨1946322394813306229546570367⟩)
+noncomputable def lg00LFull_4195 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4195m_0 ++ lg00LFull_4195m_1⟩, ⟨5350676327989015472⟩⟩,
+    ⟨1015643636707971792889868597200294214351⟩)
 
-noncomputable def lg00LFull_6886 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6886m_0⟩, ⟨1⟩⟩, ⟨382977206133921854129884⟩)
+noncomputable def lg00LFull_4196 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4196m_0 ++ lg00LFull_4196m_1⟩, ⟨5350676327989037543⟩⟩,
+    ⟨1000269082882886322554189039423020841354⟩)
 
-noncomputable def lg00LFull_6887 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6887m_0⟩, ⟨97475232821114985581⟩⟩, ⟨106549709738760310886527351401⟩)
+noncomputable def lg00LFull_4197 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4197m_0 ++ lg00LFull_4197m_1⟩, ⟨8297481098134003495⟩⟩,
+    ⟨1188456466997656819104416967272624664457⟩)
 
-noncomputable def lg00LFull_6891 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6891m_0⟩, ⟨97632274625799756441⟩⟩, ⟨106549709738603269081842581815⟩)
+noncomputable def lg00LFull_4210 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4210m_0⟩, ⟨1⟩⟩, ⟨259268302944616752375020512803735605⟩)
 
-noncomputable def lg00LFull_6916 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6916m_0⟩, ⟨97475232821114985581⟩⟩, ⟨106549709738760310886527351401⟩)
+noncomputable def lg00LFull_4211 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4211m_0⟩, ⟨3122043754861827021⟩⟩, ⟨555513047733676087462068128536342795747⟩)
 
-noncomputable def lg00LFull_6918 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6918m_0⟩, ⟨488161373128998777108⟩⟩, ⟨532748548693016345409212908684⟩)
+noncomputable def lg00LFull_4213 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4213m_0⟩, ⟨3310221830656770561⟩⟩, ⟨555513047733676087461879950460547862929⟩)
 
-noncomputable def lg00LFull_6920 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6920m_0⟩, ⟨97632274625799756441⟩⟩, ⟨106549709738603269081842581815⟩)
+noncomputable def lg00LFull_4215 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4215m_0⟩, ⟨9930665491970290220⟩⟩, ⟨1666539143201028262385639851381643587822⟩)
 
-noncomputable def lg00LFull_6945 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6945m_0⟩, ⟨0⟩⟩, ⟨39614081257132168796771975168⟩)
+noncomputable def lg00LFull_4240 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4240m_0⟩, ⟨3122043754861827021⟩⟩, ⟨555513047733676087462068128536342795747⟩)
 
-noncomputable def lg00LFull_6946 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6946m_0⟩, ⟨48816137312899878857⟩⟩, ⟨53274854869301634540921290949⟩)
+noncomputable def lg00LFull_4242 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4242m_0⟩, ⟨3310221830656770561⟩⟩, ⟨555513047733676087461879950460547862929⟩)
 
-noncomputable def lg00LFull_6947 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6947m_0⟩, ⟨244080686564499389818⟩⟩, ⟨266374274346508172704606454381⟩)
+noncomputable def lg00LFull_4244 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4244m_0⟩, ⟨9930665491970290220⟩⟩, ⟨1666539143201028262385639851381643587822⟩)
 
-noncomputable def lg00LFull_6978 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6978m_0⟩, ⟨488161373128998779636⟩⟩, ⟨532748296854632947845277774780⟩)
+noncomputable def lg00LFull_4269 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4269m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_6979 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_6979m_0⟩, ⟨97632274625799758970⟩⟩, ⟨106549659370926589569055555080⟩)
+noncomputable def lg00LFull_4270 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4270m_0⟩, ⟨1655110915328390648⟩⟩, ⟨277756523866838043730939975230273931729⟩)
 
-noncomputable def lg00LFull_6992 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_6992m_0⟩, ⟨471939958952433⟩⟩, ⟨515045497584572013007461⟩)
+noncomputable def lg00LFull_4271 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4271m_0⟩, ⟨1655110915328395485⟩⟩, ⟨277756523866838043730939975230273931729⟩)
 
-noncomputable def lg00LFull_7007 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7007m_0⟩, ⟨1548058441858086678⟩⟩, ⟨2008522952389844871866229545⟩)
+noncomputable def lg00LFull_4272 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4272m_0⟩, ⟨4965332745985155314⟩⟩, ⟨833269571600514131192819925690821794176⟩)
 
-noncomputable def lg00LFull_7008 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7008m_0⟩, ⟨1865434210531907562⟩⟩, ⟨2286219795893648916437292979⟩)
+noncomputable def lg00LFull_4285 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4285m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_7009 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7009m_0⟩, ⟨1548058441858086703⟩⟩, ⟨1946821893021563449559259828⟩)
+noncomputable def lg00LFull_4286 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4286m_0⟩, ⟨1655110915328390648⟩⟩, ⟨277756523866838043730939975230273931729⟩)
 
-noncomputable def lg00LFull_7022 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7022m_0⟩, ⟨1⟩⟩, ⟨133172556930397057100⟩)
+noncomputable def lg00LFull_4287 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4287m_0⟩, ⟨1655110915328395485⟩⟩, ⟨277756523866838043730939975230273931697⟩)
 
-noncomputable def lg00LFull_7023 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7023m_0⟩, ⟨186508364483655400189⟩⟩, ⟨126021157248022600158314420574⟩)
+noncomputable def lg00LFull_4288 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4288m_0⟩, ⟨4965332745985155314⟩⟩, ⟨833269571600514131192819925690821794131⟩)
 
-noncomputable def lg00LFull_7025 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7025m_0⟩, ⟨932541822418277002517⟩⟩, ⟨630105786240113000791572102399⟩)
+noncomputable def lg00LFull_4301 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4301m_0⟩, ⟨3310221830656781296⟩⟩, ⟨555509189282720343190718857412925553258⟩)
 
-noncomputable def lg00LFull_7027 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7027m_0⟩, ⟨186508364483655401761⟩⟩, ⟨126021157248022600158314420574⟩)
+noncomputable def lg00LFull_4302 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4302m_0⟩, ⟨3310221830656790970⟩⟩, ⟨555394828773159735143347557615134296712⟩)
 
-noncomputable def lg00LFull_7052 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7052m_0⟩, ⟨186508364483655400189⟩⟩, ⟨126021157248022600158314420574⟩)
+noncomputable def lg00LFull_4303 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4303m_0⟩, ⟨9930665491970310628⟩⟩, ⟨1666184486319479205430042672845402888908⟩)
 
-noncomputable def lg00LFull_7054 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7054m_0⟩, ⟨932541822418277002517⟩⟩, ⟨630105786240113000791572102399⟩)
+noncomputable def lg00LFull_4316 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4316m_0⟩, ⟨2522127738133946⟩⟩, ⟨423254152363804120493931123676780989⟩)
 
-noncomputable def lg00LFull_7056 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7056m_0⟩, ⟨186508364483655401761⟩⟩, ⟨126021157248022600158314420574⟩)
+noncomputable def lg00LFull_4317 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4317m_0⟩, ⟨2522127738133953⟩⟩, ⟨423167018682720523851437015362680229⟩)
 
-noncomputable def lg00LFull_7081 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7081m_0⟩, ⟨0⟩⟩, ⟨39614081257132168796771975168⟩)
+noncomputable def lg00LFull_4318 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4318m_0⟩, ⟨7566383214374980⟩⟩, ⟨1269501056048161571554311046088039488⟩)
 
-noncomputable def lg00LFull_7082 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7082m_0⟩, ⟨93254182241827701667⟩⟩, ⟨63010578624011300079157210351⟩)
+noncomputable def lg00LFull_4331 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4331m_0 ++ lg00LFull_4331m_1⟩, ⟨5353198455727149418⟩⟩,
+    ⟨1015947181622329192480119479712775123924⟩)
 
-noncomputable def lg00LFull_7083 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7083m_0⟩, ⟨466270911209138502831⟩⟩, ⟨315052893120056500395786051267⟩)
+noncomputable def lg00LFull_4332 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4332m_0 ++ lg00LFull_4332m_1⟩, ⟨5353198455727171496⟩⟩,
+    ⟨1000648612554838073251442677859432895937⟩)
 
-noncomputable def lg00LFull_7084 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7084m_0⟩, ⟨93254182241827702453⟩⟩, ⟨63010578624011300079157210351⟩)
+noncomputable def lg00LFull_4333 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4333m_0 ++ lg00LFull_4333m_1⟩, ⟨8305047481348378475⟩⟩,
+    ⟨1189366637389216479107774418774506701524⟩)
 
-noncomputable def lg00LFull_7099 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7099m_0⟩, ⟨466270911209138502831⟩⟩, ⟨315052893120056500395786051245⟩)
+noncomputable def lg00LFull_4346 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4346m_0⟩, ⟨1⟩⟩, ⟨4452485047539872124848270254773826⟩)
 
-noncomputable def lg00LFull_7100 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7100m_0⟩, ⟨93254182241827702453⟩⟩, ⟨63010578624011300079157210333⟩)
+noncomputable def lg00LFull_4347 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4347m_0⟩, ⟨7829978374226219860⟩⟩, ⟨705563599385889438021357134853237285251⟩)
 
-noncomputable def lg00LFull_7113 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7113m_0⟩, ⟨186508364483655403334⟩⟩, ⟨126021156031395914479864729788⟩)
+noncomputable def lg00LFull_4349 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4349m_0⟩, ⟨39777885703062671860⟩⟩, ⟨705563599385889437989409227524400845513⟩)
 
-noncomputable def lg00LFull_7128 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7128m_0⟩, ⟨313497059820⟩⟩, ⟨211825682225104865407⟩)
+noncomputable def lg00LFull_4351 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4351m_0⟩, ⟨198889428515313310143⟩⟩, ⟨3527817996929447189947046137622004225490⟩)
 
-noncomputable def lg00LFull_7129 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7129m_0⟩, ⟨1567485288202⟩⟩, ⟨1059128176498420333098⟩)
+noncomputable def lg00LFull_4376 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4376m_0⟩, ⟨7829978374226219860⟩⟩, ⟨705563599385889438021357134853237285251⟩)
 
-noncomputable def lg00LFull_7130 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7130m_0⟩, ⟨313497059820⟩⟩, ⟨211825635299684066776⟩)
+noncomputable def lg00LFull_4378 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4378m_0⟩, ⟨39777885703062671860⟩⟩, ⟨705563599385889437989409227524400845513⟩)
 
-noncomputable def lg00LFull_7143 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7143m_0⟩, ⟨1548058755355146498⟩⟩, ⟨2008523102308993316103587254⟩)
+noncomputable def lg00LFull_4380 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4380m_0⟩, ⟨198889428515313310143⟩⟩, ⟨3527817996929447189947046137622004225490⟩)
 
-noncomputable def lg00LFull_7144 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7144m_0⟩, ⟨1865435778017195764⟩⟩, ⟨2286220520392583249773458430⟩)
+noncomputable def lg00LFull_4405 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4405m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_7145 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7145m_0⟩, ⟨1548058755355146523⟩⟩, ⟨1946822059431281197072925771⟩)
+noncomputable def lg00LFull_4406 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4406m_0⟩, ⟨19888942851531342108⟩⟩, ⟨352781799692944718994704613762200423013⟩)
 
-noncomputable def lg00LFull_7158 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7158m_0⟩, ⟨2790382924395⟩⟩, ⟨3327821670218603791508⟩)
+noncomputable def lg00LFull_4407 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4407m_0⟩, ⟨19888942851531346757⟩⟩, ⟨352781799692944718994704613762200423013⟩)
 
-noncomputable def lg00LFull_7159 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7159m_0⟩, ⟨3364129910546⟩⟩, ⟨3844128714850251710427⟩)
+noncomputable def lg00LFull_4408 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4408m_0⟩, ⟨99444714257656665899⟩⟩, ⟨1763908998464723594973523068811002113003⟩)
 
-noncomputable def lg00LFull_7160 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7160m_0⟩, ⟨2790389115522⟩⟩, ⟨3239247973674608946210⟩)
+noncomputable def lg00LFull_4421 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4421m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
 
-noncomputable def lg00LFull_7161 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7161m_0⟩, ⟨24947517888822⟩⟩, ⟨30995560235408265184970⟩)
+noncomputable def lg00LFull_4422 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4422m_0⟩, ⟨19888942851531342108⟩⟩, ⟨352781799692944718994704613762200423013⟩)
 
-noncomputable def lg00LFull_7197 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7197m_0⟩, ⟨480387470025930⟩⟩, ⟨351907695327693194516998⟩)
+noncomputable def lg00LFull_4423 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4423m_0⟩, ⟨19888942851531346757⟩⟩, ⟨352781799692944718994704613762200422995⟩)
 
-noncomputable def lg00LFull_7198 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7198m_0⟩, ⟨490844010745250⟩⟩, ⟨338325520254289382100763⟩)
+noncomputable def lg00LFull_4424 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4424m_0⟩, ⟨99444714257656665899⟩⟩, ⟨1763908998464723594973523068811002112976⟩)
 
-noncomputable def lg00LFull_7199 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7199m_0⟩, ⟨699512520433288⟩⟩, ⟨329749746962455574870834⟩)
+noncomputable def lg00LFull_4437 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4437m_0 ++ lg00LFull_4437m_1⟩, ⟨39777885703062684216⟩⟩,
+    ⟨705563557913761163203983201235815084654⟩)
 
-noncomputable def lg00LFull_7200 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7200m_0⟩, ⟨610987125121568⟩⟩, ⟨346229015115527112446274⟩)
+noncomputable def lg00LFull_4438 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4438m_0 ++ lg00LFull_4438m_1⟩, ⟨39777885703062693514⟩⟩,
+    ⟨705561530547467803193941586331691249285⟩)
 
-noncomputable def lg00LFull_7229 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7229m_0⟩, ⟨477775646461⟩⟩, ⟨328912775928348137424⟩)
+noncomputable def lg00LFull_4439 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4439m_0 ++ lg00LFull_4439m_1⟩, ⟨198889428515313331798⟩⟩,
+    ⟨3527807652737339015969707931658456243657⟩)
 
-noncomputable def lg00LFull_7230 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7230m_0⟩, ⟨487575569081⟩⟩, ⟨314590492992732809694⟩)
+noncomputable def lg00LFull_4452 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4452m_0 ++ lg00LFull_4452m_1⟩, ⟨520480808110929⟩⟩,
+    ⟨9232071647221015015941091334678328⟩)
 
-noncomputable def lg00LFull_7231 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7231m_0⟩, ⟨687347782281⟩⟩, ⟨301276848465577471512⟩)
+noncomputable def lg00LFull_4453 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4453m_0 ++ lg00LFull_4453m_1⟩, ⟨520480808110930⟩⟩,
+    ⟨9232045119786788107914566834058273⟩)
 
-noncomputable def lg00LFull_7232 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7232m_0⟩, ⟨1163126590709⟩⟩, ⟨786482078651592179684⟩)
+noncomputable def lg00LFull_4454 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4454m_0 ++ lg00LFull_4454m_1⟩, ⟨2602404040492668⟩⟩,
+    ⟨46160225598933940539572834170288803⟩)
 
-noncomputable def lg00LFull_7233 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7233m_0⟩, ⟨604173819048⟩⟩, ⟨318445092291020392554⟩)
+noncomputable def lg00LFull_4467 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4467m_0 ++ lg00LFull_4467m_1⟩, ⟨5353718936535260347⟩⟩,
+    ⟨1015941488369078845167673811415355492242⟩)
 
-noncomputable def lg00LFull_7234 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7234m_0⟩, ⟨1767300409757⟩⟩, ⟨1097166475222450627020⟩)
+noncomputable def lg00LFull_4468 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4468m_0 ++ lg00LFull_4468m_1⟩, ⟨5353718936535282426⟩⟩,
+    ⟨1000651568010920296516282771389725725189⟩)
 
-noncomputable def lg00LFull_7235 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7235m_0⟩, ⟨2271698544975⟩⟩, ⟨1467613545629355941966⟩)
+noncomputable def lg00LFull_4469 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4469m_0 ++ lg00LFull_4469m_1⟩, ⟨8307649885388871143⟩⟩,
+    ⟨1189338170877710152425287257501257940760⟩)
 
-noncomputable def lg00LFull_7236 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7236m_0⟩, ⟨4320816311883⟩⟩, ⟨3116217556290060300878⟩)
+noncomputable def lg00LFull_4482 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4482m_0 ++ lg00LFull_4482m_1⟩, ⟨3091879549948⟩⟩,
+    ⟨436293805259605746265216971939494⟩)
 
-noncomputable def lg00LFull_7647 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7647m_0⟩, ⟨640549832778⟩⟩, ⟨436073630925248999964⟩)
+noncomputable def lg00LFull_4483 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4483m_0 ++ lg00LFull_4483m_1⟩, ⟨3092071247699⟩⟩,
+    ⟨409987544340001629703067490984618⟩)
 
-noncomputable def lg00LFull_7648 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7648m_0⟩, ⟨1323079146897⟩⟩, ⟨680304514750765452966⟩)
+noncomputable def lg00LFull_4484 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4484m_0 ++ lg00LFull_4484m_1⟩, ⟨5378160967351⟩⟩,
+    ⟨512017996462635682961407709430880⟩)
 
-noncomputable def lg00LFull_7649 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7649m_0⟩, ⟨3238655657532⟩⟩, ⟨36642063620650157153393⟩)
+noncomputable def lg00LFull_4485 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4485m_0 ++ lg00LFull_4485m_1⟩, ⟨50984104333588⟩⟩,
+    ⟨7856725282506214843859224613260677⟩)
 
-noncomputable def lg00LFull_7650 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7650m_0⟩, ⟨10977447130905⟩⟩, ⟨67993583228277869410133⟩)
+noncomputable def lg00LFull_4521 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4521m_0 ++ lg00LFull_4521m_1⟩, ⟨8747333282949⟩⟩,
+    ⟨1321396207560713474853070666815892⟩)
 
-noncomputable def lg00LFull_7731 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7731m_0⟩, ⟨43722794845386669427⟩⟩, ⟨717774015390767118925170970349⟩)
+noncomputable def lg00LFull_4522 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4522m_0 ++ lg00LFull_4522m_1⟩, ⟨8743194911824⟩⟩,
+    ⟨1263805075035311891226352577496876⟩)
 
-noncomputable def lg00LFull_7732 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7732m_0⟩, ⟨34162657748160002905⟩⟩, ⟨23257260316013279988003167856⟩)
+noncomputable def lg00LFull_4523 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4523m_0 ++ lg00LFull_4523m_1⟩, ⟨13184725355803⟩⟩,
+    ⟨1300955360297092255961428415677561⟩)
 
-noncomputable def lg00LFull_7733 : CertModel LGF × LGF :=
-  (⟨1, ⟨lg00LFull_7733m_0⟩, ⟨70564221167840002909⟩⟩, ⟨36282907453374157480747510874⟩)
+noncomputable def lg00LFull_4524 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4524m_0 ++ lg00LFull_4524m_1⟩, ⟨95570183573337⟩⟩,
+    ⟨14307066002348829146795005831795789⟩)
 
-noncomputable def lg00LFull_7734 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7734m_0⟩, ⟨172728301735040002957⟩⟩, ⟨1954243393101341714837617218031⟩)
+noncomputable def lg00LFull_4558 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4558m_0⟩, ⟨5⟩⟩, ⟨2041694201525630780780247644590609269⟩)
 
-noncomputable def lg00LFull_7735 : CertModel LGF × LGF :=
-  (⟨0, ⟨lg00LFull_7735m_0⟩, ⟨585463846981600003175⟩⟩, ⟨3626324438841486368529178099026⟩)
+noncomputable def lg00LFull_4559 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4559m_0⟩, ⟨6156⟩⟩, ⟨456834290381639931495536873073414902⟩)
+
+noncomputable def lg00LFull_4560 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4560m_0⟩, ⟨1⟩⟩, ⟨48113218861777719140835014228296354⟩)
+
+noncomputable def lg00LFull_4561 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4561m_0⟩, ⟨1819205263981594372⟩⟩, ⟨404997743000161779648614821577525778989⟩)
+
+noncomputable def lg00LFull_4563 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4563m_0⟩, ⟨1819205263981603119⟩⟩, ⟨404997743000161779648614821577525778989⟩)
+
+noncomputable def lg00LFull_4565 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4565m_0⟩, ⟨1819205263981603119⟩⟩, ⟨404997743000161779648614821577525778989⟩)
+
+noncomputable def lg00LFull_4590 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4590m_0⟩, ⟨1819205263981594372⟩⟩, ⟨404997743000161779648614821577525778989⟩)
+
+noncomputable def lg00LFull_4592 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4592m_0⟩, ⟨1819205263981603119⟩⟩, ⟨404997743000161779648614821577525778989⟩)
+
+noncomputable def lg00LFull_4594 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4594m_0⟩, ⟨1819205263981603119⟩⟩, ⟨404997743000161779648614821577525778989⟩)
+
+noncomputable def lg00LFull_4619 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4619m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
+
+noncomputable def lg00LFull_4620 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4620m_0⟩, ⟨909602631990805933⟩⟩, ⟨202498871500080889824307410788762889720⟩)
+
+noncomputable def lg00LFull_4621 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4621m_0⟩, ⟨909602631990810307⟩⟩, ⟨202498871500080889824307410788762889720⟩)
+
+noncomputable def lg00LFull_4622 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4622m_0⟩, ⟨909602631990810307⟩⟩, ⟨202498871500080889824307410788762889725⟩)
+
+noncomputable def lg00LFull_4635 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4635m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
+
+noncomputable def lg00LFull_4636 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4636m_0⟩, ⟨909602631990805933⟩⟩, ⟨202498871500080889824307410788762889720⟩)
+
+noncomputable def lg00LFull_4637 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4637m_0⟩, ⟨909602631990810307⟩⟩, ⟨202498871500080889824307410788762889725⟩)
+
+noncomputable def lg00LFull_4638 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4638m_0⟩, ⟨909602631990810307⟩⟩, ⟨202498871500080889824307410788762889720⟩)
+
+noncomputable def lg00LFull_4651 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4651m_0⟩, ⟨1819205263981611866⟩⟩, ⟨404052996872954259408662944869517011192⟩)
+
+noncomputable def lg00LFull_4652 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4652m_0⟩, ⟨1819205263981620614⟩⟩, ⟨389078768864095355282398367506491777992⟩)
+
+noncomputable def lg00LFull_4653 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4653m_0⟩, ⟨1819205263981620614⟩⟩, ⟨389078768864095355282398367506491777992⟩)
+
+noncomputable def lg00LFull_4666 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4666m_0⟩, ⟨257221147883232⟩⟩, ⟨57129878477724391222277441732182832⟩)
+
+noncomputable def lg00LFull_4667 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4667m_0⟩, ⟨257221147883233⟩⟩, ⟨55012641795743210486790082260889024⟩)
+
+noncomputable def lg00LFull_4668 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4668m_0⟩, ⟨257221147883233⟩⟩, ⟨55012641795743210486790082260889024⟩)
+
+noncomputable def lg00LFull_4681 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4681m_0⟩, ⟨1⟩⟩, ⟨199635528047928264946847846516649168⟩)
+
+noncomputable def lg00LFull_4682 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4682m_0⟩, ⟨1699871258921034537⟩⟩, ⟨424668419101402901670091222115873945966⟩)
+
+noncomputable def lg00LFull_4684 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4684m_0⟩, ⟨1699871258921043466⟩⟩, ⟨424668419101402901670091222115873945966⟩)
+
+noncomputable def lg00LFull_4686 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4686m_0⟩, ⟨1699871258921043466⟩⟩, ⟨424668419101402901670091222115873945966⟩)
+
+noncomputable def lg00LFull_4711 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4711m_0⟩, ⟨1699871258921034537⟩⟩, ⟨424668419101402901670091222115873945966⟩)
+
+noncomputable def lg00LFull_4713 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4713m_0⟩, ⟨1699871258921043466⟩⟩, ⟨424668419101402901670091222115873945966⟩)
+
+noncomputable def lg00LFull_4715 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4715m_0⟩, ⟨1699871258921043466⟩⟩, ⟨424668419101402901670091222115873945966⟩)
+
+noncomputable def lg00LFull_4740 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4740m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
+
+noncomputable def lg00LFull_4741 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4741m_0⟩, ⟨849935629460526198⟩⟩, ⟨212334209550701450835045611057936973204⟩)
+
+noncomputable def lg00LFull_4742 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4742m_0⟩, ⟨849935629460530662⟩⟩, ⟨212334209550701450835045611057936973204⟩)
+
+noncomputable def lg00LFull_4743 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4743m_0⟩, ⟨849935629460530662⟩⟩, ⟨212334209550701450835045611057936973204⟩)
+
+noncomputable def lg00LFull_4756 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4756m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
+
+noncomputable def lg00LFull_4757 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4757m_0⟩, ⟨849935629460526198⟩⟩, ⟨212334209550701450835045611057936973204⟩)
+
+noncomputable def lg00LFull_4758 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4758m_0⟩, ⟨849935629460530662⟩⟩, ⟨212334209550701450835045611057936973220⟩)
+
+noncomputable def lg00LFull_4759 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4759m_0⟩, ⟨849935629460530662⟩⟩, ⟨212334209550701450835045611057936973220⟩)
+
+noncomputable def lg00LFull_4772 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4772m_0⟩, ⟨1699871258921052396⟩⟩, ⟨424657548341850054296894392176460392184⟩)
+
+noncomputable def lg00LFull_4773 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4773m_0⟩, ⟨1699871258921061324⟩⟩, ⟨420159901945658991627376695319640660670⟩)
+
+noncomputable def lg00LFull_4774 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4774m_0⟩, ⟨1699871258921061324⟩⟩, ⟨420159901945658991627376695319640660670⟩)
+
+noncomputable def lg00LFull_4787 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4787m_0⟩, ⟨997273821333910⟩⟩, ⟨249136429459658038923084622840615196⟩)
+
+noncomputable def lg00LFull_4788 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4788m_0⟩, ⟨997273821333915⟩⟩, ⟨246497767863992457423301414272590803⟩)
+
+noncomputable def lg00LFull_4789 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4789m_0⟩, ⟨997273821333915⟩⟩, ⟨246497767863992457423301414272590803⟩)
+
+noncomputable def lg00LFull_4802 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4802m_0⟩, ⟨1254494969217142⟩⟩, ⟨297253529597076464976940825441680276⟩)
+
+noncomputable def lg00LFull_4803 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4803m_0⟩, ⟨1254494969217148⟩⟩, ⟨297666523655348341751902258850569911⟩)
+
+noncomputable def lg00LFull_4804 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4804m_0⟩, ⟨1254494969217148⟩⟩, ⟨301352367044331692434203901864918524⟩)
+
+noncomputable def lg00LFull_4817 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4817m_0⟩, ⟨1⟩⟩, ⟨1493719626577008473252173989449363⟩)
+
+noncomputable def lg00LFull_4818 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4818m_0⟩, ⟨1821005380860801515⟩⟩, ⟨425205086006993743363863733477483278441⟩)
+
+noncomputable def lg00LFull_4820 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4820m_0⟩, ⟨5482989423216319064⟩⟩, ⟨1275615258020981230091571227151815929009⟩)
+
+noncomputable def lg00LFull_4822 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4822m_0⟩, ⟨1827663141072112427⟩⟩, ⟨425205086006993743363857075717271976636⟩)
+
+noncomputable def lg00LFull_4847 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4847m_0⟩, ⟨1821005380860801515⟩⟩, ⟨425205086006993743363863733477483278441⟩)
+
+noncomputable def lg00LFull_4849 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4849m_0⟩, ⟨5482989423216319064⟩⟩, ⟨1275615258020981230091571227151815929009⟩)
+
+noncomputable def lg00LFull_4851 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4851m_0⟩, ⟨1827663141072112427⟩⟩, ⟨425205086006993743363857075717271976636⟩)
+
+noncomputable def lg00LFull_4876 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4876m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
+
+noncomputable def lg00LFull_4877 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4877m_0⟩, ⟨913831570536060778⟩⟩, ⟨212602543003496871681928537858635988539⟩)
+
+noncomputable def lg00LFull_4878 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4878m_0⟩, ⟨2741494711608168489⟩⟩, ⟨637807629010490615045785613575907964717⟩)
+
+noncomputable def lg00LFull_4879 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4879m_0⟩, ⟨913831570536065171⟩⟩, ⟨212602543003496871681928537858635988541⟩)
+
+noncomputable def lg00LFull_4892 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4892m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
+
+noncomputable def lg00LFull_4893 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4893m_0⟩, ⟨913831570536060778⟩⟩, ⟨212602543003496871681928537858635988539⟩)
+
+noncomputable def lg00LFull_4894 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4894m_0⟩, ⟨2741494711608168489⟩⟩, ⟨637807629010490615045785613575907964719⟩)
+
+noncomputable def lg00LFull_4895 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4895m_0⟩, ⟨913831570536065171⟩⟩, ⟨212602543003496871681928537858635988539⟩)
+
+noncomputable def lg00LFull_4908 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4908m_0⟩, ⟨1827663141072121556⟩⟩, ⟨425196012120757858852077789995564418064⟩)
+
+noncomputable def lg00LFull_4909 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4909m_0⟩, ⟨5482989423216336978⟩⟩, ⟨1275410725916968646105627217922194038670⟩)
+
+noncomputable def lg00LFull_4910 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4910m_0⟩, ⟨1827663141072130342⟩⟩, ⟨425136908638989548701875739307398013230⟩)
+
+noncomputable def lg00LFull_4923 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4923m_0⟩, ⟨8022796870686⟩⟩, ⟨1866460593283156631909244886144083⟩)
+
+noncomputable def lg00LFull_4924 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4924m_0⟩, ⟨24068390589184⟩⟩, ⟨5598603449504158115905167697461010⟩)
+
+noncomputable def lg00LFull_4925 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4925m_0⟩, ⟨8022796870686⟩⟩, ⟨1866201149834719371968389232487353⟩)
+
+noncomputable def lg00LFull_4938 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4938m_0⟩, ⟨1262517766087828⟩⟩, ⟨298293125339222138815406587369293395⟩)
+
+noncomputable def lg00LFull_4939 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4939m_0⟩, ⟨1278563359806332⟩⟩, ⟨302395479495254530902396337021700898⟩)
+
+noncomputable def lg00LFull_4940 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4940m_0⟩, ⟨1262517766087834⟩⟩, ⟨303091343639132846139171098473497750⟩)
+
+noncomputable def lg00LFull_4953 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4953m_0⟩, ⟨1⟩⟩, ⟨887048206541725206676452759582145⟩)
+
+noncomputable def lg00LFull_4954 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4954m_0⟩, ⟨2172970603900134557⟩⟩, ⟨479813687095189602156097656636733116048⟩)
+
+noncomputable def lg00LFull_4956 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4956m_0⟩, ⟨6518911811700413103⟩⟩, ⟨1439441061285568806468292969910199347243⟩)
+
+noncomputable def lg00LFull_4958 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4958m_0⟩, ⟨2172970603900143989⟩⟩, ⟨479813687095189602156097656636733116048⟩)
+
+noncomputable def lg00LFull_4983 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_4983m_0⟩, ⟨2172970603900134557⟩⟩, ⟨479813687095189602156097656636733116048⟩)
+
+noncomputable def lg00LFull_4985 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4985m_0⟩, ⟨6518911811700413103⟩⟩, ⟨1439441061285568806468292969910199347243⟩)
+
+noncomputable def lg00LFull_4987 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_4987m_0⟩, ⟨2172970603900143989⟩⟩, ⟨479813687095189602156097656636733116048⟩)
+
+noncomputable def lg00LFull_5012 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5012m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
+
+noncomputable def lg00LFull_5013 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5013m_0⟩, ⟨1086485301950076711⟩⟩, ⟨239906843547594801078048828318366558240⟩)
+
+noncomputable def lg00LFull_5014 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5014m_0⟩, ⟨3259455905850215984⟩⟩, ⟨719720530642784403234146484955099673839⟩)
+
+noncomputable def lg00LFull_5015 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5015m_0⟩, ⟨1086485301950081427⟩⟩, ⟨239906843547594801078048828318366558240⟩)
+
+noncomputable def lg00LFull_5028 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5028m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
+
+noncomputable def lg00LFull_5029 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5029m_0⟩, ⟨1086485301950076711⟩⟩, ⟨239906843547594801078048828318366558240⟩)
+
+noncomputable def lg00LFull_5030 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5030m_0⟩, ⟨3259455905850215984⟩⟩, ⟨719720530642784403234146484955099673860⟩)
+
+noncomputable def lg00LFull_5031 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5031m_0⟩, ⟨1086485301950081427⟩⟩, ⟨239906843547594801078048828318366558261⟩)
+
+noncomputable def lg00LFull_5044 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5044m_0⟩, ⟨2172970603900153422⟩⟩, ⟨479812714265462309692485076118398275452⟩)
+
+noncomputable def lg00LFull_5045 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5045m_0⟩, ⟨6518911811700431968⟩⟩, ⟨1439368863995736142555608256428546651325⟩)
+
+noncomputable def lg00LFull_5046 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5046m_0⟩, ⟨2172970603900162854⟩⟩, ⟨479789621331912047518536085476182217482⟩)
+
+noncomputable def lg00LFull_5059 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5059m_0⟩, ⟨5664500628504⟩⟩, ⟨1250775970310515271132519546255692⟩)
+
+noncomputable def lg00LFull_5060 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5060m_0⟩, ⟨16993501860624⟩⟩, ⟨3752147314927043117297226943282515⟩)
+
+noncomputable def lg00LFull_5061 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5061m_0⟩, ⟨5664500628504⟩⟩, ⟨1250715771642347705765742314427904⟩)
+
+noncomputable def lg00LFull_5074 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5074m_0⟩, ⟨1268182266716332⟩⟩, ⟨299322287399028061242941753281638265⟩)
+
+noncomputable def lg00LFull_5075 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5075m_0⟩, ⟨1295556861666956⟩⟩, ⟨305482770926943862544297816885975894⟩)
+
+noncomputable def lg00LFull_5076 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5076m_0⟩, ⟨1268182266716338⟩⟩, ⟨304155363396904647833356185723670695⟩)
+
+noncomputable def lg00LFull_5089 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5089m_0 ++ lg00LFull_5089m_1⟩, ⟨1702772551415⟩⟩,
+    ⟨382137268088903497907740859132273⟩)
+
+noncomputable def lg00LFull_5090 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5090m_0 ++ lg00LFull_5090m_1⟩, ⟨1739437630379⟩⟩,
+    ⟨392200766841999182805634482811206⟩)
+
+noncomputable def lg00LFull_5091 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5091m_0 ++ lg00LFull_5091m_1⟩, ⟨1702768384064⟩⟩,
+    ⟨388912861845921528640788361836140⟩)
+
+noncomputable def lg00LFull_5092 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5092m_0⟩, ⟨7609093613228⟩⟩, ⟨1795933724394168367457650519690351⟩)
+
+noncomputable def lg00LFull_5121 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5121m_0 ++ lg00LFull_5121m_1⟩, ⟨10450105834364⟩⟩,
+    ⟨1565055594478768450902302928021412⟩)
+
+noncomputable def lg00LFull_5122 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5122m_0 ++ lg00LFull_5122m_1⟩, ⟨10482632542203⟩⟩,
+    ⟨1512932268717175687140258840537151⟩)
+
+noncomputable def lg00LFull_5123 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5123m_0 ++ lg00LFull_5123m_1⟩, ⟨14887493739867⟩⟩,
+    ⟨1525894418791533936649752069229344⟩)
+
+noncomputable def lg00LFull_5141 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5141m_0⟩, ⟨5⟩⟩, ⟨2041694201525630780780247644590609269⟩)
+
+noncomputable def lg00LFull_5142 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5142m_0⟩, ⟨6156⟩⟩, ⟨456834290381639931495536873073414902⟩)
+
+noncomputable def lg00LFull_5143 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5143m_0⟩, ⟨1⟩⟩, ⟨226129389738076263517375548693516556⟩)
+
+noncomputable def lg00LFull_5144 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5144m_0⟩, ⟨1⟩⟩, ⟨2041694201525630780780247644590609269⟩)
+
+noncomputable def lg00LFull_5146 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5146m_0⟩, ⟨0⟩⟩, ⟨340282366920938463463374607431768211456⟩)
+
+noncomputable def lg00LFull_5147 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5147m_0⟩, ⟨6155⟩⟩, ⟨24276031141706554772440671649734761⟩)
+
+noncomputable def lg00LFull_5148 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5148m_0⟩, ⟨5⟩⟩, ⟨2041694201525630780780247644590609269⟩)
+
+noncomputable def lg00LFull_5149 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5149m_0⟩, ⟨6156⟩⟩, ⟨250404316491066641366713459497812699⟩)
+
+noncomputable def lg00LFull_5150 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5150m_0⟩, ⟨2735077⟩⟩, ⟨312865983510100439068320327437195⟩)
+
+noncomputable def lg00LFull_5151 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5151m_0⟩, ⟨6193⟩⟩, ⟨1502425898946399848200280756987217⟩)
+
+noncomputable def lg00LFull_5152 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5152m_0⟩, ⟨6193⟩⟩, ⟨2741005742289839588973221238440831⟩)
+
+noncomputable def lg00LFull_5155 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5155m_0⟩, ⟨1⟩⟩, ⟨45918055572682842528590788182192878189⟩)
+
+noncomputable def lg00LFull_5156 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5156m_0⟩, ⟨3329380223551282209⟩⟩, ⟨532924456186233257563468618850315277534⟩)
+
+noncomputable def lg00LFull_5158 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5158m_0⟩, ⟨4488421120327744234⟩⟩, ⟨532924456186233257562309577953538825824⟩)
+
+noncomputable def lg00LFull_5160 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5160m_0⟩, ⟨13465263360983212051⟩⟩, ⟨1598773368558699772686928733860616476547⟩)
+
+noncomputable def lg00LFull_5185 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5185m_0⟩, ⟨3329380223551282209⟩⟩, ⟨532924456186233257563468618850315277534⟩)
+
+noncomputable def lg00LFull_5187 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5187m_0⟩, ⟨4488421120327744234⟩⟩, ⟨532924456186233257562309577953538825824⟩)
+
+noncomputable def lg00LFull_5189 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5189m_0⟩, ⟨13465263360983212051⟩⟩, ⟨1598773368558699772686928733860616476547⟩)
+
+noncomputable def lg00LFull_5214 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5214m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
+
+noncomputable def lg00LFull_5215 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5215m_0⟩, ⟨2244210560163877293⟩⟩, ⟨266462228093116628781154788976769413147⟩)
+
+noncomputable def lg00LFull_5216 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5216m_0⟩, ⟨2244210560163881720⟩⟩, ⟨266462228093116628781154788976769413147⟩)
+
+noncomputable def lg00LFull_5217 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5217m_0⟩, ⟨6732631680491615629⟩⟩, ⟨799386684279349886343464366930308238505⟩)
+
+noncomputable def lg00LFull_5230 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5230m_0⟩, ⟨0⟩⟩, ⟨170141183460469231731687303715884105728⟩)
+
+noncomputable def lg00LFull_5231 : CertModel LGF × LGF :=
+  (⟨0, ⟨lg00LFull_5231m_0⟩, ⟨2244210560163877293⟩⟩, ⟨266462228093116628781154788976769413147⟩)
+
+noncomputable def lg00LFull_5232 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5232m_0⟩, ⟨2244210560163881720⟩⟩, ⟨266462228093116628781154788976769413135⟩)
+
+noncomputable def lg00LFull_5233 : CertModel LGF × LGF :=
+  (⟨1, ⟨lg00LFull_5233m_0⟩, ⟨6732631680491615629⟩⟩, ⟨799386684279349886343464366930308238501⟩)
 
 
 end KAM.LG00Cert

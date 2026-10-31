@@ -12,13 +12,13 @@ public import KAM.LG00Cert.Balls.BCoeffs
 # LG00 disc-pass checkpoints (new balls), part 0 (generated)
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace KAM.LG00Cert
 
 open KAM KAM.Certificate
 
-def lg00BN0_0 : List (CC ℚ × ℚ) := [
+noncomputable def lg00BN0_0 : List (CC ℚ × ℚ) := [
   (⟨qb [486899474055059561564933630275565220515328846377843086998792594120395908681708937850239998,
     23221673]
     [216842229769122273777112486581988938598139599956403855167484720643781523509973086428463104,
@@ -470,7 +470,7 @@ def lg00BN0_0 : List (CC ℚ × ℚ) := [
     521]), (⟨qe 0 0, qz 24805017706152720617 6250000000000000⟩, qz 59217620616338
     31250000000000000)]
 
-def lg00BN0_1 : List (CC ℚ × ℚ) := [
+noncomputable def lg00BN0_1 : List (CC ℚ × ℚ) := [
   (⟨qe 0 0, qe 0 0⟩, qb
     [951100253678439185135143142762035970037073717534404784841179817399961078645356736316333850,
     5798497]
@@ -734,7 +734,7 @@ def lg00BN0_1 : List (CC ℚ × ℚ) := [
     (⟨qz 6 500, qe 0 0⟩, qe 0 0), (⟨qz 16613363762 12500000000000, qe 0 0⟩, qe 0 0), (⟨qe 0 0, qe 0
     0⟩, qe 0 0), (⟨qz 320000000 3, qe 0 0⟩, qe 0 0), (⟨qe 0 0, qe 0 0⟩, qe 0 0)]
 
-def lg00BN1_0 : List (CC ℚ × ℚ) := [
+noncomputable def lg00BN1_0 : List (CC ℚ × ℚ) := [
   (⟨qz 6 500, qe 0 0⟩, qe 0 0), (⟨qz 16613363762 12500000000000, qe 0 0⟩, qe 0 0), (⟨qb
     [428545213339784101199952061655438571816397769248377341587557046342077191626079483718523854,
     35001030458200]
