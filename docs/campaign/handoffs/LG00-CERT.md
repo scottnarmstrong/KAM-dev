@@ -33,7 +33,20 @@ outputs deleted after each check); (5) frames, `checkHamClaim`, `refinedCore`, f
 - (3) L = 20 state generated (`gen_L20/state.pkl`, 745 s, err 8.1·10⁻¹⁸, all landed checks pass); the L = 20 data
   emit (289 files, 34 MB). The jet modules do not import `Format`, so the jet bridge is not rebuilt; the domain is
   unchanged, so the ball checkpoints are reused.
-- (4) runner `run_shards.py` written (bottom-up, ≤ 2 shards, cap, disk/memory gates, ledger, cleanup).
+- (4) THE L = 20 RUN STARTED (2026-10-31): `Format.lgP = 128`; generated modules from `gen_L20/state.pkl`
+  (data with `LG00_DISP=1/10000000000`; chains at 40 000 calls and ≤ 150 operations per segment; stages; final);
+  3236 modules in topological order (`list_modules.py`), estimated 37 100 kernel-s for chains and stages plus
+  data elaboration; `run_shards.py LOGDIR 5900M 2 LIST` (cap 5900 MiB = 6.19 GB per Lean process, two shards,
+  disk ≥ 30 GB and user cgroup < 22 GB gates, private outputs deleted). Ledger and logs:
+  `$SCRATCH/run20/{ledger.tsv,run.out,<module>.log}` (`$SCRATCH` = this session's scratchpad). A rerun of the same
+  command skips the modules already passed. The L = 8 validation of every split passed (chain T257–T280 incl. the
+  plan chunks; torsion 64/64, 2311 s, ≤ 3.08 GB; Gram 8/8).
+- After the run: `lg00_emit_main.py --final` writes the proved `Main.lean` (conjunct 1 `lg00_ham_identity`
+  from LG00-PHYS, merged at 75930ab8; conjunct 2 `checkTorusCertificateV2_sound` + `lg00_freqEncloses` +
+  `lg00_diophantine` + `lg00_window`) and `PhysicalTorus.lean` (`lg00_physical_torus :=
+  lg00_physical_orbits lg00_kamTorus`).
+- The segment check walks the whole program per operation in the landed `segPrefixOk`: `Kernel/SegFast.lean`
+  (`segOk_eq_fast`) reads the segment's own list; segments are cut at 150 operations.
 
 ### Fixes and design signals in T1
 
