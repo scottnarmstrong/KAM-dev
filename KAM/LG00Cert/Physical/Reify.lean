@@ -182,7 +182,8 @@ theorem eval_sigMono (j : Fin 2) (x : Env) : (sigMono j).eval x = x.sig j := by
 
 /-- The action `a_j = (I_c,j/ℓ)(σ_j² - 1)`. -/
 def actionPoly (j : Fin 2) : Poly :=
-  Poly.merge (Poly.const (-(lg00Ic j / lg00Ell))) [(lg00Ic j / lg00Ell, (sigMono j).mul (sigMono j))]
+  Poly.merge (Poly.const (-(lg00Ic j / lg00Ell)))
+    [(lg00Ic j / lg00Ell, (sigMono j).mul (sigMono j))]
 
 theorem eval_actionPoly {a : Fin 2 → ℝ} (θ : Fin 2 → ℝ) (hpos : ∀ j, 0 < lg00Act a j)
     (j : Fin 2) : (actionPoly j).eval (lg00Env θ a) = a j := by
