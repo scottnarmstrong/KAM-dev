@@ -87,7 +87,7 @@ def emit_chain(S, P, root):
     calls = S.get("calls", {}).get(name, {})
     Ck = "lg00Ckpt%s" % tag
     ARGS = "2 lg00Jet.prog.ops lg00Cert.emb lg00Cert.wit lg00Cert.weight %s lg00Cert.piEnc" % cfgx
-    X = [ns + ".Ckpt", "KAM.LG00Cert.Kernel.WitMemo", "KAM.LG00Cert.Kernel.PlanSplit",
+    X = [ns + ".Ckpt", "KAM.LG00Cert.Kernel.WitMemo", "KAM.LG00Cert.Kernel.PlanSplit", "KAM.LG00Cert.Kernel.SegFast",
          "Mathlib.Data.Fin.VecNotation"]
     wkeys = [tuple(k) for k, _ in c.wit.charWit]
     segkeys = []
@@ -104,7 +104,8 @@ def emit_chain(S, P, root):
         if kind == "R":
             act = set(s["live"]) | {x for x in range(s["start"], s["stop"]) if prog[x][0] in CHN.FALLIBLE}
             cost = C_CALL * sum(calls.get(x, 0) + 200 for x in act) + 0.5
-            segkeys.append(st.piece("S%d" % j, "segment", cost, [], [], by_decide(seg_head(j)), X))
+            body = seg_head(j)[:-1] + [seg_head(j)[-1] + " := by", "  rw [segOk_eq_fast]", "  decide +kernel"]
+            segkeys.append(st.piece("S%d" % j, "segment", cost, [], [], body, X))
         elif kind == "P":
             _, a, b = prog[i]
             d = st.parts("p%d" % j, cfgx, [0, i], book.get((0, i)), slot_poly(a), slot_poly(b),
@@ -206,8 +207,9 @@ def emit_chain(S, P, root):
             rk = st.piece("%sw%d" % (kind, j), "radius", ES.C_PROD, d["data"], d["deps"], body, X)
             op = ".sqrt %d" % a if kind == "Q" else ".inv %d" % a
             body = seg_head(j)[:-1] + [seg_head(j)[-1] + " :="] + LL.wrap(
-                "segOk_of_oneSegOk (op := %s) (F := %s) (%s (j := %d) (len := %d) %s (by decide +kernel)) "
-                "(by decide +kernel)" % (op, F_, step, j, i, rad), indent="  ")
+                "segOk_of_oneSegOk (op := %s) (F := %s) (%s (j := %d) (len := %d)%s %s (by decide +kernel)) "
+                "(by decide +kernel)" % (op, F_, step, j, i, " (nInv := %d)" % ni if kind == "Q" else "", rad),
+                indent="  ")
             segkeys.append(st.piece("S%d" % j, "segment", ES.C_HEAD, [], [rk], body, X))
         else:
             raise ValueError(kind)

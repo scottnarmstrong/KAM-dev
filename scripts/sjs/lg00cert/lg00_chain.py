@@ -7,7 +7,8 @@ metadata, and the genuine products.  The plan (SO-CSPLIT M1, M3):
     product at a live slot ("P"), a character operation that misses the cache ("X": its witness is certified),
     `sqrt` ("Q") and `inv` ("I");
   * regular segments ("R") of consecutive operations, cut when the estimated work of their live operations
-    (terms read and written) exceeds `budget`; dead infallible operations cost nothing (shadow placeholders).
+    (terms read and written) exceeds `budget` or at `maxops` operations; dead infallible operations cost nothing
+    (shadow placeholders).
 Imports are the earlier slots read by live or fallible operations; exports are the slots read by later segments
 and the wanted slots; the ledger holds the exported pairs.
 """
@@ -22,7 +23,7 @@ def nterms(pair):
     return len(pair[0].poly) if pair is not None else 0
 
 
-def plan(S, name, wanted, budget=30000):
+def plan(S, name, wanted, budget=30000, maxops=150):
     prog, live, pairs, metas = S["prog"], S["live"][name], S["pairs"][name], S["metas"][name]
     prods = S["prods"].get(name, {})
     n = len(prog)
@@ -58,7 +59,9 @@ def plan(S, name, wanted, budget=30000):
             start, acc = i + 1, 0
             continue
         acc += cost(i)
-        if acc > budget:
+        # a cut also at `maxops` operations: the segment check reads each operation from the segment's list
+        # (Kernel/SegFast.lean), a walk of up to `maxops` steps
+        if acc > budget or i + 1 - start >= maxops:
             segs.append(dict(start=start, stop=i + 1, kind="R"))
             start, acc = i + 1, 0
     if start < n:
