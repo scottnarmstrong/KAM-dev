@@ -305,7 +305,8 @@ def emit_chain(S, P, root):
         "fun i => (%s.slotPair lg00Cert.weight i).1) :=" % (cfgx, wanted, wanted, Ck), indent="    ") + LL.wrap(
         "ComposeCkpt.compose_eq 2 lg00Cert.emb lg00Cert.wit lg00Cert.weight %s lg00Cert.piEnc %s lg00Plan%s "
         "lg00SegsAll%s lg00Want%s" % (cfgx, Ck, tag, tag, tag), indent="  ")
-    st.piece("Compose", "assembly", 2.0, [], [segsall, plan, want], body, X + ["KAM.Certificate.Torsion.Models"])
+    st.piece("Compose", "assembly", 2.0, [], [segsall, plan, want], body,
+             X + ["KAM.Certificate.Torsion.Models", "KAM.CertificateSharp.Kernel.SegChain"])
     st.flush()
     st.files = files + st.files
     return st
