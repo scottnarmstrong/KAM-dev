@@ -6,7 +6,7 @@ builds exactly one module), at most WORKERS at once, each in a memory-capped sco
 each start: at least MIN_DISK GB free on / (else it stops and prints `LG00-CERT BLOCKED disk`) and the user cgroup
 below MEM_WAIT bytes (else it waits).  After each passing module its private build outputs (.c, .setup.json) are
 deleted.  One ledger row per module: module, user s, system s, wall, max RSS kB, sampled cgroup peak, exit.
-A failed module stops the run (its dependants are not started); a rerun skips the modules already in the ledger.
+A failed module's dependants are not started (the others go on); a rerun skips the modules already passed.
 Usage: python3 -I run_shards.py LOGDIR CAP_GB WORKERS MODULE_LIST_FILE
 """
 import os, re, sys, time, shutil, subprocess
@@ -88,13 +88,10 @@ def main():
                     clean(m)
                 else:
                     failed.add(m)
-        if failed:
-            if not running:
-                print("STOPPED: failed %s" % sorted(failed), flush=True)
-                return 1
-            time.sleep(2)
-            continue
         ready = [m for m in pending if all(d in done for d in deps[m])]
+        if failed and not ready and not running:
+            print("STOPPED: failed %s; %d modules not started" % (sorted(failed), len(pending)), flush=True)
+            return 1
         if ready and len(running) < workers:
             if free_gb() < MIN_DISK:
                 print("LG00-CERT BLOCKED disk (%d GB free)" % free_gb(), flush=True)
@@ -113,6 +110,9 @@ def main():
         if not ready and not running and pending:
             print("STOPPED: unmet dependencies for %d modules" % len(pending), flush=True)
             return 2
+        if not ready and not running and not pending and failed:
+            print("STOPPED: failed %s" % sorted(failed), flush=True)
+            return 1
         time.sleep(2)
     print("ALL DONE: %d modules" % len(done), flush=True)
     return 0
