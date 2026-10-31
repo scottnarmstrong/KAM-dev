@@ -58,6 +58,14 @@ def frozen_keys(tag):
     import json
     return {k for ks in json.load(open(FROZEN)).get(tag, {}).values() for k in ks}
 
+
+def frozen_gsize(tag):
+    """the group size of each product with frozen group theorems (`_gsize` of LG00_FROZEN)."""
+    if not FROZEN:
+        return {}
+    import json
+    return json.load(open(FROZEN)).get("_gsize", {}).get(tag, {})
+
 W_ = "lg00Cert.weight"
 CFG = "lg00Cert.cfgLow"
 PE = "lg00Cert.piEnc"
@@ -135,6 +143,7 @@ class Stage:
         self.pieces = []          # (key, kind, cost, data names, piece deps, extra imports, body)
         self.mem = {}             # piece key -> memory weight (GB)
         self.frozen = frozen_keys(tag)
+        self.gsize = frozen_gsize(tag)
         self.files, self.mods = [], []
 
     # ---- literals
@@ -238,7 +247,7 @@ class Stage:
         for q in range(4):
             ns_q = EO.nshards(advs[q])
             empty = not xs[q] or not ys[q]
-            gsz = GROUP_FROZEN if any(k.startswith("G%s_" % pid) for k in self.frozen) else GROUP
+            gsz = self.gsize.get(pid, GROUP)
             gs = [list(range(ns_q))] if empty else [list(range(x, min(x + gsz, ns_q))) for x in range(0, ns_q, gsz)]
             groups.append(gs)
             gl_q = "[" + ", ".join(LL.key(g) for g in gs) + "]"

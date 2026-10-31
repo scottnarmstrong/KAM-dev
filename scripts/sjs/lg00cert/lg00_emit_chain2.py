@@ -32,6 +32,7 @@ C_CALL = float(ENV("LG00_C_CALL", "0.0003"))      # kernel s per backend call (p
 C_SCAN = float(ENV("LG00_C_SCAN", "8e-6"))        # kernel s per segment test of the plan scans (pilot)
 PLAN_TESTS = int(ENV("LG00_PLAN_TESTS", "250000"))   # segment tests per plan chunk (kernel memory ~5 kB each)
 RANGE = int(ENV("LG00_RANGE", "128"))             # segments per sub-assembly
+LATE = int(ENV("LG00_LATE", "6000"))              # regular segments from this slot on get a module of their own
 
 
 def fx(m):
@@ -105,8 +106,12 @@ def emit_chain(S, P, root):
             act = set(s["live"]) | {x for x in range(s["start"], s["stop"]) if prog[x][0] in CHN.FALLIBLE}
             cost = C_CALL * sum(calls.get(x, 0) + 200 for x in act) + 0.5
             body = seg_head(j)[:-1] + [seg_head(j)[-1] + " := by", "  rw [segOk_eq_fast]", "  decide +kernel"]
-            segkeys.append(st.piece("S%d" % j, "segment", cost, [], [], body, X,
-                                    mem=ES.M_SEG * (cost - 0.5) / (C_CALL * 40000) + 0.1))
+            # the kernel's slot reads walk the seed's slot list (one entry per earlier slot): memory grows with the
+            # position (L = 20: one segment at slot 7000+ 5.3 GB charged, two 6.2 GB); late segments go alone
+            mem = ES.M_SEG * (cost - 0.5) / (C_CALL * 40000) + 0.1
+            if s["start"] >= LATE:
+                mem = ES.MEMB + 0.1
+            segkeys.append(st.piece("S%d" % j, "segment", cost, [], [], body, X, mem=mem))
         elif kind == "P":
             _, a, b = prog[i]
             d = st.parts("p%d" % j, cfgx, [0, i], book.get((0, i)), slot_poly(a), slot_poly(b),
