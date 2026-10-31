@@ -4,7 +4,7 @@
 Builds the given generated modules bottom-up, one `lake build` per module (all its imports already built, so lake
 builds exactly one module), at most WORKERS at once, each in a memory-capped scope (run_probe.sh, CAP GB).  Before
 each start: at least MIN_DISK GB free on / (else it stops and prints `LG00-CERT BLOCKED disk`) and the user cgroup
-below MEM_WAIT bytes (else it waits).  After each passing module its private build outputs (.c, .setup.json) are
+anon + shmem below MEM_WAIT bytes (else it waits).  After each passing module its setup file (.setup.json; lake tracks the .c) is
 deleted.  One ledger row per module: module, user s, system s, wall, max RSS kB, sampled cgroup peak, exit.
 A failed module's dependants are not started (the others go on); a rerun skips the modules already passed.
 Usage: python3 -I run_shards.py LOGDIR CAP_GB WORKERS MODULE_LIST_FILE
@@ -13,7 +13,7 @@ import os, re, sys, time, shutil, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-CG = "/sys/fs/cgroup/user.slice/user-1004.slice/memory.current"
+CG = "/sys/fs/cgroup/user.slice/user-1004.slice/memory.stat"
 MIN_DISK = 30
 MEM_WAIT = 22 * 10 ** 9
 IMP = re.compile(r"^public import (KAM\.LG00Cert\.\S+)", re.M)
@@ -33,9 +33,11 @@ def free_gb():
 
 
 def mem():
+    """the user cgroup's anonymous and shared memory (memory.current also counts reclaimable file cache)."""
     try:
-        return int(open(CG).read())
-    except OSError:
+        st = dict(l.split() for l in open(CG))
+        return int(st.get("anon", 0)) + int(st.get("shmem", 0))
+    except (OSError, ValueError):
         return 0
 
 
