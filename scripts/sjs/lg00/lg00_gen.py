@@ -46,12 +46,12 @@ import lg00_sqrtmirror as SQ  # noqa: E402
 
 SQ.install()                  # the sqrt primitive for the mirror (wraps adv_jet / toy_arith / sofx_model in-process)
 
-PB = 192                       # CertFixed precision of the certificate
+PB = int(os.environ.get("LG00_PB", "192"))     # CertFixed precision (LG00-CERT: env LG00_PB)
 TP = 2 * math.pi
 GAMMA_DIR = F(9, 40)
 PIN_HALVINGS, PIN_ORDER = 8, 60
 EXP_HALV, EXP_ORDER = 12, 30
-WIT_DIGITS = 6                 # witnesses truncated at L + 6 digits: at L + 2 their radii dominate the invariance rows
+WIT_DIGITS = int(os.environ.get("LG00_WD", "6"))  # witnesses at L + 6 digits (at L + 2 their radii dominate)
 
 
 def log(*a):
@@ -263,6 +263,9 @@ def torsion_witness(B, T):
     return rows, Cm
 
 
+LAST = {}          # the final objects of the last run (for the LG00-CERT emitter)
+
+
 def run(pkl, L, rho, mu, cutFull, cutLow, out, kcap=None):
     t0 = time.time()
     T = TorusData(pkl)
@@ -425,6 +428,24 @@ def run(pkl, L, rho, mu, cutFull, cutLow, out, kcap=None):
     t_ok = C.torsionAvgCheck(B, 2, Tm, S, sT - mu, tinfo)
     checks["checkTorsion"] = dict(ok=t_ok, info=summ(tinfo))
     log("checkTorsion", t_ok, json.dumps(summ(tinfo), default=str)[:300])
+    # the refined claim of route A (RefClaim): the disc pass's four sums (hamClaimOk) and the frame majorants
+    # (checkFrameMajorants: column / row sums of DK, of N = Omega0 L G^-1 (torsion's [4,0] stage at cfgLow) and of
+    # the torsion block), each from the models' strip-weighted sup bounds, which dominate the kernel's corner sums
+    # (expUb(sigma.k) <= w^|k|_1); x 1.001, three digits up
+    q = [F(x) for x in hb["bounds"]]
+    sup = lambda m: F(C.val(B, M.supBound(B, W, m)))
+    Lm = C.dkModels(B, 2, c.DKc)
+    eps = C.gramInvRadius(B, db)
+    Gi = C.buildMat(2, 2, lambda k, j: M.Model(0, C.gramInvPoly(c.gramInv, k, j), eps))
+    Nm = C.modelMatOmega(B, 2, 2, C.modelMatMul(B, W, c.cfgLow, pe, (4, 0), 4, 2, 2, Lm, Gi))
+    frames = dict(bL=max(sum(sup(Lm[r][j]) for r in range(4)) for j in range(2)),
+                  bN=max(sum(sup(Nm[r][j]) for j in range(2)) for r in range(4)),
+                  bNt=max(sum(sup(Nm[r][j]) for r in range(4)) for j in range(2)),
+                  bT=max(sum(sup(Tm[i][j]) for j in range(2)) for i in range(2)))
+    claim = dict(dh=q[0], dx=q[2], d2x=q[3], d2h=q[4], **frames)
+    rep["claim_measured"] = {k: float(v) for k, v in claim.items()}
+    rep["claim"] = {k: str(up3(v * F(1001, 1000))) for k, v in claim.items()}
+    log("refined claim:", {k: "%.4g" % float(v) for k, v in claim.items()})
     c.params["disp"] = up3(SH.min_disp(c.params))
     # final pass of the cheap parameter-dependent checks with the final parameters
     for name, f in (("checkStatic", C.checkStatic), ("checkHamBounds", C.checkHamBounds),
@@ -439,6 +460,7 @@ def run(pkl, L, rho, mu, cutFull, cutLow, out, kcap=None):
     rep["seconds"] = round(time.time() - t0)
     rep["log10_threshold"] = math.log10(float(si["threshold"]))
     rep["log10_err"] = math.log10(float(err))
+    LAST.update(c=c, J=J, Tm=Tm, ms=ms, claim=claim, frames=dict(L=Lm, N=Nm, eps=eps), rep=rep, T=T, mask=mask)
     with open(out, "w") as fh:
         json.dump(rep, fh, indent=1, default=str)
     log("PASSES" if rep["passes"] else "FAILS", "report", out)
