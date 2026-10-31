@@ -13,7 +13,7 @@ Modules under KAM/LG00Cert/Final/ (generated), from a generator state and the em
   Check          checkTorusCertificateV2 routeV2All lg00Cert (route A refined, lg00RW) = true
 Usage: python3 -I lg00_emit_final.py STATE.pkl [ROOT]
 """
-import os, re, sys, glob, pickle
+import os, re, sys, json, glob, pickle
 from fractions import Fraction as F
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,6 +27,7 @@ from lg00_emit_stage import LL, rat_expr, by_decide   # noqa: E402
 NSF = "KAM.LG00Cert.Final"
 OPENS = ("KAM", "KAM.Certificate", "KAM.CertificateSharp", "KAM.CertificateSharp.V2", "CertArith")
 KP, TH, J = 3, F(1, 8), 20
+STATE = None
 
 
 def q(x):
@@ -48,7 +49,9 @@ def witness(S):
     p["kappa"] = F(160000)
     p["tau"] = int(p["tau"])
     box = [(F(a), F(b)) for a, b in c.freqBox]
-    R = {k: F(v) for k, v in S["claim"].items()}
+    # the claim rounded up (the generator's report next to the state; the route was evaluated with it)
+    rep = json.load(open(os.path.join(os.path.dirname(STATE), "dryrun.json")))
+    R = {k: F(v) for k, v in rep["claim"].items()}
     sites = RT.classical_sites(p, KP, J)
     Xs = RT.D.max_Xs("refined", p, box, KP, TH, J, R, sites)
     ok, why, w = RT.D.okB_at("refined", p, box, KP, TH, J, Xs, R, sites, detail=True)
@@ -59,6 +62,14 @@ def witness(S):
 
 
 def write(root, mod, imports, doc, body):
+    lines = []
+    for l in body:                      # long term lines are wrapped (continuations indented by two more)
+        if len(l) > LL.WIDTH:
+            ind = len(l) - len(l.lstrip(" "))
+            lines += LL.wrap(l.strip(), indent=" " * ind)
+        else:
+            lines.append(l)
+    body = lines
     return LL.write(root, NSF + "." + mod, LL.module(imports, "# LG00-CERT final: " + doc + " (generated)", body,
                                                      opens=OPENS))
 
@@ -108,8 +119,8 @@ def emit(S, root):
         body[-1] += " := by"
         body += ["  decide +kernel"]
         files.append(write(root, "HC_" + nm, [EB.NSB + ".All", NSF + ".Wit"], "a part of the claimed bounds", body))
-    body = ["/-- **`checkHamClaim`** of the certificate at the witness's claim, through the jet bridge, the chunked",
-            "disc pass and the claimed sums in parts. -/",
+    body = ["/-- **`checkHamClaim`** of the certificate at the witness's claim, through the jet bridge, the",
+            "chunked disc pass and the claimed sums in parts. -/",
             "theorem lg00_hamClaim : checkHamClaim lg00Cert lg00RW.R = true :=",
             "  checkHamClaim_of_jet lg00Ham_jet (by",
             "    rw [lg00SlpBalls]",
@@ -135,8 +146,9 @@ def emit(S, root):
         files.append(write(root, "InvRow%d" % a, base + ["KAM.LG00Cert.Full.Ckpt", "KAM.LG00Cert.Jet"],
                            "invariance row %d" % a, body))
     body = ["theorem lg00_energyRes : energyOk 2 lg00Cert.weight lg00Cert.piEnc",
-            "    (lg00CkptFull.slotPair lg00Cert.weight lg00Jet.v0).1 lg00Cert.params.E0 lg00Cert.params.err = true :=",
-            "  by decide +kernel"]
+            "    (lg00CkptFull.slotPair lg00Cert.weight lg00Jet.v0).1 lg00Cert.params.E0",
+            "    lg00Cert.params.err = true := by",
+            "  decide +kernel"]
     files.append(write(root, "EnergyRes", base + ["KAM.LG00Cert.Full.Ckpt", "KAM.LG00Cert.Jet"], "the energy", body))
     body = ["theorem lg00_checkInvariance : checkInvariance lg00Cert = true :=",
             "  checkInvariance_of_ckpt lg00Ham_jet lg00CkptFull lg00PlanFull lg00SegsAllFull lg00WantFull",
@@ -218,7 +230,8 @@ def emit(S, root):
 
 
 if __name__ == "__main__":
-    S = pickle.load(open(sys.argv[1], "rb"))
+    STATE = sys.argv[1]
+    S = pickle.load(open(STATE, "rb"))
     root = sys.argv[2] if len(sys.argv) > 2 else ROOT
     files, w = emit(S, root)
     print("%d files; X* = %.4g" % (len(files), float(w["Xs"])))

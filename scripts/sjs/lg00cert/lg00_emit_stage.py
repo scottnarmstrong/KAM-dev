@@ -79,6 +79,23 @@ def nat_expr(n):
     return "nb [%s]" % ", ".join(map(str, ds))
 
 
+def rat_expr(q):
+    """a rational as a short literal or `qb [digits] [digits]` (base 10^90, zigzag numerator; FormatQ.lean)."""
+    q = F(q)
+    s = LL.rat_short(q)
+    if s is not None:
+        return s
+
+    def digits(n):
+        ds = []
+        while n:
+            ds.append(n % 10 ** 90)
+            n //= 10 ** 90
+        return ds or [0]
+    return "qb %s %s" % ("[" + ", ".join(map(str, digits(ED.zz(q.numerator)))) + "]",
+                         "[" + ", ".join(map(str, digits(q.denominator))) + "]")
+
+
 def forall_lt(n, proofs):
     assert len(proofs) == n and n in (1, 2, 4)
     return "(forall_lt_%s %s)" % ({1: "one", 2: "two", 4: "four"}[n], " ".join(proofs))
