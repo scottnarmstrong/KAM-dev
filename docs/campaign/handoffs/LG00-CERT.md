@@ -69,6 +69,8 @@ would have defeated route A (threshold 7.9·10⁻¹⁶).
   - Gram margin 6.4·10⁻¹¹ on δ; torsion δ_T = 6.8·10⁻⁴ with margin 1.2·10⁻³;
   - the refined claim is unchanged from L = 8.
   `CertFixed 96` is too coarse at L ≥ 21: the `cfgFull` packed-product rounding budget 10^−(L+12) falls below 2⁻⁹⁶.
+- **L = 21 on the fixed torus** (same settings, support 747): all seven landed sub-checks pass, err = 1.1·10⁻¹⁸.
+  So err falls by about 0.85 orders per digit (L = 18 → 20 → 21: 7.2·10⁻¹⁶, 8.1·10⁻¹⁸, 1.1·10⁻¹⁸).
 - **Erratum for LG00-PREP** (my own material): every dry run there was floor-limited at 2.5·10⁻¹⁴ from L = 18 on.
   The "truncation table" of `docs/explorations/lg00-prep.md` §3 predicted 7·10⁻¹⁶ at L = 18, which the fixed torus
   now confirms. The sharp-route margin at L = 36 claimed there was never observable through the floor.
