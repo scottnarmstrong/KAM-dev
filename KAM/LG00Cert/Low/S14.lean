@@ -8,10 +8,10 @@ module
 public import KAM.LG00Cert.Low.Ckpt
 
 /-!
-# LG00 cfgLow segment 14: ops [117, 146) (generated)
+# LG00 cfgLow segment 14: ops [110, 125) (generated)
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace KAM.LG00Cert
 

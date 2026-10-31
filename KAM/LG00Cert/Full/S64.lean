@@ -8,10 +8,10 @@ module
 public import KAM.LG00Cert.Full.Ckpt
 
 /-!
-# LG00 cfgFull segment 64: ops [1234, 1365) (generated)
+# LG00 cfgFull segment 64: ops [843, 849) (generated)
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace KAM.LG00Cert
 

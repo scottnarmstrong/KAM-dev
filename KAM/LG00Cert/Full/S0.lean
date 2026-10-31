@@ -11,7 +11,7 @@ public import KAM.LG00Cert.Full.Ckpt
 # LG00 cfgFull segment 0: ops [0, 12) (generated)
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace KAM.LG00Cert
 

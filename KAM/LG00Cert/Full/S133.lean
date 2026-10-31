@@ -6,12 +6,16 @@ Authors: Scott Armstrong, Zohar Komargodski
 module
 
 public import KAM.LG00Cert.Full.Ckpt
+public import KAM.LG00Cert.Kernel.ProductMemo
+public import KAM.LG00Cert.Full.G133_2_0
+public import Mathlib.Tactic.FinCases
+public import KAM.LG00Cert.Kernel.Ranges
 
 /-!
-# LG00 cfgFull segment 133: ops [2946, 2974) (generated)
+# LG00 cfgFull segment 133: the product at slot 2430 (generated)
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace KAM.LG00Cert
 
@@ -20,7 +24,18 @@ open KAM KAM.Certificate
 theorem lg00SegFull_133 :
     lg00CkptFull.segOk
       2 lg00Jet.prog.ops lg00Cert.emb lg00Cert.wit lg00Cert.weight lg00Cert.cfgFull lg00Cert.piEnc
-      133 = true := by
-  decide +kernel
+      133 = true :=
+  segOk_of_prodSegOk (a := 1777) (b := 2415) (len := 2430)
+    (G := fun q =>
+      [[[0]], [[0]], [[0]], [[0]]].getD q.val [])
+    (by decide +kernel)
+    (fun q => by fin_cases q <;> decide +kernel)
+    (fun q => by
+      fin_cases q
+      · exact AllP.mem ⟨by decide +kernel, trivial⟩
+      · exact AllP.mem ⟨by decide +kernel, trivial⟩
+      · exact AllP.mem ⟨lg00GFull_133_2_0, trivial⟩
+      · exact AllP.mem ⟨by decide +kernel, trivial⟩
+    (by decide +kernel)
 
 end KAM.LG00Cert

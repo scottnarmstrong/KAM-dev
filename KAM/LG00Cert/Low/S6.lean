@@ -11,7 +11,7 @@ public import KAM.LG00Cert.Low.Ckpt
 # LG00 cfgLow segment 6: ops [47, 48) (generated)
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace KAM.LG00Cert
 
