@@ -2,7 +2,57 @@
 
 Brief: `/home/scott/kam-tools/briefs/LG00-CERT.md` (Opus). Branch `lg00-cert` (main + `lg00-prep`), local commits only;
 never to be merged into main's library. LOCAL-COMMON, AGENTS.md hard rules and the orchestrator's disk rules apply.
-This file holds the **LG00-CERT-PILOT** section (the budget gate). The full run has not started.
+This file holds the **LG00-CERT-T1** section (stage T′, in progress; newest first) and the **LG00-CERT-PILOT**
+section (the budget gate).
+
+## LG00-CERT-T1 (in progress)
+
+Order (orchestrator): (1) final statement draft; (2) the splits, each probed at L = 8; (3) L = 20 data; (4) the
+shard run (≤ 2 kernel shards, each Lean process < 6.2 GB, ledger of CPU-s and peak RSS per shard, private build
+outputs deleted after each check); (5) frames, `checkHamClaim`, `refinedCore`, final assembly.
+
+### Status
+
+- (1) DONE (03fd74d2): `KAM/LG00Cert/Main.lean` (DRAFT, body `sorry`), `LG00-STATEMENT.md`; printed
+  `LG00-STATEMENT READY`.
+- (2) Gram split: DONE at L = 8. `lg00_checkGram : checkGram lg00Cert = true`, axioms
+  `[propext, Classical.choice, Quot.sound]`. 124 one-piece modules: 423 s user + 137 s system, max RSS 2.96 GB.
+  Torsion split: emitted and mirror-checked (the stage matrices recomputed from the recorded products equal the
+  mirror's torsion matrix); kernel probe pending. Product segments with memoized parts, the witness memo and the
+  `cfgLow` plan split: in progress.
+- (3) L = 20 generation (`lg00_cert_gen.py`, N256h torus, `PB = 128`, `WD = 4`, cut 48/24) started; output in the
+  session scratchpad (`gen_L20/state.pkl`), regenerable.
+
+### The product memo (Kernel/PartMemo.lean, Kernel/DecodeChunks.lean)
+
+A packed product `CertModel.mul W cfg key A B` is proved in pieces, each its own kernel run:
+- **shard groups** (`groupOk`, as in the pilot);
+- **decode chunks** (`chunkOk`): for real part `q` and the product slots `[lo, lo + len)`, the nonzero target
+  terms, the remainder numerator at the degree bound `D`, and `slotDeg i ≤ D` for every slot of the chunk;
+- **head** (`partHeadOk`): precision, nonempty factors, slotted keys, the prefix of the sparse check, the
+  product length, and one slot of degree exactly `D` (so `D = maxSlotDeg` with no full pass: `maxSlotDeg_eq`);
+- **part** (`realPart_of_chunks`, no kernel run) and **product** (`mul_eq_of_parts`: the rest of the landed
+  `CertModel.mul` from the four parts, one kernel run). `segOk_of_partsSegOk` is the same for a one-op product
+  segment of a chain.
+At L = 8 a `B G` product (prodLen 3717) costs: group 6.4 s / 2.95 GB, chunks (1500 slots) 3.3–4.4 s / ≤ 2.25 GB,
+head 3.7 s / 2.06 GB, part 1.7 s, product 5.3 s / 1.8 GB (user time, max RSS; about 1.5 GB and 1.7 s of each is
+the import baseline). The unchunked decode was 9.9 s / 3.4 GB and grows with the dense product length, which is
+2–3× larger at L = 18–20 (chain products up to 11 000 slots): hence the chunks.
+
+**Packing.** Several kernel runs in one module cost the peak of the largest, not the sum: 8 chunk/head proofs in one
+file took 18.3 s / 2.42 GB against 30 s and a 2.25 GB maximum separately. `lg00_emit_stage.py` packs pieces in
+topological order into modules of ≤ `LG00_BIN` estimated kernel seconds (default 30).
+
+### Stage assembly
+
+- Gram (`Kernel/GramTwo.lean`): `gramEntryModel_two_eq` (an entry `G_ab` from its four products),
+  `gramModels_two`, `gramBGModel_two_eq` (an entry of `B G` from its two products), `gramCheck_two_of`
+  (through the landed `gramModels_eq_of_entries`, `gramDefectRows_eq_of_entries`, `gramCheck_eq_of_rows`).
+- Torsion (`Kernel/StageTwo.lean`): `matMulEntry_eq_of_list` (an entry of a stage from its products), the landed
+  `modelMatMul_eq_of_entries` per stage; the ten stages `[4,0]..[4,9]` with the landed shapes of
+  `torsionModels_eq_of_stages`. The jet slots read by the torsion (`lg00TMs`) are re-emitted from the `cfgLow`
+  ledger; their equality with the chain's result closes the stage assembly.
+
 
 ## LG00-CERT-PILOT
 

@@ -25,7 +25,7 @@ import lg00_lean as LL          # noqa: E402
 import lg00_emit_data as ED     # noqa: E402
 import lg00_prune as PR         # noqa: E402
 
-REC = {"live": {}, "pairs": {}, "metas": {}, "prods": {}, "calls": {}}
+REC = {"live": {}, "pairs": {}, "metas": {}, "prods": {}, "calls": {}, "stage": {}}
 _orig_step = M.composeStep
 _orig_pp = M.polyProduct
 CNT = [0]
@@ -69,8 +69,21 @@ def _pp(B, W, cfg, key, a, b):
     return out
 
 
+_orig_mm = M.model_mul
+
+
+def _mm(B, W, cfg, key, a, b):
+    """record the stage products (Gram [3,..], torsion [4,..]: five-entry keys): operands and result."""
+    r = _orig_mm(B, W, cfg, key, a, b)
+    fk = cfg.full_key(key)
+    if fk is not None and len(fk) == 5 and fk[0] in (3, 4):
+        REC["stage"].setdefault(cfg.root().name, {})[tuple(fk)] = (a, b, r)
+    return r
+
+
 M.composeStep = _step
 M.polyProduct = _pp
+M.model_mul = _mm
 
 
 def prepare_live(pkl):
@@ -92,7 +105,7 @@ def generate(pkl, L, rho, mu, cutFull, cutLow, kcap, outdir):
     rep = G.run(pkl, L, F(rho), F(mu), cutFull, cutLow, os.path.join(outdir, "dryrun.json"), kcap)
     S = dict(G.LAST)
     S.update(J=J, prog=prog, live=REC["live"], pairs=REC["pairs"], metas=REC["metas"], prods=REC["prods"],
-             calls=REC["calls"],
+             calls=REC["calls"], stage=REC["stage"],
              advice={nm: list(cfg.generated) for nm, cfg in (("cfgFull", S["c"].cfgFull),
                                                                ("cfgLow", S["c"].cfgLow))},
              args=dict(pkl=pkl, L=L, rho=str(rho), mu=str(mu), cutFull=cutFull, cutLow=cutLow, kcap=kcap,
