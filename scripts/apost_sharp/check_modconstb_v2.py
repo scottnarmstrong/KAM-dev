@@ -9,6 +9,7 @@ Also a randomized monotonicity check of every constant under `StepInB.Dom` (incl
 Usage: python3 -I scripts/apost_sharp/check_modconstb_v2.py   (untrusted design tooling)
 """
 from fractions import Fraction as F
+from itertools import product
 import os, random, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -137,7 +138,8 @@ def mkp(D, o, delta, r, c, c1, cr, iso, stage0=None, selfcons=False):
     M1, M2 = D["M1"], D["M2"]
     avg = cr * (delta / min(r, 1)) ** kap
     th = o.get("theta", F(1, 8))
-    return {"n": n, "κ": F(kap), "M1": M1, "M2": M2, "cTh": 2 * M1, "cDTh": 2 * M2, "sK": D["sK"], "sLt": D["sLt"],
+    sK = D["sK"] - D["mu"] / 2 if o.get("dk_cap", True) else D["sK"]
+    return {"n": n, "κ": F(kap), "M1": M1, "M2": M2, "cTh": 2 * M1, "cDTh": 2 * M2, "sK": sK, "sLt": D["sLt"],
             "sB": D["sB"], "sN": D["sN"], "sNt": D["sNt"], "sT": D["sT"], "ts": F(1, 10), "bF": F(1),
             "c": c, "c1": c1, "cavg": avg, "θ": th, "θξ": F(1, 8), "θΩ": F(1, 8), "q": F(1, 8), "θN": F(1, 8),
             "θω": F(1, 8), "a": F(2), "lam": F(1), "γb": D["gbar"], "δ": delta, "selfcons": selfcons,
@@ -164,48 +166,44 @@ def conds(p, k):
     return out
 
 
+def compare_stage(p, st):
+    """Exact comparison on matched inputs; return the differing field names.
+
+    The design engine charges Bloc to the total budget instead of imposing
+    Lean's additional local-budget condition, so omit that one condition.
+    """
+    k = consts(p)
+    pairs = [("sCDK", st["C_DK"]), ("sC0", st["C_0"]), ("sCxiL", st["C_xiL"]),
+             ("sQtN", st["Qt_N"]), ("sQL", st["QL"]), ("sQ", st["Q"]), ("sBloc", st["B_loc"]),
+             ("sCBb", st["rates"]["B"][0]), ("sCNb", st["rates"]["N"][0]),
+             ("sCNbT", st["rates"]["Nt"][0]), ("sCab", st["rates"]["Tab"][0])]
+    if p["iso"]:
+        pairs.append(("sCnu", st["rates"]["nu"][0]))
+    diffs = [name for name, value in pairs if k[name] != value]
+    lc = [(a / b, power) for a, b, power in conds(p, k)]
+    lc.remove((k["sBloc"] / p["bF"], 1))
+    pc = [(t[0] / t[1], t[2] if len(t) > 2 else 1) for t in st["cond"]]
+    if sorted(lc) != sorted(pc):
+        diffs.append("conditions")
+    return diffs
+
+
 def main():
     D = t2.package("R1")
     delta0 = min(F(1), (D["rho"] - D["rhoinf"]) / 6)
     r0 = D["rho"]
     ok = True
-    for iso in (False, True):
-        for selfc in (False, True):
-            for stage0 in (None, dict(e_over_mu=F(7, 10))):
-                for (c, c1, cr) in ((F(1, 3), F(2, 3), F(1, 5)), (F(7, 10), F(11, 10), F(1, 2))):
-                    o = {"selfcons": selfc}
-                    st = t2.stageB(D, o, delta0, r0, c, c1, cr, iso, stage0=stage0)
-                    p = mkp(D, o, delta0, r0, c, c1, cr, iso, stage0, selfc)
-                    k = consts(p)
-                    pairs = [("sCDK", st["C_DK"]), ("sC0", st["C_0"]), ("sCxiL", st["C_xiL"]),
-                             ("sQtN", st["Qt_N"]), ("sQL", st["QL"]), ("sQ", st["Q"]), ("sBloc", st["B_loc"]),
-                             ("sCBb", st["rates"]["B"][0]), ("sCNb", st["rates"]["N"][0]),
-                             ("sCNbT", st["rates"]["Nt"][0]), ("sCab", st["rates"]["Tab"][0])]
-                    if iso:
-                        pairs.append(("sCnu", st["rates"]["nu"][0]))
-                    good = True
-                    for nm, v in pairs:
-                        if k[nm] != v:
-                            good = False; print("  DIFF", nm, float(k[nm]), float(v))
-                    # conditions: coef/bound with power, as a multiset
-                    lc = sorted((float(a / b), pw) for a, b, pw in conds(p, k) if a != 0 or True)
-                    pc = []
-                    for tup in st["cond"]:
-                        a, b = tup[0], tup[1]; pw = tup[2] if len(tup) > 2 else 1
-                        pc.append((float(a / b), pw))
-                    pc = sorted(pc)
-                    # python has no Bloc condition (local budget); drop the matching Lean entry
-                    lean_wo = list(lc)
-                    bl = float(k["sBloc"] / p["bF"])
-                    lean_wo.remove((bl, 1))
-                    condsame = all(abs(x[0] - y[0]) <= 1e-12 * max(1, abs(y[0])) and x[1] == y[1]
-                                   for x, y in zip(sorted(lean_wo), pc)) and len(lean_wo) == len(pc)
-                    if not condsame:
-                        print("  conds lean:", lean_wo); print("  conds py:  ", pc)
-                    good &= condsame
-                    ok &= good
-                    print("iso=%-5s L10=%-5s stage0=%-5s c=%s: %d constants + %d conditions %s" % (
-                        iso, selfc, stage0 is not None, c, len(pairs), len(pc), "EQUAL" if good else "DIFF"))
+    cs = ((F(1, 3), F(2, 3), F(1, 5)), (F(7, 10), F(11, 10), F(1, 2)))
+    cases = product((False, True), repeat=3)
+    for iso, selfc, dk_cap in cases:
+        for stage0, (c, c1, cr) in product((None, dict(e_over_mu=F(7, 10))), cs):
+            o = {"selfcons": selfc, "dk_cap": dk_cap}
+            st = t2.stageB(D, o, delta0, r0, c, c1, cr, iso, stage0=stage0)
+            p = mkp(D, o, delta0, r0, c, c1, cr, iso, stage0, selfc)
+            diffs = compare_stage(p, st)
+            ok &= not diffs
+            print(f"iso={iso} L10={selfc} dk_cap={dk_cap} stage0={stage0 is not None} c={c}: "
+                  + ("DIFF " + ", ".join(diffs) if diffs else "EQUAL (exact)"))
     print("R1 cross-check:", "all equal" if ok else "MISMATCH")
     # tail-style input (full-strip average), iso and plain
     # random monotonicity under Dom (plain and iso, L10 on/off)

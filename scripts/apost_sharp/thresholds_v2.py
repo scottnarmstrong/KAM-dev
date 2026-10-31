@@ -21,9 +21,13 @@ from fractions import Fraction as F
 import json, math, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import thresholds as v1  # noqa: E402
-import smalldiv as sd    # noqa: E402
+if __package__:
+    from . import thresholds as v1
+    from . import smalldiv as sd
+else:
+    sys.path.insert(0, HERE)
+    import thresholds as v1  # noqa: E402
+    import smalldiv as sd    # noqa: E402
 
 lg = v1.lg
 up = v1.up

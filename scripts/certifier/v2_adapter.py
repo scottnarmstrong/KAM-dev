@@ -1,28 +1,56 @@
 #!/usr/bin/env python3
 """SHARP-CERTSIDE: adapter from the optimizer's packages to the v2 mirror of SHARP-PLUS.
 
-Untrusted design tooling.  The v2 mirror is `scripts/apost_sharp/thresholds_v2.py` of branch `sharp-plus`
-(work in progress when this was written; path in the environment variable KAM_V2_DIR, default the sharp-plus
-worktree).  It is imported read-only.  `log10_threshold(pkg)` evaluates its full variant (A7: levers L1, L2, L3,
+Untrusted design tooling. The v2 mirror defaults to this checkout's
+`scripts/apost_sharp/thresholds_v2.py`; KAM_V2_DIR can select another mirror directory.
+It is imported read-only in its own package namespace. `log10_threshold(pkg)` evaluates A7 (levers L1, L2, L3,
 L8; route A; frequency-specific stage data, k = 5 stages) for the isoenergetic form, from the optimizer's package
 plus the extra measured objects of the oracle (`extras`: |X_H|, |DX_H|, |D^2 X_H|, |Dh|, |D^2 h|, |L^T|, |N|,
 |N^T|, sup |T|), all in the package's frame and time scale.
 """
-import os, sys, math
+import hashlib
+import importlib
+import importlib.machinery
+import importlib.util
+import math
+import os
+from pathlib import Path
+import sys
 import numpy as np
 from fractions import Fraction as F
 
-V2_DIR = os.environ.get("KAM_V2_DIR", "/home/scott/KAM-dev-worktrees/sharp-plus/scripts/apost_sharp")
+V2_DIR = os.environ.get("KAM_V2_DIR", str(Path(__file__).resolve().parents[1] / "apost_sharp"))
 _mod = None
 
 
 def _load():
     global _mod
     if _mod is None:
-        sys.path.insert(0, V2_DIR)
-        import thresholds_v2 as T2                             # noqa: E402  (read-only use)
-        _mod = T2
-        sys.path.pop(0)
+        directory = Path(V2_DIR).expanduser().resolve()
+        source = directory / "thresholds_v2.py"
+        if not source.is_file():
+            raise FileNotFoundError(
+                f"KAM v2 mirror not found: {source}. KAM_V2_DIR must name the directory containing thresholds_v2.py."
+            )
+        # Relative imports isolate the mirror and its siblings from research
+        # scripts already loaded under generic names such as `thresholds`.
+        name = "_kam_v2_" + hashlib.sha256(str(directory).encode()).hexdigest()
+        before = set(sys.modules)
+        search_path = sys.path[:]
+        try:
+            if name not in sys.modules:
+                spec = importlib.machinery.ModuleSpec(name, loader=None, is_package=True)
+                package = importlib.util.module_from_spec(spec)
+                package.__path__ = [str(directory)]
+                sys.modules[name] = package
+            _mod = importlib.import_module(name + ".thresholds_v2")
+        except BaseException:
+            for key in set(sys.modules) - before:
+                if key == name or key.startswith(name + "."):
+                    del sys.modules[key]
+            raise
+        finally:
+            sys.path[:] = search_path
     return _mod
 
 

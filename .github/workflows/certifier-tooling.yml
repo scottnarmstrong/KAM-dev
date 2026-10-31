@@ -1,0 +1,41 @@
+name: Certifier Python tooling
+on:
+  push:
+    paths:
+      - 'scripts/apost_sharp/**'
+      - 'scripts/certifier/**'
+      - 'KAM/Sharp2/ModConstantsB/Data.lean'
+      - '.github/workflows/certifier-tooling.yml'
+  pull_request:
+    paths:
+      - 'scripts/apost_sharp/**'
+      - 'scripts/certifier/**'
+      - 'KAM/Sharp2/ModConstantsB/Data.lean'
+      - '.github/workflows/certifier-tooling.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tooling:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/certifier/requirements.txt
+      - run: python -m pip install -r scripts/certifier/requirements.txt
+      - run: >-
+          python -B -I scripts/certifier/bounded_run.py --timeout 60 --cpu-seconds 45 --
+          python -B -I -m unittest discover -s scripts/certifier/tests -v
+      - run: >-
+          python -B -I scripts/certifier/bounded_run.py --timeout 30 --
+          python -B -I scripts/apost_sharp/check_modconstb_v2.py
+      - run: >-
+          python -B -I scripts/certifier/compare_routes.py --package R1 --residual 1e-30 --prefix 1

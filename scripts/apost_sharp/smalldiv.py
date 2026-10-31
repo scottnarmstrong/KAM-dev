@@ -19,6 +19,7 @@ giving c(delta) = (2 pi)^{-1} gamma delta^tau 2^{n/2} S(omega, delta)^{1/2}.
                        tail (shell bound S_M <= A gamma^{-2} M^{2 tau}, A = 2^{2 tau+1} zeta(2, 2^tau), Abel summation).
 """
 import math
+import numbers
 import numpy as np
 
 try:
@@ -48,8 +49,44 @@ def c_classical(n, tau, delta=0.0):
         * (4 * math.pi) ** (-tau)
 
 
+def _positive(value, name):
+    try:
+        value = float(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{name} must be a finite positive real number") from exc
+    if not math.isfinite(value) or value <= 0:
+        raise ValueError(f"{name} must be a finite positive real number")
+    return value
+
+
+def _frequency2(omega):
+    if np.iscomplexobj(omega):
+        raise ValueError("omega must be a finite vector of exactly two real coordinates")
+    try:
+        values = np.asarray(omega, dtype=float)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("omega must be a finite vector of exactly two real coordinates") from exc
+    if values.shape != (2,) or not np.isfinite(values).all():
+        raise ValueError("omega must be a finite vector of exactly two real coordinates")
+    return values
+
+
+def _cutoff(N, name="N"):
+    if isinstance(N, bool) or not isinstance(N, numbers.Integral) or N < 1:
+        raise ValueError(f"{name} must be a positive integer")
+    return int(N)
+
+
+def _nonresonant(dot):
+    if not np.isfinite(dot).all() or np.any(dot == 0):
+        raise ValueError("frequency has a zero or nonfinite divisor in the finite search")
+
+
 def S_finite(omega, delta, N):
     """sum_{0 < |k|_1 <= N} |k.omega|^{-2} e^{-4 pi delta |k|_1} for n = 2 (vectorised)."""
+    omega = _frequency2(omega)
+    delta = _positive(delta, "delta")
+    N = _cutoff(N)
     k1 = np.arange(-N, N + 1)
     tot = 0.0
     for a in k1:
@@ -58,22 +95,38 @@ def S_finite(omega, delta, N):
         K = abs(a) + np.abs(k2)
         dot = np.abs(a * omega[0] + k2 * omega[1])
         msk = K > 0
+        _nonresonant(dot[msk])
         tot += float((np.exp(-4 * math.pi * delta * K[msk]) / dot[msk] ** 2).sum())
     return tot
 
 
 def S_tail(gamma, tau, delta, N, Mmax=None):
-    """Classical tail sum_{|k|_1 > N}: (1 - e^{-b}) A gamma^{-2} sum_{M > N} M^{2 tau} e^{-b M}, b = 4 pi delta."""
+    """Numerical approximation to the classical tail, truncated at Mmax.
+
+    This floating-point design routine is not an outward-rounded infinite-tail certificate.
+    """
+    gamma = _positive(gamma, "gamma")
+    tau = _positive(tau, "tau")
+    delta = _positive(delta, "delta")
+    N = _cutoff(N)
     b = 4 * math.pi * delta
     A = shell_const(tau)
-    Mmax = Mmax or int(N + 60 / b) + 10
+    Mmax = int(N + 60 / b) + 10 if Mmax is None else _cutoff(Mmax, "Mmax")
+    if Mmax <= N:
+        raise ValueError("Mmax must exceed N")
     M = np.arange(N + 1, Mmax + 1, dtype=float)
     return (1 - math.exp(-b)) * A / gamma ** 2 * float((M ** (2 * tau) * np.exp(-b * M)).sum())
 
 
 def c_freq(omega, gamma, tau, delta, n=2, N=None):
-    """Frequency-specific constant at the bite delta (finite part + classical tail)."""
-    N = N or max(50, int(16.0 / (4 * math.pi * delta)))
+    """Two-frequency design estimate at delta; does not certify the Diophantine premise."""
+    if n != 2:
+        raise ValueError("c_freq supports n=2 only; higher-dimensional sums are not implemented")
+    omega = _frequency2(omega)
+    gamma = _positive(gamma, "gamma")
+    tau = _positive(tau, "tau")
+    delta = _positive(delta, "delta")
+    N = max(50, int(16.0 / (4 * math.pi * delta))) if N is None else _cutoff(N)
     S = S_finite(omega, delta, N) + S_tail(gamma, tau, delta, N)
     return (2 * math.pi) ** -1 * gamma * delta ** tau * 2 ** (n / 2) * math.sqrt(S), N
 
@@ -95,7 +148,11 @@ def gamma_inf(omega, delta, gamma, tau=1, N=None):
     """L9: the l^1 (Wiener-algebra) small-divisor constant Gamma_inf(omega, delta) = sup_{k != 0} e^{-2 pi delta |k|_1}/(2 pi |k.omega|)
     (n = 2): exact on |k|_1 <= N, and for |k|_1 > N the Diophantine tail e^{-2 pi delta m} m^tau/(2 pi gamma), decreasing for
     m > tau/(2 pi delta).  Returns (Gamma_inf, c_inf = Gamma_inf gamma delta^tau)."""
-    N = N or max(50, int(30.0 / (2 * math.pi * delta)))
+    omega = _frequency2(omega)
+    delta = _positive(delta, "delta")
+    gamma = _positive(gamma, "gamma")
+    tau = _positive(tau, "tau")
+    N = max(50, int(30.0 / (2 * math.pi * delta))) if N is None else _cutoff(N)
     best = 0.0
     for a in range(-N, N + 1):
         m = N - abs(a)
@@ -103,9 +160,12 @@ def gamma_inf(omega, delta, gamma, tau=1, N=None):
         K = abs(a) + np.abs(k2)
         dot = np.abs(a * omega[0] + k2 * omega[1])
         msk = K > 0
+        _nonresonant(dot[msk])
         v = np.exp(-2 * math.pi * delta * K[msk]) / (2 * math.pi * dot[msk])
         best = max(best, float(v.max()))
-    M0 = max(N + 1, int(math.ceil(tau / (2 * math.pi * delta))))
+    # Bound the whole continuous tail. Rounding its maximum up to an integer
+    # can miss the larger value at floor(maximum) when an explicit N is small.
+    M0 = max(N + 1, tau / (2 * math.pi * delta))
     tail = math.exp(-2 * math.pi * delta * M0) * M0 ** tau / (2 * math.pi * gamma)
     G = max(best, tail)
     return G, G * gamma * delta ** tau
