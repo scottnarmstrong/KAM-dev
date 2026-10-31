@@ -109,8 +109,11 @@ def emit_chain(S, P, root):
         elif kind == "P":
             _, a, b = prog[i]
             d = st.parts("p%d" % j, cfgx, [0, i], book.get((0, i)), slot_poly(a), slot_poly(b),
-                         pairs[a][0].poly, pairs[b][0].poly)
+                         pairs[a][0].poly, pairs[b][0].poly, extra=X)
             assert d is not None, "segment %d: not a packed product" % j
+            vthm = "lg00%sSv_%d" % (tag, j)
+            vk = st.dec("Sv%d" % j, vthm, "partsSegOk %s lg00Jet.prog.ops lg00Cert.weight %s %d %d %d %s = true" % (
+                Ck, cfgx, j, a, b, d["R"]), ES.C_PROD * 2, d["data"], (), X)
             body = seg_head(j)[:-1] + [seg_head(j)[-1] + " :="] + [
                 "  segOk_of_partsSegOk (C := %s) (n := 2) (ops := lg00Jet.prog.ops)" % Ck,
                 "    (K := lg00Cert.emb) (wit := lg00Cert.wit) (W := lg00Cert.weight)",
@@ -118,8 +121,8 @@ def emit_chain(S, P, root):
                 "    (a := %d) (b := %d) (len := %d)" % (a, b, i)] + \
                 LL.wrap("(G := %s)" % d["G"], indent="    ") + LL.wrap("(R := %s)" % d["R"], indent="    ") + \
                 ["    (by decide +kernel)"] + LL.wrap(d["hcov"], indent="    ") + LL.wrap(d["hg"], indent="    ") + \
-                LL.wrap(d["hR"], indent="    ") + ["    (by decide +kernel)"]
-            segkeys.append(st.piece("S%d" % j, "segment", ES.C_PROD * 2, d["data"], d["deps"], body, X))
+                LL.wrap(d["hR"], indent="    ") + ["    " + vthm]
+            segkeys.append(st.piece("S%d" % j, "segment", 0.3, d["data"], d["deps"] + [vk], body, X))
         elif kind == "X":
             k = tuple(prog[i][1])
             kk = M.normKey(B, 2, c.emb, k)
@@ -143,34 +146,48 @@ def emit_chain(S, P, root):
                 assert list(a_) == list(ap) and list(b_) == list(bp), "residual operands differ"
                 d = st.parts("x%d_%d" % (j, jj), cfgw_x, [1, jj], book.get((1, idx, jj)),
                              "itemsPoly ((charPhaseModel 2 lg00Cert.emb lg00Cert.weight lg00Cert.piEnc %s).poly.terms."
-                             "filterMap (derivItem %d))" % (KEY, jj), "%s.negP" % Ep, ap, bp)
+                             "filterMap (derivItem %d))" % (KEY, jj), "%s.negP" % Ep, ap, bp, extra=X)
                 rs = residual_value(S, name, cfgw, g0.poly, E, jj)
                 rsv.append(rs)
                 th = "lg00%sRes_%d_%d" % (tag, j, jj)
+                g0x = "(charPhaseModel 2 lg00Cert.emb lg00Cert.weight lg00Cert.piEnc %s).poly" % KEY
+                vthm = "lg00%sResv_%d_%d" % (tag, j, jj)
+                vk = st.dec("Xv%d_%d" % (j, jj), vthm, (
+                    "((polyProductParts %s [1, %d] (itemsPoly (%s.terms.filterMap (derivItem %d))) %s.negP %s).map "
+                    "(expResidualOf lg00Cert.weight %s %s (%s.supNormUp lg00Cert.weight) %d)) = some %s" % (
+                        cfgw_x, jj, g0x, jj, Ep, d["R"], g0x, Ep, Ep, jj, fx(rs))), ES.C_PROD, d["data"], (), X)
                 body = ["theorem %s :" % th] + LL.wrap(
                     "expResidualUp lg00Cert.weight %s (charPhaseModel 2 lg00Cert.emb lg00Cert.weight lg00Cert.piEnc "
                     "%s).poly %s (%s.supNormUp lg00Cert.weight) %d = %s :=" % (cfgw_x, KEY, Ep, Ep, jj, fx(rs)),
                     indent="    ") + ["  expResidualUp_eq_of_parts"] + LL.wrap("(G := %s)" % d["G"], indent="    ") + \
                     LL.wrap("(R := %s)" % d["R"], indent="    ") + LL.wrap(d["hcov"], indent="    ") + \
-                    LL.wrap(d["hg"], indent="    ") + LL.wrap(d["hR"], indent="    ") + ["    (by decide +kernel)"]
-                res_keys.append(st.piece("Xr%d_%d" % (j, jj), "residual", ES.C_PROD, d["data"], d["deps"], body, X))
+                    LL.wrap(d["hg"], indent="    ") + LL.wrap(d["hR"], indent="    ") + ["    " + vthm]
+                res_keys.append(st.piece("Xr%d_%d" % (j, jj), "residual", 0.3, d["data"], d["deps"] + [vk], body,
+                                         X))
                 res_thms.append(th)
             rad = "lg00%sRad_%d" % (tag, j)
+            rsx = "(fun j => [%s, %s].getD j (CertArith.ofInt 0))" % (fx(rsv[0]), fx(rsv[1]))
+            rvthm = "lg00%sRadv_%d" % (tag, j)
+            rvk = st.dec("Xwv%d" % j, rvthm, "expWitnessRadiusR 2 lg00Cert.weight %s (charPhaseModel 2 lg00Cert.emb "
+                         "lg00Cert.weight lg00Cert.piEnc %s) ⟨%s, %d, %d⟩ %s = some %s" % (
+                             cfgw_x, KEY, Ep, ph, po, rsx, fx(r)), ES.C_HEAD * 2, (), (), X)
             body = ["theorem %s :" % rad] + LL.wrap(
                 "charWitRadius 2 lg00Cert.emb lg00Cert.wit lg00Cert.weight %s lg00Cert.piEnc %s = some %s :=" % (
                     cfgx, KEY, fx(r)), indent="    ") + LL.wrap(
-                "charWitRadius_eq (c := %d) (E := ⟨%s, %d, %d⟩) (rs := fun j => [%s, %s].getD j (CertArith.ofInt 0)) "
-                "(findKeyIdx_eq_of (by decide +kernel)) (forall_fin2 %s %s) (by decide +kernel)" % (
-                    ci, Ep, ph, po, fx(rsv[0]), fx(rsv[1]), res_thms[0], res_thms[1]), indent="  ")
-            rk = st.piece("Xw%d" % j, "radius", ES.C_HEAD * 2, [], res_keys, body, X)
+                "charWitRadius_eq (c := %d) (E := ⟨%s, %d, %d⟩) (rs := %s) "
+                "(findKeyIdx_eq_of (by decide +kernel)) (forall_fin2 %s %s) %s" % (
+                    ci, Ep, ph, po, rsx, res_thms[0], res_thms[1], rvthm), indent="  ")
+            rk = st.piece("Xw%d" % j, "radius", 0.5, [], res_keys + [rvk], body, X)
             h_own = "(WitRadiusIs.of_radius %s)" % rad
             h_none = "(WitRadiusIs.of_none (by decide +kernel))"
+            Fx = "charStepR 2 lg00Cert.emb lg00Cert.wit lg00Cert.weight %s %s %s %s" % (Ck, LL.key(k), fx(r), fx(r))
+            svthm = "lg00%sSv_%d" % (tag, j)
+            svk = st.dec("Sv%d" % j, svthm, "oneSegOk %s lg00Jet.prog.ops lg00Cert.weight %d (.char %s) (%s) = true" % (
+                Ck, j, LL.key(k), Fx), ES.C_HEAD, (), (), X)
             body = seg_head(j)[:-1] + [seg_head(j)[-1] + " :="] + LL.wrap(
-                "segOk_of_oneSegOk (op := .char %s) (F := charStepR 2 lg00Cert.emb lg00Cert.wit lg00Cert.weight %s %s "
-                "%s %s) (fun s m _ _ => composeStep_char_R %s %s s m) (by decide +kernel)" % (
-                    LL.key(k), Ck, LL.key(k), fx(r), fx(r), h_own if own else h_none, h_none if own else h_own),
-                indent="  ")
-            segkeys.append(st.piece("S%d" % j, "segment", ES.C_HEAD, [], [rk], body, X))
+                "segOk_of_oneSegOk (op := .char %s) (F := %s) (fun s m _ _ => composeStep_char_R %s %s s m) %s" % (
+                    LL.key(k), Fx, h_own if own else h_none, h_none if own else h_own, svthm), indent="  ")
+            segkeys.append(st.piece("S%d" % j, "segment", 0.3, [], [rk, svk], body, X))
         elif kind in ("Q", "I"):
             _, a = prog[i]
             r = pairs[i][0].rad
@@ -182,7 +199,11 @@ def emit_chain(S, P, root):
                 SW = "(lg00Cert.wit.sqrtWit.getD %d (0, ⟨⟨[]⟩, 0, 0⟩)).2" % w
                 cfgw_x = "(%s.forWitness 3 %d)" % (cfgx, i)
                 d = st.parts("q%d" % j, cfgw_x, [3], book.get((3, i)), "(SqrtWitness.model %s).poly" % SW,
-                             "(SqrtWitness.model %s).poly" % SW, Sp, Sp)
+                             "(SqrtWitness.model %s).poly" % SW, Sp, Sp, extra=X)
+                vstmt = ("((mulParts lg00Cert.weight %s [3] (SqrtWitness.model %s) (SqrtWitness.model %s) %s).bind "
+                         "(sqrtRadiusOf 2 lg00Cert.weight %s (CertModel.toDeg lg00Cert.weight lg00Cert.piEnc 0 "
+                         "(%s.slotPair lg00Cert.weight %d).1) %s)) = some %s" % (
+                             cfgw_x, SW, SW, d["R"], cfgw_x, Ck, a, SW, fx(r)))
                 stmt = ("((lg00Cert.wit.sqrtWit.find? (fun e => e.1 == %d)).bind fun e => sqrtWitnessRadius 2 "
                         "lg00Cert.weight %s (CertModel.toDeg lg00Cert.weight lg00Cert.piEnc 0 (%s.slotPair "
                         "lg00Cert.weight %d).1) e.2) = some %s :=" % (i, cfgw_x, Ck, a, fx(r)))
@@ -193,24 +214,33 @@ def emit_chain(S, P, root):
                 Qp = c.wit.invWit[ni]
                 Qx = "(lg00Cert.wit.invWit.getD %d ⟨[]⟩)" % ni
                 cfgw_x = "(%s.forWitness 2 %d)" % (cfgx, ni)
-                d = st.parts("i%d" % j, cfgw_x, [2], book.get((2, ni)), Qx, slot_poly(a), Qp, pairs[a][0].poly)
+                d = st.parts("i%d" % j, cfgw_x, [2], book.get((2, ni)), Qx, slot_poly(a), Qp, pairs[a][0].poly,
+                             extra=X)
+                sp = "(%s.slotPair lg00Cert.weight %d).1" % (Ck, a)
+                vstmt = ("((mulParts lg00Cert.weight %s [2] (CertModel.mk 0 %s (CertArith.ofInt 0)) (CertModel.mk 0 "
+                         "%s.poly %s.rad) %s).bind (invRadiusOf lg00Cert.weight %s)) = some %s" % (
+                             cfgw_x, Qx, sp, sp, d["R"], Qx, fx(r)))
                 stmt = ("(lg00Cert.wit.invWit[%d]?.bind fun Q => invWitnessRadius 2 lg00Cert.weight %s (%s.slotPair "
                         "lg00Cert.weight %d).1 Q) = some %s :=" % (ni, cfgw_x, Ck, a, fx(r)))
                 head = "invRad_of_get (Q := lg00Cert.wit.invWit.getD %d ⟨[]⟩) rfl" % ni
                 lem, step, F_ = "invWitnessRadius_eq_of_parts", "composeStep_inv_of", \
                     "invStepR lg00Cert.wit lg00Cert.weight %s %d %s" % (Ck, a, fx(r))
             assert d is not None
+            rvthm = "lg00%sRadv_%d" % (tag, j)
+            rvk = st.dec("%swv%d" % (kind, j), rvthm, vstmt, ES.C_PROD, d["data"], (), X)
             body = ["theorem %s :" % rad] + LL.wrap(stmt, indent="    ") + ["  " + head] + \
                 ["    (%s" % lem] + LL.wrap("(G := %s)" % d["G"], indent="      ") + \
                 LL.wrap("(R := %s)" % d["R"], indent="      ") + LL.wrap(d["hcov"], indent="      ") + \
-                LL.wrap(d["hg"], indent="      ") + LL.wrap(d["hR"], indent="      ") + ["      (by decide +kernel))"]
-            rk = st.piece("%sw%d" % (kind, j), "radius", ES.C_PROD, d["data"], d["deps"], body, X)
+                LL.wrap(d["hg"], indent="      ") + LL.wrap(d["hR"], indent="      ") + ["      %s)" % rvthm]
+            rk = st.piece("%sw%d" % (kind, j), "radius", 0.3, d["data"], d["deps"] + [rvk], body, X)
             op = ".sqrt %d" % a if kind == "Q" else ".inv %d" % a
+            svthm = "lg00%sSv_%d" % (tag, j)
+            svk = st.dec("Sv%d" % j, svthm, "oneSegOk %s lg00Jet.prog.ops lg00Cert.weight %d (%s) (%s) = true" % (
+                Ck, j, op, F_), ES.C_HEAD, (), (), X)
             body = seg_head(j)[:-1] + [seg_head(j)[-1] + " :="] + LL.wrap(
-                "segOk_of_oneSegOk (op := %s) (F := %s) (%s (j := %d) (len := %d)%s %s (by decide +kernel)) "
-                "(by decide +kernel)" % (op, F_, step, j, i, " (nInv := %d)" % ni if kind == "Q" else "", rad),
-                indent="  ")
-            segkeys.append(st.piece("S%d" % j, "segment", ES.C_HEAD, [], [rk], body, X))
+                "segOk_of_oneSegOk (op := %s) (F := %s) (%s (j := %d) (len := %d)%s %s (by decide +kernel)) %s" % (
+                    op, F_, step, j, i, " (nInv := %d)" % ni if kind == "Q" else "", rad, svthm), indent="  ")
+            segkeys.append(st.piece("S%d" % j, "segment", 0.3, [], [rk, svk], body, X))
         else:
             raise ValueError(kind)
     # the plan check in chunks
