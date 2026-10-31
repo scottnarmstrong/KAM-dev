@@ -25,6 +25,13 @@ lean_lib «KAM» where
   globs := #[.andSubmodules `KAM]
   leanOptions := projectLeanOptions
 
+/-- LG00, opt-in: the kernel-checked tori of Locatelli–Giorgilli's secular Sun–Jupiter–Saturn model and the
+confinement theorem. Not a default target (the certificate data take tens of CPU-hours): build it only with
+`lake build LG00`. -/
+lean_lib LG00 where
+  globs := #[.andSubmodules `LG00]
+  leanOptions := projectLeanOptions
+
 private def runProjectScript (name : String) (args : List String) : ScriptM ExitCode := do
   let pkg ← getRootPackage
   let child ← IO.Process.spawn {
