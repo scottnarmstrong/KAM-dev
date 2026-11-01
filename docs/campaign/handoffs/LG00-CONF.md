@@ -4,6 +4,44 @@ Brief: `/home/scott/kam-tools/briefs/LG00-CONF.md`. Branch `lg00-conf` (from `lg
 `/home/scott/KAM-dev-worktrees/lg00-conf`. Local commits only; never pushed or merged. Design:
 `docs/campaign/design/LG00-CONFINEMENT.md` (facts revision 2, after kamx-adapt's graph adapter).
 
+## LG00-RELEASE support (2026-11-01, 23:30 UTC; for kamx-pk-gen's `lg00-release`)
+
+The audited branch is `lg00-conf2` at `ec47bc7b`; AUDIT-LG00-CONF-PACKED-1 runs on it. Its Lean stays as it is, and
+this section is a docs-only addition. When asked, I port the confinement part into the release package.
+
+**What the release needs from the confinement side** (sent to kamx-pk-gen):
+- **Modules:** the 14 existing `LG00.Confinement.*` modules, byte-identical to `lg00-app`'s and `lg00-packed`'s,
+  and the 4 new ones: `Final/{BoxCheck, Common, Assembly}` and `Theorem1`.
+- **Import closure:** `Theorem1`'s full LG00 import closure, dependencies first, is in
+  `scripts/lg00conf/theorem1_closure.txt` (737 modules: 549 certificate data, 65 box, 14 + 4 confinement, 3 bridge,
+  the rest shared LG00 modules). Outside LG00 it reaches only KAM, Mathlib and `LG00P.TP/TPP` (through the bridge).
+- **Do not build `LG00/ConfCommon.lean`:** it is killed at 4 GB (erratum above). `conf_boxDeriv` and
+  `conf_commonChecks` replace its two theorems.
+- **Bridge names:** `Theorem1` imports `LG00B.TP.Main` and `LG00B.TPP.Main`. If the release renames those modules,
+  only these two import lines change.
+- **Package options:** the 4 new modules compile under the LG00 package's options (`autoImplicit false`, the five
+  linters) with 0 diagnostics.
+- **Box costs** (fresh compile, plain `lean`, 4 GB cap):
+  - 64 of the 65 `LG00.Box.*` modules pass: 204 CPU-s in total, largest RSS 3.06 GB (`Balls.T37`), 0 warnings.
+  - **`LG00.Box.Balls.T38` is killed at 4 GB** (exit 137, RSS 5.45 GB at the kill). It is the third twin of
+    `LG00.TP/TPP.Balls.T38`: the same jet ops `[7600, 7800)`, chunked by the jet's `OPS_PER_DEF = 200`. LG00-T2 ran
+    those twins solo at a 7152M cap (6.0 GB charged).
+  - A from-scratch release build therefore needs `LG00.Box.Balls.T38` in the same solo list, or a re-chunked jet.
+    That decision is the orchestrator's; I ran nothing above 4 GB.
+- **The whole check in a Lake build:** `lake build LG00.Confinement.Theorem1`, then `#print axioms
+  LG00.Confinement.lg00_confinement`. Expected: `[propext, Classical.choice, Quot.sound]`.
+
+**Resume after reboot (supersedes the notes below for this phase):**
+- Nothing of mine runs, and the final theorem is built.
+- After the reboot, `scripts/lg00conf/build_final.sh` re-confirms it in under 1 minute, once the bridge
+  (`v2-packed-cons/.lake/v2-packed-bridge`) and the packed packages are back in place. Their paths are in
+  `scripts/lg00conf/env.sh`.
+- Pending: the port into `lg00-release` when kamx-pk-gen asks (branch and worktree from it), and the outcome of
+  AUDIT-LG00-CONF-PACKED-1.
+- Scratch is under `/home/scott/KAM-dev-worktrees/lg00-conf/.lake/conf-final`, which survives the reboot:
+  - `optcheck/`: the options check and the box costs;
+  - `logs/box_costs.tsv`: one row per box module.
+
 ## LG00-CONF-PACKED: the final theorem by the packed route (2026-11-01, BUILT 22:26 UTC)
 
 **`LG00.Confinement.lg00_confinement` is proved, with no hypotheses:**
