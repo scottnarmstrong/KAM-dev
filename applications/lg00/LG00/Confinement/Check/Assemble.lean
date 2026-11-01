@@ -34,6 +34,8 @@ these checks.
 
 namespace LG00.Confinement
 
+open KAM.Application.Confinement
+
 open KAM KAM.Certificate KAM.Application CertArith
 
 variable {α : Type} [CertArith α]

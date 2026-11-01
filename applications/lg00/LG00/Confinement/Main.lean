@@ -33,6 +33,8 @@ data and `decide +kernel` proofs of the checks; its exact text is in
 
 namespace LG00.Confinement
 
+open KAM.Application.Confinement
+
 open KAM KAM.Certificate KAM.Application CertArith
 
 /-- **The shape of LG00-T2's torus theorems**: the certificate Hamiltonian is LG00's (11) in the

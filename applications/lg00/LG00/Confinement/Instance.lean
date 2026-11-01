@@ -29,6 +29,8 @@ The proof: `twoTorus_confinement` in the chart, with the tori `certGraphTorus` a
 
 namespace LG00.Confinement
 
+open KAM.Application.Confinement
+
 open Set Function KAM KAM.Certificate KAM.Application
 
 /-- **Confinement of the Table 3 orbit between two certified tori** (LG00 Theorem 1 for the model
@@ -136,7 +138,7 @@ theorem lg00_confinement_of {α₁ α₂ : Type} [CertArith α₁] [LawfulCertAr
     show (lg00A0Q 0 : ℝ) < T₂.graph₁ θ₀
     linarith
   /- the chart orbit -/
-  obtain ⟨w, hw0, hw⟩ := twoTorus_confinement T₁ T₂ hVlip hVC continuous_lg00Hc hHd
+  obtain ⟨w, hw0, hw, -⟩ := twoTorus_confinement T₁ T₂ hVlip hVC hHd
     (fun p _ => fderiv_hamiltonianVectorField lg00Hc p) hm hHm hlo₁ hhi₁ hlo₂ hhi₂ hα₀ hβ₀
     hface hw₀ hw₀E hw₀₁ hw₀₂
   have hwpos : ∀ u, w u ∈ lg00PositivePhase := fun u =>

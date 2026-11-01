@@ -6,7 +6,7 @@ Authors: Scott Armstrong, Zohar Komargodski
 module
 
 public import LG00.Physical.Transport
-public import LG00.Confinement.Periodic
+public import KAM.Application.Confinement.Periodic
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import Mathlib.Analysis.Analytic.Constructions
 
@@ -31,6 +31,8 @@ open Set KAM
 open scoped NNReal
 
 namespace LG00.Confinement
+
+open KAM.Application.Confinement
 
 /-- **Energy conservation**: `DH(p)(X_H(p)) = 0`. -/
 theorem fderiv_hamiltonianVectorField (H : Phase → ℝ) (p : Phase) :

@@ -68,7 +68,11 @@ def lg00NormalAction (z : (Fin 2 → ℝ) × (Fin 2 → ℝ)) (j : Fin 2) : ℝ 
 ```
 is `I_j = (X_j² + Y_j²)/2` with `X = Qᵀξ`, `Y = Q⁻¹η`: the action of LG00's j-th normal mode (eq. (14)).
 
-## 2. The general lemmas (pure mathematics; `LG00/Confinement/`)
+## 2. The general lemmas (pure mathematics; now core `KAM/Application/Confinement/`)
+
+Since LG00-CONF-SWITCH, §2.1–2.3 live in the core (`KAM.Application.Confinement.*`, namespace
+`KAM.Application.Confinement`); `twoTorus_confinement` there has no `Continuous H` hypothesis and also states
+uniqueness of the global solution.
 
 `Phase := (Fin 2 → ℝ) × (Fin 2 → ℝ)`, points `(θ, a)`; `boxSet α β := {p | p.2 ∈ Set.Icc α β}`.
 
@@ -408,10 +412,7 @@ coefficient moduli, not sups):
 
 | Module | Imports | Content |
 |---|---|---|
-| `GlobalODE` | Mathlib | clamp, `exists_global_solution` |
-| `Periodic` | Mathlib | `exists_lipschitzOnWith_of_periodic` |
-| `Level` | Mathlib | fibre uniqueness in `a₂`, `face_of_cone` |
-| `TwoTorus` | the three above | `GraphTorus`, `twoTorus_confinement` |
+| core `KAM.Application.Confinement.{GlobalODE, Periodic, Level, TwoTorus}` | Mathlib | the general lemmas of §2.1–2.3 (moved to the core by LIFT-CONF, landed `ad43b900`; the LG00 copies are deleted, LG00-CONF-SWITCH) |
 | `Localize` | kamx-adapt's adapter (`KAM.Application.GraphCert`) | the `a₁` Lipschitz bound and the localization (§2.4) |
 | `InitialPoint` | `LG00` model | §1 |
 | `Facts` | `InitialPoint`, certificate defs | `LG00ConfFacts` |

@@ -6,7 +6,7 @@ Authors: Scott Armstrong, Zohar Komargodski
 module
 
 public import LG00.Confinement.Facts
-public import LG00.Confinement.TwoTorus
+public import KAM.Application.Confinement.TwoTorus
 public import LG00.Confinement.Localize
 
 /-!
@@ -31,6 +31,8 @@ and a certified torus `lg00TorusWith c ω K∞ s∞`:
 @[expose] public noncomputable section
 
 namespace LG00.Confinement
+
+open KAM.Application.Confinement
 
 open Set Function KAM KAM.Certificate KAM.Application
 

@@ -32,6 +32,8 @@ public import KAM.Application.Observables
 
 namespace LG00.Confinement
 
+open KAM.Application.Confinement
+
 open KAM KAM.Certificate KAM.Application CertArith
 
 variable {α : Type} [CertArith α]

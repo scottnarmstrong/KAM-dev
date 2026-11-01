@@ -39,6 +39,8 @@ about the exact tori.
 
 namespace LG00.Confinement
 
+open KAM.Application.Confinement
+
 open KAM KAM.Certificate KAM.Application
 
 /-- **`h` is LG00's Hamiltonian (11) in the certificate's chart**: at every real point with positive

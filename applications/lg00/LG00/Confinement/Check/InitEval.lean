@@ -29,6 +29,8 @@ the emitted action `a₁` at an initial angle `θ₀` of the Table 3 point (`lg0
 
 namespace LG00.Confinement
 
+open KAM.Application.Confinement
+
 open KAM KAM.Certificate KAM.Application CertArith CertBall
 
 variable {α : Type} [CertArith α]
