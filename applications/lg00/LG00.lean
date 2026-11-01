@@ -22,6 +22,7 @@ public import LG00.Kernel.Ranges
 public import LG00.Kernel.SegFast
 public import LG00.Kernel.StageTwo
 public import LG00.Kernel.WitMemo
+public import LG00.Confinement.Instance
 public import LG00.Model
 public import LG00.Physical.Chart
 public import LG00.Physical.Defs
