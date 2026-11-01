@@ -5,10 +5,10 @@ Authors: Scott Armstrong, Zohar Komargodski
 -/
 module
 
-public import LG00.TPP.Final.Check
-public import LG00.TPP.Final.Freq
+public import LG00.TPP.PK.MainJ
+public import LG00.TPP.Final.Static
+public import LG00.TPP.Balls.HamBounds
 public import LG00.Physical.HamIdentity
-public import KAM.CertificateSharp.V2.RouteARefinedS
 
 /-!
 # LG00 T″: the torus theorem (generated)
@@ -36,8 +36,8 @@ truncated at order 70, with the Table 4 data).
    `ω₂ = (s∞/s₀) ω₂,centre` lies in `Γ″`:
    `|1 + ω₂/0.00025790797112834715| ≤ 5·10⁻¹⁰`.
 
-Proved from the kernel check of `lg00Cert` at route A refined with the certified sharp sites
-(`lg00_check`, `checkTorusCertificateV2_sound`), `lg00Ham_identity`, and the window lemma. -/
+Proved by the packed jet route at LG00's own constants (`pk_kamTorus`, `LG00.TPP.PK.MainJ`:
+`checkV2With_jetSharp_sound` with `jetBase` and `routeARefinedPackedSJ`; LG00-RELEASE). -/
 theorem lg00_kamTorus :
     (∀ θ a : Fin 2 → ℝ, (∀ j, 0 < lg00Act a j) →
       lg00Cert.H (fun j => (θ j : ℂ), fun j => (a j : ℂ)) =
@@ -46,11 +46,8 @@ theorem lg00_kamTorus :
     ∃ (Kinf : (Fin 2 → ℂ) → (Fin 2 → ℂ) × (Fin 2 → ℂ)) (sinf : ℝ),
       lg00TorusWith lg00Cert lg00OmegaStarPP Kinf sinf ∧
       |1 + (sinf / ((1000001 / 1000000 : ℚ) : ℝ)) * (-0.00025790797112834715 : ℝ) /
-        0.00025790797112834715| ≤ 5e-10 := by
-  refine ⟨lg00Ham_identity, by decide +kernel, ?_⟩
-  obtain ⟨Kinf, sinf, h⟩ := (lg00_certifiedTorus_iff lg00Cert lg00OmegaStarPP).mp
-    (checkTorusCertificateV2_sound routeV2AllS lg00_check lg00_freqEncloses lg00_diophantine)
-  exact ⟨Kinf, sinf, h, lg00_window h.2.2.2.2.2.2.2.2.2.2⟩
+        0.00025790797112834715| ≤ 5e-10 :=
+  pk_kamTorus
 
 /-- `lg00_kamTorus` in the form of LG00-CONF's assembly. -/
 theorem lg00_kamTorusStatement : LG00TorusStatement lg00Cert lg00OmegaStarPP lg00WindowTPP :=
