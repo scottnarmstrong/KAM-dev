@@ -177,6 +177,10 @@ module.
   `N ≈ 1,200–1,300`, i.e. `3·10⁶` fibres, about 1 h of kernel CPU in about 1,400 shards (4 GB cap).
   At `b = 6.6·10⁻⁴` it needs `N ≈ 5,000`, about `5·10⁷` fibres and 16–20 h. These are opt-in
   application builds, never in the default build.
+- **Correction (1 November 2026, V2-BULK).** The 3.39 GB base above was measured on a non-module
+  scratch file. As a `lake build` module the base is about 1.5–1.6 GB, so about 11,000 fibres fit per
+  4 GB shard. The SJS shard counts become about 307, 1,275 and 5,278, not about 1,400 at the first
+  bite (handoff V2-BULK, suspected errata; §7).
 
 ## 5. Python mirror
 
@@ -192,3 +196,219 @@ General `n ≥ 4` enumeration (the fiber theorem is general; only the walk is `m
 higher-degree number fields; a positive three-frequency example for route B (route B needs
 `ρ ≤ 1`, and T3 has `ρ = 9`); producer-side route selection (improvement #3); a bulk bound
 for far-from-resonance fibres, which would cut the SJS walks by orders of magnitude (§4).
+
+## 7. V2-BULK: a bulk bound for the fibres far from resonance
+
+Date: 1 November 2026. Branch `v2-bulk` from `origin/main` at `01d36418` (owner question 2 of the
+V2-3FREQ handoff, approved). Additive: new modules only. `SmallDivQ.lean` and the landed `Fiber/*`
+modules stay byte-identical.
+
+**Problem.** `walk2` evaluates every fibre `k' = (a, b)` with `0 < |a| + |b| ≤ N`, which is
+`2N(N + 1)` fibres. For the SJS frequencies (§4) that is `3·10⁶–6·10⁷` fibres. Yet at the first
+bite, only `6.9·10³` fibres have `|x + p| < 10⁻³`, and the others carry `1.8 %` of `S`
+(mirror sweep, `ω' = (0.40288, −2.2037·10⁻⁴)`, `δ = 5.3·10⁻³`, `N = 1310`).
+
+**Structure used.** Along a row `a` (fixed), `x_b = aω'₀ + bω'₁` is an arithmetic progression of
+step `ω'₁`. The application orders coordinates so that `|ω'₁|` is small (for SJS it is the secular
+frequency over the fast clock). A run of consecutive `b` on which `p` is constant and `x_b + p` keeps
+one sign has `|x_b + p|` affine in `b`. The weights `e^{-2πδ(|a|+|b|)}` are geometric in `|b|`.
+Both facts make a whole run summable from its two endpoints.
+
+**The bound (any run, no Diophantine input).** Take a run `b = σ(lo + i)`, `i₀ ≤ i ≤ i₁`, with
+`σ = ±1` and `|b| = lo + i`. Put `p = nearP(X(i₀))`, `Z(i) = X(i) + p·2^q` and
+`Rd(i) = |a|R₀ + (lo + i)R₁`, all integers. Let `s` be the sign of `Z(i₀)`, `F = sZ − Rd` and
+`G = sZ + Rd`. Both are affine in `i`. The check `F(i₀), F(i₁) > 0` and `2G(i₀), 2G(i₁) ≤ 2^q`
+then gives, for every `i` in the run:
+
+  `Λ/2^q ≤ |x_b + p| ≤ 1/2`, where `Λ = min(F(i₀), F(i₁))`.
+
+This holds because an affine function on an interval lies above the smaller endpoint value. With
+`x = e/2^P ≥ e^{-2πδ}` and `Σ_{j<2^t} x^j ≤ G_t/2^P` (a checked table, `G_{t+1} ≥ G_t(1 + x^{2^t})`),
+the run's terms sum to at most
+
+  `x^{|a|+lo+i₀}·(x^{|p|}·Λ⁻²·2^{2q} + [p ≠ 0](|p| − ½)⁻² + x·C₀)·G_t/2^P`.
+
+That is one `mode3`-shaped rounded value with the weights replaced by `mulUp(powUp(j₀), G_t)`. A
+single fibre is the case `i₀ = i₁`, `t = 0`, which is exactly `mode3`. Nothing about `p` or the
+choice of runs is assumed: soundness uses only the checked endpoint inequalities.
+
+**The walk.** Row `a = i − N` (bisection over `i < 2^l`, as in `walk2`) is split into two half-rows,
+`b = lo + i ≥ 0` (`lo = 1` when `a = 0`) and `b = −(1 + i)`. Each half-row is bisected over
+`i < 2^l`. A node `[i₀, i₀ + 2^t)` (clipped at `N − |a|`) is accepted as a run if the check passes
+and either
+- `rd·max(G(i₀), G(i₁)) ≤ rn·Λ`, so `|x + p|` varies by at most `rn/rd` and the loss is at most
+  `(rn/rd)²`; or
+- the run's value is at most `tol`.
+
+Otherwise the node splits. A leaf (`t = 0`) must pass the check. The acceptance rule only affects cost
+and tightness, never soundness. Near a crossing of an integer (a near-resonance) the walk ends
+in single fibres, evaluated as by `mode3`. Elsewhere it takes long runs.
+
+**Soundness glue.** `BCov S v` says that some per-fibre choice `(p_k, L_k)` on the finite mode set `S`
+satisfies the fibered theorem's hypotheses, with summands summing to at most `v` (base `x`). It is
+closed under disjoint unions (choices glued with `if k ∈ S`), subsets (terms are nonnegative) and
+finite disjoint unions. The walk gives `BCov (modeBox 2 N) (s/2^P)`, and
+`smallDivisorSum_snoc_le_fiber` with `E_j = x^j` finishes, as in `smallDivisorSum_snoc2_le_walk`.
+The output has the same form: `E₁·3.3075 + s/2^P + tailQ`.
+
+**Counts (exact mirror) and kernel projections (as built).**
+- The node counts are from the exact mirror `scripts/certifier/fiber3_bulk.py` (node by node,
+  `rn/rd = 5/4`, `tol = 10⁻⁹ S`, `P = 128`).
+- No SJS walk, bulk or plain, was run in the kernel. Both kernel columns (minutes and 4 GB shards)
+  are **projections** from the per-node law below (bulk) and the per-fibre law (plain walk).
+- "Bulk minus plain-walk sum" is relative to a **floating-point** evaluation of the fibered sum
+  (`sd_sum_fiber_np`: no rounding, no tail, true exponential), not to the exact landed walk. It also
+  contains the fixed-point bias `e/2^P ≥ e^{−6.28δ}` that the landed walk shares.
+
+| SJS bite (cubic γ) | `N` | plain-walk fibres | bulk nodes (values) | bulk minus float sum | kernel (projected): bulk / plain walk | 4 GB shards (projected): bulk / plain walk |
+|---|---:|---:|---:|---:|---:|---:|
+| `2.65·10⁻³` | 1,298 | `3.4·10⁶` | 44,568 (28,212) | +0.46 % | 1.0 min / 1.1 h | 4 / 307 |
+| `1.33·10⁻³` | 2,647 | `1.4·10⁷` | 168,464 (94,579) | +0.22 % | 3.9 min / 4.7 h | 13 / 1,275 |
+| `6.6·10⁻⁴` | 5,387 | `5.8·10⁷` | 653,691 (345,363) | +0.31 % | 15 min / 19 h | 51 / 5,278 |
+
+Kernel laws, from `lake build` of shard modules importing `Fiber/BulkSite`:
+
+- The base is 1.6 GB.
+- The bulk walk costs 1.4 ms and about 180 KB of kernel cache per node. The 8,033-node probe took
+  13 s and 3.05 GB.
+- The plain walk costs 1.2 ms and 215 KB per fibre (V2-3FREQ).
+
+**Interfaces (as built, new modules).**
+
+| Module | Content |
+|---|---|
+| `Fiber/Bulk.lean` | `termX`, `BCov`, `BCov.union`/`subset`/`biUnion`; `gTabOk`, `gTabOk0`, `gTabOk0_spec`; `run_point`; `minN`, `maxN`, `sameSign`, `colX`/`colZ`/`colR`, `blkValK`, `blkK`, `blkValK_ge`, `blkK_spec`; `accOk`, `hrow`, `loP`, `rowB`, `walkB`, `hrSet`, `rowSet`, `hrow_spec`, `rowB_spec`, `walkB_sound`; `smallDivisorSum_snoc2_le_bulk` |
+| `Fiber/BulkSite.lean` | `BulkWit`, `bulkSumOk`, `bulkSiteOk`, `sdConst_ray_of_snocBound`, `sdConst_ray_of_bulkSiteOk`; `bulkPreOk`, `bulkSiteOk_of` (shards); `SiteWitH` (`g`, `bulk`), `siteOkH`, `sdConst_of_siteOkH`, `siteOkH_g`, `siteOkH_bulk_of` |
+| `Fiber/RouteH.lean` | `routeARefinedH`, `routeBRefinedH`; `RefinedWitH.ofG`, `RefinedBWitH.ofG` (same verdict); `routeV2H = routeV2G.orElse (routeARefinedH.orElse routeBRefinedH)` |
+| `Tests/BulkToy.lean` | `bkFreq = (θ − 1, 3θ² + 24θ − 35, 1)`, `θ = ∛2`; premise, enclosure, one bulk site (452 nodes for 8,580 fibres), also from two shards |
+| `Tests/BulkRouteB.lean` | `toyB3` through `routeBRefinedH` with two `.bulk` sites; `CertifiedTorus toyB3 cubicFreq` |
+| `Tests/BulkXLang.lean` | 28 values of the mirror decided by the kernel (generated by `fiber3_bulk_xlang.py`) |
+
+**Out of scope.** These are recorded in the handoff as owner questions:
+
+- *A run across a half-integer crossing* (`p` changes inside the run). The float model puts its saving
+  at a third of the nodes.
+- *A one-sided integral bound for the run next to an integer crossing* (`Σ_j (F₀ + j d)⁻² ≤ F₀⁻² +
+  1/(d(F₀ + d/2))`). It would make each crossing `O(1)` nodes instead of `O(log_{rn/rd})`, which is
+  the route to about `10⁴` nodes at the first SJS bite.
+
+The clock choice (owner question 3) stays with the application.
+
+## 8. V2-BULK-RUNS: tent runs, crossing runs and a computed crossing cut
+
+Date: 1 November 2026, on top of V2-BULK (orchestrator decision 1, owner question 1 of the V2-BULK
+handoff). New modules only; the V2-BULK modules are unchanged.
+
+**Why.** At the first SJS bite, `walkB` spends its 44,568 nodes on two kinds of half-rows:
+- 738 half-rows with an integer crossing, at 28.5 nodes each. Isolating a crossing by bisection costs
+  `O(log M)` nodes, and the ratio runs around it cost `O(log_{5/4})` more.
+- 745 half-rows with a half-integer crossing, at 21.4 nodes each. A plain run cannot contain a
+  change of `p`.
+
+The 3,709 half-rows with no crossing cost 2.0 nodes each.
+
+The mass map (float) shows how much each part matters:
+- the ±3 fibres around integer crossings carry 86.9 % of `S`;
+- no-crossing half-rows carry 12.5 %;
+- the receding sides of crossings carry 0.24 % and the approaching sides 0.44 %;
+- half-integer half-rows carry 0.001 %.
+
+**Run types (`Fiber/BulkRuns.lean`).**
+- *Tent run* (`tentK`), across a half-integer, with `p₀ = −⌊X(i₀)/2^q⌋`.
+  - The certified distance is `min(Z − Rd, 2^q − Z − Rd)` with `Z = X + p₀2^q`. It is the minimum
+    of two affine functions, so its four endpoint values bound it below.
+  - Each fibre takes the nearer of `p₀` and `p₀ − 1`.
+  - The weight uses `min(|p₀|, |p₀−1|)`, and the term `j = 0` uses `max(·, 1)`.
+- *Crossing run* (`apK`): `p` constant and one sign, as `blkK`. The certified distance
+  `F(i) = sZ − Rd` has the exact integer slope `d = sσC₁ − R₁`, and every fibre keeps its own lower
+  bound `F(i)/2^q`.
+  - Receding (`d ≥ 0`): `Σ_{j<n} x^j (F₀+jd)⁻² ≤ (1/u − x^n/(u+nd))/(d+(1−x)u)`, with
+    `u = F₀ − d/2 > 0`. This is telescoping, and `x^n` is bounded below by `powDownK`, a
+    floor-rounded binary power.
+  - Approaching (`d < 0`): the weights are at most the largest, and
+    `Σ_{k<n} (F₁+ke')⁻² ≤ n/((F₁−e'/2)(F₁+(n−½)e'))`.
+  - Acceptance: the near end must be at least `s|d|` from the crossing; when approaching, the
+    weights must also vary by at most `rn/rd`. Before V2-BULK-CUTS a value at most `tol` was also
+    accepted; since the cuts a crossing run is accepted by its quality alone (CUTS subsection
+    below).
+- *Weights at any length*: `gsumK n = ⌈2^P(2^P − powDownK n)/(2^P − e)⌉ ≥ 2^P Σ_{j<n} x^j`. This
+  needs no table and needs `e < 2^P`. `blkK_spec_gen` is `blkK_spec` at the run's own length.
+
+**Walk (`Fiber/Bulk2.lean`, `walkB2`).** A node `[i₀, i₀+n)` is handled by the first of these that
+applies:
+1. a single fibre;
+2. a plain run, a tent run or a crossing run;
+3. if the centre line crosses an integer (`crossCut`, one division), two options:
+   - the crossing fibre alone plus one crossing run on each side;
+   - otherwise the cut `[i₀, i_c−s)`, the single fibres `[i_c−s, i_c+s]` and `(i_c+s, i₀+n)`,
+     each recursed;
+4. otherwise its two halves.
+
+Fuel bounds the recursion. Soundness is independent of every cut point and acceptance rule. Each
+branch partitions the index interval (`runSet_split`), and each leaf is a run check with its own
+theorem (`hnode_spec`, `walkB2_sound`, `smallDivisorSum_snoc2_le_bulk2`).
+
+**Site and engine.** `Fiber/Bulk2Site.lean`: `bulk2SiteOk`, `bulk2SiteOk_of` (shards) and
+`SiteWitK` (`h` = every `SiteWitH`, plus `bulk2`). `Fiber/RouteBK.lean`: route B with `SiteWitK`
+sites, copied by script from `RouteBG`, with `ofH` (same verdict). Route A is not copied, because
+the combined engine of applications is V2-CONSOL's.
+
+**Measured (exact mirror `scripts/certifier/fiber3_bulk2.py`; `rn/rd = 5/4`, `tol = 10⁻⁹ S`,
+`s = 2`, `P = 128`).** "Over float sum" is relative to a floating-point evaluation of the fibered
+sum, as in §7.
+
+| SJS bite (cubic γ) | fibres | `walkB` nodes / values | `walkB2` nodes / values | `walkB2` over float sum | certified `c` (`walkB2` / `walkB`) |
+|---|---:|---:|---:|---:|---|
+| `2.65·10⁻³` | `3.4·10⁶` | 44,568 / 28,212 | **13,719** / 20,425 | +0.40 % | `2.357·10⁻⁷` / `2.358·10⁻⁷` |
+| `1.33·10⁻³` | `1.4·10⁷` | 168,464 / 94,579 | **38,028** / 56,265 | +0.22 % | |
+| `6.6·10⁻⁴` | `5.8·10⁷` | 653,691 / 345,363 | **122,921** / 164,699 | +0.31 % | |
+
+**Kernel cost tracks value computations, not nodes.** A value costs about three binary powers of
+`P`-bit numbers. Before V2-BULK-CUTS, `walkB2` evaluated more values per node than `walkB` does,
+because a node that ends up split could compute plain, tent and crossing values for their tolerance
+tests; the cuts (subsection below) remove the tent and crossing ones. Kernel probes at the first
+bite, before the cuts (temporary shard modules, not committed; base about 1.5 GB):
+
+| 512-row block | `walkB2` nodes, values | build, peak | `walkB` nodes, build, peak |
+|---|---|---|---|
+| typical | 1,860, 2,259 | 11 s, 2.0 GB | 8,033, 13 s, 3.05 GB |
+| densest | 7,311, 12,942 | 19 s, 3.8 GB | 21,249, over 4 GB (killed) |
+
+At the first bite, extrapolated from the two probed blocks (of six), the whole `walkB2` walk
+before the cuts is about 50 s of kernel time in 4–5 shards. That is a modest gain over `walkB` (about 1 min projected, 4 shards). At the third bite the
+values drop 2.1× (`walkB2` 164,699 against `walkB` 345,363). Possible further savings are listed in
+the handoff.
+
+**V2-BULK-CUTS (as built; orchestrator decision).** These cuts change acceptance and dispatch only,
+so soundness is unchanged (`run3_spec`):
+- `hnode` tries a plain run then a crossing run when the node has the plain shape (`plainShape`), and
+  a tent run otherwise. The two shapes are complementary, so no value is spent on a run type that
+  cannot pass.
+- A crossing run is accepted by its quality alone, and its value is computed only when it is
+  accepted.
+- `P = 128` at all bites (audit AUDIT-V2-BULK-RUNS-1, E1). `P = 64` was tried at the first two
+  bites. It raised `N` (1,318 against 1,298 and 2,688 against 2,647, so 3.1 % more fibres at the
+  first bite) and gave about 2 % more nodes and values, with no kernel-time gain.
+
+Exact mirror at `P = 128`, so the same `N` before and after the cuts (before-cut figures in
+parentheses):
+
+| SJS bite | `N` | fibres | nodes | values |
+|---|---:|---:|---:|---:|
+| `2.65·10⁻³` | 1,298 | 3,372,204 | 15,299 (13,719) | 15,903 (20,425) |
+| `1.33·10⁻³` | 2,647 | 14,018,512 | 45,364 (38,028) | 46,954 (56,265) |
+| `6.6·10⁻⁴` | 5,387 | 58,050,312 | 144,083 (122,921) | 147,868 (164,699) |
+
+The bounds and constants are unchanged. At the same `N`, nodes rise while values fall. The reason
+is that the light-crossing branch relied on the tolerance fallback and no longer fires.
+
+Kernel probes on the densest 512-row block of the first bite:
+
+| | nodes | values | build | peak |
+|---|---:|---:|---:|---:|
+| before the cuts (`P = 128`) | 7,311 | 12,942 | 19 s | 3.81 GB |
+| with the cuts, `P = 64` (`N = 1,318`) | 7,519 | 8,098 | 15 s | 3.41 GB |
+| with the cuts, `P = 128` | 7,465 | 8,042 | 15 s | 3.41 GB |
+
+`P` made no measurable difference there. Extrapolated from the two probed blocks (of six), the whole
+first bite is about 40 s of kernel time in 4 shards. `walkB`'s is about 1 min (projected).
