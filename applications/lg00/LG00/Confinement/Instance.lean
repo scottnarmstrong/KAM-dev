@@ -14,10 +14,11 @@ public import LG00.Confinement.Bridge
 a predicate `P` on its frequency scalar (the eq. (51) windows of `Γ′` and `Γ″` in the final
 theorem), and the certificate-side facts `LG00ConfFacts c₁ c₂` (design section 4, revision 2):
 the solution of Hamilton's equations of (11) (LG00's orientation, time in years) through the
-Table 3 point exists for all time and is unique among global solutions; it keeps the energy
-`H₁₁(Table 3)`; its two normal-mode actions stay in explicit open intervals; and at every time
-its chart point lies strictly between the two certified tori `T′` (certificate `c₁`) and `T″`
-(certificate `c₂`): over its own angle, its action `a₁` is strictly between the tori's.
+Table 3 point exists for all time, and every solution through that point on an open interval
+around `0` is its restriction; it keeps the energy `H₁₁(Table 3)`; its two normal-mode actions
+stay in explicit open intervals; and at every time its chart point lies strictly between the two
+certified tori `T′` (certificate `c₁`) and `T″` (certificate `c₂`): over its own angle, its action
+`a₁` is strictly between the tori's.
 
 The proof: `twoTorus_confinement` in the chart, with the tori `certGraphTorus` and the faces from
 `face_of_cone`; the chart orbit `w` is carried to LG00's variables by `z(τ) = Ψ(w(τ/(2πκ)))`
@@ -40,8 +41,9 @@ theorem lg00_confinement_of {α₁ α₂ : Type} [CertArith α₁] [LawfulCertAr
     (hF : LG00ConfFacts c₁ c₂) :
     ∃ z : ℝ → (Fin 2 → ℝ) × (Fin 2 → ℝ),
       z 0 = lg00Table3 ∧ (∀ t, HasDerivAt z (lg00H11Field (z t)) t) ∧
-      (∀ z' : ℝ → (Fin 2 → ℝ) × (Fin 2 → ℝ), z' 0 = lg00Table3 →
-        (∀ t, HasDerivAt z' (lg00H11Field (z' t)) t) → z' = z) ∧
+      (∀ (a b : ℝ) (z' : ℝ → (Fin 2 → ℝ) × (Fin 2 → ℝ)), a < 0 → 0 < b → z' 0 = lg00Table3 →
+        (∀ t ∈ Set.Ioo a b, HasDerivAt z' (lg00H11Field (z' t)) t) →
+          ∀ t ∈ Set.Ioo a b, z' t = z t) ∧
       (∀ t, lg00H11 (z t).1 (z t).2 = lg00H11 lg00Table3.1 lg00Table3.2) ∧
       (∀ t j, ((lg00Ic j + lg00Ell * hF.boxLo j : ℚ) : ℝ) < lg00NormalAction (z t) j ∧
         lg00NormalAction (z t) j < ((lg00Ic j + lg00Ell * hF.boxHi j : ℚ) : ℝ)) ∧
@@ -164,7 +166,8 @@ theorem lg00_confinement_of {α₁ α₂ : Type} [CertArith α₁] [LawfulCertAr
     rw [hval] at h
     exact h
   refine ⟨fun τ => lg00Psi (w (τ / κc)), hz0, hzd,
-    fun z' h0 hz' => lg00_solution_unique hz' hzd (t₀ := 0) (h0.trans hz0.symm),
+    fun a b z' ha hb h0 hz' => lg00_solution_unique_Ioo ⟨ha, hb⟩ hz'
+      (fun t _ => hzd t) (h0.trans hz0.symm),
     fun τ => ?_, fun τ j => ?_, K₁, K₂, s₁, s₂, hK₁, hP₁, hK₂, hP₂, fun τ => ?_⟩
   · -- the energy
     have hE := (hw (τ / κc)).2.2.1
