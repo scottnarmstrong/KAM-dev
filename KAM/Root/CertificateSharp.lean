@@ -94,6 +94,7 @@ public import KAM.CertificateSharp.PackedTF.Block
 public import KAM.CertificateSharp.PackedTF.Model
 public import KAM.CertificateSharp.PackedTF.Mono
 public import KAM.CertificateSharp.PackedTF.Pair
+public import KAM.CertificateSharp.PackedTF.Ramp
 public import KAM.CertificateSharp.PackedTF.Tests
 public import KAM.CertificateSharp.Sharp
 public import KAM.CertificateSharp.SharpEngine
