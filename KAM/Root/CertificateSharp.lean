@@ -91,6 +91,7 @@ public import KAM.CertificateSharp.Packed.TorsRTests
 public import KAM.CertificateSharp.Packed.TorsSound
 public import KAM.CertificateSharp.Packed.TorsTests
 public import KAM.CertificateSharp.PackedTF.Block
+public import KAM.CertificateSharp.PackedTF.Fast
 public import KAM.CertificateSharp.PackedTF.Kepler
 public import KAM.CertificateSharp.PackedTF.Model
 public import KAM.CertificateSharp.PackedTF.Mono
