@@ -4,6 +4,53 @@ Brief: `/home/scott/kam-tools/briefs/LG00-CONF.md`. Branch `lg00-conf` (from `lg
 `/home/scott/KAM-dev-worktrees/lg00-conf`. Local commits only; never pushed or merged. Design:
 `docs/campaign/design/LG00-CONFINEMENT.md` (facts revision 2, after kamx-adapt's graph adapter).
 
+## LG00-CONF-FACTS (2026-11-01): the facts from `Bool` checks
+
+**Result.** Branch `lg00-conf2`, with `v2-adapt 30a0c3ba` merged a second time for kamx-adapt's real-torus checks.
+- `LG00.Confinement.lg00ConfFacts_of_checks` builds `LG00ConfFacts c₁ c₂` from:
+  - the Hamiltonian identity `IsLG00Ham cᵢ.H` (TF1, conjunct 1 of the torus theorems);
+  - the certifier's `checkStatic`/`checkHamBounds`;
+  - passing `Bool` checks on the certificates' own data and on the emitted constants.
+- It is parametric in the certificates and contains no data.
+- `lg00_confinement_of_checks` is the end-to-end theorem: the two certified-torus statements plus these hypotheses
+  give the confinement statement.
+- The exact list of checks and data fields for LG00-T2 is design §4R (revision 4).
+
+**Files** (`applications/lg00/LG00/Confinement/Check/`, 1180 lines):
+
+| Module | Content |
+|---|---|
+| `RealFourier` | real-torus bounds of real Fourier data, with no strip inflation: `‖P(x)‖ ≤ polyMagUp P` and `‖DP(x)‖ ≤ 2π·polyDerivUp P`, and the same for components `(2π)^d P` |
+| `Embedding` | TF2 `checkEnergyLevel`, TF5 `checkActRow`, TF6 `checkAngleSup`, their soundness, and `torusFacts_of_checks` (TF4 and TR1 from `checkAngleGraphReal_sound`) |
+| `InitEval` | TF7: `checkRhoEncl`, `checkSepLower`, `checkSepUpper`. These evaluate the emitted `a₁` at any initial angle in `CertBall` arithmetic: `e^{2πiθ₀ⱼ} = (X₀ⱼ + iY₀ⱼ)/ρⱼ` from rational `ρ` bounds, power tables, `Σ (c χ_k + c̄ χ̄_k)`, times `(2π)^d` |
+| `InitData` | `lg00RhoData` (the `ρⱼ` to `10⁻⁴⁴`) with `lg00RhoData_check : checkRhoEncl lg00RhoData = true` (`decide +kernel`) |
+| `Box` | CF2/CF3: `checkBoxDeriv` runs the disc pass of the certificate's jet on a polydisc over the box. `checkBoxDeriv_of_balls` takes the pass as an equation, so it can be chunked; `checkBoxDeriv_sound` is built on `der₂_of_complex`/`der₁_of_complex` |
+| `Assemble` | `TorusCheckData`, TR2 `checkTR2Lower`/`Upper`, CF1/RB `checkConfCommon`, `lg00ConfFacts_of_checks`, `lg00_confinement_of_checks` |
+
+**Checks.**
+- **Builds:** `lake build LG00.Confinement.Check.<M>` in `applications/lg00`, one module at a time under a 4 GB
+  cap. Every module `exit 0`, no warnings in `LG00/Confinement`, lines ≤ 100, no `sorry`/`native_decide`/options.
+  The rebuilt `KAM.Application.*` (`v2-adapt 30a0c3ba`) and the earlier `LG00.Confinement.*` also build.
+- **Axioms:** `#print axioms` gives `[propext, Classical.choice, Quot.sound]` for `lg00ConfFacts_of_checks`,
+  `lg00_confinement_of_checks`, `checkSepLower_sound`, `checkSepUpper_sound`, `checkBoxDeriv_sound`,
+  `checkActRow_sound` and `checkAngleSup_sound`.
+- **Probe of the TF7 kernel cost** (synthetic, not certificate data): the old certificate's data are on `lg00-cert`
+  under `KAM.LG00Cert`, not in the package, so I used a stand-in.
+  - Setup: a `CertRealPoly LGF` with 683 terms, `|k₀| ≤ 24`, `|k₁| ≤ 12`, mantissas of size `10⁻³` at `2⁻¹²⁸`.
+  - `decide +kernel` of `checkSepLower`'s comparison took 6.5 s with a 2.33 GB peak. The bare import of the closure
+    takes 3.1 s and 1.78 GB, so TF7 itself costs about 3.4 s and 0.55 GB.
+- **Feasibility on the double-precision `T′`:** see §4R. TR2 has a margin of about `0.003` in `a₁` with the
+  coefficient-sum bounds.
+
+**Open.**
+- **TF1** stays an input: the identity is conjunct 1 of LG00-T2's theorems. `lg00Ham` and its `hamCheck` are not
+  in the package yet.
+- **The disc pass for CF2/CF3** is the one expensive check. It is the same computation as `checkHamBounds`' pass
+  on another polydisc, so it uses LG00-T2's chunk machinery through `checkBoxDeriv_of_balls`.
+- **Tighter torus ranges** from kamx-adapt's `checkActionRangeReal` are available if RB3 is tight; they are not
+  wired in.
+- `Main.lean` (no hypotheses) still waits on LG00-T2's data and theorems.
+
 ## LG00-CONF-PORT (2026-11-01): built in the package
 
 Branch `lg00-conf2`, worktree `/home/scott/KAM-dev-worktrees/lg00-conf2`, from `lg00-app` at `a7204533`. Local
