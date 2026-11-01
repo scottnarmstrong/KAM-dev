@@ -19,3 +19,30 @@ is in `report.txt`.
 - the elaborated identity of the release's statements with `lg00-app`'s. Compare `lg00_kamTorus`'s type with
   run18's olean (as AUDIT-V2-PACKED-JETROUTE-1 did), or rely on `Theorem1`'s use;
 - the axioms (kamx-pk-gen's `~/kam-data/lg00-release/AxR.lean`).
+
+## The elaborated-type comparison, ready for after the build (`scripts/packed/cons_expr_cmp.py`)
+
+The script reads built oleans as data (`Lean.readModuleData`; nothing is imported, so modules declaring the same
+names can be compared) and compares the declarations' types with `==` and `Expr.equal`, optionally after renaming
+a namespace prefix. One `lean --run` process, about 1.3 CPU-s, under a 4 GB cap.
+
+**Tested on 2026-11-01:**
+- the T′ bridge `LG00B.TP.Main` against run18's `LG00/TP/Main.olean`: `lg00_kamTorus_packed` against
+  `lg00_kamTorus`, and `lg00_kamTorusStatement_packed` against `lg00_kamTorusStatement`, are both `Expr.equal`;
+- the control (`lg00_kamTorus` against `lg00_kamTorusStatement`) is unequal;
+- kamx-pk-gen's `LG00P.TP.pk_kamTorus` against run18's `lg00_kamTorus` is unequal as is, and `Expr.equal` with
+  `--rename=LG00P:LG00`. That is AUDIT-V2-PACKED-JETROUTE-1's finding, reproduced.
+
+**After the release build** (`R` = the release's `applications/lg00/.lake/build/lib/lean`):
+```
+L=/home/scott/KAM-dev-worktrees/lg00-app/applications/lg00/.lake/build/lib/lean      # run18 (T′ only)
+BR=/home/scott/KAM-dev-worktrees/v2-packed-cons/.lake/v2-packed-bridge/build/lib/lean
+P=/home/scott/KAM-dev-worktrees/v2-packed-gen-int/.lake/lg00p/.lake/build/lib/lean
+python3 -I scripts/packed/cons_expr_cmp.py \
+  $R/LG00/TP/Main.olean:LG00.TP.lg00_kamTorus $L/LG00/TP/Main.olean:LG00.TP.lg00_kamTorus \
+  $R/LG00/TP/Main.olean:LG00.TP.lg00_kamTorusStatement $L/LG00/TP/Main.olean:LG00.TP.lg00_kamTorusStatement \
+  $R/LG00/TPP/Main.olean:LG00.TPP.lg00_kamTorus $BR/LG00B/TPP/Main.olean:LG00.TPP.lg00_kamTorus_packed \
+  $R/LG00/TPP/Main.olean:LG00.TPP.lg00_kamTorusStatement $BR/LG00B/TPP/Main.olean:LG00.TPP.lg00_kamTorusStatement_packed
+```
+For T″, run18 built no `Main`. The reference is then the T″ bridge, whose types were elaborated from `lg00-app`'s
+`TPP/Main.lean` text, verbatim (`LG00B.TPP.Check`).
