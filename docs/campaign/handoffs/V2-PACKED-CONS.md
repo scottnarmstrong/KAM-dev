@@ -431,7 +431,10 @@ kamx-pk-gen's T′ table books Data at 326 modules and 3,673 CPU-s, 36 % of the 
 - **Pending:** the release's post-build type comparison. When kamx-pk-gen (`v2-packed-gen-88`) reports the release
   ledger DONE, possibly after the reboot, run the command in `…/V2-PACKED-CONS-RELEASE-CHECK/README.md` (one
   `lean --run`, about 1.3 CPU-s) and send it the result.
-- **Next steps:** otherwise none pending. The DATA options are for the owner and orchestrator. The drop-in data tree
+- **Ruling (orchestrator, 2026-11-01 ~23:55 UTC):** the advice question is deferred to Scott (morning list). Both
+  options, A (an advice-free core) and B (packed advice), change the text of LG00's certificate definitions, which
+  appear in the audited statements. Tonight's release builds with LG00's advice unchanged.
+- **Next steps:** otherwise none pending. The drop-in data tree
   and its build survive under `.lake/v2-packed-data/dropin/`. To re-measure after the reboot:
   ```
   cd /home/scott/KAM-dev-worktrees/v2-packed-cons

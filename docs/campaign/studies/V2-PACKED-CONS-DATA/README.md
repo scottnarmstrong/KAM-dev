@@ -184,3 +184,7 @@ python3 -I scripts/packed/cons_data_gen.py --dropin=.lake/v2-packed-data/dropin/
 LP_PREPEND=… ROOT=… OLEAN=… scripts/packed/cons_perf_run.sh 4G <lg00-app> <lg00-app>/applications/lg00 SRC NAME LOGS
 ```
 The sources are pinned in `dropin/sha256_sources.txt`, 278 files.
+
+**Ruling (orchestrator, 2026-11-01 ~23:55 UTC):** deferred to the owner. Both options, A (an advice-free core) and B
+(packed advice), change the text of LG00's certificate definitions, which appear in the audited statements. The LG00
+release builds with LG00's advice unchanged.
