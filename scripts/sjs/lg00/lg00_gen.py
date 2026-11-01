@@ -48,7 +48,7 @@ SQ.install()                  # the sqrt primitive for the mirror (wraps adv_jet
 
 PB = int(os.environ.get("LG00_PB", "192"))     # CertFixed precision (LG00-CERT: env LG00_PB)
 TP = 2 * math.pi
-GAMMA_DIR = F(9, 40)
+GAMMA_DIR = F(7, 100) if D.GAMMA_SEL == "2" else F(9, 40)   # isDiophantine_rPP / _rP
 PIN_HALVINGS, PIN_ORDER = 8, 60
 EXP_HALV, EXP_ORDER = 12, 30
 WIT_DIGITS = int(os.environ.get("LG00_WD", "6"))  # witnesses at L + 6 digits (at L + 2 their radii dominate)
@@ -234,7 +234,7 @@ def gram_inverse(B, T, mask_cut=1e-15):
 
 
 def freq_box(kappa):
-    cf = json.load(open(os.path.join(HERE, "results", "lg00_cf.json")))["Gamma1"]
+    cf = json.load(open(os.path.join(HERE, "results", "lg00_cf.json")))[D.GAMMA_CF]
     Dd = 10 ** 110
     s0 = F(math.isqrt(5 * Dd * Dd), Dd)
     s1 = s0 + F(1, Dd)
@@ -242,7 +242,7 @@ def freq_box(kappa):
     rhi = (cf["A"] + cf["B"] * s1) / F(cf["D"])
     if rlo > rhi:
         rlo, rhi = rhi, rlo
-    w2 = F(D.GAMMA_P["omega2"])
+    w2 = F(D.GAMMA["omega2"])
     c0 = kappa * w2 * (rlo + rhi) / 2
     r0 = abs(kappa * w2) * (rhi - rlo) / 2
     return [(c0, r0), (kappa * w2, F(0))]
@@ -284,7 +284,7 @@ def run(pkl, L, rho, mu, cutFull, cutLow, out, kcap=None):
     log("char witnesses: sizes %s" % [len(w[1][0]) for w in wit.charWit])
     gi = gram_inverse(B, T)
     kappa = ch.kappa
-    w2 = F(D.GAMMA_P["omega2"])
+    w2 = F(D.GAMMA["omega2"])
     s = 1 + F(1, 10 ** 6)
     s0 = s
     # LG00-T2: a torus solved at lam * omega (lg00_estar.py, exact energy) keeps omega* = (kappa / s0) omega_2,c (r, 1);

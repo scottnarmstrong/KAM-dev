@@ -51,9 +51,9 @@ def mulfx(a, b):
 
 
 def omega_exact():
-    cf = json.load(open(os.path.join(HERE, "results", "lg00_cf.json")))["Gamma1"]
+    cf = json.load(open(os.path.join(HERE, "results", "lg00_cf.json")))[D.GAMMA_CF]
     r = (mp.mpf(cf["A"]) + cf["B"] * mp.sqrt(5)) / cf["D"]
-    w2 = mp.mpf(D.GAMMA_P["omega2"])
+    w2 = mp.mpf(D.GAMMA["omega2"])
     return [r * w2, w2], cf
 
 

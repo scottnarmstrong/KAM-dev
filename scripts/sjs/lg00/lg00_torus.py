@@ -161,7 +161,7 @@ J4 = np.block([[np.zeros((2, 2)), np.eye(2)], [-np.eye(2), np.zeros((2, 2))]])  
 
 def frequency():
     g = (math.sqrt(5) - 1) / 2
-    G = D.GAMMA_P
+    G = D.GAMMA
     r = (G["a"] + G["b"] * g) / (G["c"] + G["d"] * g)
     w2 = float(G["omega2"])
     return np.array([r * w2, w2])
