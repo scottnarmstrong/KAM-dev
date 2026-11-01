@@ -17,11 +17,12 @@ Locatelli–Giorgilli's secular Sun–Jupiter–Saturn Hamiltonian (11) (Celest.
 (2000) 47–74, "LG00"): its coefficient table (`lg00H11Table`, verbatim from Appendix A) and
 polynomial (`lg00H11`); the certificate's chart (the scales `κ`, `ℓ`, the reference actions, the
 normal-mode matrices, the total formula helpers `lg00X`, `lg00Y`, `lg00Xi`, `lg00Eta` and the source
-chart `lg00Chart` on `lg00PositivePhase`); the reference frequency `lg00OmegaStar` on LG00's
-direction `Γ′` (eq. (51)); `lg00TorusWith`, the landed `CertifiedTorus` with its witnesses named
-(`lg00_certifiedTorus_iff`), for the window clause of the final theorem. The binders are mapped to
-the paper in
-`docs/campaign/handoffs/LG00-STATEMENT.md` (audit: AUDIT-LG00-STMT-1, PASS WITH CHANGES).
+chart `lg00Chart` on `lg00PositivePhase`); the reference frequencies `lg00OmegaStar` on LG00's
+direction `Γ′` and `lg00OmegaStarPP` on `Γ″` (eq. (51)); `lg00TorusWith`, the landed
+`CertifiedTorus` with its witnesses named (`lg00_certifiedTorus_iff`), for the window clause of the
+final theorems. The binders are mapped to the paper in `docs/campaign/handoffs/LG00-STATEMENT.md`
+(audit: AUDIT-LG00-STMT-1, PASS WITH CHANGES) and, for the tori `T′` and `T″`, in
+`docs/campaign/handoffs/LG00-T2.md` (audit: AUDIT-LG00-T2-STMT-1, PASS WITH CHANGES).
 
 Split from the generated draft `Main.lean` (LG00-SPLIT, 2026-10-31); hand-maintained from here on
 (owner: LG00-PHYS). No proof holes.
@@ -143,12 +144,13 @@ def lg00Chart (z : lg00PositivePhase) : (Fin 2 → ℝ) × (Fin 2 → ℝ) :=
 
 /-! ### The frequency -/
 
-/-- The certificate's reference frequency `ω* = (κ ω₂ / s) (r′, 1)`, on LG00's frequency direction
+/-- The reference frequency of `T′`, `ω* = (κ ω₂ / s₀) (r′, 1)`, on LG00's frequency direction
 `Γ′`: `r′ = rP` is LG00's frequency ratio (eq. (51), `rP_eq_moebius`),
 `ω₂ = −0.000259234375151694060` rad/yr the centre of LG00's `ω₂` segment `Γ′` (eq. (51),
-Sect. 4.3), `s = 1 + 10⁻⁶` the certificate's ray scalar. A torus at frequency `s∞ ω*`
-(certificate clock) has the physical angular frequency `(s∞ / s) ω₂ (r′, 1)` rad/yr; `ω*` itself
-is offset by `1/s` and is not a point of `Γ′`. -/
+Sect. 4.3), `s₀ = 1 + 10⁻⁶` the reference scalar (the certificate's own scalar `lg00Cert.params.s`
+is `s₀ λ*`, not `s₀`). A torus at frequency `s∞ ω*` (certificate clock) has the physical angular
+frequency `(s∞ / s₀) ω₂ (r′, 1)` rad/yr; `ω*` itself is offset by `1/s₀` and is not a point of
+`Γ′`. -/
 def lg00OmegaStar : Fin 2 → ℝ :=
   fun i => ((-12961718757584703 / 312500312500000 : ℚ) : ℝ) * ![rP, 1] i
 
