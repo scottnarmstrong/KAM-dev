@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """LG00-T2: feasibility of the confinement facts of LG00-CONF (design section 4, revision 2) (untrusted tooling).
 
-Double-precision estimates (the exact enclosures come with the Lean emission), in the certificate's chart
+Double-precision estimates with the Lean formulas (`polyMagUp`, `polyDerivUp`: coefficient bound |re| + |im|;
+env LG00_L restricts to the modes the emitted embedding keeps at L digits), in the certificate's chart
 (lg00_chart: phi = 2 pi theta, I = I_c + ell a; the embedding has angleDeg -1, so its angle displacement is u / 2pi with
 modes e^{2 pi i k.theta}, and its actions are (I0 - I_c + v)/ell).  Per torus (a pickle of lg00_hptorus / lg00_estar):
   lam    real-torus row sums of |d_j U_i| (TF4, no strip weights): max_i sum_j sum_{k half} 2 |k_j| |c_k^i|
@@ -36,8 +37,17 @@ def chart():
     return CH.default_chart(d["I0"], form="sqrt")
 
 
+def nrm(c):
+    """the Lean `CC.normUp`: |re| + |im| (not the modulus)."""
+    return abs(c.real) + abs(c.imag)
+
+
 def torus_facts(pkl, ch, t0, radii=None):
     d = pickle.load(open(pkl, "rb"))
+    keep = None
+    if os.environ.get("LG00_L"):            # only the modes the emitted embedding keeps at L digits
+        import lg00_gen as G
+        keep, _ = G.TorusData(pkl).kept(29 / 5000, int(os.environ["LG00_L"]))
     N, P = d["N"], d["P"]
     k = np.fft.fftfreq(N, 1 / N).astype(int)
     one = float(1 << P)
@@ -49,9 +59,9 @@ def torus_facts(pkl, ch, t0, radii=None):
         for a in range(N):
             for b in range(N):
                 k1, k2 = k[a], k[b]
-                if not (k1 > 0 or (k1 == 0 and k2 > 0)):
+                if not (k1 > 0 or (k1 == 0 and k2 > 0)) or (keep is not None and not keep[a, b]):
                     continue
-                c = abs(complex(int(re[a, b]) / one, int(im[a, b]) / one))
+                c = nrm(complex(int(re[a, b]) / one, int(im[a, b]) / one))
                 s_d[0] += 2 * abs(k1) * c
                 s_d[1] += 2 * abs(k2) * c
                 s_0 += 2 * c
@@ -66,11 +76,11 @@ def torus_facts(pkl, ch, t0, radii=None):
         for a in range(N):
             for b in range(N):
                 k1, k2 = k[a], k[b]
-                if not (k1 > 0 or (k1 == 0 and k2 > 0)):
+                if not (k1 > 0 or (k1 == 0 and k2 > 0)) or (keep is not None and not keep[a, b]):
                     continue
                 c = complex(int(re[a, b]) / one, int(im[a, b]) / one) / ell
-                sd[0] += 4 * math.pi * abs(k1) * abs(c)
-                sd[1] += 4 * math.pi * abs(k2) * abs(c)
+                sd[0] += 4 * math.pi * abs(k1) * nrm(c)
+                sd[1] += 4 * math.pi * abs(k2) * nrm(c)
                 s0 += 2 * abs(c)
                 if j == 0:
                     val += 2 * (c * np.exp(2j * math.pi * (k1 * t0[0] + k2 * t0[1]))).real
