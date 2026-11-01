@@ -12,8 +12,9 @@
 # Waits first while the user's anonymous memory is above 20 GB. Output: `lean`'s messages (the profiler's lines
 # with -Dprofiler=true) in NAME.out; wall, user, sys, max RSS, the cgroup charge sampled every 0.2 s, the OOM-kill
 # count and the exit code in NAME.cost. The olean goes to LOGDIR/NAME.olean (scratch), or to $OLEAN if set.
-# $LP_EXTRA (colon-separated) is appended to the search path: further packages' build dirs, and the build dir of
-# modules compiled earlier this way (V2-PACKED-CONS-BRIDGE: one module after another, each against the previous).
+# $LP_EXTRA (colon-separated) is appended to the search path, and $LP_PREPEND prepended: further packages' build
+# dirs, and the build dir of modules compiled earlier this way (V2-PACKED-CONS-BRIDGE: one module after another,
+# each against the previous).
 cap=$1; core=$2; pkg=$3; src=$4; name=$5; logdir=$6; shift 6
 mkdir -p "$logdir"
 logdir=$(cd "$logdir" && pwd)
@@ -21,6 +22,8 @@ lp="$core/.lake/build/lib/lean"
 for d in "$core"/.lake/packages/*/.lake/build/lib/lean; do lp="$lp:$d"; done
 lp="$lp:$pkg/.lake/build/lib/lean"
 [ -n "${LP_EXTRA:-}" ] && lp="$lp:$LP_EXTRA"
+# $LP_PREPEND goes first: modules there shadow same-named ones in the packages (V2-PACKED-CONS-DATA's drop-in data)
+[ -n "${LP_PREPEND:-}" ] && lp="$LP_PREPEND:$lp"
 olean=${OLEAN:-$logdir/$name.olean}
 mkdir -p "$(dirname "$olean")"
 lean=$HOME/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean

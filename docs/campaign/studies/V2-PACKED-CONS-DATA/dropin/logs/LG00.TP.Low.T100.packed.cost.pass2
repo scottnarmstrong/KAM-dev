@@ -1,0 +1,28 @@
+import took 2.12s
+cumulative profiling times:
+	.olean serialization 4.74ms
+	attribute application 0.0209ms
+	declTypeLinter 2.53ms
+	elaboration 4.64ms
+	fix level params 0.0362ms
+	import 2.12s
+	initialization 34.2ms
+	instantiate metavars 0.044ms
+	interpretation 206ms
+	let-to-have transformation 0.017ms
+	linting 2.22ms
+	module linting 0.012ms
+	parsing 0.922ms
+	process pre-definitions 2.57ms
+	share common exprs 0.159ms
+	tactic execution 2.37ms
+	tacticAnalysis 2.43ms
+	type checking 9.36s
+	typeclass inference 2.09ms
+wall_s 11.91
+user_s 10.57
+sys_s 1.07
+maxrss_kb 3032592
+exit 0
+cgroup_sampled_peak_bytes 1794588672
+oom_kill 0

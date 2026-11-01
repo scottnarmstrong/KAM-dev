@@ -1,0 +1,31 @@
+import took 1.47s
+cumulative profiling times:
+	.olean serialization 8.02ms
+	attribute application 0.102ms
+	compilation (IR) 0.935ms
+	compilation (LCNF base) 7.92ms
+	compilation (LCNF impure) 3.88ms
+	compilation (LCNF mono) 5.73ms
+	declTypeLinter 7.64ms
+	elaboration 56.9ms
+	fix level params 0.138ms
+	import 1.47s
+	initialization 25.1ms
+	instantiate metavars 0.135ms
+	interpretation 258ms
+	let-to-have transformation 0.122ms
+	linting 11.5ms
+	module linting 0.0105ms
+	parsing 11ms
+	process pre-definitions 5.72ms
+	share common exprs 0.421ms
+	tacticAnalysis 3.03ms
+	type checking 3.05ms
+	typeclass inference 21.8ms
+wall_s 1.93
+user_s 1.40
+sys_s 0.63
+maxrss_kb 1828988
+exit 0
+cgroup_sampled_peak_bytes 290390016
+oom_kill 0

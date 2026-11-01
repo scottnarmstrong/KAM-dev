@@ -134,3 +134,53 @@ scripts/packed/cons_data_build.sh 4G LG00X.Pack LG00X.Floor LG00X.TP.Data.A100 L
 ```
 The inputs are LG00's `TP/Data/A*` sources in `lg00-app` (untracked there), pinned in `sha256.txt` with the generated
 sources.
+
+## 4. Follow-up: the whole T′ advice as a drop-in, and what packing costs the landed consumers (`dropin/`)
+
+`cons_data_gen.py --dropin=ROOT` writes every T′ advice part packed under LG00's own module and definition names
+(`LG00.TP.Data.A0` … `A253`, namespace `LG00.TP`, plus `LG00X.Pack`). It copies LG00's other T′ data modules (`B*`,
+`W*`, `E0`, `Leaves`, `DCoeffs`, `Cert`) verbatim, so `Data.Cert` and every consumer compile unchanged.
+
+**The build.**
+- All against `lg00-app`'s core and package, read only.
+- One `lean` process at a time under 4 GB, while kamx-pk-gen's release build ran, so the machine's load average
+  was about 14.
+- The drop-in build directory goes first on the path. It is a hardlink copy of `lg00-app`'s `LG00` olean tree in
+  which every file the builds write was unlinked first, so no write reaches `lg00-app`'s files.
+
+**The whole advice, packed** (`data_build.txt`): 254 modules, **545.6 CPU-s** (1.3–4.6 each, mean 2.15, peak
+0.46 GB), against 3,295 CPU-s for the originals in run18: **6.0×**. LG00's verbatim `Data.Cert` compiles on top
+in 2.0 CPU-s, and the other 21 data modules in 66 CPU-s.
+
+**The consumers.** Two of LG00's landed `Low` segment checks, compiled verbatim, against the original data (run18's
+oleans) and against the drop-in, interleaved (`logs/`):
+
+| module | data | CPU-s | kernel | peak |
+|---|---|---|---|---:|
+| `LG00.TP.Low.T100` (`lg00SegLow_54`) | original | 7.32, 11.12, 10.61 | 5.70, 8.66, 8.63 s | ≤ 2.01 GB |
+| | packed | 11.64, 12.07 | 9.36, 10.10 s | ≤ 1.79 GB |
+| `LG00.TP.Low.T101` | original | 10.74, 11.51 | 8.41, 9.15 s | ≤ 1.75 GB |
+| | packed | 10.91, 11.95 | 8.73, 9.95 s | ≤ 1.63 GB |
+
+**Reading.**
+- **The packing is faithful where a real consumer reads it.** Both segment checks decide `true` on the packed
+  advice, and any value they read differently would have failed them. Together with `packed = original` for every
+  list of three parts (§2), this is direct evidence.
+- **A landed consumer pays about +0.6 to +1.1 kernel-s per segment module (6–12 %).** That is near the noise of a
+  loaded machine: the same original `T100` took 5.7 s and 8.7 s in two passes.
+- **For the landed route, packed advice is about break-even.** The Data saving is about 2,750 CPU-s per torus.
+  Spread over its 4,121 `Low`/`Full` modules, the extra decoding costs of the order of 2,500–4,500 CPU-s.
+- **For the packed route and the release, which never read the advice, it is a plain saving** of about
+  2,750 CPU-s per torus, and `Data.Cert` and every statement keep their text.
+- **What it changes** is the text of LG00's advice definitions: the same names, types and values, but a decoder
+  term instead of a literal. Whether that is acceptable for LG00's own certificate is the owner's call (option B).
+  The advice-free core (option A) saves the whole 3,295 CPU-s.
+
+**Reproduce:**
+```
+python3 -I scripts/packed/cons_data_gen.py --dropin=.lake/v2-packed-data/dropin/src
+# build dir: cp -al <lg00-app>/applications/lg00/.lake/build/lib/lean/LG00 into it, then unlink TP/Data/* and the
+# consumers' artifacts; build LG00X.Pack, the data (dependency order), then T100/T101 with LP_PREPEND = that dir:
+LP_PREPEND=… ROOT=… OLEAN=… scripts/packed/cons_perf_run.sh 4G <lg00-app> <lg00-app>/applications/lg00 SRC NAME LOGS
+```
+The sources are pinned in `dropin/sha256_sources.txt`, 278 files.
