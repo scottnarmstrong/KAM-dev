@@ -175,15 +175,19 @@ theorem face_of_cone {V H E α β lo₁ hi₁ lo₂ hi₂ m M Wd} (T₁ : GraphT
 The face estimate uses the `T₁` point `q` over θ. Going from `q.2` along `a₁` to `a₀`, then along `a₂` to `β₁`
 gives `H(θ, a) − E ≤ M·Wd − m(β₁ − q₂) < 0`.
 
-### 2.4 From a certified torus to a `GraphTorus` (`Cauchy.lean`, KAM core)
+### 2.4 From a certified torus to a `GraphTorus` (kamx-adapt's adapter + `Localize.lean`)
 
-- **Transfer to `K∞`.** `K∞ − K` is holomorphic on `T_{ρ∞}` with `‖K∞ − K‖ ≤ disp`. By the strip Cauchy estimate
-  with `δ = ρ∞/2`, its derivative at real points is at most `2·disp/ρ∞`. The complex mean value inequality on
-  `range ι` then turns the TF4/TF5 bounds of `K` into Lipschitz constants of `u∞ = Re K∞,θ − id` (`λ + 2disp/ρ∞`)
-  and of `A∞,₁ = Re K∞,a₁` (`Λ + 2disp/ρ∞`).
-- **Localization.** `|G∞(φ₀) − A₁(φ₀)| ≤ (Λ + 2disp/ρ∞)(Ū + disp) + disp`, where `A₁` is the emitted torus at an
-  initial angle φ₀. The reason: `G∞(φ₀) = A∞,₁(Θ φ₀)` with `‖Θ φ₀ − φ₀‖ = ‖u∞(Θ φ₀)‖ ≤ Ū + disp`.
-- **Graph.** kamx-adapt's adapter supplies `Θ` from `Lip(u∞) < 1`. This is not duplicated here.
+- **Graph and dynamics: kamx-adapt's adapter** (`KAM.Application`, core; not duplicated here). From
+  `CertifiedTorusAt c ω K∞ s∞` (= `lg00TorusWith`), `checkStatic c = true`, `IsRealHolo c.D c.H`, `AngleNearId c λ`
+  and `λ + disp/ρ∞ < 1`:
+  - `CertifiedTorusAt.isRealModelTorus` gives `k = realRestriction K∞`: analytic, flow of `X_{realHam c.H}` at
+    `s∞ ω`, energy `E₀`; `.congr` moves it to `lg00Hc` on `lg00PositivePhase`;
+  - `CertifiedTorusAt.isAngleGraph` gives `IsAngleGraph k (λ + disp/ρ∞)`. The `GraphTorus` takes
+    `Θ = invFun (torusAngle k)` (analytic, two-sided inverse).
+- **Localization (`Localize.lean`, mine).** Uses the adapter's Cauchy bound at real points
+  (`norm_fderiv_sub_le_of_real`, `d/ρ`) and the TF5 bound on the emitted `a₁`-row, giving `A∞,₁` Lipschitz with
+  constant `Λ + disp/ρ∞`. Then `|G∞(φ₀) − Re A₁(φ₀)| ≤ (Λ + disp/ρ∞)(Ū + disp) + disp`, because
+  `‖Θ φ₀ − φ₀‖ = ‖u∞(Θ φ₀)‖ ≤ Ū + disp` (`abs_act₁_sub_ref_of_angle`).
 
 ## 3. The LG00 instance and the final theorem
 
@@ -246,13 +250,19 @@ clopen.
 
 ## 4. Certificate-side facts for LG00-T2
 
+**Revision 2 (2026-11-01, after kamx-adapt's graph adapter):**
+- TF3 is now `checkStatic` plus `IsRealHolo`; holomorphy of `c.K` is free (`CertEmbedding.differentiable_eval`).
+- TF4 is the adapter's `AngleNearId c λ`.
+- TF5 takes the same directional form.
+- `corr c = disp/ρ∞`, the adapter's sharper Cauchy constant.
+
 Names are the fields of `LG00ConfFacts c′ c″` (one structure, so the final theorem lists them once). All rational
 constants are ℚ fields chosen by LG00-T2.
 
 **Notation.**
 - `ι = realInclusion 2`.
 - `ρ∞, disp, μ` are `c.params.rhoInf, .disp, .μ`.
-- `corr c := 2 * c.params.disp / c.params.rhoInf` is the Cauchy transfer at `δ = ρ∞/2`.
+- `corr c := c.params.disp / c.params.rhoInf` is the Cauchy transfer at real points, as in the adapter's margin.
 - The torus ranges are free from the domain clause:
   `lo c j := c.centre.getD j 0 − c.radius.getD j 0 + μ/2` and `hi c j := c.centre.getD j 0 + c.radius.getD j 0 − μ/2`.
 
@@ -262,9 +272,9 @@ constants are ℚ fields chosen by LG00-T2.
 |---|---|---|---|
 | TF1 `ham` | `c.ham = lg00Ham` (one chart for both tori) | the Hamiltonian expression | `rfl` |
 | TF2 `energy` | `c.params.E0 = lg00Kappa / lg00Ell * lg00EStarQ` (exact, in ℚ) | `E0` | `decide +kernel` / `norm_num` |
-| TF3 `holo` | `DifferentiableOn ℂ c.K (complexStrip 2 c.params.rhoInf)` | the embedding | the soundness of `checkEmbedding` (`G1Hyps.hK` at `ρ ⊇ ρ∞`) |
-| TF4 `dU` | `∀ x, ‖fderiv ℂ (fun θ => (c.K θ).1 - θ) (ι x)‖ ≤ λ` | angle models | row sums of `compDerivModel` sup bounds (as in `angleImOk`) |
-| TF5 `dA` | `∀ x, ‖fderiv ℂ (fun θ => (c.K θ).2 0) (ι x)‖ ≤ Λ` | action model of `a₁` | row 2 of `dkRowUp` (at real points) |
+| TF3 `static`, `holo` | `checkStatic c = true` and `KAM.Application.IsRealHolo c.D c.H` | parameters; the ball pass | sub-checks of the kernel check; `isRealHolo_of_checkHamBounds` |
+| TF4 `angle` | `KAM.Application.AngleNearId c λ`, i.e. `0 ≤ λ ∧ ∀ x v, ‖(fderiv ℂ c.K (ι x) (ι v)).1 − ι v‖ ≤ λ * ‖v‖` | angle models | kamx-adapt's `GraphCheck` (row sums of `∂ⱼUᵢ` strip models) |
+| TF5 `act` | `0 ≤ Λ ∧ ∀ x v, ‖(fderiv ℂ c.K (ι x) (ι v)).2 0‖ ≤ Λ * ‖v‖` | action model of `a₁` | the same checker on row `a₁` (row 2 of `dkRowUp`) |
 | TF6 `supU` | `∀ x, ‖(c.K (ι x)).1 - ι x‖ ≤ Ū` | angle models | `supBound` of `angleModel` |
 | TF7 `sep` | lower: `∀ θ, lg00IsInitAngle θ → ((c.K (ι θ)).2 0).re ≤ Â`; upper: `Ǎ ≤ ((c.K (ι θ)).2 0).re` | action model of `a₁` at the initial angle | see below |
 
@@ -272,7 +282,7 @@ Rational inequalities (ℚ, `decide`/`norm_num`):
 
 | Name | Inequality | Estimate for the existing `T′` |
 |---|---|---|
-| TR1 | `λ + corr c < 1` | `0.255 + 3.4·10⁻⁵ < 1` |
+| TR1 | `λ + corr c < 1` (the adapter's margin) | `0.255 + 1.7·10⁻⁵ < 1` |
 | TR2 (lower) | `Â + (Λ + corr c)·(Ū + disp) + disp < lg00A0Q 0` | `−0.003276 + 0.0019 < 0.002506` |
 | TR2 (upper) | `lg00A0Q 0 < Ǎ − (Λ + corr c)·(Ū + disp) − disp` | LG00: gap ≈ `1.6·10⁻⁵` in `I₁` ≈ `0.005` in `a₁` |
 
@@ -323,7 +333,7 @@ Rational inequalities (ℚ):
 | `Periodic` | Mathlib | `exists_lipschitzOnWith_of_periodic` |
 | `Level` | Mathlib | fibre uniqueness in `a₂`, `face_of_cone` |
 | `TwoTorus` | the three above | `GraphTorus`, `twoTorus_confinement` |
-| `Cauchy` | KAM core (`KAM.Strip.Cauchy`, `KAM.Strip.RealRestriction`), kamx-adapt's adapter | the Lipschitz transfer and localization (§2.4), `GraphTorus` of a certified torus |
+| `Localize` | kamx-adapt's adapter (`KAM.Application.GraphCert`) | the `a₁` Lipschitz bound and the localization (§2.4) |
 | `InitialPoint` | `LG00` model | §1 |
 | `Facts` | `InitialPoint`, certificate defs | `LG00ConfFacts` |
 | `Instance` | all | `lg00_confinement_of` |
