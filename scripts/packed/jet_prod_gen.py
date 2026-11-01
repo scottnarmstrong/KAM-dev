@@ -94,8 +94,8 @@ def pc_text(C, name, x, defs):
         wn, Y, L1, L2 = JG.narrow(C, z)
         body, _ = JG.nat_tree(Y)
         defs.append("def %s_%d : ℕ :=\n%s\n" % (name, pi, body))
-        parts.append("jSpread %d %d %d %d %d %d %d %s_%d" % (C.Lb.dims[0], C.Lb.dims[1], C.Lb.S, C.Lb.w, wn, L1,
-                                                            L2, name, pi))
+        parts.append(rn("jSpread") + " %d %d %d %d %d %d %d %s_%d"
+                     % (C.Lb.dims[0], C.Lb.dims[1], C.Lb.S, C.Lb.w, wn, L1, L2, name, pi))
     return "⟨%s,\n    %s⟩" % tuple(parts)
 
 
