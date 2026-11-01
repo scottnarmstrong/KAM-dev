@@ -62,7 +62,7 @@ theorem monoVal_of_sumOk {d : ℕ} {a b c : List ℕ} (h : monoSumOk d a b c = t
 /-- The closed polydisc of radius `s`. -/
 def polyDisc (d : ℕ) (s : ℝ) : Set (Fin d → ℂ) := {u | ∀ j, ‖u j‖ ≤ s}
 
-theorem norm_monoVal_le {d : ℕ} {s : ℝ} (hs : 0 ≤ s) {u : Fin d → ℂ} (hu : u ∈ polyDisc d s)
+theorem norm_monoVal_le {d : ℕ} {s : ℝ} {u : Fin d → ℂ} (hu : u ∈ polyDisc d s)
     (m : List ℕ) : ‖monoVal m u‖ ≤ s ^ monoDeg d m := by
   unfold monoVal monoDeg
   rw [norm_prod, ← Finset.prod_pow_eq_pow_sum]
@@ -72,7 +72,7 @@ theorem norm_monoVal_le {d : ℕ} {s : ℝ} (hs : 0 ≤ s) {u : Fin d → ℂ} (
 
 theorem norm_monoVal_le_one {d : ℕ} {u : Fin d → ℂ} (hu : u ∈ polyDisc d 1) (m : List ℕ) :
     ‖monoVal m u‖ ≤ 1 := by
-  simpa using norm_monoVal_le zero_le_one hu m
+  simpa using norm_monoVal_le hu m
 
 theorem polyDisc_mono {d : ℕ} {s t : ℝ} (hst : s ≤ t) {u : Fin d → ℂ} (hu : u ∈ polyDisc d s) :
     u ∈ polyDisc d t :=
@@ -98,28 +98,27 @@ def CoefBd (n : ℕ) (ρ : ℝ) (M : ℕ) (φ : ℕ → (Fin n → ℂ) → ℂ)
 variable {n d M : ℕ} {ρ : ℝ} {mons : ℕ → List ℕ}
 
 theorem tfPoly_norm_le {φ : ℕ → (Fin n → ℂ) → ℂ} {a : ℕ → ℝ} (hb : CoefBd n ρ M φ a)
-    {θ : Fin n → ℂ} (hθ : θ ∈ complexStrip n ρ) {s : ℝ} (hs : 0 ≤ s) {u : Fin d → ℂ}
+    {θ : Fin n → ℂ} (hθ : θ ∈ complexStrip n ρ) {s : ℝ} {u : Fin d → ℂ}
     (hu : u ∈ polyDisc d s) :
     ‖tfPoly M mons φ θ u‖ ≤ ∑ i ∈ Finset.range M, a i * s ^ monoDeg d (mons i) := by
   unfold tfPoly
   refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i hi => ?_)
   have hai := hb i (Finset.mem_range.mp hi) θ hθ
   rw [norm_mul]
-  exact mul_le_mul hai (norm_monoVal_le hs hu _) (norm_nonneg _) ((norm_nonneg _).trans hai)
+  exact mul_le_mul hai (norm_monoVal_le hu _) (norm_nonneg _) ((norm_nonneg _).trans hai)
 
 theorem tfPoly_norm_le_one {φ : ℕ → (Fin n → ℂ) → ℂ} {a : ℕ → ℝ} (hb : CoefBd n ρ M φ a)
     {θ : Fin n → ℂ} (hθ : θ ∈ complexStrip n ρ) {u : Fin d → ℂ} (hu : u ∈ polyDisc d 1) :
     ‖tfPoly M mons φ θ u‖ ≤ ∑ i ∈ Finset.range M, a i := by
-  simpa using tfPoly_norm_le (mons := mons) hb hθ zero_le_one hu
+  simpa using tfPoly_norm_le (mons := mons) hb hθ hu
 
 /-- **The per-cell bound**: on `T_ρ × D(s)`, `s ≤ 1`. -/
 theorem TFRep.norm_le {φ : ℕ → (Fin n → ℂ) → ℂ} {r : ℝ} {f : (Fin n → ℂ) → (Fin d → ℂ) → ℂ}
-    (h : TFRep n d ρ M mons φ r f) {a : ℕ → ℝ} (hb : CoefBd n ρ M φ a) {s : ℝ} (hs0 : 0 ≤ s)
-    (hs1 : s ≤ 1) {θ : Fin n → ℂ} (hθ : θ ∈ complexStrip n ρ) {u : Fin d → ℂ}
+    (h : TFRep n d ρ M mons φ r f) {a : ℕ → ℝ} (hb : CoefBd n ρ M φ a) {s : ℝ} (hs1 : s ≤ 1) {θ : Fin n → ℂ} (hθ : θ ∈ complexStrip n ρ) {u : Fin d → ℂ}
     (hu : u ∈ polyDisc d s) :
     ‖f θ u‖ ≤ ∑ i ∈ Finset.range M, a i * s ^ monoDeg d (mons i) + r := by
   have h1 := h θ hθ u (polyDisc_mono hs1 hu)
-  have h2 := tfPoly_norm_le (mons := mons) hb hθ hs0 hu
+  have h2 := tfPoly_norm_le (mons := mons) hb hθ hu
   calc ‖f θ u‖ = ‖tfPoly M mons φ θ u + (f θ u - tfPoly M mons φ θ u)‖ := by ring_nf
     _ ≤ _ := (norm_add_le _ _).trans (add_le_add h2 h1)
 

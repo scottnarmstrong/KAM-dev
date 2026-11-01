@@ -446,7 +446,7 @@ theorem tfSup_ge {d M : ℕ} {mons : ℕ → List ℕ}
     ‖f θ u‖ ≤ val (tfSup M nds r) := by
   have hb : CoefBd n W.rho M φ (fun k => val (nodeBd (nodeAt nds k))) :=
     fun k hk θ hθ => JEnc.norm_le_bd (hN k hk) hθ
-  have h := hT.norm_le hb zero_le_one le_rfl hθ hu
+  have h := hT.norm_le hb le_rfl hθ hu
   simp only [one_pow, mul_one] at h
   have h1 := sumUp_range_ge (M := M) (fun k => nodeBd (nodeAt nds k))
   have h2 := LawfulCertArith.upAdd_ge (sumUp (fun k => nodeBd (nodeAt nds k)) (List.range M)) r
@@ -559,7 +559,7 @@ theorem tfBoundOk_sound {sw Nw : ℕ} (hW : checkWeight W sw Nw = true) {d M : �
   have hs1' : (s : ℝ) ≤ 1 := by exact_mod_cast hs1
   have hb : CoefBd n W.rho M φ (fun k => val (nodeBd (nodeAt nds k))) :=
     fun k hk θ hθ => JEnc.norm_le_bd (hN k hk) hθ
-  have h1 := hT.norm_le hb hs0' hs1' hθ hu
+  have h1 := hT.norm_le hb hs1' hθ hu
   have hterm : ∀ k ∈ Finset.range M, val (nodeBd (nodeAt nds k)) * (s : ℝ) ^ monoDeg d (mons k) ≤
       val (upMul (nodeBd (nodeAt nds k)) (ofRatUp (s ^ monoDeg d (mons k)) : α)) := by
     intro k hk
