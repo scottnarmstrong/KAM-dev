@@ -11,6 +11,12 @@ R=$(cd "$(dirname "$0")/../.." && pwd)
 L=${1:-$HOME/kam-data/lg00-release/build}
 st=/sys/fs/cgroup/user.slice/user-$(id -u).slice/memory.stat
 cd "$R" || exit 2
+# the package reuses the core's dependencies (as on lg00-app): without this link Lake clones and rebuilds Mathlib
+P=applications/lg00/.lake/packages
+if [ ! -L "$P" ]; then
+  [ -e "$P" ] && { echo "STOP: $P is not the link to ../../../.lake/packages"; exit 2; }
+  mkdir -p applications/lg00/.lake && ln -s ../../../.lake/packages "$P"
+fi
 python3 -I scripts/packed/run_packed.py "$L" 4G --pkg applications/lg00 LG00.Ham LG00.Jet || exit 1
 until [ "$(awk '$1 == "anon" {print $2}' "$st")" -lt 12000000000 ]; do sleep 30; done
 python3 -I scripts/packed/run_packed.py "$L" 7152M --anon-gb 12 --pkg applications/lg00 LG00.JetBridge || exit 1
