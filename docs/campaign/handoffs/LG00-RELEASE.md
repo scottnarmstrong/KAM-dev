@@ -77,6 +77,18 @@ GramTwo,PartMemo,PlanSplit,ProductMemo,Ranges,SegFast,StageTwo,WitMemo}`; genera
 Generated sources are not committed (as on `lg00-app`: 772 MB); they are pinned by the manifest and archived in
 `~/kam-data/lg00-release/generated_sources.tar.zst` (list: `generated_files.txt`).
 
+## Independent check (kamx-pk-cons, read only, no Lean; `v2-packed-cons`
+`docs/campaign/studies/V2-PACKED-CONS-RELEASE-CHECK/report.txt`, script `scripts/packed/cons_release_check.py`)
+
+Of `lg00-release` `e5bdb5681`, all seven PASS: (1) the four theorems of each `Main.lean` are byte-identical in
+statement to `lg00-app`'s committed files (same namespace and `open`; only imports, the proof sentence and the proofs
+differ; no statement identifier declared twice; `lg00Cert` only in each tree's `Data.Cert`); (2) `Packed.lean` has every
+theorem of `LG00B.<T>.Main` with identical type text (T′ adds `lg00_hamBounds_packed`); (3) `Theorem1` vs `ec47bc7b`:
+statement unchanged, exactly the two imports and one docstring sentence differ; (4) the closure has no copy, bridge,
+landed chain, landed final stage or `ConfCommon`; (5) `Jet/**` equals kamx-packed's 307 + 307 files up to the
+renaming; (6) the three `T38` statements equal `lg00-app`'s; (7) the manifest's 1,764 SHA-256 and sizes match. After
+the build: the elaborated type of `lg00_kamTorus` against run18's (kamx-pk-cons) and the axioms.
+
 ## The build
 
 `scripts/release/build_lg00_release.sh LOGDIR` (driver `run_packed.py`: one `lake build <module>` at a time, imports
