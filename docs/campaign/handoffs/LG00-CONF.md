@@ -16,7 +16,7 @@ Brief: `/home/scott/kam-tools/briefs/LG00-CONF.md`. Branch `lg00-conf` (from `lg
   give the confinement statement.
 - The exact list of checks and data fields for LG00-T2 is design §4R (revision 4).
 
-**Files** (`applications/lg00/LG00/Confinement/Check/`, 1180 lines):
+**Files** (`applications/lg00/LG00/Confinement/Check/`, 1186 lines):
 
 | Module | Content |
 |---|---|
