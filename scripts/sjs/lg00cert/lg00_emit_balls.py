@@ -21,6 +21,13 @@ import lg00_emit_data as ED     # noqa: E402
 
 NSB = LL.mod("Balls")
 ARGS = "slpBallPrec 2 lg00Cert.weightH lg00Cert.centre lg00Cert.radius lg00Cert.expOrder"
+DOM = LL.mod("Data.Cert")               # the module of the domain
+SLP = ("lg00SlpBalls", "lg00Jet.prog.balls 2 lg00Cert.weightH lg00Cert.centre lg00Cert.radius lg00Cert.expOrder")
+BOX = "--box" in sys.argv               # LG00-T2: the box polydisc of checkBoxDeriv (run with LG00_TREE=Box)
+if BOX:
+    ARGS = "slpBallPrec 2 lg00Box.weight lg00Box.centre lg00Box.radius 30"
+    DOM = "LG00.Box.Data"
+    SLP = ("lg00BoxSlpBalls", "lg00Jet.prog.balls 2 lg00Box.weight lg00Box.centre lg00Box.radius 30")
 BALLS_PER_DEF = 120
 
 
@@ -96,10 +103,10 @@ def emit(balls_path, per, root):
     for i in range(nch):
         acc += ["", "noncomputable def lg00BallNew%d : List (CC ℚ × ℚ) :=" % i] + LL.wrap(news[i], indent="  ")
         acc += ["noncomputable def lg00BallAcc%d : List (CC ℚ × ℚ) :=" % (i + 1), "  lg00BallNew%d ++ lg00BallAcc%d" % (i, i)]
-    files.append(LL.write(root, NSB + ".Acc", LL.module(leaf.names() + [LL.mod("Data.Cert")],
+    files.append(LL.write(root, NSB + ".Acc", LL.module(leaf.names() + [DOM],
                                                          "# LG00 disc-pass accumulators (generated)",
                                                          acc, cap=1460)))
-    imps = [NSB + ".Acc", LL.mod("Data.Cert"), LL.mod("Jet"), LL.mod("Kernel.BallSplit")]
+    imps = [NSB + ".Acc", DOM, LL.mod("Jet"), LL.mod("Kernel.BallSplit")]
     for i in range(nch):
         body = ["theorem lg00Balls%d :" % i,
                 "    lg00BR %d lg00BallAcc%d lg00Ops%d = some lg00BallAcc%d :=" % (i * per, i, i, i + 1),
@@ -119,14 +126,14 @@ def emit(balls_path, per, root):
     for i in range(nch - 1):
         body.append("  rw [ballsRev_step (k' := %d) lg00Balls%d (by decide +kernel)]" % ((i + 1) * per, i))
     body += ["  exact lg00Balls%d" % (nch - 1), "",
-             "theorem lg00SlpBalls :",
-             "    lg00Jet.prog.balls 2 lg00Cert.weightH lg00Cert.centre lg00Cert.radius lg00Cert.expOrder =",
+             "theorem %s :" % SLP[0], "    %s =" % SLP[1],
              "      some lg00BallAcc%d.reverse :=" % nch, "  slpBalls_eq_of_rev lg00BallsAll"]
     files.append(LL.write(root, NSB + ".All", LL.module(
         [NSB + ".T%d" % i for i in range(nch)] + [LL.mod("Pilot.JetBridge"), LL.mod("Kernel.Bridges")],
         "# The LG00 disc pass (generated)\n\nThe chained chunk theorems and the landed pass of the literal jet.",
         body)))
-    files += emit_bound_parts(root)
+    if not BOX:
+        files += emit_bound_parts(root)
     print("balls: %d slots, %d chunks, %d leaf modules, %d named rationals" % (n, nch, len(leaf.names()),
                                                                             len(C.order)))
     return files
@@ -182,4 +189,5 @@ def emit_bound_parts(root, nacc=None):
 N_CHUNKS = [40]
 
 if __name__ == "__main__":
-    emit(sys.argv[1], int(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else LL.PKG)
+    a = [x for x in sys.argv[1:] if x != "--box"]
+    emit(a[0], int(a[1]), a[2] if len(a) > 2 else LL.PKG)

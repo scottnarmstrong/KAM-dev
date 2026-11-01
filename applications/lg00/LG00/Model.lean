@@ -152,6 +152,13 @@ is offset by `1/s` and is not a point of `Γ′`. -/
 def lg00OmegaStar : Fin 2 → ℝ :=
   fun i => ((-12961718757584703 / 312500312500000 : ℚ) : ℝ) * ![rP, 1] i
 
+/-- The reference frequency of `T″`, `ω*″ = (κ ω₂″ / s₀) (r″, 1)`, on LG00's frequency direction
+`Γ″`: `r″ = rPP` is LG00's ratio of `Γ″` (eq. (51)), `ω₂″ = −0.00025790797112834715` rad/yr the
+centre of LG00's `ω₂` segment `Γ″` (eq. (51), Sect. 4.3), `s₀ = 1 + 10⁻⁶` as for `lg00OmegaStar`. A
+torus at frequency `s∞ ω*″` has the physical angular frequency `(s∞ / s₀) ω₂″ (r″, 1)` rad/yr. -/
+def lg00OmegaStarPP : Fin 2 → ℝ :=
+  fun i => ((-5158159422566943 / 125000125000000 : ℚ) : ℝ) * ![rPP, 1] i
+
 /-! ### The certified torus with its witnesses named -/
 
 section TorusWith
