@@ -440,3 +440,60 @@ re-pointed to wherever the package puts them.
 - **Owner question Q-CONF-1.** Is the normal-mode-action corollary the right "readable" physical form? The
   alternative is bounds on `(ξ, η)` themselves, or on the eccentricities through eq. (2). The conservative choice
   is the actions (exact, chart-free).
+
+## 7. The final theorem: `LG00.Confinement.Main` (template, filled in when LG00-T2 lands)
+
+**Built now** (`applications/lg00/LG00/Confinement/Main.lean`):
+- `LG00TorusStatement c ω P := IsLG00Ham c.H ∧ ∃ K∞ s∞, lg00TorusWith c ω K∞ s∞ ∧ P s∞`. This is the shape of
+  LG00-T2's two theorems: conjunct 1 is TF1, conjunct 2 the certified torus with its window. An expanded conjunction
+  is accepted by definitional unfolding.
+- `lg00WindowTP`, `lg00WindowTPP`: the eq. (51) windows with `ω₂ = (s∞/s₀) ω₂,centre`, `s₀ = 1000001/1000000`, as
+  in LG00-T2's plan (ω* keeps `s₀`; the certificate's `s = s₀ λ`). If LG00-T2's window literal differs, pass its
+  own predicate as `P`; the assembly is parametric in it.
+- `lg00_confinement_assembly`: the confinement statement of §3 from the two `LG00TorusStatement`s, `d₁ d₂ :
+  TorusCheckData`, `B : BoxData`, and the check equations of §4R, with `ρd := lg00RhoData` fixed.
+
+**Names expected from LG00-T2** (a suggestion; any names work). `X` ranges over `TP` (T′, lower, certificate `c₁`)
+and `TPP` (T″, upper, certificate `c₂`), namespace `LG00.X`:
+
+| Name | Type |
+|---|---|
+| `LG00.X.lg00Cert` | `TorusCertificate 2 LGF` |
+| `LG00.X.lg00_kamTorus` | `LG00TorusStatement lg00Cert ω_X lg00Window_X` (ω_TP = `lg00OmegaStar`, ω_TPP its `Γ″` analogue) |
+| `LG00.X.lg00ConfData` | `TorusCheckData` |
+| `LG00.X.conf_static`, `conf_hamBounds` | `checkStatic lg00Cert = true`, `checkHamBounds lg00Cert = true` (from the main check) |
+| `LG00.X.conf_energy`, `conf_angle`, `conf_act`, `conf_sup`, `conf_range` | the checks 3–6 and 8b of §4R |
+| `LG00.TP.conf_sep`, `LG00.TPP.conf_sep` | `checkSepLower … lg00RhoData …`, `checkSepUpper … lg00RhoData …` |
+| `LG00.TP.conf_tr2`, `LG00.TPP.conf_tr2` | `checkTR2Lower`, `checkTR2Upper` |
+| `LG00.lg00ConfBox`, `LG00.conf_box`, `LG00.conf_common` | `BoxData`; `checkBoxDeriv LG00.TP.lg00Cert lg00ConfBox = true` (disc pass in chunks + `checkBoxDeriv_of_balls`); `checkConfCommon LG00.TP.lg00Cert LG00.TPP.lg00Cert LG00.TP.lg00ConfData LG00.TPP.lg00ConfData lg00ConfBox = true` |
+
+**The hypothesis-free theorem** (to append to `Main.lean`, with the imports of the two trees and the box data):
+
+```lean
+theorem lg00_confinement :
+    ∃ z : ℝ → (Fin 2 → ℝ) × (Fin 2 → ℝ),
+      z 0 = lg00Table3 ∧ (∀ t, HasDerivAt z (lg00H11Field (z t)) t) ∧
+      (∀ (a b : ℝ) (z' : ℝ → (Fin 2 → ℝ) × (Fin 2 → ℝ)), a < 0 → 0 < b → z' 0 = lg00Table3 →
+        (∀ t ∈ Set.Ioo a b, HasDerivAt z' (lg00H11Field (z' t)) t) →
+          ∀ t ∈ Set.Ioo a b, z' t = z t) ∧
+      (∀ t, lg00H11 (z t).1 (z t).2 = lg00H11 lg00Table3.1 lg00Table3.2) ∧
+      (∀ t j, ((lg00Ic j + lg00Ell * LG00.lg00ConfBox.boxLo j : ℚ) : ℝ) < lg00NormalAction (z t) j ∧
+        lg00NormalAction (z t) j < ((lg00Ic j + lg00Ell * LG00.lg00ConfBox.boxHi j : ℚ) : ℝ)) ∧
+      ∃ (K₁ K₂ : (Fin 2 → ℂ) → (Fin 2 → ℂ) × (Fin 2 → ℂ)) (s₁ s₂ : ℝ),
+        lg00TorusWith LG00.TP.lg00Cert lg00OmegaStar K₁ s₁ ∧ lg00WindowTP s₁ ∧
+        lg00TorusWith LG00.TPP.lg00Cert lg00OmegaStarPP K₂ s₂ ∧ lg00WindowTPP s₂ ∧
+        ∀ t, ∃ p : (Fin 2 → ℝ) × (Fin 2 → ℝ), p ∈ lg00PositivePhase ∧ lg00Psi p = z t ∧
+          ∃ θ₁ θ₂ : Fin 2 → ℝ,
+            (realRestriction K₁ θ₁).1 = p.1 ∧ (realRestriction K₂ θ₂).1 = p.1 ∧
+            (realRestriction K₁ θ₁).2 0 < p.2 0 ∧ p.2 0 < (realRestriction K₂ θ₂).2 0 :=
+  lg00_confinement_assembly LG00.TP.lg00_kamTorus LG00.TPP.lg00_kamTorus
+    LG00.TP.lg00ConfData LG00.TPP.lg00ConfData LG00.lg00ConfBox
+    LG00.TP.conf_static LG00.TP.conf_hamBounds LG00.TPP.conf_static LG00.TPP.conf_hamBounds
+    LG00.TP.conf_energy LG00.TPP.conf_energy LG00.TP.conf_angle LG00.TPP.conf_angle
+    LG00.TP.conf_act LG00.TPP.conf_act LG00.TP.conf_sup LG00.TPP.conf_sup
+    LG00.TP.conf_sep LG00.TPP.conf_sep LG00.TP.conf_tr2 LG00.TPP.conf_tr2
+    LG00.TP.conf_range LG00.TPP.conf_range LG00.conf_box LG00.conf_common
+```
+
+Once the data are known, the box bounds in the conclusion can be restated with their literal rationals (`I_c,j + ℓ α_j`,
+`I_c,j + ℓ β_j`) through a `norm_num` corollary. Expected axioms: `[propext, Classical.choice, Quot.sound]`.

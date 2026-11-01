@@ -4,6 +4,18 @@ Brief: `/home/scott/kam-tools/briefs/LG00-CONF.md`. Branch `lg00-conf` (from `lg
 `/home/scott/KAM-dev-worktrees/lg00-conf`. Local commits only; never pushed or merged. Design:
 `docs/campaign/design/LG00-CONFINEMENT.md` (facts revision 2, after kamx-adapt's graph adapter).
 
+## LG00-CONF-MAIN draft (2026-11-01)
+
+`applications/lg00/LG00/Confinement/Main.lean`, built in the package (3.4 s, 1.5 GB, no warnings):
+- `LG00TorusStatement`, the shape of LG00-T2's two torus theorems (TF1 ∧ certified torus with window);
+- the windows `lg00WindowTP`, `lg00WindowTPP` (eq. (51), `s₀ = 1 + 10⁻⁶`);
+- `lg00_confinement_assembly` (two statements + `TorusCheckData` ×2 + `BoxData` + the checks ⇒ the confinement
+  statement; `ρd := lg00RhoData` fixed).
+
+The hypothesis-free `lg00_confinement` (exact text and the suggested names of LG00-T2's theorems and check proofs)
+is design §7. It is one application of `lg00_confinement_assembly`, appended to `Main.lean` once `LG00.TP`,
+`LG00.TPP` and the box data exist.
+
 ## LG00-CONF-RANGE (2026-11-01): optional tighter torus ranges
 
 kamx-adapt's real-torus action-range check is wired in as an optional, per-torus source of the torus ranges. The
