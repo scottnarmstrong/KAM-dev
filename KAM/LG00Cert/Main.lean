@@ -33,7 +33,9 @@ namespace KAM.LG00Cert
 open KAM KAM.Certificate KAM.Planetary.LG00 KAM.CertificateSharp.V2
 
 /-- **A KAM torus of LG00's secular Sun–Jupiter–Saturn model with frequency inside LG00's segment
-`Γ′`** (eq. (51)): a torus of LG00's family `T′` (working draft, final approval by the owner).
+`Γ′`** (eq. (51)): a torus of the `Γ′` frequency family on the certified level `E₀`. `E₀` is the
+certificate's level, not the energy of LG00's Table 3 point: matching that energy (the
+confinement theorem's `T′`) is open (LG00-T2).
 Proved from the kernel check of `lg00Cert` (`lg00_check`) and LG00-PHYS's identity.
 
 1. The certificate's Hamiltonian is exactly LG00's (11) in the chart `Ψ`, scaled by `κ/ℓ`: at every

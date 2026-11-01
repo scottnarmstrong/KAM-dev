@@ -125,7 +125,8 @@ of the Γ′ range: ω = (−1.4567321458·10⁻⁴, −2.5923437515·10⁻⁴) 
   rad/yr. The last value is 3·10⁻¹⁵ relative to |ω|, which is machine precision.
 - I₀ = (6.4009·10⁻⁴, 3.3227·10⁻⁴). max |u| = 0.115 rad, and max |v|/I₀ = 3.7 % and 8.3 %.
 - **Its energy is −1.698671576460707·10⁻⁷**, inside (52), and 1·10⁻¹² relative from the energy of the Table 3 point:
-  the centre of Γ′ is on LG00's energy level, as their construction intends.
+  numerically, the centre of Γ′ is close to LG00's energy level, as their construction intends (closeness, not exact
+  equality: AUDIT-LG00-PROOF-1 F1; matching the Table 3 energy exactly is open, LG00-T2).
 - Torsion in the 2π chart: ⟨T⟩ = [[0.00575, 0.01656], [0.01656, 0.1058]], which is nondegenerate.
 
 **Fourier decay.**

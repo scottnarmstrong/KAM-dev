@@ -35,8 +35,9 @@ three files (862 lines).
 
 **The certified statement** (§5) is then a theorem about LG00's (11) itself, in the explicit canonical chart Ψ (normal
 modes with a rational matrix, action–angle variables, a time scale): a KAM torus at LG00's frequency ratio Γ′ on the
-energy level of the Jupiter–Saturn data. With the Taylor model it would only be about a polynomial within 10⁻²² of
-(11).
+certificate's energy level E₀, which is close to (not equal to) the energy of the Jupiter–Saturn data (AUDIT-LG00-PROOF-1
+F1: matching the Table 3 energy is open, LG00-T2). With the Taylor model it would only be about a polynomial within
+10⁻²² of (11).
 
 ## 1. P2: LG00's frequency directions are Diophantine (Lean, proved)
 
@@ -272,11 +273,13 @@ T₁₉(x_j) replaced by the exact root, and 2s₁s₂√(1+x₁)√(1+x₂) = �
   - K∞ is analytic on the strip T_{ρ∞}, primary, and real on real angles;
   - it is invariant for the flow of **h̃ = (κ/ℓ)·H(11)∘Ψ** with frequency s∞ω*, where ω* = (κ/s)ω₂(r′, 1), r′ is
     LG00's noble ratio of Γ′, and s∞ lies within disp of s;
-  - h̃(K∞(θ)) = E₀ (the energy level of LG00's initial data, in the scaled chart);
+  - h̃(K∞(θ)) = E₀ (the certificate's level; it approximates, and does not equal, the energy of LG00's initial
+    data in the scaled chart);
   - K∞ lies within disp of the emitted torus, with the ball and DK bounds of `CertifiedTorus`.
 - **The honest claim** is then: "a formally verified KAM torus of LG00's secular Sun–Jupiter–Saturn Hamiltonian (11),
-  in an explicit canonical chart, at LG00's frequency ratio Γ′ and on the energy level of the Jupiter–Saturn initial
-  data". The remaining gap to LG00's own coordinates is only the transport Ψ∘K∞, with the frequency rescaled by the
+  in an explicit canonical chart, of the Γ′ frequency family on the certified level E₀". (AUDIT-LG00-PROOF-1 F1:
+  E₀ only approximates the energy of the Jupiter–Saturn initial data; matching the Table 3 energy, i.e. the
+  confinement theorem's T′, is open, LG00-T2.) The remaining gap to LG00's own coordinates is only the transport Ψ∘K∞, with the frequency rescaled by the
   time scale (P6, about 0.2–0.4k lines), and it is exact.
 - **What changes in the data** (measured, §3):
   - the jet has 7 816 slots instead of 8 588: each Taylor chain of degree 19 becomes a `sqrt` node of five

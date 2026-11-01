@@ -55,8 +55,11 @@ def emit(root, final=False):
         "        0.000259234375151694060| ≤ 5e-10 := by",
     ] + (FINAL if final else ["  sorry"])
     if final:
-        body[1] = "`Γ′`** (eq. (51)): a torus of LG00's family `T′` (working draft, final approval by the owner)."
-        body[2] = "Proved from the kernel check of `lg00Cert` (`lg00_check`) and LG00-PHYS's identity."
+        body[1:3] = [
+            "`Γ′`** (eq. (51)): a torus of the `Γ′` frequency family on the certified level `E₀`. `E₀` is the",
+            "certificate's level, not the energy of LG00's Table 3 point: matching that energy (the",
+            "confinement theorem's `T′`) is open (LG00-T2).",
+            "Proved from the kernel check of `lg00Cert` (`lg00_check`) and LG00-PHYS's identity."]
     imps = ["KAM.LG00Cert.Data.Cert", "KAM.LG00Cert.Model"] + (
         ["KAM.LG00Cert.Final.Check", "KAM.LG00Cert.Final.Freq", "KAM.LG00Cert.Physical.HamIdentity",
          "KAM.CertificateSharp.V2.RouteAll"] if final else [])

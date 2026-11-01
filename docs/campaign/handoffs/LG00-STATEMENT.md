@@ -16,7 +16,8 @@ no positive-action conjunct needed: `CertifiedTorus`'s domain clause forces it).
   `lg00Chart` on `lg00PositivePhase` (positive actions);
 - F2, then the window (LG00-WINDOW, orchestrator-approved working draft; final approval by the owner): the
   theorem now attaches LG00's eq. (51) window to the same witness. The torus's frequency lies inside the segment
-  `Γ′`, so it is a torus of LG00's `T′` (frequency inside the eq. (51) segment). `lg00TorusWith` and
+  `Γ′`: it is a torus of the `Γ′` frequency family on the certified level `E₀`. `E₀` is not the energy of LG00's
+  Table 3 point; matching that energy (the confinement theorem's `T′`) is open (LG00-T2). `lg00TorusWith` and
   `lg00_certifiedTorus_iff` (`Iff.rfl` against the landed `CertifiedTorus`) are in `Model.lean`.
 Branch `lg00-cert`, never merged into the library. Source: Locatelli & Giorgilli, *Invariant tori in the secular
 motions of the three-body planetary systems*, Celest. Mech. Dyn. Astron. 78 (2000) 47–74 ("LG00").
