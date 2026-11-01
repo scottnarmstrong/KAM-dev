@@ -344,12 +344,13 @@ def emit_frames(E, S, data, fr):
 def emit_sharp(E, frames_mods):
     """The A gate's assembly: the frame tests and `refinedCoreS` on the tree's data, as one theorem."""
     imp = list(frames_mods.values()) + [E.lg("Final.RefinedCore")]
-    body = ("/-- **The A gate** (V2-PACKED-SHARP): the numerical parts of `refinedTestPackedS` specific to the\n"
-            "packed sharp-site engine, decided on the tree's data: the packed frame tests at the route witness's\n"
-            "claims and `refinedCoreS` (the certified sharp sites). With `checkHamClaim` and the conjuncts the\n"
-            "frame checks share with `checkTorsionR` (decided once, by the base checker's stages), they give\n"
-            "`refinedTestPackedS … lg00Cert lg00RW = true` through `refinedTestPackedS_of` and\n"
-            "`checkFrameMajorantsR_of`. -/\n"
+    body = ("/-- **The A gate** (V2-PACKED-SHARP): the final packed frame sums at the route witness's claims\n"
+            "and `refinedCoreS` (the certified sharp sites), decided on the tree's data. It establishes neither\n"
+            "`refinedTestPackedS … lg00Cert lg00RW = true` nor the frame bounds (`FrameMajorants`): the sums run\n"
+            "on memos (`pkRBook`, `pkGMemo`, `pkRMemo`) verified only by the stage conjuncts the packed frames\n"
+            "share with `checkTorsionR` (`gramPackedCheck`, `ptPackOk`, `trStN`, …), which are left, with\n"
+            "`checkHamClaim` and `checkFrameOmega`, to the B3b route (`refinedTestPackedS_of`,\n"
+            "`checkFrameMajorantsR_of`). -/\n"
             "theorem pkGateA :\n"
             "    trFrameLOk (α := LGF) 2 lg00Cert.weight pkRBook pkGMemo lg00RW.base.R.bL = true ∧\n"
             "    trFrameNOk (α := LGF) 2 pkRBook pkRMemo lg00RW.base.R.bN lg00RW.base.R.bNt = true ∧\n"
@@ -371,7 +372,7 @@ def emit_gram(E, data):
                                 "One boundary entry of the packed Gram stage: the landed `dkModel` against the memo.",
                                 thm("pkGramE_%d_%d" % (r, a), "pgEntryOk %s %d %d = true" % (args, r, a))))
     sig = "(lg00Cert.params.σB - lg00Cert.params.μ)"
-    core = E.write("Gram.Core", imp, "the Gram core", "The core of the packed Gram check (`gramPackedCore`): it "
+    core = E.write("Gram.Core", imp + ["KAM.CertificateSharp.Kernel.SegDefs"], "the Gram core", "The core of the packed Gram check (`gramPackedCore`): it "
                    "returns the mirror's `(δ, β)`.",
                    thm("pkGramCore", "gramPackedCore 2 lg00Cert.gramInv lg00Cert.weight lg00Cert.cfgLow pkGBook "
                        "pkGMemo %s = some pkGDB" % sig) + "\n" +
@@ -391,6 +392,19 @@ def emit_gram(E, data):
         swrap("pgEntries %s = true := by" % args), hs, sig)
     return E.write("Gram", ents + [core, "Mathlib.Tactic.IntervalCases"], "the packed Gram stage (B2)",
                    "`checkGramPacked pkGBook pkGMemo lg00Cert = true` from its entries and its core.", body)
+
+
+def cached(f, pkg, tag, cert):
+    """A computation cached in the package by a tag (pickled)."""
+    import pickle
+    path = os.path.join(pkg, "cache_%s.pkl" % tag)
+    if os.path.exists(path):
+        S = pickle.load(open(path, "rb"))
+        S["D"]["cert"] = cert
+        return S
+    S = f()
+    pickle.dump(S, open(path, "wb"))
+    return S
 
 
 def cached_compute(cert, pkg, tree):
@@ -420,13 +434,14 @@ def emit_tms(E, D):
     import re
     cert = D["cert"]
     d0 = os.path.join(cert.tors, "D0.lean")
+    nodoc = lambda t: re.sub(r"\n/--(?:(?!-/).)*-/\s*$", "\n", t, flags=re.S)   # a next definition's docstring
     defs = []
     for i in range(20):
         mdef = G.grab(d0, "lg00TMs_%d" % i)
         lst = re.search(r"⟨(lg00TMs_\d+t_\d+)⟩", GC.flat(mdef)).group(1)
         ttext = T.grab_any(cert.tors, r"V\d+\.lean", lst)
-        defs.append((lst, re.sub(r"\blg00TMs", "pkTMs", ttext.replace("noncomputable def", "def"))))
-        defs.append(("m%d" % i, re.sub(r"\blg00TMs", "pkTMs", mdef.replace("noncomputable def", "def"))))
+        defs.append((lst, re.sub(r"\blg00TMs", "pkTMs", nodoc(ttext).replace("noncomputable def", "def"))))
+        defs.append(("m%d" % i, re.sub(r"\blg00TMs", "pkTMs", nodoc(mdef).replace("noncomputable def", "def"))))
     top = re.sub(r"\blg00TMs", "pkTMs", G.grab(d0, "lg00TMs").replace("noncomputable def", "def"))
     parts = E.chunks("Data.TMs", [E.fmt], "the jet slot models of the torsion",
                      "The models of the `2n` first and `(2n)²` second derivatives of `H` along `K` at `cfgLow`, as "
@@ -460,7 +475,7 @@ def emit_tors(E, data, tms):
                             thm("pkTorsD1_%d" % a, "ptD1Ok 2 %s %s %s.piEnc pkRBook.toT pkTMemo pkTMs %d = true"
                                 % (W, cfg, c, a))))
     import itertools
-    body = ("theorem pkTorsEntries :\n%s := by\n"
+    body = ("theorem pkTorsEntries :\n%s\n"
             "  refine ptEntries_of (fun r hr j hj l hl => ?_) (fun a ha b hb => ?_) (fun a ha => ?_)\n"
             "  · have hr' : r < 4 := hr\n    have hj' : j < 2 := hj\n    have hl' : l < 2 := hl\n"
             "    interval_cases r <;> interval_cases j <;> interval_cases l\n%s\n"
@@ -564,8 +579,8 @@ def emit_assembly(E, data, gram, tors, frames, tms, sharp_engine="routeARefinedP
     eng = E.write("Asm.Engine", [fr, E.lg("Final.HamClaim"), E.lg("Final.RefinedCore")],
                   "the packed sharp-site engine", "The test of `routeARefinedPackedS` on the certificate and its "
                   "route witness: the landed disc pass, the packed frames, the certified sharp sites.",
-                  "theorem pkEngine : refinedTestPackedS %s lg00Cert lg00RW = true :=\n"
-                  "  refinedTestPackedS_of %s lg00_hamClaim pkFrames lg00_refinedCore\n" % (bk, bk))
+                  "theorem pkEngine :\n    refinedTestPackedS %s lg00Cert lg00RW = true :=\n"
+                  "  refinedTestPackedS_of %s\n    lg00_hamClaim pkFrames lg00_refinedCore\n" % (bk, bk))
     base = E.write("Asm.Base", [gram, ctors, E.lg("Final.Static"), E.lg("Final.Embedding"),
                                 E.lg("Final.Invariance"), E.lg("Balls.HamBounds")],
                    "the packed base checker", "`torsRBase`: the landed static, Hamiltonian, embedding, invariance and "
@@ -593,11 +608,22 @@ def emit_assembly(E, data, gram, tors, frames, tms, sharp_engine="routeARefinedP
             "theorem pk_kamTorus :\n%s := by\n"
             "  refine ⟨lg00Ham_identity, by decide +kernel, ?_⟩\n"
             "  obtain ⟨Kinf, sinf, h⟩ := (lg00_certifiedTorus_iff lg00Cert lg00OmegaStar).mp\n"
-            "    (checkV2With_packedS_sound %s pk_check lg00_freqEncloses lg00_diophantine)\n"
+            "    (checkV2With_packedS_sound %s pk_check lg00_freqEncloses\n      lg00_diophantine)\n"
             "  exact ⟨Kinf, sinf, h, lg00_window h.2.2.2.2.2.2.2.2.2.2⟩\n") % (opens, st, bk)
+    body += stmt_form(main_src, ren)
     return E.write("Main", [chk, E.lg("Final.Freq"), E.sh("Physical.HamIdentity")],
                    "the torus theorem through the packed route",
                    "`pk_kamTorus`: the statement of the tree's `Main.lean`, from the packed route.", body)
+
+
+def stmt_form(main_src, ren):
+    """`pk_kamTorusStatement`: the confinement form of the tree's `Main.lean` (`lg00_kamTorusStatement`)."""
+    import re
+    m = re.search(r"theorem lg00_kamTorusStatement : (.*?) :=\n  ⟨lg00_kamTorus\.1, lg00_kamTorus\.2\.2⟩", main_src,
+                  re.S)
+    assert m, "the tree's Main.lean has no lg00_kamTorusStatement of the expected form"
+    return ("\n/-- `pk_kamTorus` in the form of LG00-CONF's assembly (`lg00_kamTorusStatement`'s statement). -/\n"
+            "theorem pk_kamTorusStatement : %s :=\n  ⟨pk_kamTorus.1, pk_kamTorus.2.2⟩\n" % ren(m.group(1)))
 
 
 def i_book(D, wfull, bfull, hb=48):
@@ -755,18 +781,18 @@ def emit_j(E, SJ, jet):
                                  E.lg("Balls.HamBounds")], "the jet base checker",
                    "`jetBase`: the landed static, Hamiltonian and embedding checks (the tree's facts, on the copy) "
                    "with the packed Gram, torsion, invariance and energy on the jet.",
-                   "theorem pkBaseJ : (jetBase %s jdLow pkIBook jdFull).check lg00Cert = true :=\n"
+                   "theorem pkBaseJ :\n    (jetBase %s jdLow pkIBook jdFull).check lg00Cert = true :=\n"
                    "  jetBase_check_of lg00_checkStatic lg00_hamBounds lg00_checkEmbedding pkGram pkCheckTorsionJ\n"
                    "    pkCheckInvJ pkCheckEnJ\n" % bk)
     eng = E.write("Asm.EngineJ", [frames, E.lg("Final.HamClaim"), E.lg("Final.RefinedCore")],
                   "the packed sharp-site engine on the jet", "The test of `routeARefinedPackedSJ`.",
-                  "theorem pkEngineJ :\n    refinedTestSWith (framesRJ %s jdLow) lg00Cert lg00RW = true :=\n"
-                  "  refinedTestPackedSJ_of %s jdLow lg00_hamClaim pkFramesJ lg00_refinedCore\n" % (bk, bk))
+                  "theorem pkEngineJ :\n    refinedTestSWith (framesRJ %s jdLow) lg00Cert lg00RW =\n      true :=\n"
+                  "  refinedTestPackedSJ_of %s jdLow\n    lg00_hamClaim pkFramesJ lg00_refinedCore\n" % (bk, bk))
     chk = E.write("Asm.CheckJ", [eng, base], "the v2 certifier on the jet route",
                   "The certifier with `jetBase` and the packed sharp-site engine on the jet passes.",
                   "/-- **The v2 certifier passes on `lg00Cert` through the jet route.** -/\n"
                   "theorem pk_checkJ :\n    checkV2With (jetBase %s jdLow pkIBook jdFull)\n"
-                  "      (routeARefinedPackedSJ %s jdLow) lg00Cert lg00RW = true :=\n"
+                  "      (routeARefinedPackedSJ %s jdLow) lg00Cert lg00RW =\n      true :=\n"
                   "  checkV2With_jetSharp_of %s jdLow pkBaseJ pkEngineJ\n" % (bk, bk, bk))
     main_src = open(os.path.join(E.cert_root, "Main.lean"), encoding="utf-8").read()
     ren = lambda x: re.sub(r"\bLG00\b", E.pre, x)
@@ -778,8 +804,9 @@ def emit_j(E, SJ, jet):
             "theorem pk_kamTorus :\n%s := by\n"
             "  refine ⟨lg00Ham_identity, by decide +kernel, ?_⟩\n"
             "  obtain ⟨Kinf, sinf, h⟩ := (lg00_certifiedTorus_iff lg00Cert lg00OmegaStar).mp\n"
-            "    (checkV2With_jetSharp_sound %s jdLow pk_checkJ lg00_freqEncloses lg00_diophantine)\n"
+            "    (checkV2With_jetSharp_sound %s jdLow pk_checkJ\n      lg00_freqEncloses lg00_diophantine)\n"
             "  exact ⟨Kinf, sinf, h, lg00_window h.2.2.2.2.2.2.2.2.2.2⟩\n") % (opens, stt, bk)
+    body += stmt_form(main_src, ren)
     return E.write("MainJ", [chk, E.lg("Final.Freq"), E.sh("Physical.HamIdentity")],
                    "the torus theorem through the jet route",
                    "`pk_kamTorus`: the statement of the tree's `Main.lean`, from the jet route.", body)
@@ -809,15 +836,18 @@ def main():
     if "jet" in stages:
         # the jet route (exclusive: its data modules carry the jet-fed torsion memos)
         assert lowc and fullc, "--jet-low and --jet-full: kamx-packed's mirror caches of the two chains"
-        SJ = GC.compute_j(cert, lowc)
+        SJ = cached(lambda: GC.compute_j(cert, lowc), pkg, "J_%s_%d" % (tree, os.path.getsize(lowc)), cert)
         fr = GC.frames(SJ)
         assert all(fr["ok"].values()), fr["ok"]
         v0, d1, _ = GC.ham_jet(cert)
         fn, wf = GC.jet_nodes(fullc, [v0] + d1, 48)
         jet = dict(low=E.lg("Jet.Low.ChainCert"), full=E.lg("Jet.Full.ChainCert"), wfull=wf,
                    bfull=max(v[3] for v in fn.values()))
+        ie = GC.inv_energy(SJ, fullc)
+        assert all(r["ok"] for r in ie["rows"]) and ie["energy"]["ok"], ie
         emit_j(E, SJ, jet)
         S = SJ
+        info.update(invariance_energy=ie)
         info.update(jet=dict(width_low=SJ["jet"]["width"], width_torsion=SJ["rb"]["width"],
                              bA_bits=SJ["jet"]["bA"].bit_length(), width_full=wf,
                              bfull_bits=jet["bfull"].bit_length()))
