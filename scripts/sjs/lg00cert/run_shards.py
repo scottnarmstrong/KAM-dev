@@ -7,6 +7,7 @@ each start: at least MIN_DISK GB free on / (else it stops and prints `LG00-CERT 
 anon + shmem below MEM_WAIT bytes (else it waits).  After each passing module its setup file (.setup.json; lake tracks the .c) is
 deleted.  One ledger row per module: module, user s, system s, wall, max RSS kB, sampled cgroup peak, exit.
 A failed module's dependants are not started (the others go on); a rerun skips the modules already passed.
+Beyond 2 workers, a further process starts only while the user cgroup's anon memory is under EXTRA_ANON bytes.
 Exceptions: LOGDIR/solo.txt (re-read every step), lines `MODULE CAP`: such a module runs ALONE (once it is ready,
 nothing new starts; it starts when nothing of the run is running; nothing starts while it runs) under its own cap,
 and its row is also appended to LOGDIR/exceptions.tsv with the cap.
@@ -19,6 +20,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", "applications", "lg0
 CG = "/sys/fs/cgroup/user.slice/user-1004.slice/memory.stat"
 MIN_DISK = 30
 MEM_WAIT = 22 * 10 ** 9
+EXTRA_ANON = 20 * 10 ** 9      # owner decision 2026-11-01 14:05Z: a third process only while anon < 20 GB
 IMP = re.compile(r"^public import (LG00\.\S+)", re.M)
 
 
@@ -40,6 +42,15 @@ def mem():
     try:
         st = dict(l.split() for l in open(CG))
         return int(st.get("anon", 0)) + int(st.get("shmem", 0))
+    except (OSError, ValueError):
+        return 0
+
+
+def anon():
+    """the user cgroup's anonymous memory (memory.stat `anon`)."""
+    try:
+        st = dict(l.split() for l in open(CG))
+        return int(st.get("anon", 0))
     except (OSError, ValueError):
         return 0
 
@@ -125,6 +136,9 @@ def main():
                 return 3
             if mem() > MEM_WAIT:
                 time.sleep(20)
+                continue
+            if len(running) >= 2 and anon() >= EXTRA_ANON:
+                time.sleep(10)
                 continue
             m = ready[0]
             pending.remove(m)
