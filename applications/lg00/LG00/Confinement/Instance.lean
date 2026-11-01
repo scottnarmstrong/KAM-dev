@@ -5,7 +5,7 @@ Authors: Scott Armstrong, Zohar Komargodski
 -/
 module
 
-public import LG00.Confinement.CertTorus
+public import LG00.Confinement.Bridge
 
 /-!
 # LG00-CONF: confinement of the Table 3 orbit between two certified tori
@@ -14,7 +14,7 @@ public import LG00.Confinement.CertTorus
 a predicate `P` on its frequency scalar (the eq. (51) windows of `Γ′` and `Γ″` in the final
 theorem), and the certificate-side facts `LG00ConfFacts c₁ c₂` (design section 4, revision 2):
 the solution of Hamilton's equations of (11) (LG00's orientation, time in years) through the
-Table 3 point exists for all time; it keeps the energy `H₁₁(Table 3)`; its two normal-mode actions
+Table 3 point exists for all time and is unique among global solutions; it keeps the energy `H₁₁(Table 3)`; its two normal-mode actions
 stay in explicit open intervals; and at every time its chart point lies strictly between the two
 certified tori `T′` (certificate `c₁`) and `T″` (certificate `c₂`): over its own angle, its action
 `a₁` is strictly between the tori's.
@@ -40,6 +40,8 @@ theorem lg00_confinement_of {α₁ α₂ : Type} [CertArith α₁] [LawfulCertAr
     (hF : LG00ConfFacts c₁ c₂) :
     ∃ z : ℝ → (Fin 2 → ℝ) × (Fin 2 → ℝ),
       z 0 = lg00Table3 ∧ (∀ t, HasDerivAt z (lg00H11Field (z t)) t) ∧
+      (∀ z' : ℝ → (Fin 2 → ℝ) × (Fin 2 → ℝ), z' 0 = lg00Table3 →
+        (∀ t, HasDerivAt z' (lg00H11Field (z' t)) t) → z' = z) ∧
       (∀ t, lg00H11 (z t).1 (z t).2 = lg00H11 lg00Table3.1 lg00Table3.2) ∧
       (∀ t j, ((lg00Ic j + lg00Ell * hF.boxLo j : ℚ) : ℝ) < lg00NormalAction (z t) j ∧
         lg00NormalAction (z t) j < ((lg00Ic j + lg00Ell * hF.boxHi j : ℚ) : ℝ)) ∧
@@ -143,11 +145,12 @@ theorem lg00_confinement_of {α₁ α₂ : Type} [CertArith α₁] [LawfulCertAr
     have : (0 : ℝ) < lg00Kappa := by norm_num [lg00Kappa]
     positivity
   have hκ' : ((lg00Kappa / lg00Ell : ℚ) : ℝ) ≠ 0 := by norm_num [lg00Kappa, lg00Ell]
-  refine ⟨fun τ => lg00Psi (w (τ / κc)), ?_, fun τ => ?_, fun τ => ?_, fun τ j => ?_,
-    K₁, K₂, s₁, s₂, hK₁, hP₁, hK₂, hP₂, fun τ => ?_⟩
-  · simp only [zero_div, hw0, hw₀def]
+  have hz0 : lg00Psi (w (0 / κc)) = lg00Table3 := by
+    simp only [zero_div, hw0, hw₀def]
     exact lg00Psi_of_isInitAngle hθ₀
-  · -- Hamilton's equations of (11)
+  have hzd : ∀ τ, HasDerivAt (fun τ => lg00Psi (w (τ / κc)))
+      (lg00H11Field (lg00Psi (w (τ / κc)))) τ := by
+    intro τ
     set p := w (τ / κc)
     have hu : HasDerivAt (fun τ : ℝ => τ / κc) (1 / κc) τ := by
       simpa using (hasDerivAt_id τ).div_const κc
@@ -160,6 +163,9 @@ theorem lg00_confinement_of {α₁ α₂ : Type} [CertArith α₁] [LawfulCertAr
         inv_mul_cancel₀ hκ.ne', one_smul]
     rw [hval] at h
     exact h
+  refine ⟨fun τ => lg00Psi (w (τ / κc)), hz0, hzd,
+    fun z' h0 hz' => lg00_solution_unique hz' hzd (t₀ := 0) (h0.trans hz0.symm),
+    fun τ => ?_, fun τ j => ?_, K₁, K₂, s₁, s₂, hK₁, hP₁, hK₂, hP₂, fun τ => ?_⟩
   · -- the energy
     have hE := (hw (τ / κc)).2.2.1
     rw [lg00Hc_eq] at hE
