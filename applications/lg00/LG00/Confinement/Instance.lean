@@ -29,6 +29,8 @@ The proof: `twoTorus_confinement` in the chart, with the tori `certGraphTorus` a
 
 namespace LG00.Confinement
 
+open KAM.Application.Confinement
+
 open Set Function KAM KAM.Certificate KAM.Application
 
 /-- **Confinement of the Table 3 orbit between two certified tori** (LG00 Theorem 1 for the model
@@ -63,16 +65,16 @@ theorem lg00_confinement_of {α₁ α₂ : Type} [CertArith α₁] [LawfulCertAr
     have := hF.pos j
     simp only [hαR]
     exact_mod_cast this
-  have hpos₁ : ∀ j, 0 < (lg00Ic j : ℝ) + (lg00Ell : ℝ) * (rangeLo c₁ j : ℝ) := fun j => by
-    have h1 : αR j ≤ rangeLo c₁ j := by simp only [hαR]; exact_mod_cast (hF.rb1 j).1
+  have hpos₁ : ∀ j, 0 < (lg00Ic j : ℝ) + (lg00Ell : ℝ) * (hF.lower.lo j : ℝ) := fun j => by
+    have h1 : αR j ≤ hF.lower.lo j := by simp only [hαR]; exact_mod_cast (hF.rb1 j).1
     nlinarith [hposB j]
-  have hpos₂ : ∀ j, 0 < (lg00Ic j : ℝ) + (lg00Ell : ℝ) * (rangeLo c₂ j : ℝ) := fun j => by
-    have h1 : αR j ≤ rangeLo c₂ j := by simp only [hαR]; exact_mod_cast (hF.rb1 j).2.2.1
+  have hpos₂ : ∀ j, 0 < (lg00Ic j : ℝ) + (lg00Ell : ℝ) * (hF.upper.lo j : ℝ) := fun j => by
+    have h1 : αR j ≤ hF.upper.lo j := by simp only [hαR]; exact_mod_cast (hF.rb1 j).2.2.1
     nlinarith [hposB j]
-  set lo₁ : Fin 2 → ℝ := fun j => (rangeLo c₁ j : ℝ)
-  set hi₁ : Fin 2 → ℝ := fun j => (rangeHi c₁ j : ℝ)
-  set lo₂ : Fin 2 → ℝ := fun j => (rangeLo c₂ j : ℝ)
-  set hi₂ : Fin 2 → ℝ := fun j => (rangeHi c₂ j : ℝ)
+  set lo₁ : Fin 2 → ℝ := fun j => (hF.lower.lo j : ℝ)
+  set hi₁ : Fin 2 → ℝ := fun j => (hF.lower.hi j : ℝ)
+  set lo₂ : Fin 2 → ℝ := fun j => (hF.upper.lo j : ℝ)
+  set hi₂ : Fin 2 → ℝ := fun j => (hF.upper.hi j : ℝ)
   set E : ℝ := ((lg00Kappa / lg00Ell * lg00EStarQ : ℚ) : ℝ) with hEdef
   obtain ⟨T₁, hT₁k, hT₁g⟩ : ∃ T : GraphTorus (hamiltonianVectorField lg00Hc) lg00Hc E lo₁ hi₁,
       T.k = realRestriction K₁ ∧ ∀ φ, |T.graph₁ φ - ((c₁.K (realInclusion 2 φ)).2 0).re| ≤
@@ -136,7 +138,7 @@ theorem lg00_confinement_of {α₁ α₂ : Type} [CertArith α₁] [LawfulCertAr
     show (lg00A0Q 0 : ℝ) < T₂.graph₁ θ₀
     linarith
   /- the chart orbit -/
-  obtain ⟨w, hw0, hw⟩ := twoTorus_confinement T₁ T₂ hVlip hVC continuous_lg00Hc hHd
+  obtain ⟨w, hw0, hw, -⟩ := twoTorus_confinement T₁ T₂ hVlip hVC hHd
     (fun p _ => fderiv_hamiltonianVectorField lg00Hc p) hm hHm hlo₁ hhi₁ hlo₂ hhi₂ hα₀ hβ₀
     hface hw₀ hw₀E hw₀₁ hw₀₂
   have hwpos : ∀ u, w u ∈ lg00PositivePhase := fun u =>

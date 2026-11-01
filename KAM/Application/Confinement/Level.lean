@@ -14,10 +14,14 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Normed.Ring.Lemmas
 
 /-!
-# LG00-CONF: the energy level over an action box
+# Confinement: the energy level over an action box
 
-Two degrees of freedom in a chart: phase points `(θ, a) ∈ ℝ² × ℝ²` (`Phase`), an action box
-`ℝ² × [α, β]` (`boxSet α β`), and a function `H` with `∂H/∂a₂ ≤ -m < 0` on the box.
+A chart of a Hamiltonian system with phase points `(θ, a)` (angles `θ`, actions `a`), an action box
+`ℝⁿ × [α, β]` (`boxSet α β`, any `n`, `m`), and, in two degrees of freedom (`Phase = ℝ² × ℝ²`), a
+function `H` (the Hamiltonian in the chart) with `∂H/∂a₂ ≤ -m < 0` on the box. The typical chart is
+an action–angle chart of a two-degree-of-freedom system (e.g. LG00's secular Sun–Jupiter–Saturn
+model); other conventions (the action solved for, the sign of its derivative) are reached by
+relabelling the actions or replacing `H` with `-H`.
 
 * `eq_of_energy_eq`: on the box, a point of a level set of `H` is determined by its angle and its
   first action `a₁` (the level set is a graph `a₂ = f(θ, a₁)`).
@@ -30,17 +34,20 @@ public section
 
 open Set
 
-namespace LG00.Confinement
+namespace KAM.Application.Confinement
 
 /-- Phase points of a two-degree-of-freedom chart: angles `θ` and actions `a`. -/
 abbrev Phase : Type := (Fin 2 → ℝ) × (Fin 2 → ℝ)
 
-/-- The action box `ℝ² × [α, β]`. -/
-@[expose] def boxSet (α β : Fin 2 → ℝ) : Set Phase := {p | p.2 ∈ Icc α β}
+/-- The action box `ℝⁿ × [α, β]` of a chart `(Fin n → ℝ) × (Fin m → ℝ)`. -/
+@[expose] def boxSet {n m : ℕ} (α β : Fin m → ℝ) : Set ((Fin n → ℝ) × (Fin m → ℝ)) :=
+  {p | p.2 ∈ Icc α β}
 
-theorem mem_boxSet {α β : Fin 2 → ℝ} {p : Phase} : p ∈ boxSet α β ↔ p.2 ∈ Icc α β := Iff.rfl
+theorem mem_boxSet {n m : ℕ} {α β : Fin m → ℝ} {p : (Fin n → ℝ) × (Fin m → ℝ)} :
+    p ∈ boxSet α β ↔ p.2 ∈ Icc α β := Iff.rfl
 
-theorem isClosed_boxSet (α β : Fin 2 → ℝ) : IsClosed (boxSet α β) :=
+theorem isClosed_boxSet {n m : ℕ} (α β : Fin m → ℝ) :
+    IsClosed (boxSet α β : Set ((Fin n → ℝ) × (Fin m → ℝ))) :=
   isClosed_Icc.preimage continuous_snd
 
 /-- Moving one action: `(θ, a) ↦ (θ, a with aⱼ := s)`. -/
@@ -172,4 +179,4 @@ theorem face_of_cone {E m M Wd x₀ x₁ : ℝ} {lo hi : Fin 2 → ℝ}
       mul_le_mul_of_nonneg_left (by linarith [hqI.1 1]) hm
     nlinarith
 
-end LG00.Confinement
+end KAM.Application.Confinement

@@ -27,6 +27,8 @@ a polydisc `D_B = certDomain 2 ρ_B centre_B radius_B` over the action box `[α,
 
 namespace LG00.Confinement
 
+open KAM.Application.Confinement
+
 open KAM KAM.Certificate KAM.Application CertArith
 
 variable {α : Type}

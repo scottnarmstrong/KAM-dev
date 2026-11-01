@@ -30,12 +30,16 @@ about the exact tori.
 * `LG00ConfFacts c₁ c₂` (`c₁` the certificate of `T′`, `c₂` of `T″`; CF1–CF3, RB1–RB4): the
   action box `[α, β]` in positive actions, the derivative bounds `∂Hc/∂a₂ ≤ −m < 0` and
   `|∂Hc/∂a₁| ≤ M` on it, the tori's ranges (from the domain clause: `centre ± (radius − μ/2)`)
-  inside it, the cone inequalities, and the initial point in it.
+  inside it, the cone inequalities, and the initial point in it. The tori's ranges are the fields
+  `lo`, `hi` of `TorusFacts`, justified by `TorusRange` (the domain clause, or kamx-adapt's
+  real-torus action-range check, coordinatewise).
 -/
 
 @[expose] public noncomputable section
 
 namespace LG00.Confinement
+
+open KAM.Application.Confinement
 
 open KAM KAM.Certificate KAM.Application
 
@@ -61,7 +65,16 @@ def rangeLo (c : TorusCertificate 2 α) (j : Fin 2) : ℚ :=
 def rangeHi (c : TorusCertificate 2 α) (j : Fin 2) : ℚ :=
   c.centre.getD j 0 + c.radius.getD j 0 - c.params.μ / 2
 
-/-- **Per-torus facts** (TF1–TF6, TR1). -/
+/-- **The torus range in each action is justified by certificate data**, coordinatewise: either
+`[lo_j, hi_j]` contains the domain-clause range `[rangeLo c j, rangeHi c j]`, or the emitted real
+torus has `|A_j − ctr| ≤ r` at every real angle (kamx-adapt's `checkActionRangeReal`) and
+`[lo_j, hi_j]` contains `[ctr − r − disp, ctr + r + disp]`. -/
+def TorusRange (c : TorusCertificate 2 α) (lo hi : Fin 2 → ℚ) : Prop :=
+  ∀ j : Fin 2, (lo j ≤ rangeLo c j ∧ rangeHi c j ≤ hi j) ∨
+    ∃ ctr r : ℚ, (∀ x : Fin 2 → ℝ, ‖(c.K (realInclusion 2 x)).2 j - ((ctr : ℝ) : ℂ)‖ ≤ r) ∧
+      lo j ≤ ctr - r - c.params.disp ∧ ctr + r + c.params.disp ≤ hi j
+
+/-- **Per-torus facts** (TF1–TF6, TR1, and the torus range). -/
 structure TorusFacts (c : TorusCertificate 2 α) where
   /-- the angle-block constant of the graph condition -/
   lam : ℚ
@@ -69,6 +82,12 @@ structure TorusFacts (c : TorusCertificate 2 α) where
   Lam : ℚ
   /-- the angle-displacement bound -/
   Ubar : ℚ
+  /-- the lower end of the torus range in the actions -/
+  lo : Fin 2 → ℚ
+  /-- the upper end of the torus range in the actions -/
+  hi : Fin 2 → ℚ
+  /-- the torus range, from the domain clause or an action-range check -/
+  range : TorusRange c lo hi
   /-- TF1: the certificate Hamiltonian is LG00's (11) in the chart (one chart for both tori) -/
   ham : IsLG00Ham c.H
   /-- TF2: the energy level of the initial point, `E₀ = (κ/ℓ) H₁₁(Table 3)` -/
@@ -134,13 +153,13 @@ structure LG00ConfFacts {α₁ α₂ : Type} [CertArith α₁] [CertArith α₂]
     p.2 ∈ Set.Icc (fun j => (boxLo j : ℝ)) (fun j => (boxHi j : ℝ)) →
       |fderiv ℝ lg00Hc p ((0 : Fin 2 → ℝ), Pi.single 0 1)| ≤ (M : ℝ)
   /-- RB1: both tori in the box -/
-  rb1 : ∀ j, boxLo j ≤ rangeLo c₁ j ∧ rangeHi c₁ j ≤ boxHi j ∧
-    boxLo j ≤ rangeLo c₂ j ∧ rangeHi c₂ j ≤ boxHi j
+  rb1 : ∀ j, boxLo j ≤ lower.lo j ∧ lower.hi j ≤ boxHi j ∧
+    boxLo j ≤ upper.lo j ∧ upper.hi j ≤ boxHi j
   /-- RB2: strictly inside in `a₁` -/
-  rb2 : boxLo 0 < rangeLo c₁ 0 ∧ rangeHi c₂ 0 < boxHi 0
+  rb2 : boxLo 0 < lower.lo 0 ∧ upper.hi 0 < boxHi 0
   /-- RB3: the cone -/
-  rb3 : M * (max (rangeHi c₂ 0) (rangeHi c₁ 0) - rangeLo c₁ 0) < m * (boxHi 1 - rangeHi c₁ 1) ∧
-    M * (max (rangeHi c₂ 0) (rangeHi c₁ 0) - rangeLo c₁ 0) < m * (rangeLo c₁ 1 - boxLo 1)
+  rb3 : M * (max (upper.hi 0) (lower.hi 0) - lower.lo 0) < m * (boxHi 1 - lower.hi 1) ∧
+    M * (max (upper.hi 0) (lower.hi 0) - lower.lo 0) < m * (lower.lo 1 - boxLo 1)
   /-- RB4: the initial point in the box -/
   rb4 : ∀ j, boxLo j ≤ lg00A0Q j ∧ lg00A0Q j ≤ boxHi j
 

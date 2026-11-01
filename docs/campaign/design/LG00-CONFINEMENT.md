@@ -68,7 +68,11 @@ def lg00NormalAction (z : (Fin 2 → ℝ) × (Fin 2 → ℝ)) (j : Fin 2) : ℝ 
 ```
 is `I_j = (X_j² + Y_j²)/2` with `X = Qᵀξ`, `Y = Q⁻¹η`: the action of LG00's j-th normal mode (eq. (14)).
 
-## 2. The general lemmas (pure mathematics; `LG00/Confinement/`)
+## 2. The general lemmas (pure mathematics; now core `KAM/Application/Confinement/`)
+
+Since LG00-CONF-SWITCH, §2.1–2.3 live in the core (`KAM.Application.Confinement.*`, namespace
+`KAM.Application.Confinement`); `twoTorus_confinement` there has no `Continuous H` hypothesis and also states
+uniqueness of the global solution.
 
 `Phase := (Fin 2 → ℝ) × (Fin 2 → ℝ)`, points `(θ, a)`; `boxSet α β := {p | p.2 ∈ Set.Icc α β}`.
 
@@ -336,6 +340,17 @@ Rational inequalities (ℚ):
 
 ## 4R. Revision 4 (2026-11-01): the `Bool` checks LG00-T2 emits and decides
 
+**Revision 5 (2026-11-01): optional tighter torus ranges.**
+- `TorusCheckData` has a new field `actRange : Option ((Fin 2 → ℚ) × (Fin 2 → ℚ)) := none`.
+  - With `none` (the default, so data emitted without the field still works), the torus ranges are the domain
+    clause's `centre ± (radius − μ/2)`, as before.
+  - With `some (ctr, r)`, they are `[ctr_j − r_j − disp, ctr_j + r_j + disp]`, justified by kamx-adapt's real-torus
+    action-range check `checkActionRangeReal c j (ctr j) (r j)` for `j = 0, 1`.
+- The new hypotheses are `checkTorusRange cᵢ dᵢ.actRange = true`, trivially `true` for `none`.
+- `checkConfCommon` now takes `d₁ d₂` and uses these ranges (`torusLo`, `torusHi`) in RB1–RB3.
+- In Lean, `TorusFacts` carries the range (`lo`, `hi`, and `range : TorusRange c lo hi`, a certificate-data
+  statement, chosen per coordinate). `certGraphTorus` and the instance use it.
+
 Every field of `LG00ConfFacts c₁ c₂` now comes from passing `Bool` checks, parametric in the certificates
 (`LG00.Confinement.lg00ConfFacts_of_checks`, `applications/lg00/LG00/Confinement/Check/Assemble.lean`).
 - `c₁` is the certificate of `T′` (the lower torus in `a₁`), `c₂` that of `T″` (the upper).
@@ -347,7 +362,7 @@ Every field of `LG00ConfFacts c₁ c₂` now comes from passing `Bool` checks, p
 
 | Record | Fields | Meaning |
 |---|---|---|
-| `TorusCheckData` (`d₁` for `c₁`, `d₂` for `c₂`) | `lam`, `Lam`, `Ubar`, `bound` | `λ` (TF4), `Λ` (TF5), `Ū` (TF6), and `Â` for `d₁` (resp. `Ǎ` for `d₂`) (TF7) |
+| `TorusCheckData` (`d₁` for `c₁`, `d₂` for `c₂`) | `lam`, `Lam`, `Ubar`, `bound`, `actRange` (optional, rev. 5) | `λ` (TF4), `Λ` (TF5), `Ū` (TF6), `Â` for `d₁` (resp. `Ǎ` for `d₂`) (TF7); the action-range data `(ctr, r)` or `none` |
 | `BoxData` (`B`) | `boxLo`, `boxHi : Fin 2 → ℚ`; `m`, `M : ℚ`; `weight : CertWeight`; `centre`, `radius : List ℚ` | the action box `[α, β]`, the derivative bounds (CF2, CF3), and the polydisc `certDomain 2 weight.rho centre radius` over the box for the disc pass |
 | `InitAngleData` | **fixed by me**: `lg00RhoData` (`Check/InitData.lean`, verified by `lg00RhoData_check`) | rational bounds of `ρⱼ = √(X₀ⱼ² + Y₀ⱼ²)` to `10⁻⁴⁴`; pass `ρd := lg00RhoData` |
 
@@ -363,8 +378,9 @@ Every field of `LG00ConfFacts c₁ c₂` now comes from passing `Bool` checks, p
 | 6 | `checkAngleSup cᵢ dᵢ.Ubar = true` | TF6 | `(2π)^{dU_i}(|a₀| + Σ 2(|re c|+|im c|)) ≤ Ū` for both angle rows, cheap |
 | 7 | `checkSepLower c₁ ρd d₁.bound = true`, `checkSepUpper c₂ ρd d₂.bound = true` | TF7 | ball evaluation of `A₁` at the initial angle (`InitEval.lean`); probe: 683 terms with \|kⱼ\| ≤ 24 at `LGF` cost 3.4 s and 0.55 GB of kernel time and memory above the import baseline |
 | 8 | `checkTR2Lower c₁ d₁ = true`, `checkTR2Upper c₂ d₂ = true` | TR2 | `decide`: `Â + err < a₀,₁` and `a₀,₁ < Ǎ − err`, with `err = (Λ + disp/ρ∞)(Ū + disp) + disp` |
+| 8b | `checkTorusRange cᵢ dᵢ.actRange = true` | torus ranges (rev. 5) | `none`: `rfl`; `some (ctr, r)`: kamx-adapt's `checkActionRangeReal` for both actions |
 | 9 | `checkBoxDeriv c₁ B = true` | CF2, CF3 | the disc pass of `c₁.ham.jet.prog` on the box polydisc, which costs as much as `checkHamBounds`' disc pass; prove it by the chunk machinery as `c₁.ham.jet.prog.balls 2 B.weight B.centre B.radius c₁.expOrder = some bs`, then `checkBoxDeriv_of_balls hb (boxInPolydisc …) (boxSlotsOk …)`, whose two `Bool`s are cheap |
-| 10 | `checkConfCommon c₁ c₂ B = true` | CF1, RB1–RB4 | `decide`, exact rationals |
+| 10 | `checkConfCommon c₁ c₂ d₁ d₂ B = true` | CF1, RB1–RB4 | `decide`, exact rationals |
 
 **Conditions inside the checks** (for choosing the data):
 - **`boxInPolydisc`:** `checkWeight B.weight c₁.expHalvings c₁.expOrder`, and `centre_j − radius_j < boxLo_j`,
@@ -390,17 +406,13 @@ coefficient moduli, not sups):
 - `Ū ≈ 0.0210` turns;
 - localization error `≈ 0.0028`, against `a₀,₁ − A₁(φ₀) ≈ 0.0058`, which leaves a margin of `≈ 0.003` in TR2.
 
-**Possible refinement:** kamx-adapt's `checkActionRangeReal` would give tighter torus ranges than the domain clause,
-if RB3 is tight. It is not wired in; ask if needed.
+**Tighter ranges (revision 5):** if RB3 is tight with the domain-clause ranges, set `actRange := some (ctr, r)`.
 
 ## 5. Modules (`applications/lg00/LG00/Confinement/`)
 
 | Module | Imports | Content |
 |---|---|---|
-| `GlobalODE` | Mathlib | clamp, `exists_global_solution` |
-| `Periodic` | Mathlib | `exists_lipschitzOnWith_of_periodic` |
-| `Level` | Mathlib | fibre uniqueness in `a₂`, `face_of_cone` |
-| `TwoTorus` | the three above | `GraphTorus`, `twoTorus_confinement` |
+| core `KAM.Application.Confinement.{GlobalODE, Periodic, Level, TwoTorus}` | Mathlib | the general lemmas of §2.1–2.3 (moved to the core by LIFT-CONF, landed `ad43b900`; the LG00 copies are deleted, LG00-CONF-SWITCH) |
 | `Localize` | kamx-adapt's adapter (`KAM.Application.GraphCert`) | the `a₁` Lipschitz bound and the localization (§2.4) |
 | `InitialPoint` | `LG00` model | §1 |
 | `Facts` | `InitialPoint`, certificate defs | `LG00ConfFacts` |
@@ -429,3 +441,60 @@ re-pointed to wherever the package puts them.
 - **Owner question Q-CONF-1.** Is the normal-mode-action corollary the right "readable" physical form? The
   alternative is bounds on `(ξ, η)` themselves, or on the eccentricities through eq. (2). The conservative choice
   is the actions (exact, chart-free).
+
+## 7. The final theorem: `LG00.Confinement.Main` (template, filled in when LG00-T2 lands)
+
+**Built now** (`applications/lg00/LG00/Confinement/Main.lean`):
+- `LG00TorusStatement c ω P := IsLG00Ham c.H ∧ ∃ K∞ s∞, lg00TorusWith c ω K∞ s∞ ∧ P s∞`. This is the shape of
+  LG00-T2's two theorems: conjunct 1 is TF1, conjunct 2 the certified torus with its window. An expanded conjunction
+  is accepted by definitional unfolding.
+- `lg00WindowTP`, `lg00WindowTPP`: the eq. (51) windows with `ω₂ = (s∞/s₀) ω₂,centre`, `s₀ = 1000001/1000000`, as
+  in LG00-T2's plan (ω* keeps `s₀`; the certificate's `s = s₀ λ`). If LG00-T2's window literal differs, pass its
+  own predicate as `P`; the assembly is parametric in it.
+- `lg00_confinement_assembly`: the confinement statement of §3 from the two `LG00TorusStatement`s, `d₁ d₂ :
+  TorusCheckData`, `B : BoxData`, and the check equations of §4R, with `ρd := lg00RhoData` fixed.
+
+**Names expected from LG00-T2** (a suggestion; any names work). `X` ranges over `TP` (T′, lower, certificate `c₁`)
+and `TPP` (T″, upper, certificate `c₂`), namespace `LG00.X`:
+
+| Name | Type |
+|---|---|
+| `LG00.X.lg00Cert` | `TorusCertificate 2 LGF` |
+| `LG00.X.lg00_kamTorus` | `LG00TorusStatement lg00Cert ω_X lg00Window_X` (ω_TP = `lg00OmegaStar`, ω_TPP its `Γ″` analogue) |
+| `LG00.X.lg00ConfData` | `TorusCheckData` |
+| `LG00.X.conf_static`, `conf_hamBounds` | `checkStatic lg00Cert = true`, `checkHamBounds lg00Cert = true` (from the main check) |
+| `LG00.X.conf_energy`, `conf_angle`, `conf_act`, `conf_sup`, `conf_range` | the checks 3–6 and 8b of §4R |
+| `LG00.TP.conf_sep`, `LG00.TPP.conf_sep` | `checkSepLower … lg00RhoData …`, `checkSepUpper … lg00RhoData …` |
+| `LG00.TP.conf_tr2`, `LG00.TPP.conf_tr2` | `checkTR2Lower`, `checkTR2Upper` |
+| `LG00.lg00ConfBox`, `LG00.conf_box`, `LG00.conf_common` | `BoxData`; `checkBoxDeriv LG00.TP.lg00Cert lg00ConfBox = true` (disc pass in chunks + `checkBoxDeriv_of_balls`); `checkConfCommon LG00.TP.lg00Cert LG00.TPP.lg00Cert LG00.TP.lg00ConfData LG00.TPP.lg00ConfData lg00ConfBox = true` |
+
+**The hypothesis-free theorem** (to append to `Main.lean`, with the imports of the two trees and the box data):
+
+```lean
+theorem lg00_confinement :
+    ∃ z : ℝ → (Fin 2 → ℝ) × (Fin 2 → ℝ),
+      z 0 = lg00Table3 ∧ (∀ t, HasDerivAt z (lg00H11Field (z t)) t) ∧
+      (∀ (a b : ℝ) (z' : ℝ → (Fin 2 → ℝ) × (Fin 2 → ℝ)), a < 0 → 0 < b → z' 0 = lg00Table3 →
+        (∀ t ∈ Set.Ioo a b, HasDerivAt z' (lg00H11Field (z' t)) t) →
+          ∀ t ∈ Set.Ioo a b, z' t = z t) ∧
+      (∀ t, lg00H11 (z t).1 (z t).2 = lg00H11 lg00Table3.1 lg00Table3.2) ∧
+      (∀ t j, ((lg00Ic j + lg00Ell * LG00.lg00ConfBox.boxLo j : ℚ) : ℝ) < lg00NormalAction (z t) j ∧
+        lg00NormalAction (z t) j < ((lg00Ic j + lg00Ell * LG00.lg00ConfBox.boxHi j : ℚ) : ℝ)) ∧
+      ∃ (K₁ K₂ : (Fin 2 → ℂ) → (Fin 2 → ℂ) × (Fin 2 → ℂ)) (s₁ s₂ : ℝ),
+        lg00TorusWith LG00.TP.lg00Cert lg00OmegaStar K₁ s₁ ∧ lg00WindowTP s₁ ∧
+        lg00TorusWith LG00.TPP.lg00Cert lg00OmegaStarPP K₂ s₂ ∧ lg00WindowTPP s₂ ∧
+        ∀ t, ∃ p : (Fin 2 → ℝ) × (Fin 2 → ℝ), p ∈ lg00PositivePhase ∧ lg00Psi p = z t ∧
+          ∃ θ₁ θ₂ : Fin 2 → ℝ,
+            (realRestriction K₁ θ₁).1 = p.1 ∧ (realRestriction K₂ θ₂).1 = p.1 ∧
+            (realRestriction K₁ θ₁).2 0 < p.2 0 ∧ p.2 0 < (realRestriction K₂ θ₂).2 0 :=
+  lg00_confinement_assembly LG00.TP.lg00_kamTorus LG00.TPP.lg00_kamTorus
+    LG00.TP.lg00ConfData LG00.TPP.lg00ConfData LG00.lg00ConfBox
+    LG00.TP.conf_static LG00.TP.conf_hamBounds LG00.TPP.conf_static LG00.TPP.conf_hamBounds
+    LG00.TP.conf_energy LG00.TPP.conf_energy LG00.TP.conf_angle LG00.TPP.conf_angle
+    LG00.TP.conf_act LG00.TPP.conf_act LG00.TP.conf_sup LG00.TPP.conf_sup
+    LG00.TP.conf_sep LG00.TPP.conf_sep LG00.TP.conf_tr2 LG00.TPP.conf_tr2
+    LG00.TP.conf_range LG00.TPP.conf_range LG00.conf_box LG00.conf_common
+```
+
+Once the data are known, the box bounds in the conclusion can be restated with their literal rationals (`I_c,j + ℓ α_j`,
+`I_c,j + ℓ β_j`) through a `norm_num` corollary. Expected axioms: `[propext, Classical.choice, Quot.sound]`.

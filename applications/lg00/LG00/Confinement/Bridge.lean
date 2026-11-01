@@ -26,6 +26,8 @@ public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
 namespace LG00.Confinement
 
+open KAM.Application.Confinement
+
 open Set Filter KAM KAM.Application
 open scoped Topology
 

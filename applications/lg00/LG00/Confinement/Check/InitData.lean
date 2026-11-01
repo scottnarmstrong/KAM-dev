@@ -19,6 +19,8 @@ the initial point, not on any certificate; `lg00RhoData_check` verifies them (`d
 
 namespace LG00.Confinement
 
+open KAM.Application.Confinement
+
 /-- The amplitudes of the Table 3 point, enclosed to `10⁻⁴⁴`. -/
 def lg00RhoData : InitAngleData where
   rhoLo := ![0.035989110738734050809406673742352279824011955 - 1 / 10 ^ 44,

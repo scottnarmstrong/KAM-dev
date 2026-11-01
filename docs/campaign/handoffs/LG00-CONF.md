@@ -4,6 +4,67 @@ Brief: `/home/scott/kam-tools/briefs/LG00-CONF.md`. Branch `lg00-conf` (from `lg
 `/home/scott/KAM-dev-worktrees/lg00-conf`. Local commits only; never pushed or merged. Design:
 `docs/campaign/design/LG00-CONFINEMENT.md` (facts revision 2, after kamx-adapt's graph adapter).
 
+## LG00-CONF-SWITCH (2026-11-01)
+
+`LG00.Confinement` now uses the core confinement lemmas (`lift-conf`, landed on `main` at `ad43b900`).
+- **Merge:** `origin/main` (`ad43b900`) merged into `lg00-conf2` without conflicts; the generated roots were already
+  current (`gen_root_imports.py --check`: rc 0, no message).
+- **Deleted:** `LG00/Confinement/{GlobalODE,Level,Periodic,TwoTorus}.lean` (the duplicates). `LG00.Confinement` keeps
+  14 modules.
+- **Imports:** `Field` imports `KAM.Application.Confinement.Periodic`; `CertTorus` imports
+  `KAM.Application.Confinement.TwoTorus`. `open KAM.Application.Confinement` is added to Field, Facts, CertTorus,
+  Bridge, Instance, Main and Check/{Embedding, InitEval, InitData, Box, Assemble}.
+- **API change, `Instance`:** `twoTorus_confinement` no longer takes `Continuous H` (the `continuous_lg00Hc` argument
+  is dropped). Its new uniqueness conjunct is discarded (`⟨w, hw0, hw, -⟩`), since `lg00_confinement_of` keeps its
+  own interval-form uniqueness (`lg00_solution_unique_Ioo`). `continuous_lg00Hc` stays in `Field` (still true;
+  now unused here). No statement in `LG00.Confinement` changed.
+- **Builds (in the package, one at a time, 4 GB cap, `nice -n 5`):**
+  - `lake build --no-build LG00.Confinement.Main` beforehand: only the two new core leaves
+    (`KAM.Application.Confinement.{GlobalODE,Level}`) were out of date; no Mathlib or other core rebuild.
+  - Core `KAM.Application.Confinement.{GlobalODE, Level, Periodic, TwoTorus}`: `exit 0`, 2.8–6.6 s, ≤ 1.49 GB.
+  - All 14 `LG00.Confinement.*` modules: `exit 0`, ≤ 9.1 s, ≤ 1.58 GB, no warnings in `LG00/Confinement`. The 11
+    downstream of `Field` were rebuilt (`Built`); `InitialPoint`, `Localize` and `Check/RealFourier` were up to date.
+- **`#print axioms`:** `twoTorus_confinement` (core), `lg00_solution_unique_Ioo`, `lg00_confinement_of`,
+  `lg00ConfFacts_of_checks`, `lg00_confinement_of_checks`, `lg00_confinement_assembly` and `lg00RhoData_check` all give
+  `[propext, Classical.choice, Quot.sound]`.
+- **Source checks:** lines ≤ 100; no `sorry`/`admit`/`axiom`/`native_decide`/options in `LG00/Confinement`.
+- **`scripts/lint_sources.sh`:** `check_lean_modules: PASS (3758 Lean files)` and `FROZEN-ANCHOR GUARD OK`; the ABI
+  stage stops on the seeded snapshot's missing `FixedSunPlanetaryKAM.olean`, as before.
+- **Older sections:** where they below mention `LG00.Confinement.{GlobalODE,Level,Periodic,TwoTorus}`, read the core
+  `KAM.Application.Confinement.*` modules.
+
+## LG00-CONF-MAIN draft (2026-11-01)
+
+`applications/lg00/LG00/Confinement/Main.lean`, built in the package (3.4 s, 1.5 GB, no warnings):
+- `LG00TorusStatement`, the shape of LG00-T2's two torus theorems (TF1 ∧ certified torus with window);
+- the windows `lg00WindowTP`, `lg00WindowTPP` (eq. (51), `s₀ = 1 + 10⁻⁶`);
+- `lg00_confinement_assembly` (two statements + `TorusCheckData` ×2 + `BoxData` + the checks ⇒ the confinement
+  statement; `ρd := lg00RhoData` fixed).
+
+The hypothesis-free `lg00_confinement` (exact text and the suggested names of LG00-T2's theorems and check proofs)
+is design §7. It is one application of `lg00_confinement_assembly`, appended to `Main.lean` once `LG00.TP`,
+`LG00.TPP` and the box data exist.
+
+## LG00-CONF-RANGE (2026-11-01): optional tighter torus ranges
+
+kamx-adapt's real-torus action-range check is wired in as an optional, per-torus source of the torus ranges. The
+domain-clause route is kept as the default (design §4R, revision 5).
+- **`Facts`:** `TorusFacts` carries `lo`, `hi` and `range : TorusRange c lo hi`. Per coordinate, this is either the
+  domain clause `[rangeLo, rangeHi] ⊆ [lo, hi]`, or an emitted-torus bound `|A_j − ctr| ≤ r` on real angles with
+  `[ctr − r − disp, ctr + r + disp] ⊆ [lo, hi]`.
+- **`CertTorus`:** `realRestriction_mem_torusRange` puts the exact torus in `[lo, hi]`. In the action case it uses
+  `|k_j − Re K_j| ≤ disp`.
+- **Instance:** `certGraphTorus` and the instance use the range.
+- **`Check/Embedding`:** `torusLo`, `torusHi` and `checkTorusRange` (kamx-adapt's `checkActionRangeReal` for both
+  actions), and `checkTorusRange_sound`.
+- **`Check/Assemble`:** `TorusCheckData.actRange := none` by default; new hypotheses `checkTorusRange cᵢ
+  dᵢ.actRange`; `checkConfCommon c₁ c₂ d₁ d₂ B`.
+- **Checks:**
+  - every affected module rebuilt in the package (4 GB cap), plus `KAM.Application.Transport`/`Observables`;
+  - no warnings in `LG00/Confinement`; lines ≤ 100;
+  - axioms unchanged, `[propext, Classical.choice, Quot.sound]` (`lg00ConfFacts_of_checks`,
+    `lg00_confinement_of_checks`, …).
+
 ## LG00-CONF-FACTS (2026-11-01): the facts from `Bool` checks
 
 **Result.** Branch `lg00-conf2`, with `v2-adapt 30a0c3ba` merged a second time for kamx-adapt's real-torus checks.
