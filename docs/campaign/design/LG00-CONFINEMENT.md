@@ -446,6 +446,16 @@ re-pointed to wherever the package puts them.
 
 ## 7. The final theorem (template, filled in when LG00-T2's kernel run finishes)
 
+**Revision P (packed route, owner decision 2026-11-01; implemented).** The final theorem is
+`LG00.Confinement.lg00_confinement` in `LG00/Confinement/Theorem1.lean`. It is `lg00_confinement_of_tori`
+(`Final/Assembly.lean`) applied to kamx-pk-cons' bridge theorems `LG00.TP.lg00_kamTorusStatement_packed`,
+`LG00.TPP.lg00_kamTorusStatement_packed` and `LG00.TPP.lg00_hamBounds_packed` (modules `LG00B.X.Main`). These are
+the packed route's theorems about LG00's own certificates.
+- **Statement:** the statement below, verbatim.
+- **Replaced names:** `conf_static`/`conf_hamBounds` become `LG00.X.lg00_checkStatic`/`LG00.TP.lg00_hamBounds`.
+  `conf_box`/`conf_common` become `conf_boxDeriv`/`conf_commonChecks` (`Final/BoxCheck`, `Final/Common`). See the
+  LG00-CONF-PACKED handoff section.
+
 **Revision F1 (AUDIT-LG00-T2-STMT-1 F1).** LG00-T2's `lg00_kamTorus` has three conjuncts, so the template passes
 `LG00.X.lg00_kamTorusStatement` (the two-conjunct form) to the assembly, not `lg00_kamTorus`. The final theorem
 goes in a new module because of an import cycle (see below).

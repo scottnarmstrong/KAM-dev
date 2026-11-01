@@ -4,6 +4,97 @@ Brief: `/home/scott/kam-tools/briefs/LG00-CONF.md`. Branch `lg00-conf` (from `lg
 `/home/scott/KAM-dev-worktrees/lg00-conf`. Local commits only; never pushed or merged. Design:
 `docs/campaign/design/LG00-CONFINEMENT.md` (facts revision 2, after kamx-adapt's graph adapter).
 
+## LG00-CONF-PACKED: the final theorem by the packed route (2026-11-01, prepared)
+
+Owner decision (21:35 UTC): LG00 goes by the packed route. `T′` and `T″` come from kamx-pk-gen's jet route on
+kamx-packed's certificate copies (`LG00P.X.pk_kamTorusStatement`, module `LG00P.X.PK.MainJ`, package
+`v2-packed-gen-int/.lake/lg00p`). kamx-pk-cons' bridge `LG00B.X.Main` carries them to LG00's own certificates
+and constants. The bridge is compiled with plain `lean` into `v2-packed-cons/.lake/v2-packed-bridge/build/lib/lean`.
+
+**Consumed names** (bridge, LG00's constants):
+- `LG00.TP.lg00_kamTorusStatement_packed : LG00TorusStatement LG00.TP.lg00Cert lg00OmegaStar lg00WindowTP` (built);
+- `LG00.TPP.lg00_kamTorusStatement_packed : LG00TorusStatement LG00.TPP.lg00Cert lg00OmegaStarPP lg00WindowTPP`
+  (after GEN-TPP);
+- `LG00.TPP.lg00_hamBounds_packed : checkHamBounds LG00.TPP.lg00Cert = true` (after GEN-TPP; the copy's
+  `LG00P.TPP.lg00_hamBounds` through `checkHamBounds_congr`).
+
+**Modules** (`applications/lg00/LG00/Confinement/`, mine):
+
+| module | content | status |
+|---|---|---|
+| `Final/BoxCheck` | `conf_boxDeriv : checkBoxDeriv LG00.TP.lg00Cert lg00ConfBox = true` (LG00-T2's disc pass `LG00.Box.lg00BoxSlpBalls`; the jet rewritten by `lg00Ham_jet` before both kernel decisions) | built, 3.7 s, 2.4 GB |
+| `Final/Common` | `conf_commonChecks : checkConfCommon LG00.TP.lg00Cert LG00.TPP.lg00Cert … lg00ConfBox = true` | built, 1.4 s |
+| `Final/Assembly` | `lg00_confinement_of_tori hT₁ hT₂ hh₂`: `lg00_confinement_assembly` at the two real certificates, every check discharged. It uses LG00-T2's `LG00.X.conf_*` (`X/Final/Conf`), `LG00.X.lg00_checkStatic` (`X/Final/Static`), `LG00.TP.lg00_hamBounds` (`TP/Balls/HamBounds`), `conf_boxDeriv` and `conf_commonChecks`. Left as hypotheses: the two torus statements and `T″`'s Hamiltonian bounds | built, 1.8 s |
+| `Theorem1` | **`lg00_confinement`**, the §7 statement verbatim, hypothesis free: `lg00_confinement_of_tori` applied to the three bridge theorems | waits for `LG00B.TPP.Main` |
+
+- **Statement:** that of the §7 template, with `LG00.lg00ConfBox`.
+- **Why not `LG00.Confinement.Main`:** the final theorem cannot go there, because the torus modules import it. Hence
+  the new module `Theorem1`.
+- **`T′` probe** (scratch, not committed): the probe passes `LG00.TP.lg00_kamTorusStatement_packed` to
+  `lg00_confinement_of_tori`, and it elaborates. `#print axioms` of `lg00_kamTorusStatement_packed`
+  (TP), `lg00_confinement_of_tori`, `conf_boxDeriv` and `conf_commonChecks`: `[propext, Classical.choice,
+  Quot.sound]`.
+
+**Build environment** (no Lake; nothing written outside `lg00-conf/.lake/conf-final`, which survives the reboot):
+- **`scripts/lg00conf/env.sh`:** the `LEAN_PATH`, in this order:
+  1. the overlay `$CF/olean`;
+  2. the bridge;
+  3. `lg00p`;
+  4. `lg00-packed`;
+  5. the int core and its packages.
+
+  This is the order kamx-pk-cons compiles the bridge in.
+- **`reuse.py`:** reuses LG00-T2's built modules from `lg00-app` by hardlink: the box disc pass (64 modules),
+  `TP/Final/Conf`, `TPP/Final/Static`, …. It reuses a module only if every import outside the reused set has the same
+  `.olean`/`.server`/`.private` hashes in the packed environment as in `lg00-app`, which is Lake's own staleness
+  test. Result: 341 of 343 modules reusable. It compiles the rest: `TPP/Final/Conf` (23 s, 2.2 GB).
+- **`overlay.sh`:** symlinks `lg00-packed`'s `LG00` tree into the overlay. Plain `lean` takes all of `LG00.*` from
+  the first root that has `LG00/`.
+- **`lean1.sh`:** one module at a time, 4 GB cap, `nice -n 5`, `LEAN_NUM_THREADS=1`, and a wait while user anon is
+  above 20 GB.
+- **`build_final.sh`:**
+  1. runs reuse and the overlay;
+  2. checks that every overlay file that `lg00-packed` also has is byte-identical to it (822 files, all identical,
+     among them `LG00.TPP.Data.*`, which are the same inodes as the bridge's);
+  3. copies my modules from the repo and compiles them;
+  4. prints the axioms of `lg00_confinement` and of the bridge theorems, then prints `FINAL OK` or fails.
+
+  `--prep` stops before `Theorem1`: it passes (`PREP OK`).
+
+**The command at GEN-TPP** (after kamx-pk-cons reports `LG00B.TPP.Main` built):
+```
+cd /home/scott/KAM-dev-worktrees/lg00-conf && scripts/lg00conf/build_final.sh
+```
+It stops with `NOT READY` if `LG00B/TPP/Main.olean*` is missing. Expected: under 1 minute, under 2.5 GB.
+
+**Erratum (LG00-T2, generated `LG00/ConfCommon.lean` on `lg00-app`, never built before).**
+- **Symptom:** compiled here, it was killed at the 4 GB cap (`exit 137`, maxrss 5.6 GB).
+- **Cause, probably:** in `conf_box` the third argument, `(by decide +kernel)`, decides
+  `boxSlotsOk c.ham.jet lg00BallAcc40.reverse m M`. Without the rewrite, the kernel must compile `lg00Ham`'s jet
+  itself.
+- **Evidence:** the same statement with `lg00Ham_jet` rewritten first builds in 3.7 s at 2.4 GB (`conf_boxDeriv`),
+  and `conf_common` alone builds in 1.4 s.
+- **Fix:** emit the rewrite (`show boxSlotsOk lg00Ham.jet _ _ _ = true; rw [lg00Ham_jet]; decide +kernel`).
+
+**Deviations:**
+- `conf_static`/`conf_hamBounds` of the template (in `X/Main.lean`, which imports the existing route's full check)
+  are replaced by `LG00.X.lg00_checkStatic` and, for `T′`, `LG00.TP.lg00_hamBounds` (the same Bool facts, from
+  their own modules). For `T″` they are replaced by the bridge's `lg00_hamBounds_packed`.
+- `conf_box`/`conf_common` are replaced by `conf_boxDeriv`/`conf_commonChecks` (same statements).
+
+### Resume after reboot (05:00 UTC Mon 2 Nov; `/tmp` is wiped)
+
+- **What survives:** the sources are committed on `lg00-conf2` (worktree `/home/scott/KAM-dev-worktrees/lg00-conf`,
+  which now has `lg00-conf2` checked out; the old `lg00-conf2` worktree was removed). The overlay and logs are in
+  `/home/scott/KAM-dev-worktrees/lg00-conf/.lake/conf-final`, under `/home`, so they survive.
+- **Before any Lean process:** check `grep '^anon ' /sys/fs/cgroup/user.slice/user-1004.slice/memory.stat`;
+  `lean1.sh` waits above 20 GB.
+- **If `LG00B.TPP.Main` exists:** run `scripts/lg00conf/build_final.sh`. Expected: `FINAL OK`.
+- **If not:** run `scripts/lg00conf/build_final.sh --prep` (expected `PREP OK`), then wait for kamx-pk-cons'
+  note.
+- **If the packed packages moved:** edit the paths at the top of `scripts/lg00conf/env.sh` and
+  `scripts/lg00conf/reuse.py` (`INT`, `LG00_PKG`, `LG00B_BUILD`, `APP`).
+
 ## LG00-CONF-F1 (2026-11-01; docs only)
 
 AUDIT-LG00-T2-STMT-1 F1: LG00-T2's `LG00.TP/TPP.lg00_kamTorus` has three conjuncts (TF1, the energy pin
