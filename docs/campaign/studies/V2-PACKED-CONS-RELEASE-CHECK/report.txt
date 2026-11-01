@@ -1,0 +1,69 @@
+Release check of /home/scott/KAM-dev-worktrees/lg00-release at e5bdb5681 (read only, no Lean)
+1. Main.lean statements against lg00-app's committed files
+  PASS  TP: the same theorems (conf_hamBounds, conf_static, lg00_kamTorus, lg00_kamTorusStatement)
+  PASS  TP: `conf_hamBounds` statement byte-identical
+  PASS  TP: `conf_static` statement byte-identical
+  PASS  TP: `lg00_kamTorus` statement byte-identical
+  PASS  TP: `lg00_kamTorusStatement` statement byte-identical
+  PASS  TP: namespace and open lines identical (['namespace LG00.TP'] | ['open KAM KAM.Certificate LG00 LG00.Confinement KAM.CertificateSharp.V2'])
+  PASS  TPP: the same theorems (conf_hamBounds, conf_static, lg00_kamTorus, lg00_kamTorusStatement)
+  PASS  TPP: `conf_hamBounds` statement byte-identical
+  PASS  TPP: `conf_static` statement byte-identical
+  PASS  TPP: `lg00_kamTorus` statement byte-identical
+  PASS  TPP: `lg00_kamTorusStatement` statement byte-identical
+  PASS  TPP: namespace and open lines identical (['namespace LG00.TPP'] | ['open KAM KAM.Certificate LG00 LG00.Confinement KAM.CertificateSharp.V2'])
+1b. static scan: identifiers of the Main statements declared more than once in the release sources
+    `lg00Cert` declared in: LG00/TP/Data/Cert.lean (LG00.TP); LG00/TPP/Data/Cert.lean (LG00.TPP)
+  PASS  `lg00Cert` only in the trees' Data.Cert modules (one per tree namespace)
+    (the core's KAM.* declarations are outside this scan; the elaborated identity is for Lean after the build)
+2. Packed.lean against the bridge LG00B.<T>.Main
+  PASS  TP: every bridge theorem is in Packed (lg00_certifiedTorus_packed, lg00_kamTorusStatement_packed, lg00_kamTorus_packed); Packed also has `lg00_hamBounds_packed : checkHamBounds lg00Cert = true`
+  PASS  TP: `lg00_certifiedTorus_packed` type text identical
+  PASS  TP: `lg00_kamTorusStatement_packed` type text identical
+  PASS  TP: `lg00_kamTorus_packed` type text identical
+  PASS  TP: namespace and open lines identical
+  PASS  TPP: every bridge theorem is in Packed (lg00_certifiedTorus_packed, lg00_hamBounds_packed, lg00_kamTorusStatement_packed, lg00_kamTorus_packed)
+  PASS  TPP: `lg00_certifiedTorus_packed` type text identical
+  PASS  TPP: `lg00_hamBounds_packed` type text identical
+  PASS  TPP: `lg00_kamTorusStatement_packed` type text identical
+  PASS  TPP: `lg00_kamTorus_packed` type text identical
+  PASS  TPP: namespace and open lines identical
+3. Confinement/Theorem1.lean against kamx-conf's ec47bc7b
+    -public import LG00B.TP.Main
+    -public import LG00B.TPP.Main
+    +public import LG00.TP.Packed
+    +public import LG00.TPP.Packed
+    -packed route's theorems about LG00's own certificates (kamx-pk-cons' bridge `LG00B`, from
+    -kamx-pk-gen's jet route):
+    +packed route's theorems about LG00's own certificates (`LG00.TP.Packed`, `LG00.TPP.Packed`):
+  PASS  every theorem statement unchanged (1 theorems)
+  PASS  two imports replaced
+  PASS  the other 3 changed lines are docstring text (check by eye, above)
+4. RELEASE_MODULES.txt
+  PASS  no LG00P/LG00B/LG00Packed module (0 found)
+  PASS  no landed Low/Full/Gram/Torsion module (0 found)
+  PASS  no landed final stage module (0 found)
+  PASS  no ConfCommon module (0 found)
+    1761 modules; LG00.TP.Jet 307, LG00.TPP.Jet 307, LG00.TP.PK 114, LG00.TPP.PK 114, LG00.TP.Data 275, LG00.TPP.Data 274, KAM. 0
+    Final modules kept: LG00.TP.Final.Conf, LG00.TP.Final.Embedding, LG00.TP.Final.Freq, LG00.TP.Final.HC_d1sum, LG00.TP.Final.HC_d2rows, LG00.TP.Final.HC_d2sum, LG00.TP.Final.HC_d3row0, LG00.TP.Final.HC_d3row1, LG00.TP.Final.HC_d3row2, LG00.TP.Final.HC_d3row3, LG00.TP.Final.HamClaim, LG00.TP.Final.RC0, LG00.TP.Final.RC1, LG00.TP.Final.RC2, LG00.TP.Final.RC3, LG00.TP.Final.RC4, LG00.TP.Final.RC5, LG00.TP.Final.RefinedCore, LG00.TP.Final.SiteClock, LG00.TP.Final.SiteD_b3, LG00.TP.Final.SiteD_d1, LG00.TP.Final.SiteD_d2, LG00.TP.Final.SiteD_d3, LG00.TP.Final.SiteK_b3_0, LG00.TP.Final.SiteK_d1_0, LG00.TP.Final.SiteK_d2_0, LG00.TP.Final.SiteK_d2_1, LG00.TP.Final.SiteK_d3_0, LG00.TP.Final.SiteK_d3_1, LG00.TP.Final.SiteK_d3_2, LG00.TP.Final.SiteK_d3_3, LG00.TP.Final.SiteK_d3_4, LG00.TP.Final.SiteK_d3_5, LG00.TP.Final.SiteK_d3_6, LG00.TP.Final.SiteK_d3_7, LG00.TP.Final.SiteK_d3_8, LG00.TP.Final.SiteK_d3_9, LG00.TP.Final.SiteS_b0, LG00.TP.Final.SiteS_b1, LG00.TP.Final.SiteS_b2, LG00.TP.Final.SiteS_d0, LG00.TP.Final.SiteWits, LG00.TP.Final.Site_b3, LG00.TP.Final.Site_d1, LG00.TP.Final.Site_d2, LG00.TP.Final.Site_d3, LG00.TP.Final.SitesOk, LG00.TP.Final.Static, LG00.TP.Final.Wit, LG00.TPP.Final.Conf, LG00.TPP.Final.Embedding, LG00.TPP.Final.Freq, LG00.TPP.Final.HC_d1sum, LG00.TPP.Final.HC_d2rows, LG00.TPP.Final.HC_d2sum, LG00.TPP.Final.HC_d3row0, LG00.TPP.Final.HC_d3row1, LG00.TPP.Final.HC_d3row2, LG00.TPP.Final.HC_d3row3, LG00.TPP.Final.HamClaim, LG00.TPP.Final.RC0, LG00.TPP.Final.RC1, LG00.TPP.Final.RC2, LG00.TPP.Final.RC3, LG00.TPP.Final.RC4, LG00.TPP.Final.RC5, LG00.TPP.Final.RefinedCore, LG00.TPP.Final.SiteClock, LG00.TPP.Final.SiteD_b3, LG00.TPP.Final.SiteD_d1, LG00.TPP.Final.SiteD_d2, LG00.TPP.Final.SiteD_d3, LG00.TPP.Final.SiteK_b3_0, LG00.TPP.Final.SiteK_d1_0, LG00.TPP.Final.SiteK_d2_0, LG00.TPP.Final.SiteK_d2_1, LG00.TPP.Final.SiteK_d3_0, LG00.TPP.Final.SiteK_d3_1, LG00.TPP.Final.SiteK_d3_2, LG00.TPP.Final.SiteK_d3_3, LG00.TPP.Final.SiteK_d3_4, LG00.TPP.Final.SiteK_d3_5, LG00.TPP.Final.SiteK_d3_6, LG00.TPP.Final.SiteK_d3_7, LG00.TPP.Final.SiteK_d3_8, LG00.TPP.Final.SiteK_d3_9, LG00.TPP.Final.SiteS_b0, LG00.TPP.Final.SiteS_b1, LG00.TPP.Final.SiteS_b2, LG00.TPP.Final.SiteS_d0, LG00.TPP.Final.SiteWits, LG00.TPP.Final.Site_b3, LG00.TPP.Final.Site_d1, LG00.TPP.Final.Site_d2, LG00.TPP.Final.Site_d3, LG00.TPP.Final.SitesOk, LG00.TPP.Final.Static, LG00.TPP.Final.Wit
+5. LG00/<T>/Jet/** against kamx-packed's LG00P/<T>/Jet/** up to LG00P -> LG00
+  PASS  TP: the same 307 files (release 307)
+  PASS  TP: every file equal after the renaming (0 differ)
+  PASS  TPP: the same 307 files (release 307)
+  PASS  TPP: every file equal after the renaming (0 differ)
+6. Balls.T38 splits keep T38's statement
+  PASS  TP: T38's statement identical to lg00-app (working tree, untracked) (lg00Balls38 : lg00BR 7600 lg00BallAcc38 lg00Ops38 = some lg00BallAcc39)
+    T38a: lg00Balls38a : lg00BR 7600 lg00BallAcc38 (lg00Ops38.take 80) = some (lg00BN38_1 ++ lg00BallAcc38)
+    T38b: lg00Balls38b : lg00BR 7680 (lg00BN38_1 ++ lg00BallAcc38) (lg00Ops38.drop 80) =
+      some (lg00BN38_0 ++ (lg00BN38_1 ++ lg00BallAcc38))
+  PASS  TPP: T38's statement identical to lg00-app (working tree, untracked) (lg00Balls38 : lg00BR 7600 lg00BallAcc38 lg00Ops38 = some lg00BallAcc39)
+    T38a: lg00Balls38a : lg00BR 7600 lg00BallAcc38 (lg00Ops38.take 80) = some (lg00BN38_1 ++ lg00BallAcc38)
+    T38b: lg00Balls38b : lg00BR 7680 (lg00BN38_1 ++ lg00BallAcc38) (lg00Ops38.drop 80) =
+      some (lg00BN38_0 ++ (lg00BN38_1 ++ lg00BallAcc38))
+  PASS  Box: T38's statement identical to lg00-app (working tree, untracked) (lg00Balls38 : lg00BR 7600 lg00BallAcc38 lg00Ops38 = some lg00BallAcc39)
+    T38a: lg00Balls38a : lg00BR 7600 lg00BallAcc38 (lg00Ops38.take 80) = some (lg00BN38_1 ++ lg00BallAcc38)
+    T38b: lg00Balls38b : lg00BR 7680 (lg00BN38_1 ++ lg00BallAcc38) (lg00Ops38.drop 80) =
+      some (lg00BN38_0 ++ (lg00BN38_1 ++ lg00BallAcc38))
+7. RELEASE_MANIFEST.tsv against the files
+  PASS  1764 files, 771.9 MB, every sha256 and size matches (0 differ)
+SUMMARY: 1:PASS 1b:PASS 2:PASS 3:PASS 4:PASS 5:PASS 6:PASS 7:PASS
