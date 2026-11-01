@@ -63,6 +63,7 @@ public import KAM.CertificateSharp.Packed.JetIngest
 public import KAM.CertificateSharp.Packed.JetKeyed
 public import KAM.CertificateSharp.Packed.JetKeyedTests
 public import KAM.CertificateSharp.Packed.JetLeaf
+public import KAM.CertificateSharp.Packed.JetLeafR
 public import KAM.CertificateSharp.Packed.JetNode
 public import KAM.CertificateSharp.Packed.JetSeg
 public import KAM.CertificateSharp.Packed.JetStage
@@ -71,6 +72,14 @@ public import KAM.CertificateSharp.Packed.JetTests
 public import KAM.CertificateSharp.Packed.JetWit
 public import KAM.CertificateSharp.Packed.Norm
 public import KAM.CertificateSharp.Packed.Product
+public import KAM.CertificateSharp.Packed.R.JetChain
+public import KAM.CertificateSharp.Packed.R.JetChar
+public import KAM.CertificateSharp.Packed.R.JetCheck
+public import KAM.CertificateSharp.Packed.R.JetIngest
+public import KAM.CertificateSharp.Packed.R.JetKeyed
+public import KAM.CertificateSharp.Packed.R.JetSeg
+public import KAM.CertificateSharp.Packed.R.JetStage
+public import KAM.CertificateSharp.Packed.R.JetWit
 public import KAM.CertificateSharp.Packed.Round
 public import KAM.CertificateSharp.Packed.Slots
 public import KAM.CertificateSharp.Packed.Stage
