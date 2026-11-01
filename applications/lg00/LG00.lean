@@ -5,11 +5,33 @@ Authors: Scott Armstrong, Zohar Komargodski
 -/
 module
 
-public import KAM.CertificateSharp.V2.RouteAll
+public import LG00.CFCertificate
+public import LG00.ContFrac
+public import LG00.Format
+public import LG00.FormatK
+public import LG00.FormatQ
+public import LG00.Frequency
+public import LG00.Kernel.BallSplit
+public import LG00.Kernel.Bridges
+public import LG00.Kernel.DecodeChunks
+public import LG00.Kernel.GramTwo
+public import LG00.Kernel.PartMemo
+public import LG00.Kernel.PlanSplit
+public import LG00.Kernel.ProductMemo
+public import LG00.Kernel.Ranges
+public import LG00.Kernel.SegFast
+public import LG00.Kernel.StageTwo
+public import LG00.Kernel.WitMemo
+public import LG00.Model
+public import LG00.Physical.Chart
+public import LG00.Physical.Defs
+public import LG00.Physical.Poly
+public import LG00.Physical.Transport
 
 /-!
 # LG00
 
 The kernel-checked KAM tori of Locatelli–Giorgilli's secular Sun–Jupiter–Saturn model (application
-package `kam-lg00`, decision D51). The root of the default library `LG00`.
+package `kam-lg00`, decision D51). The root of the default library `LG00`: it imports every module
+of the package.
 -/
