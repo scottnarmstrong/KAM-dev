@@ -44,6 +44,13 @@ STAGE = JL.STAGE
 PRE, TREE = opt("prefix", "LG00P"), opt("tree", "TP")
 NS = "%s.%s" % (PRE, TREE)
 CFG = "cfg" + STAGE
+# V2-PACKED-P64: below the radius precision P0 = 128 (`--p=64`) the leaves are `jLeafR`'s, so the chain is stated
+# with the forked stack `KAM.CertificateSharp.Packed.R` (`R.KBlock`, `R.JLed`, `R.jetCheck`, ...); `--tag=T` names
+# the chain `<C><T>` (e.g. `Low64`: modules `…Jet.Low64.*`, `jbLow64`, `jetLow64_check`)
+RL = JG.P < JG.P0
+TAG = opt("tag", "")
+rn = lambda s: ("R." + s) if RL else s
+CHECK_MOD = "KAM.CertificateSharp.Packed.%sJetCheck" % ("R." if RL else "")
 
 
 def tf(b):
@@ -53,9 +60,9 @@ def tf(b):
 # keys: ('slot', j) | ('fac', j, neg, m) | ('w', j, neg) | ('term', j, neg, m) | ('sum', j, neg, m)
 def key_lit(k):
     if k[0] == "slot":
-        return "slotK %d" % k[1]
+        return rn("slotK") + " %d" % k[1]
     if k[0] == "fac":
-        return "facK %d %s %d" % (k[1], tf(k[2]), k[3])
+        return rn("facK") + " %d %s %d" % (k[1], tf(k[2]), k[3])
     if k[0] == "w":
         return ".inr (.w %d %s)" % (k[1], tf(k[2]))
     return ".inr (.%s %d %s %d)" % (k[0], k[1], tf(k[2]), k[3])
@@ -95,8 +102,9 @@ def pc_text(C, name, x, defs):
 def led_text(C, name, nd, defs):
     x = "⟨(%d), (%d)⟩" % nd.x if nd.u else pc_text(C, name + "x", nd.x, defs)
     al = ("2 ^ %d" % (nd.A.bit_length() - 1)) if nd.A == 2 ** (nd.A.bit_length() - 1) else "%d" % nd.A
-    q = lambda m: "0" if m == 0 else "(%d / 2 ^ %d : ℚ)" % (m, P)
-    defs.append("def %s : JLed :=\n  ⟨%s, %s, %d, %s, %s, %s⟩\n" % (name, tf(nd.u), al, nd.e, x, q(nd.r), q(nd.nb)))
+    q = lambda m: "0" if m == 0 else "(%d / 2 ^ %d : ℚ)" % (m, JG.P0)  # the radii: CertFixed 128
+    defs.append(("def %s : " + rn("JLed") + " :=\n  ⟨%s, %s, %d, %s, %s, %s⟩\n")
+                % (name, tf(nd.u), al, nd.e, x, q(nd.r), q(nd.nb)))
 
 
 def plan_blocks(C, D, S, steps, CH, wits):
@@ -314,14 +322,14 @@ def main():
     D = json.load(open(sys.argv[1]))
     ck = pickle.load(open(sys.argv[2], "rb"))
     out = sys.argv[3]
-    assert ck["stage"] == STAGE and ck["H"] == H
+    assert ck["stage"] == STAGE and ck["H"] == H and ck.get("P", 128) == P
     bk, S, steps, CH, wits = ck["bk"], ck["S"], ck["steps"], ck["chars"], ck["wits"]
     W = JL.F(D["weight"]["w"][0], D["weight"]["w"][1])
     C = JG.Ctx(W, bk.w)
     src = "lg00-app %s" % D["lg00_cert_commit"][:8]
     blocks, node_of, cands = plan_blocks(C, D, S, steps, CH, wits)
     cert = order_cert(blocks)
-    C_ = STAGE
+    C_ = STAGE + TAG
     base = "%s.Jet.%s" % (NS, C_)
     mods = []
     # the book
@@ -333,7 +341,7 @@ def main():
             "/-- The largest load of a wanted node. -/\ndef b%s : ℕ := %d\n"
             % (C_, JG.lay_lit(C.Lb), JG.lay_lit(C.LU0), JG.lay_lit(C.Lw), JG.Q, bk.lb, bk.lr, bk.lrb, bk.ln, bk.aW,
                bk.aB, bk.smax, bk.ls, bk.lsb, bk.off, bk.P, bk.aC, bk.lc, bk.lrc, bk.lnc, C_, bmax))
-    write(out, base + ".Book", ["KAM.CertificateSharp.Packed.JetCheck"], "The book of the %s chain" % C_,
+    write(out, base + ".Book", [CHECK_MOD], "The book of the %s chain" % C_,
           "The packed box, its window, the one-slot layout, the scale and the guards.", book, src)
     mods.append(base + ".Book")
     # the ledger, in parts of at most `--led-nodes` nodes (in key order of first export)
@@ -352,27 +360,27 @@ def main():
         if p_ == len(parts) - 1:
             for j, cd in cand_items:
                 defs.append("def cand%s_%d : PC :=\n  %s\n" % (C_, j, pc_text(C, "cand%s_%dx" % (C_, j), cd.x, defs)))
-        defs.append("def led%s_%d : JLedger :=\n  [%s]\n" % (C_, p_, ",\n   ".join(
+        defs.append(("def led%s_%d : " + rn("JLedger") + " :=\n  [%s]\n") % (C_, p_, ",\n   ".join(
             "(%s, n%s_%s)" % (key_lit(k), C_, key_name(k)) for k in ks)))
-        write(out, "%s.Led%d" % (base, p_), ["KAM.CertificateSharp.Packed.JetCheck"],
+        write(out, "%s.Led%d" % (base, p_), [CHECK_MOD],
               "Ledger part %d of the %s chain" % (p_, C_), "%d nodes, each once." % len(ks), "\n".join(defs), src)
         mods.append("%s.Led%d" % (base, p_))
         led_names.append("led%s_%d" % (C_, p_))
     # the blocks, the order certificate and the chain data
     body = []
     for i, b in enumerate(blocks):
-        body.append("def kb%s_%d : KBlock :=\n  %s\n" % (C_, i, b.lit))
+        body.append(("def kb%s_%d : " + rn("KBlock") + " :=\n  %s\n") % (C_, i, b.lit))
     # the block list in chunks of at most CHUNK blocks (every list and proof of the chain stays shallow)
     nch = (len(blocks) + CHUNK - 1) // CHUNK
     for c in range(nch):
-        body.append("def blocks%s_%d : List KBlock :=\n  [%s]\n" % (C_, c, ", ".join(
+        body.append(("def blocks%s_%d : List " + rn("KBlock") + " :=\n  [%s]\n") % (C_, c, ", ".join(
             "kb%s_%d" % (C_, i) for i in range(c * CHUNK, min(len(blocks), (c + 1) * CHUNK)))))
-    body.append("def blocks%s : List KBlock :=\n  %s\n" % (C_, " ++ ".join("blocks%s_%d" % (C_, c)
+    body.append(("def blocks%s : List " + rn("KBlock") + " :=\n  %s\n") % (C_, " ++ ".join("blocks%s_%d" % (C_, c)
                                                                            for c in range(nch))))
     body.append("def cert%s : List (List ℕ) :=\n  [%s]\n" % (C_, ", ".join("[%s]" % ", ".join(map(str, r))
                                                                          for r in cert)))
-    body.append("def led%s : JLedger :=\n  %s\n" % (C_, " ++\n    ".join(led_names)))
-    body.append("def jd%s : JetData := ⟨jb%s, led%s, blocks%s, cert%s⟩\n" % (C_, C_, C_, C_, C_))
+    body.append(("def led%s : " + rn("JLedger") + " :=\n  %s\n") % (C_, " ++\n    ".join(led_names)))
+    body.append(("def jd%s : " + rn("JetData") + " := ⟨jb%s, led%s, blocks%s, cert%s⟩\n") % (C_, C_, C_, C_, C_))
     write(out, base + ".Data", [base + ".Book"] + ["%s.Led%d" % (base, p_) for p_ in range(len(parts))],
           "The blocks of the %s chain" % C_, "%d key-only blocks, the order certificate and the chain data."
           % len(blocks), "\n".join(body), src)
@@ -398,26 +406,28 @@ def main():
                           % (c, C_, c, C_, c, P_, C_, c, ",\n    ".join("blk%s_%d" % (C_, i) for i in ids)))
     chain = ("/-- The wanted slots of the %s chain. -/\ndef wanted%s : List ℕ := %s\n\n%s\n"
              "/-- **The %s chain, one theorem**: the keyed chain at LG00's program and embedding. -/\n"
-             "theorem jet%s_check :\n    jetCheck 2 lg00Cert.weight lg00Cert.piEnc lg00Cert.%s lg00Cert.emb "
+             "theorem jet%s_check :\n    ⟪JC⟫ 2 lg00Cert.weight lg00Cert.piEnc lg00Cert.%s lg00Cert.emb "
              "lg00Jet.prog\n      jd%s b%s wanted%s = true := by\n"
-             "  refine jetCheck_of (by decide +kernel) ?_ (by decide +kernel) (by decide +kernel)\n"
+             "  refine ⟪JCO⟫ (by decide +kernel) ?_ (by decide +kernel) (by decide +kernel)\n"
              "    (by decide +kernel)\n"
              "  show ∀ kb ∈ blocks%s, %s\n"
              "  simp only [blocks%s, List.forall_mem_append, and_assoc]\n"
              "  exact ⟨%s⟩\n"
              % (C_, C_, wl, "\n".join(chunks_txt), C_, C_, CFG, C_, C_, C_, C_, P_, C_,
-                ", ".join("chunk%s_%d" % (C_, c) for c in range(nch))))
+                ", ".join("chunk%s_%d" % (C_, c) for c in range(nch)))).replace("⟪JCO⟫", rn("jetCheck_of")) \
+        .replace("⟪JC⟫", rn("jetCheck"))
     write(out, base + ".Chain", ["%s.B%d" % (base, i) for i in range(len(blocks))],
           "The %s chain as one theorem" % C_, "`jetCheck_of` over the %d block theorems, the order certificate "
           "(decided on keys) and the wanted slots." % len(blocks), chain, src)
     mods.append(base + ".Chain")
     cert_chain = ("/-- The %s chain at the certificate's own jet (the jet bridge `lg00Ham_jet`). -/\n"
-                  "theorem jet%s_check_cert :\n    jetCheck 2 lg00Cert.weight lg00Cert.piEnc lg00Cert.%s "
+                  "theorem jet%s_check_cert :\n    ⟪JC⟫ 2 lg00Cert.weight lg00Cert.piEnc lg00Cert.%s "
                   "lg00Cert.emb\n      lg00Cert.ham.jet.prog jd%s b%s (%s) = true := by\n"
-                  "  show jetCheck 2 lg00Cert.weight lg00Cert.piEnc lg00Cert.%s lg00Cert.emb lg00Ham.jet.prog "
+                  "  show ⟪JC⟫ 2 lg00Cert.weight lg00Cert.piEnc lg00Cert.%s lg00Cert.emb lg00Ham.jet.prog "
                   "jd%s\n    b%s (%s) = true\n"
                   "  rw [lg00Ham_jet]\n  exact jet%s_check\n"
-                  % (C_, C_, CFG, C_, C_, wlc, CFG, C_, C_, wlc.replace("lg00Cert.ham", "lg00Ham"), C_))
+                  % (C_, C_, CFG, C_, C_, wlc, CFG, C_, C_, wlc.replace("lg00Cert.ham", "lg00Ham"), C_)) \
+        .replace("⟪JC⟫", rn("jetCheck"))
     write(out, base + ".ChainCert", [base + ".Chain", PRE + ".JetBridge"],
           "The %s chain at the certificate's jet" % C_, "`jet%s_check` moved to `lg00Cert.ham.jet` by the jet "
           "bridge (LG00's shared `lg00Ham_jet`; built once, above 4 GiB)." % C_, cert_chain, src)
@@ -427,8 +437,8 @@ def main():
     plan = dict(stage=STAGE, source=src, blocks=[dict(i=i, kind=b.kind, heavy=b.heavy, imports=len(b.imports),
                                                       exports=len(b.exports)) for i, b in enumerate(blocks)],
                 ledger_nodes=len(node_of), ledger_parts=len(parts), wanted=wanted, b=bmax,
-                wanted_radii={str(j): [float(JL.F(node_of[("slot", j)].r, 2 ** P)),
-                                       float(JL.F(node_of[("slot", j)].nb, 2 ** P))] for j in wanted})
+                wanted_radii={str(j): [float(JL.F(node_of[("slot", j)].r, 2 ** JG.P0)),
+                                       float(JL.F(node_of[("slot", j)].nb, 2 ** JG.P0))] for j in wanted})
     json.dump(plan, open(os.path.join(out, "%s%sPlan.json" % (tag, C_)), "w"), indent=1)
     kinds = {}
     for b in blocks:

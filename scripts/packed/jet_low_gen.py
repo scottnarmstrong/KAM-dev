@@ -35,6 +35,10 @@ STAGE = next((x.split("=")[1] for x in sys.argv if x.startswith("--stage=")), "L
 assert STAGE in ("Low", "Full")
 if STAGE == "Full":
     JG.H = 48                                           # the box of the cfgFull chain (V2-PACKED.md 12.8)
+# V2-PACKED-P64: `--p=64` packs at the scale 2^64; the leaves are then `JetLeafR.jLeafR`'s (mantissas read at
+# 2^P0 = 2^128 and floor-divided, the weighted remainders in the radius), the radii stay CertFixed 128
+JG.P = int(next((x.split("=", 1)[1] for x in sys.argv if x.startswith("--p=")), "128"))
+assert 1 <= JG.P <= JG.P0
 P, Q, H, n = JG.P, JG.Q, JG.H, JG.n
 PRE = STAGE                                             # block names: LowSeg_0, FullSeg_0, ...
 OUT = os.environ.get("V2P_GATE_DIR", os.path.join(JG.ROOT, ".lake", "v2-packed-jet", STAGE.lower()))
@@ -46,17 +50,30 @@ CERT = os.environ.get("LG00_CERT", "/home/scott/KAM-dev-worktrees/lg00-cert/KAM/
 LEAVES = ("action", "char", "inv", "sqrt", "exp")
 
 
+def round_leaf(C, lv):
+    """`JetLeafR.jLeafR` (V2-PACKED-P64): the leaf's mantissas, read at 2^P0, floor-divided to 2^P (`roundQ`), and
+    its radius plus `ofRatUp ((Σ |r| w^|k|₁ over re and im) / 2^P0)` (`intWeightQ` of the remainders `roundR`). At
+    P = P0 the leaf of `jLeaf` (no rounding; the radius gains `ofRatUp 0` = 0)."""
+    if P == JG.P0:
+        return lv["re"], lv["im"], lv["rad"]
+    s = JG.P0 - P
+    q = lambda xs: [(k, v >> s) for k, v in xs]
+    wq = lambda xs: sum((F(v - ((v >> s) << s)) * C.W ** (abs(k[0]) + abs(k[1])) for k, v in xs), F(0))
+    err = (wq(lv["re"]) + wq(lv["im"])) / 2 ** JG.P0
+    return q(lv["re"]), q(lv["im"]), C.B.upAdd(lv["rad"], C.B.ofRatUp(err))
+
+
 def leaf_node(C, lv, aC, lb):
+    re, im, rad = round_leaf(C, lv)
     if lv["kind"] == "const":
         L = C.LU0
-        d = {}
-        x = (sum(v << (L.w * L.slot(tuple(k))) for k, v in lv["re"]),
-             sum(v << (L.w * L.slot(tuple(k))) for k, v in lv["im"]))
-        return JG.Node(True, aC, P, x, lv["rad"], C.pnorm(L, P, x))
+        x = (sum(v << (L.w * L.slot(tuple(k))) for k, v in re),
+             sum(v << (L.w * L.slot(tuple(k))) for k, v in im))
+        return JG.Node(True, aC, P, x, rad, C.pnorm(L, P, x))
     L = C.Lb
-    x = (sum(v << (L.w * L.slot(tuple(k))) for k, v in lv["re"]),
-         sum(v << (L.w * L.slot(tuple(k))) for k, v in lv["im"]))
-    return JG.Node(False, 2 ** lb, P, x, lv["rad"], C.pnorm(L, P, x))
+    x = (sum(v << (L.w * L.slot(tuple(k))) for k, v in re),
+         sum(v << (L.w * L.slot(tuple(k))) for k, v in im))
+    return JG.Node(False, 2 ** lb, P, x, rad, C.pnorm(L, P, x))
 
 
 def digits_bits(C, x):
@@ -107,14 +124,14 @@ def up_pow(B, M, k):                                    # JetChar.upPow
 def taylor_order(C, D, j):
     """The Taylor degree N of exp(+-i 2pi angleAt_j): remainder 2 M^(N+1)/(N+1)! below 2^-130 with M a generous
     estimate of |w| (the angle's packed norm times 2pi times 1.25); the check holds for any N."""
-    lv = D["angles"][str(j)]
+    re, im, _ = round_leaf(C, D["angles"][str(j)])
     L = C.Lb
-    x = (sum(v << (L.w * L.slot(tuple(k))) for k, v in lv["re"]),
-         sum(v << (L.w * L.slot(tuple(k))) for k, v in lv["im"]))
-    M = float(F(C.pnorm(L, P, x), 2 ** P)) * 6.2832 * 1.25 + 1e-6
+    x = (sum(v << (L.w * L.slot(tuple(k))) for k, v in re),
+         sum(v << (L.w * L.slot(tuple(k))) for k, v in im))
+    M = float(F(C.pnorm(L, P, x), 2 ** JG.P0)) * 6.2832 * 1.25 + 1e-6
     import math
     N = 4
-    while 2 * M ** (N + 1) / math.factorial(N + 1) > 2.0 ** -130:
+    while 2 * M ** (N + 1) / math.factorial(N + 1) > 2.0 ** -(P + 2):
         N += 1
     return N
 
@@ -286,21 +303,22 @@ def main():
         elif op[0] in ("inv", "sqrt", "exp"):
             consumers.setdefault(op[1], []).append(i)
     decide = lambda i: i in wanted or any(ops[c][0] in ("mul", "inv", "sqrt", "exp") for c in consumers.get(i, []))
-    aC = max(abs(v) for lv in list(D["leaves"].values()) + list(D["consts"].values()) if lv["kind"] == "const"
-             for _, v in lv["re"] + lv["im"])
+    aC = max(abs(v) >> (JG.P0 - P) for lv in list(D["leaves"].values()) + list(D["consts"].values())
+             if lv["kind"] == "const" for _, v in lv["re"] + lv["im"])
     # pass 1: wide slots, `lb` to a fixed point
     cache = opt("cache", None)
     if cache is not None and os.path.exists(cache):
         with open(cache, "rb") as f:
             ck = pickle.load(f)
         assert ck["stage"] == STAGE and ck["H"] == H and ck["source"] == os.path.abspath(sys.argv[1])
+        assert ck.get("P", 128) == P
         bk, S, steps, CH, wits = ck["bk"], ck["S"], ck["steps"], ck["chars"], ck["wits"]
         C = JG.Ctx(W, bk.w)
         print("mirror run from the cache", cache)
         plan_and_emit(C, bk, D, S, steps, heavy_max, wanted, CH, wits)
         return
     C1 = JG.Ctx(W, 1024)
-    lb = 140
+    lb = P + 12
     for _ in range(6):
         S, steps, st = run(C1, None, D, lb, aC, decide)
         if st["lb"] <= lb:
@@ -317,7 +335,7 @@ def main():
     assert steps2 == steps
     if cache is not None:
         with open(cache, "wb") as f:
-            pickle.dump(dict(stage=STAGE, H=H, source=os.path.abspath(sys.argv[1]), bk=bk, S=S, steps=steps,
+            pickle.dump(dict(stage=STAGE, H=H, P=P, source=os.path.abspath(sys.argv[1]), bk=bk, S=S, steps=steps,
                              chars=st2["chars"], wits=st2["wits"]), f, protocol=pickle.HIGHEST_PROTOCOL)
     if "--mirror-only" in sys.argv:  # V2-PACKED-PROD: the mirror and its cache only (no probe emission)
         return
@@ -573,7 +591,7 @@ def plan_and_emit(C, bk, D, S, steps, heavy_max, wanted, CH, wits):
                 constants=sum(1 for t in steps if ops[t[0]][0] == "const"), heavy_max=heavy_max,
                 book={k: (v if k in ("lb", "lr", "lrb", "ln", "smax", "ls", "lsb", "off", "w", "P", "lc", "lrc", "lnc") else
                           "2^%d" % v.bit_length()) for k, v in bk.__dict__.items()},
-                blocks=plan, wanted={str(j): [float(F(S[j].r, 2 ** P)), float(F(S[j].nb, 2 ** P))]
+                blocks=plan, wanted={str(j): [float(F(S[j].r, 2 ** JG.P0)), float(F(S[j].nb, 2 ** JG.P0))]
                                      for j in sorted(wanted)})
     with open(os.path.join(OUT, PRE + "Plan.json"), "w") as f:
         json.dump(meta, f, indent=1)

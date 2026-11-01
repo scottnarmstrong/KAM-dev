@@ -42,6 +42,7 @@ _wceil = functools.lru_cache(maxsize=None)(G.wceil)
 
 OUT = os.environ.get("V2P_GATE_DIR", os.path.join(ROOT, ".lake", "v2-packed-jet", "gate"))
 P, Q, H, n = 128, 24, 25, 2
+P0 = 128                    # the radius arithmetic, CertFixed 128, whatever the packed scale P (V2-PACKED-P64)
 PI = F("3.14159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798")
 TWO_PI = 2 * PI
 
@@ -118,7 +119,7 @@ def mul_load(La, Lb, A_, B_):                           # Complex.mulLoad
 
 class Ctx:
     def __init__(self, W, w):
-        self.B = A.FixedB(P)
+        self.B = A.FixedB(P0)
         self.W = W
         self.Lb = Lay((-H, -H), (2 * H + 1, 2 * H + 1), 4 * H + 1, w)
         self.Lw = Lay((-2 * H, -2 * H), (4 * H + 1, 4 * H + 1), 4 * H + 1, w)
