@@ -334,6 +334,65 @@ Rational inequalities (ℚ):
 - **The two tori need different charts:** an affine chart change in `a` (θ unchanged), about 50 lines.
 - **The order is reversed:** swap the roles of `c′` and `c″` in the instance.
 
+## 4R. Revision 4 (2026-11-01): the `Bool` checks LG00-T2 emits and decides
+
+Every field of `LG00ConfFacts c₁ c₂` now comes from passing `Bool` checks, parametric in the certificates
+(`LG00.Confinement.lg00ConfFacts_of_checks`, `applications/lg00/LG00/Confinement/Check/Assemble.lean`).
+- `c₁` is the certificate of `T′` (the lower torus in `a₁`), `c₂` that of `T″` (the upper).
+- `′`/`″` are not Lean identifiers.
+- The end-to-end theorem `lg00_confinement_of_checks` takes the two certified-torus statements plus the checks
+  below, and concludes the confinement statement of §3.
+
+### Data LG00-T2 emits (exact rationals)
+
+| Record | Fields | Meaning |
+|---|---|---|
+| `TorusCheckData` (`d₁` for `c₁`, `d₂` for `c₂`) | `lam`, `Lam`, `Ubar`, `bound` | `λ` (TF4), `Λ` (TF5), `Ū` (TF6), and `Â` for `d₁` (resp. `Ǎ` for `d₂`) (TF7) |
+| `BoxData` (`B`) | `boxLo`, `boxHi : Fin 2 → ℚ`; `m`, `M : ℚ`; `weight : CertWeight`; `centre`, `radius : List ℚ` | the action box `[α, β]`, the derivative bounds (CF2, CF3), and the polydisc `certDomain 2 weight.rho centre radius` over the box for the disc pass |
+| `InitAngleData` | **fixed by me**: `lg00RhoData` (`Check/InitData.lean`, verified by `lg00RhoData_check`) | rational bounds of `ρⱼ = √(X₀ⱼ² + Y₀ⱼ²)` to `10⁻⁴⁴`; pass `ρd := lg00RhoData` |
+
+### Hypotheses of `lg00ConfFacts_of_checks` / `lg00_confinement_of_checks`
+
+| # | Hypothesis | Fact(s) | Cost / how |
+|---|---|---|---|
+| 1 | `IsLG00Ham c₁.H`, `IsLG00Ham c₂.H` | TF1 | conjunct 1 of the torus theorems (`lg00_ham_identity` with `c.ham = lg00Ham`) |
+| 2 | `checkStatic cᵢ = true`, `checkHamBounds cᵢ = true` | TF3 | sub-checks of the certifier's main check |
+| 3 | `checkEnergyLevel cᵢ = true` | TF2 | `decide (E₀ = (κ/ℓ) lg00EStarQ)`, cheap |
+| 4 | `KAM.Application.checkAngleGraphReal cᵢ dᵢ.lam = true` | TF4, TR1 | kamx-adapt's real-torus graph check (`v2-adapt 30a0c3ba`) |
+| 5 | `checkActRow cᵢ dᵢ.Lam = true` | TF5 | real-torus bound `(2π)^{dA}·2π·Σ 2(|re c|+|im c|)|k|₁ ≤ Λ` over the half-terms of `A₁`, cheap (one `sumUp`) |
+| 6 | `checkAngleSup cᵢ dᵢ.Ubar = true` | TF6 | `(2π)^{dU_i}(|a₀| + Σ 2(|re c|+|im c|)) ≤ Ū` for both angle rows, cheap |
+| 7 | `checkSepLower c₁ ρd d₁.bound = true`, `checkSepUpper c₂ ρd d₂.bound = true` | TF7 | ball evaluation of `A₁` at the initial angle (`InitEval.lean`); probe: 683 terms with \|kⱼ\| ≤ 24 at `LGF` cost 3.4 s and 0.55 GB of kernel time and memory above the import baseline |
+| 8 | `checkTR2Lower c₁ d₁ = true`, `checkTR2Upper c₂ d₂ = true` | TR2 | `decide`: `Â + err < a₀,₁` and `a₀,₁ < Ǎ − err`, with `err = (Λ + disp/ρ∞)(Ū + disp) + disp` |
+| 9 | `checkBoxDeriv c₁ B = true` | CF2, CF3 | the disc pass of `c₁.ham.jet.prog` on the box polydisc, which costs as much as `checkHamBounds`' disc pass; prove it by the chunk machinery as `c₁.ham.jet.prog.balls 2 B.weight B.centre B.radius c₁.expOrder = some bs`, then `checkBoxDeriv_of_balls hb (boxInPolydisc …) (boxSlotsOk …)`, whose two `Bool`s are cheap |
+| 10 | `checkConfCommon c₁ c₂ B = true` | CF1, RB1–RB4 | `decide`, exact rationals |
+
+**Conditions inside the checks** (for choosing the data):
+- **`boxInPolydisc`:** `checkWeight B.weight c₁.expHalvings c₁.expOrder`, and `centre_j − radius_j < boxLo_j`,
+  `boxHi_j < centre_j + radius_j`, so the real box lies strictly inside the polydisc.
+- **`boxSlotsOk`:** the `d1` slot balls of `∂H/∂a₂` (slot `J.d1.getD 3 0`) and `∂H/∂a₁` (slot `J.d1.getD 2 0`)
+  satisfy `re + r ≤ −m` and `|re| + |im| + r ≤ M`.
+- **`checkConfCommon`:**
+  - `0 < I_c,j + ℓ boxLo_j`;
+  - `0 < m`;
+  - RB1: `boxLo ≤ rangeLo cᵢ`, `rangeHi cᵢ ≤ boxHi`;
+  - RB2: `boxLo₀ < rangeLo c₁ 0`, `rangeHi c₂ 0 < boxHi₀`;
+  - RB3: `M·(max(rangeHi c₂ 0, rangeHi c₁ 0) − rangeLo c₁ 0) < m·(boxHi₁ − rangeHi c₁ 1)` and
+    `< m·(rangeLo c₁ 1 − boxLo₁)`;
+  - RB4: `boxLo ≤ lg00A0Q ≤ boxHi`.
+
+  Here `rangeLo c j = centre_j − radius_j + μ/2` and `rangeHi c j = centre_j + radius_j − μ/2` use the
+  certificate's own domain data.
+
+**Feasibility** (double-precision `T′`, `lg00_torus_N128.npz`; the bounds of checks 5–6 are sums of
+coefficient moduli, not sups):
+- `λ ≈ 0.28` (angle row 2);
+- `Λ ≈ 0.132` (a₁ per turn);
+- `Ū ≈ 0.0210` turns;
+- localization error `≈ 0.0028`, against `a₀,₁ − A₁(φ₀) ≈ 0.0058`, which leaves a margin of `≈ 0.003` in TR2.
+
+**Possible refinement:** kamx-adapt's `checkActionRangeReal` would give tighter torus ranges than the domain clause,
+if RB3 is tight. It is not wired in; ask if needed.
+
 ## 5. Modules (`applications/lg00/LG00/Confinement/`)
 
 | Module | Imports | Content |
@@ -346,6 +405,12 @@ Rational inequalities (ℚ):
 | `InitialPoint` | `LG00` model | §1 |
 | `Facts` | `InitialPoint`, certificate defs | `LG00ConfFacts` |
 | `Instance` | all | `lg00_confinement_of` |
+| `Check/RealFourier` | core | real-torus bounds of `CertRealPoly` and of embedding components |
+| `Check/Embedding` | `RealFourier`, `Facts`, kamx-adapt's `GraphCheck` | `checkEnergyLevel`, `checkActRow`, `checkAngleSup`, `torusFacts_of_checks` |
+| `Check/InitEval` | `Embedding` | `checkRhoEncl`, `checkSepLower`, `checkSepUpper` (ball evaluation at the initial angle) |
+| `Check/InitData` | `InitEval` | `lg00RhoData`, `lg00RhoData_check` |
+| `Check/Box` | `Bridge`, core `Sound.Ham` | `BoxData`, `checkBoxDeriv`, `checkBoxDeriv_of_balls`, `checkBoxDeriv_sound` |
+| `Check/Assemble` | all | `TorusCheckData`, `checkTR2Lower`/`Upper`, `checkConfCommon`, `lg00ConfFacts_of_checks`, `lg00_confinement_of_checks` |
 | `Main` | `Instance` + LG00-T2's two theorems | `lg00_confinement` (written when they land) |
 
 The model names (`lg00Ham`, `lg00Hc`, `lg00Psi`, `lg00TorusWith`, …) are the current `KAM.LG00Cert.*` ones; they are
