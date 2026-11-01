@@ -4,7 +4,24 @@ Brief: `/home/scott/kam-tools/briefs/LG00-CONF.md`. Branch `lg00-conf` (from `lg
 `/home/scott/KAM-dev-worktrees/lg00-conf`. Local commits only; never pushed or merged. Design:
 `docs/campaign/design/LG00-CONFINEMENT.md` (facts revision 2, after kamx-adapt's graph adapter).
 
-## LG00-CONF-PACKED: the final theorem by the packed route (2026-11-01, prepared)
+## LG00-CONF-PACKED: the final theorem by the packed route (2026-11-01, BUILT 22:26 UTC)
+
+**`LG00.Confinement.lg00_confinement` is proved, with no hypotheses:**
+- **Build:** `scripts/lg00conf/build_final.sh` printed `FINAL OK`. Timings: `Theorem1` 0.85 CPU-s;
+  `TPP/Final/Conf` 11.5 s; `BoxCheck` 2.3 s; `Common` 0.9 s; `Assembly` 0.9 s. Every process stayed under the 4 GB
+  cap.
+- **Axioms:** `#print axioms` gives `[propext, Classical.choice, Quot.sound]` for `lg00_confinement`,
+  `LG00.TP.lg00_kamTorusStatement_packed`, `LG00.TPP.lg00_kamTorusStatement_packed` and
+  `LG00.TPP.lg00_hamBounds_packed`.
+- **Shared files:** all 822 files the overlay shares with lg00-packed are identical.
+- **Inputs (sha256 prefixes):**
+  - `LG00B/TP/Main.olean` `949ad771550c328c`;
+  - `LG00B/TPP/Main.olean` `826a8b9078ca67d8` (`.server` `60409914cf51f18a`, `.private` `b8b9f003f05e1765`);
+  - `LG00B/TPP/Fields.olean` `b8de0b118de55a07`;
+  - `LG00P/TPP/PK/MainJ.olean` `6228edcbef26777f` (kamx-pk-gen, 22:23).
+- **If kamx-pk-gen rebuilds the PK oleans** (for example a line re-wrap) and kamx-pk-cons rebuilds the bridge,
+  re-run `build_final.sh`; it takes seconds.
+
 
 Owner decision (21:35 UTC): LG00 goes by the packed route. `T′` and `T″` come from kamx-pk-gen's jet route on
 kamx-packed's certificate copies (`LG00P.X.pk_kamTorusStatement`, module `LG00P.X.PK.MainJ`, package
@@ -25,7 +42,7 @@ and constants. The bridge is compiled with plain `lean` into `v2-packed-cons/.la
 | `Final/BoxCheck` | `conf_boxDeriv : checkBoxDeriv LG00.TP.lg00Cert lg00ConfBox = true` (LG00-T2's disc pass `LG00.Box.lg00BoxSlpBalls`; the jet rewritten by `lg00Ham_jet` before both kernel decisions) | built, 3.7 s, 2.4 GB |
 | `Final/Common` | `conf_commonChecks : checkConfCommon LG00.TP.lg00Cert LG00.TPP.lg00Cert … lg00ConfBox = true` | built, 1.4 s |
 | `Final/Assembly` | `lg00_confinement_of_tori hT₁ hT₂ hh₂`: `lg00_confinement_assembly` at the two real certificates, every check discharged. It uses LG00-T2's `LG00.X.conf_*` (`X/Final/Conf`), `LG00.X.lg00_checkStatic` (`X/Final/Static`), `LG00.TP.lg00_hamBounds` (`TP/Balls/HamBounds`), `conf_boxDeriv` and `conf_commonChecks`. Left as hypotheses: the two torus statements and `T″`'s Hamiltonian bounds | built, 1.8 s |
-| `Theorem1` | **`lg00_confinement`**, the §7 statement verbatim, hypothesis free: `lg00_confinement_of_tori` applied to the three bridge theorems | waits for `LG00B.TPP.Main` |
+| `Theorem1` | **`lg00_confinement`**, the §7 statement verbatim, hypothesis free: `lg00_confinement_of_tori` applied to the three bridge theorems | built 22:26, 0.85 s |
 
 - **Statement:** that of the §7 template, with `LG00.lg00ConfBox`.
 - **Why not `LG00.Confinement.Main`:** the final theorem cannot go there, because the torus modules import it. Hence
