@@ -7,6 +7,9 @@ each start: at least MIN_DISK GB free on / (else it stops and prints `LG00-CERT 
 anon + shmem below MEM_WAIT bytes (else it waits).  After each passing module its setup file (.setup.json; lake tracks the .c) is
 deleted.  One ledger row per module: module, user s, system s, wall, max RSS kB, sampled cgroup peak, exit.
 A failed module's dependants are not started (the others go on); a rerun skips the modules already passed.
+Exceptions: LOGDIR/solo.txt (re-read every step), lines `MODULE CAP`: such a module runs ALONE (once it is ready,
+nothing new starts; it starts when nothing of the run is running; nothing starts while it runs) under its own cap,
+and its row is also appended to LOGDIR/exceptions.tsv with the cap.
 Usage: python3 -I run_shards.py LOGDIR CAP_GB WORKERS MODULE_LIST_FILE
 """
 import os, re, sys, time, shutil, subprocess
@@ -64,6 +67,13 @@ def row(log, m):
                       g(r"^exit (\S+)")])
 
 
+def solo_caps(logdir):
+    try:
+        return {l.split()[0]: l.split()[1] for l in open(os.path.join(logdir, "solo.txt")) if len(l.split()) == 2}
+    except OSError:
+        return {}
+
+
 def main():
     logdir, cap, workers, lst = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
     os.makedirs(logdir, exist_ok=True)
@@ -87,6 +97,9 @@ def main():
                 r = row(log, m)
                 open(ledger, "a").write(r + "\n")
                 print(r, flush=True)
+                cap_m = solo_caps(logdir).get(m)
+                if cap_m:
+                    open(os.path.join(logdir, "exceptions.tsv"), "a").write(r + "\t" + cap_m + "\n")
                 if r.endswith("\t0"):
                     done.add(m)
                     clean(m)
@@ -96,6 +109,16 @@ def main():
         if failed and not ready and not running:
             print("STOPPED: failed %s; %d modules not started" % (sorted(failed), len(pending)), flush=True)
             return 1
+        solo = solo_caps(logdir)
+        if any(m in solo for m in running):
+            time.sleep(2)
+            continue
+        rs = [m for m in ready if m in solo]
+        if rs:
+            if running:
+                time.sleep(2)
+                continue
+            ready = rs
         if ready and len(running) < workers:
             if free_gb() < MIN_DISK:
                 print("LG00-CERT BLOCKED disk (%d GB free)" % free_gb(), flush=True)
@@ -106,8 +129,8 @@ def main():
             m = ready[0]
             pending.remove(m)
             log = os.path.join(logdir, m + ".log")
-            p = subprocess.Popen([os.path.join(HERE, "run_probe.sh"), cap, log, m], stdout=subprocess.DEVNULL,
-                                 stderr=subprocess.DEVNULL)
+            p = subprocess.Popen([os.path.join(HERE, "run_probe.sh"), solo.get(m, cap), log, m],
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             running[m] = (p, log)
             time.sleep(1)
             continue
