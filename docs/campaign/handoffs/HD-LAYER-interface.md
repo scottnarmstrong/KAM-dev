@@ -66,3 +66,24 @@ as strings.
 
 Kernel cost: the measured slice (`HD-LAYER.md`) prices one two-angle truncated product. The five terms of
 order 2 are the census's 98 products and 10.4k pair products per cell.
+
+## 4. Update (23:15 UTC): kamx-hd11964's generators and the χ* requirement
+
+- **Data received.** `HD11964-PROD` (`hd11964-p2` `397bed61`) writes `~/kam-data/hd11964/prod2/generators-cell-ec06.json.gz`.
+  - It holds `χ₁` (degree 4, 210 monomials) and `χ₂` (degree 3, 84 monomials), at 2^-184 fixed point, stored as
+    integers at scale 2^-160.
+  - Keys are exponent tuples and modes `(k_c, k_b)` on the half plane.
+  - `load_box(path, 'chi1', P=128)` expands a generator onto `tf_slice.py`'s node layout.
+  - This is the format of §2, up to key spelling. It is accepted as is.
+- **Form (b) is chosen.** The certified generators are the exact `χ* = Π_S P/(i k·ω)`. The cell check must enclose
+  `χ*` (centre polynomial plus remainder), not take the degree-4 polynomial as `χ`. Its degree-5 part
+  (`8.6·10⁻⁷`) would swamp the `~10⁻⁹` target.
+  - On the layer's side this needs the Taylor remainder of `χ*` on a polydisc larger than the cell.
+  - It also needs the `u`-derivative Cauchy lemma for the brackets. **Not built** (≈ 150 lines).
+  - The remainder of `χ*` itself must come from a certified source: the homological residual against the
+    model of `P`, divided by the smallest divisor (design §6.3, "the homological witness"). That needs the ramp
+    (built, list-walk form) and the `ω(Λ)` Taylor model (not built).
+- **The cell.** kamx-hd11964 finds the slice's cell (`ξ_c = 0.1514`, radii `0.03 / 0.015` in `ξ_c, η_c`) too wide
+  for degree-3 models of the order-2 terms, and partly outside `R(d)`. Their interior worst cell is `ξ_c ≈ 0.149`,
+  radius `≤ 0.006`, with `K_c ≈ 80`. The layer measures that cell too (`tf_cell.py --ec=0.5915 --Kc=80
+  --h_xc=3/500 --h_ec=3/500`); see `HD-LAYER.md`.
