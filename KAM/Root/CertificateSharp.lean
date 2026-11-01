@@ -90,6 +90,8 @@ public import KAM.CertificateSharp.Packed.TorsRSound
 public import KAM.CertificateSharp.Packed.TorsRTests
 public import KAM.CertificateSharp.Packed.TorsSound
 public import KAM.CertificateSharp.Packed.TorsTests
+public import KAM.CertificateSharp.PackedTF.Block
+public import KAM.CertificateSharp.PackedTF.Mono
 public import KAM.CertificateSharp.Sharp
 public import KAM.CertificateSharp.SharpEngine
 public import KAM.CertificateSharp.Sound
