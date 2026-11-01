@@ -4,6 +4,27 @@ Brief: `/home/scott/kam-tools/briefs/LG00-CONF.md`. Branch `lg00-conf` (from `lg
 `/home/scott/KAM-dev-worktrees/lg00-conf`. Local commits only; never pushed or merged. Design:
 `docs/campaign/design/LG00-CONFINEMENT.md` (facts revision 2, after kamx-adapt's graph adapter).
 
+## LG00-CONF-F1 (2026-11-01; docs only)
+
+AUDIT-LG00-T2-STMT-1 F1: LG00-T2's `LG00.TP/TPP.lg00_kamTorus` has three conjuncts (TF1, the energy pin
+`lg00Cert.params.E0 = lg00Kappa / lg00Ell * lg00EStarQ`, the torus with its window), so it is not an
+`LG00TorusStatement`. Changes in `docs/campaign/design/LG00-CONFINEMENT.md`:
+- **§7 template:** passes `LG00.TP.lg00_kamTorusStatement` and `LG00.TPP.lg00_kamTorusStatement` (the two-conjunct
+  form, `⟨lg00_kamTorus.1, lg00_kamTorus.2.2⟩`, in `TP/Main.lean` and `TPP/Main.lean` on `lg00-app`) to
+  `lg00_confinement_assembly`.
+- **The name table:** gives both theorems with their real types, and the files where all of LG00-T2's names are
+  (`X/Main.lean`, `X/Final/Conf.lean`, `Box/Data.lean`, `ConfCommon.lean`). I checked them against `lg00-app`
+  (`77d65c0c`) and they match the template.
+- **The `LG00TorusStatement` note** (formerly "an expanded conjunction is accepted by definitional unfolding") and
+  the §3 note: now say that only the two-conjunct form unfolds, and that the pin is TF2 (`conf_energy`).
+- **Placement (found while fixing F1):** the hypothesis-free `lg00_confinement` cannot be appended to
+  `LG00.Confinement.Main`, because `LG00.TP.Final.Freq` imports it (import cycle). The template now puts it in a new
+  module `LG00.Confinement.Theorem1` importing `LG00.TP.Main`, `LG00.TPP.Main` and `LG00.ConfCommon`. The §5 module
+  table is updated to match.
+- **Pending Lean change:** the module docstring of `LG00/Confinement/Main.lean` still calls `LG00TorusStatement` "the
+  shape of LG00-T2's two torus theorems" and says the final theorem is appended there. It will be reworded when
+  `Theorem1` is written, after the kernel run; no Lean is touched now.
+
 ## LG00-CONF-SWITCH (2026-11-01)
 
 `LG00.Confinement` now uses the core confinement lemmas (`lift-conf`, landed on `main` at `ad43b900`).

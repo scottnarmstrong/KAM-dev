@@ -202,8 +202,9 @@ gives `H(θ, a) − E ≤ M·Wd − m(β₁ − q₂) < 0`.
 ∃ (Kinf : (Fin 2 → ℂ) → (Fin 2 → ℂ) × (Fin 2 → ℂ)) (sinf : ℝ), lg00TorusWith c ω Kinf sinf ∧ P sinf
 ```
 
-This is conjunct 2 of `lg00_kamTorus`'s shape. LG00-T2's theorems may also carry conjunct 1, the Hamiltonian
-identity; the instance then uses `.2`.
+This is the last conjunct of LG00-T2's `lg00_kamTorus`. The delivered theorems have three conjuncts: the
+Hamiltonian identity, the energy pin `lg00Cert.params.E0 = κ/ℓ · E*`, and this one. The instance receives conjuncts 1
+and 3 through `LG00.X.lg00_kamTorusStatement` (§7).
 
 As implemented (`LG00/Confinement/Instance.lean`; `′`/`″` are not Lean identifiers, so `c₁, c₂` are the
 certificates of `T′, T″`):
@@ -423,7 +424,8 @@ coefficient moduli, not sups):
 | `Check/InitData` | `InitEval` | `lg00RhoData`, `lg00RhoData_check` |
 | `Check/Box` | `Bridge`, core `Sound.Ham` | `BoxData`, `checkBoxDeriv`, `checkBoxDeriv_of_balls`, `checkBoxDeriv_sound` |
 | `Check/Assemble` | all | `TorusCheckData`, `checkTR2Lower`/`Upper`, `checkConfCommon`, `lg00ConfFacts_of_checks`, `lg00_confinement_of_checks` |
-| `Main` | `Instance` + LG00-T2's two theorems | `lg00_confinement` (written when they land) |
+| `Main` | `Check/Assemble`, `Check/InitData` | `LG00TorusStatement`, the windows, `lg00_confinement_assembly` (imported by LG00-T2) |
+| `Theorem1` (to write) | `LG00.TP.Main`, `LG00.TPP.Main`, `LG00.ConfCommon` | the hypothesis-free `lg00_confinement` (§7) |
 
 The model names (`lg00Ham`, `lg00Hc`, `lg00Psi`, `lg00TorusWith`, …) are the current `KAM.LG00Cert.*` ones; they are
 re-pointed to wherever the package puts them.
@@ -442,25 +444,42 @@ re-pointed to wherever the package puts them.
   alternative is bounds on `(ξ, η)` themselves, or on the eccentricities through eq. (2). The conservative choice
   is the actions (exact, chart-free).
 
-## 7. The final theorem: `LG00.Confinement.Main` (template, filled in when LG00-T2 lands)
+## 7. The final theorem (template, filled in when LG00-T2's kernel run finishes)
+
+**Revision F1 (AUDIT-LG00-T2-STMT-1 F1).** LG00-T2's `lg00_kamTorus` has three conjuncts, so the template passes
+`LG00.X.lg00_kamTorusStatement` (the two-conjunct form) to the assembly, not `lg00_kamTorus`. The final theorem
+goes in a new module because of an import cycle (see below).
 
 **Built now** (`applications/lg00/LG00/Confinement/Main.lean`):
-- `LG00TorusStatement c ω P := IsLG00Ham c.H ∧ ∃ K∞ s∞, lg00TorusWith c ω K∞ s∞ ∧ P s∞`. This is the shape of
-  LG00-T2's two theorems: conjunct 1 is TF1, conjunct 2 the certified torus with its window. An expanded conjunction
-  is accepted by definitional unfolding.
+- `LG00TorusStatement c ω P := IsLG00Ham c.H ∧ ∃ K∞ s∞, lg00TorusWith c ω K∞ s∞ ∧ P s∞`: TF1 and the certified
+  torus with its window.
+  - Only this two-conjunct form `A ∧ ∃ …`, written out, is accepted by definitional unfolding.
+  - LG00-T2's `LG00.X.lg00_kamTorus` has three conjuncts, `A ∧ B ∧ ∃ …`, where `B` is the energy pin
+    `lg00Cert.params.E0 = lg00Kappa / lg00Ell * lg00EStarQ`. It is therefore **not** an `LG00TorusStatement`.
+  - LG00-T2 provides the two-conjunct form as `LG00.X.lg00_kamTorusStatement := ⟨lg00_kamTorus.1,
+    lg00_kamTorus.2.2⟩` (in `TP/Main.lean` and `TPP/Main.lean`). That is what the assembly takes.
+  - The pin `B` is the TF2 fact itself: `checkEnergyLevel c = decide (c.params.E0 = …)`. LG00-T2 proves TF2 separately
+    as `conf_energy`.
 - `lg00WindowTP`, `lg00WindowTPP`: the eq. (51) windows with `ω₂ = (s∞/s₀) ω₂,centre`, `s₀ = 1000001/1000000`, as
   in LG00-T2's plan (ω* keeps `s₀`; the certificate's `s = s₀ λ`). If LG00-T2's window literal differs, pass its
   own predicate as `P`; the assembly is parametric in it.
 - `lg00_confinement_assembly`: the confinement statement of §3 from the two `LG00TorusStatement`s, `d₁ d₂ :
   TorusCheckData`, `B : BoxData`, and the check equations of §4R, with `ρd := lg00RhoData` fixed.
 
-**Names expected from LG00-T2** (a suggestion; any names work). `X` ranges over `TP` (T′, lower, certificate `c₁`)
-and `TPP` (T″, upper, certificate `c₂`), namespace `LG00.X`:
+**Names provided by LG00-T2.** These are on `lg00-app`, still untracked at AUDIT-LG00-T2-STMT-1:
+- `LG00/X/Main.lean`: `lg00_kamTorus`, `lg00_kamTorusStatement`, `conf_static` and `conf_hamBounds`;
+- `LG00/X/Final/Conf.lean`: `lg00ConfData`, `conf_energy`, `conf_angle`, `conf_act`, `conf_sup`, `conf_sep`, `conf_tr2`
+  and `conf_range`;
+- `LG00/Box/Data.lean`: `LG00.lg00ConfBox`;
+- `LG00/ConfCommon.lean`: `LG00.conf_box` and `LG00.conf_common`.
+
+`X` ranges over `TP` (T′, lower, certificate `c₁`) and `TPP` (T″, upper, certificate `c₂`), in namespace `LG00.X`:
 
 | Name | Type |
 |---|---|
 | `LG00.X.lg00Cert` | `TorusCertificate 2 LGF` |
-| `LG00.X.lg00_kamTorus` | `LG00TorusStatement lg00Cert ω_X lg00Window_X` (ω_TP = `lg00OmegaStar`, ω_TPP its `Γ″` analogue) |
+| `LG00.X.lg00_kamTorus` | three conjuncts: TF1 ∧ `lg00Cert.params.E0 = lg00Kappa / lg00Ell * lg00EStarQ` ∧ `∃ K∞ s∞, lg00TorusWith lg00Cert ω_X K∞ s∞ ∧ (window_X s∞)` (not an `LG00TorusStatement`) |
+| `LG00.X.lg00_kamTorusStatement` | `LG00TorusStatement lg00Cert ω_X lg00Window_X` (ω_TP = `lg00OmegaStar`, ω_TPP = `lg00OmegaStarPP`), `:= ⟨lg00_kamTorus.1, lg00_kamTorus.2.2⟩`; **this** is what the assembly takes |
 | `LG00.X.lg00ConfData` | `TorusCheckData` |
 | `LG00.X.conf_static`, `conf_hamBounds` | `checkStatic lg00Cert = true`, `checkHamBounds lg00Cert = true` (from the main check) |
 | `LG00.X.conf_energy`, `conf_angle`, `conf_act`, `conf_sup`, `conf_range` | the checks 3–6 and 8b of §4R |
@@ -468,7 +487,9 @@ and `TPP` (T″, upper, certificate `c₂`), namespace `LG00.X`:
 | `LG00.TP.conf_tr2`, `LG00.TPP.conf_tr2` | `checkTR2Lower`, `checkTR2Upper` |
 | `LG00.lg00ConfBox`, `LG00.conf_box`, `LG00.conf_common` | `BoxData`; `checkBoxDeriv LG00.TP.lg00Cert lg00ConfBox = true` (disc pass in chunks + `checkBoxDeriv_of_balls`); `checkConfCommon LG00.TP.lg00Cert LG00.TPP.lg00Cert LG00.TP.lg00ConfData LG00.TPP.lg00ConfData lg00ConfBox = true` |
 
-**The hypothesis-free theorem** (to append to `Main.lean`, with the imports of the two trees and the box data):
+**The hypothesis-free theorem.** It goes in a **new module**, e.g. `LG00/Confinement/Theorem1.lean`
+(`LG00.Confinement.Theorem1`), importing `LG00.TP.Main`, `LG00.TPP.Main` and `LG00.ConfCommon`. It cannot be appended
+to `LG00.Confinement.Main`, which `LG00.TP.Final.Freq` imports: that would be an import cycle. The theorem:
 
 ```lean
 theorem lg00_confinement :
@@ -487,7 +508,7 @@ theorem lg00_confinement :
           ∃ θ₁ θ₂ : Fin 2 → ℝ,
             (realRestriction K₁ θ₁).1 = p.1 ∧ (realRestriction K₂ θ₂).1 = p.1 ∧
             (realRestriction K₁ θ₁).2 0 < p.2 0 ∧ p.2 0 < (realRestriction K₂ θ₂).2 0 :=
-  lg00_confinement_assembly LG00.TP.lg00_kamTorus LG00.TPP.lg00_kamTorus
+  lg00_confinement_assembly LG00.TP.lg00_kamTorusStatement LG00.TPP.lg00_kamTorusStatement
     LG00.TP.lg00ConfData LG00.TPP.lg00ConfData LG00.lg00ConfBox
     LG00.TP.conf_static LG00.TP.conf_hamBounds LG00.TPP.conf_static LG00.TPP.conf_hamBounds
     LG00.TP.conf_energy LG00.TPP.conf_energy LG00.TP.conf_angle LG00.TPP.conf_angle
