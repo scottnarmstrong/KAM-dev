@@ -16,7 +16,8 @@ reference torus (the certificate's emitted embedding, holomorphic on `T_ρ`) wit
 
 * `abs_act₁_sub_le`: if the `a₁`-row of `DK` is bounded by `Λ` at real points
   (`‖(DK(ι x)(ι v))_{a₁}‖ ≤ Λ ‖v‖`), then `x ↦ (k x).2 0` is `(Λ + d/ρ)`-Lipschitz (the derivative
-  difference at real points is the adapter's Cauchy bound `KAM.Application.norm_fderiv_sub_le_of_real`).
+  difference at real points is the adapter's Cauchy bound
+  `KAM.Application.norm_fderiv_sub_le_of_real`).
 * `norm_angle_sub_le`: `‖(k x).1 − x‖ ≤ Ū + d` if `‖K_θ(ι x) − ι x‖ ≤ Ū` at real points.
 * `abs_act₁_sub_ref_le`: `|(k x).2 0 − Re K_{a₁}(ι x)| ≤ d`.
 * `abs_act₁_sub_ref_of_angle` (**localization**): if `(k θ).1 = φ`, then
