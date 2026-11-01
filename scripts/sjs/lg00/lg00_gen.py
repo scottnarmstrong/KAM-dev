@@ -286,10 +286,16 @@ def run(pkl, L, rho, mu, cutFull, cutLow, out, kcap=None):
     kappa = ch.kappa
     w2 = F(D.GAMMA_P["omega2"])
     s = 1 + F(1, 10 ** 6)
+    s0 = s
+    # LG00-T2: a torus solved at lam * omega (lg00_estar.py, exact energy) keeps omega* = (kappa / s0) omega_2,c (r, 1);
+    # the certificate's scalar is s = s0 lam, so that s omega* is the torus's frequency
+    if T.d.get("lam") is not None:
+        s = s0 * F(T.d["lam"]).limit_denominator(10 ** 30)
+        log("frequency scale: lam - 1 = %.6e, s = %s" % (float(s / s0 - 1), s))
     # the iso check tests invariance at s omega*: omega* = (kappa / s) omega_2 (r, 1), so that s omega* = kappa omega,
     # the torus's frequency in the scaled chart (as the lunar data: kappa = timeScale / scalar)
-    gamma = GAMMA_DIR * abs(kappa * w2) / s
-    box = freq_box(kappa / s)
+    gamma = GAMMA_DIR * abs(kappa * w2) / s0
+    box = freq_box(kappa / s0)
     nrm = C.freqNormLo(box)
     nu = up3(F(1, 10 ** 6) * nrm * F(999, 1000)) * F(99, 100)
     # domain from the embedding (sup over the strip of the angle displacement and the actions)
@@ -409,6 +415,12 @@ def run(pkl, L, rho, mu, cutFull, cutLow, out, kcap=None):
     e0m = M.toDeg(B, W, pe, 0, ms[-1])
     zc = C.zeroModeBall(B, n, e0m)[0]
     E0 = F(C.val(B, zc[0])).limit_denominator(10 ** 70)
+    if os.environ.get("LG00_ESTAR"):            # LG00-T2: E0 = (kappa / ell) E*, E* = H11(Table 3) exactly
+        x1, x2 = F(D.TABLE3["xi1"]), F(D.TABLE3["xi2"])
+        y1, y2 = F(D.TABLE3["eta1"]), F(D.TABLE3["eta2"])
+        Es = sum(cc * x1 ** a * x2 ** b * y1 ** e * y2 ** f for cc, (a, b, e, f) in D.coeffs())
+        log("E0 := (kappa/ell) E*; the torus's energy is off by %.3e" % float(E0 - ch.kappa / ch.ell * Es))
+        E0 = ch.kappa / ch.ell * Es
     dE = M.addMixed(B, W, pe, e0m, M.constModel(B, n, -E0, 0, 0))
     z = C.zeroModeBall(B, n, dE)
     elhs = B.upAdd(B.upAdd(A.normUp(B, z[0]), z[1]), dE.rad)
@@ -505,5 +517,6 @@ if __name__ == "__main__":
     cutLow = int(sys.argv[6]) if len(sys.argv) > 6 else 30
     kcap = int(sys.argv[7]) if len(sys.argv) > 7 else None
     form = pickle.load(open(pkl, "rb")).get("form", "taylor")
-    out = os.path.join(HERE, "results", ("lg00_dryrun_sqrt_L%d.json" if form == "sqrt" else "lg00_dryrun_L%d.json") % L)
+    out = os.environ.get("LG00_OUT") or os.path.join(
+        HERE, "results", ("lg00_dryrun_sqrt_L%d.json" if form == "sqrt" else "lg00_dryrun_L%d.json") % L)
     run(pkl, L, rho, mu, cutFull, cutLow, out, kcap)
