@@ -374,6 +374,22 @@ kamx-pk-gen's T′ table books Data at 326 modules and 3,673 CPU-s, 36 % of the 
   - the copy duplicates only about 42 CPU-s;
   - the fixed cost per module is about 10 % of an advice module's cost.
 
+## After the landing (2026-11-01, from 23:30 UTC)
+
+- **v2-packed-land is landed on main** (`617c5ddb`).
+- **Release check** (`…/V2-PACKED-CONS-RELEASE-CHECK/`, `cons_release_check.py`): an independent, read-only check
+  of kamx-pk-gen's `lg00-release` `e5bdb5681`, using no Lean process; all checks pass.
+  - The `Main` statements are byte-identical to `lg00-app`'s committed ones; `Packed`'s types equal the bridge's.
+  - `Theorem1` differs from kamx-conf's `ec47bc7b` in the imports and one docstring sentence only.
+  - The closure has no copy, no bridge and no landed stage; `Jet/**` is kamx-packed's renamed; the `T38` splits
+    keep the statement; all 1,764 manifest hashes match.
+  - The post-build check of the elaborated types against run18 (`cons_expr_cmp.py`, tested) waits for kamx-pk-gen's
+    DONE message.
+- **Data follow-up** (`…/V2-PACKED-CONS-DATA/dropin/`): the whole T′ advice as a packed drop-in under LG00's own
+  names costs 545.6 CPU-s against 3,295 (6.0×), and LG00's `Data.Cert` compiles unchanged on top.
+  - Two landed segment checks decide on it at +6–12 % kernel time, so packing is about break-even for the landed
+    route and a plain saving for the packed route and the release.
+
 ## Resume after reboot (lemma.farm reboots 2026-11-02 05:00 UTC; `/tmp` is wiped)
 
 - **State:** everything is committed on `v2-packed-cons`. Nothing of this task lives only in `/tmp`:
@@ -412,8 +428,11 @@ kamx-pk-gen's T′ table books Data at 326 modules and 3,673 CPU-s, 36 % of the 
   int `e9d941830`. 14 new core modules built serially (68.9 CPU-s, ≤ 0.58 GB). Its receipt and resume notes are in
   `docs/campaign/studies/V2-PACKED-LAND/README.md`. The orchestrator lands it with `land-side.sh`
   (`NEW_ANCHORS_ABI_ONLY=1`).
-- **Next steps:** none pending. The DATA options are for the owner and orchestrator. To re-measure after the
-  reboot:
+- **Pending:** the release's post-build type comparison. When kamx-pk-gen (`v2-packed-gen-88`) reports the release
+  ledger DONE, possibly after the reboot, run the command in `…/V2-PACKED-CONS-RELEASE-CHECK/README.md` (one
+  `lean --run`, about 1.3 CPU-s) and send it the result.
+- **Next steps:** otherwise none pending. The DATA options are for the owner and orchestrator. The drop-in data tree
+  and its build survive under `.lake/v2-packed-data/dropin/`. To re-measure after the reboot:
   ```
   cd /home/scott/KAM-dev-worktrees/v2-packed-cons
   python3 -I scripts/packed/cons_perf_attr.py docs/campaign/studies/V2-PACKED-CONS-GATE/PERF/runJ
