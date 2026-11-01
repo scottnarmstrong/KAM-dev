@@ -19,7 +19,7 @@ sys.path.insert(0, HERE)
 import lg00_lean as LL          # noqa: E402
 import lg00_emit_data as ED     # noqa: E402
 
-NSB = "KAM.LG00Cert.Balls"
+NSB = LL.mod("Balls")
 ARGS = "slpBallPrec 2 lg00Cert.weightH lg00Cert.centre lg00Cert.radius lg00Cert.expOrder"
 BALLS_PER_DEF = 120
 
@@ -72,7 +72,7 @@ def emit(balls_path, per, root):
     nch = (n + per - 1) // per
     N_CHUNKS[0] = nch
     C = LL.Coeffs("lgB")
-    leaf = ED.Packer(root, NSB + ".N", ["KAM.LG00Cert.FormatQ", NSB + ".BCoeffs"],
+    leaf = ED.Packer(root, NSB + ".N", [LL.mod("FormatQ"), NSB + ".BCoeffs"],
                      "# LG00 disc-pass checkpoints (new balls)")
     news = []
     for i in range(nch):
@@ -96,10 +96,10 @@ def emit(balls_path, per, root):
     for i in range(nch):
         acc += ["", "noncomputable def lg00BallNew%d : List (CC ℚ × ℚ) :=" % i] + LL.wrap(news[i], indent="  ")
         acc += ["noncomputable def lg00BallAcc%d : List (CC ℚ × ℚ) :=" % (i + 1), "  lg00BallNew%d ++ lg00BallAcc%d" % (i, i)]
-    files.append(LL.write(root, NSB + ".Acc", LL.module(leaf.names() + ["KAM.LG00Cert.Data.Cert"],
+    files.append(LL.write(root, NSB + ".Acc", LL.module(leaf.names() + [LL.mod("Data.Cert")],
                                                          "# LG00 disc-pass accumulators (generated)",
                                                          acc, cap=1460)))
-    imps = [NSB + ".Acc", "KAM.LG00Cert.Data.Cert", "KAM.LG00Cert.Jet", "KAM.LG00Cert.Kernel.BallSplit"]
+    imps = [NSB + ".Acc", LL.mod("Data.Cert"), LL.mod("Jet"), LL.mod("Kernel.BallSplit")]
     for i in range(nch):
         body = ["theorem lg00Balls%d :" % i,
                 "    lg00BR %d lg00BallAcc%d lg00Ops%d = some lg00BallAcc%d :=" % (i * per, i, i, i + 1),
@@ -123,7 +123,7 @@ def emit(balls_path, per, root):
              "    lg00Jet.prog.balls 2 lg00Cert.weightH lg00Cert.centre lg00Cert.radius lg00Cert.expOrder =",
              "      some lg00BallAcc%d.reverse :=" % nch, "  slpBalls_eq_of_rev lg00BallsAll"]
     files.append(LL.write(root, NSB + ".All", LL.module(
-        [NSB + ".T%d" % i for i in range(nch)] + ["KAM.LG00Cert.Pilot.JetBridge", "KAM.LG00Cert.Kernel.Bridges"],
+        [NSB + ".T%d" % i for i in range(nch)] + [LL.mod("Pilot.JetBridge"), LL.mod("Kernel.Bridges")],
         "# The LG00 disc pass (generated)\n\nThe chained chunk theorems and the landed pass of the literal jet.",
         body)))
     files += emit_bound_parts(root)
@@ -149,7 +149,7 @@ def emit_bound_parts(root, nacc=None):
     files = []
     nacc = nacc or N_CHUNKS[0]
     bs = BS % nacc
-    imps = [NSB + ".All", "KAM.LG00Cert.Data.Cert"]
+    imps = [NSB + ".All", LL.mod("Data.Cert")]
     jobs = []
     for nm in ("d1sum", "d1each", "d2rows", "d3row0", "d3row1", "d3row2", "d3row3", "d2sum"):
         base = "d3row" if nm.startswith("d3row") else nm
@@ -174,7 +174,7 @@ def emit_bound_parts(root, nacc=None):
            "      rcases (show a = 0 ∨ a = 1 ∨ a = 2 ∨ a = 3 by omega) with rfl | rfl | rfl | rfl",
            "      exacts [lg00HB_d3row0, lg00HB_d3row1, lg00HB_d3row2, lg00HB_d3row3]) lg00HB_d2sum)"]
     files.append(LL.write(root, NSB + ".HamBounds", LL.module(
-        [NSB + "." + m for m, _ in jobs] + ["KAM.LG00Cert.Pilot.JetBridge", "KAM.LG00Cert.Kernel.Bridges"],
+        [NSB + "." + m for m, _ in jobs] + [LL.mod("Pilot.JetBridge"), LL.mod("Kernel.Bridges")],
         "# LG00: `checkHamBounds` (generated)", asm)))
     return files
 
@@ -182,4 +182,4 @@ def emit_bound_parts(root, nacc=None):
 N_CHUNKS = [40]
 
 if __name__ == "__main__":
-    emit(sys.argv[1], int(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else ROOT)
+    emit(sys.argv[1], int(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else LL.PKG)

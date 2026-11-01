@@ -12,11 +12,11 @@ Usage: python3 -I run_shards.py LOGDIR CAP_GB WORKERS MODULE_LIST_FILE
 import os, re, sys, time, shutil, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", "applications", "lg00"))   # the package (D51)
 CG = "/sys/fs/cgroup/user.slice/user-1004.slice/memory.stat"
 MIN_DISK = 30
 MEM_WAIT = 22 * 10 ** 9
-IMP = re.compile(r"^public import (KAM\.LG00Cert\.\S+)", re.M)
+IMP = re.compile(r"^public import (LG00\.\S+)", re.M)
 
 
 def path_of(m):

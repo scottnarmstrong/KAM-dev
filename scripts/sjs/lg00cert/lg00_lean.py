@@ -6,7 +6,7 @@ section`, lines <= 100 characters, <= LINE_CAP lines.  Long rationals are named 
 several lines as `(a + 10 ^ 60 * (b + ...)) / (...)`, and referenced by name in the `HamExpr` and in the jet literal,
 so the jet bridge compares the same constants.
 """
-import os
+import os, re
 from fractions import Fraction as F
 
 HEADER = """/-
@@ -17,7 +17,24 @@ Authors: Scott Armstrong, Zohar Komargodski
 module
 
 """
-NS = "KAM.LG00Cert"
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+PKG = os.path.join(REPO, "applications", "lg00")    # the application package (D51): emitted modules go here
+SH = "LG00"                                         # shared: chart, Hamiltonian, jet, kernel lemmas, model, formats
+TREE = os.environ.get("LG00_TREE", "TP")            # the torus: TP = T' (Gamma'), TPP = T'' (Gamma'')
+TR = SH + "." + TREE                                # the torus's module tree and namespace
+NS = TR
+SHARED = ("Format", "FormatK", "FormatQ", "Kernel", "Model", "Physical", "Ham", "Jet", "JetBridge", "Confinement",
+          "ContFrac", "CFCertificate", "Frequency")
+
+
+def mod(name):
+    """the module of the former `KAM.LG00Cert.<name>`: shared under `LG00`, per torus under `LG00.<TREE>`."""
+    if name == "Pilot.JetBridge":
+        return SH + ".JetBridge"
+    head = name.split(".")[0]
+    if head in SHARED or re.fullmatch(r"(Coeffs|JetOps)\d+", head):
+        return SH + "." + name
+    return TR + "." + name
 WIDTH = 100
 LINE_CAP = 800
 CHUNK = 90          # digits per line piece of a long integer (one literal up to 90 digits)

@@ -17,7 +17,7 @@ sys.path.insert(0, HERE)
 import lg00_lean as LL          # noqa: E402
 import lg00_emit_data as ED     # noqa: E402
 
-DATA = ["KAM.LG00Cert.Data.Cert", "KAM.LG00Cert.Jet", "KAM.CertificateSharp.Kernel.SegDefs"]
+DATA = [LL.mod("Data.Cert"), LL.mod("Jet"), "KAM.CertificateSharp.Kernel.SegDefs"]
 
 
 def tag_of(name):
@@ -76,10 +76,10 @@ def emit(S, P, root, theorems=True):
     """the ledger and checkpoint modules; with `theorems`, also the pilot's plan and segment modules."""
     name = P["name"]
     tag = tag_of(name)
-    ns = "KAM.LG00Cert." + tag
+    ns = LL.mod(tag)
     files = []
-    leaf = ED.Packer(root, ns + ".L", ["KAM.LG00Cert.Format"], "# LG00 %s ledger (term chunks)" % name)
-    comp = ED.Packer(root, ns + ".P", ["KAM.LG00Cert.Format"], "# LG00 %s ledger pairs" % name, chain=True)
+    leaf = ED.Packer(root, ns + ".L", [LL.mod("Format")], "# LG00 %s ledger (term chunks)" % name)
+    comp = ED.Packer(root, ns + ".P", [LL.mod("Format")], "# LG00 %s ledger pairs" % name, chain=True)
     pairs = S["pairs"][name]
     for e in P["ledger"]:
         m, nrm = pairs[e]

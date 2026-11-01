@@ -75,7 +75,7 @@ def residual_value(S, name, cfgw, g0, E, j):
 def emit_chain(S, P, root):
     name = P["name"]
     tag = EC.tag_of(name)
-    ns = "KAM.LG00Cert." + tag
+    ns = LL.mod(tag)
     files = EC.emit(S, P, root, theorems=False)
     st = ES.Stage(S, root, tag)
     c = st.c
@@ -88,7 +88,7 @@ def emit_chain(S, P, root):
     calls = S.get("calls", {}).get(name, {})
     Ck = "lg00Ckpt%s" % tag
     ARGS = "2 lg00Jet.prog.ops lg00Cert.emb lg00Cert.wit lg00Cert.weight %s lg00Cert.piEnc" % cfgx
-    X = [ns + ".Ckpt", "KAM.LG00Cert.Kernel.WitMemo", "KAM.LG00Cert.Kernel.PlanSplit", "KAM.LG00Cert.Kernel.SegFast",
+    X = [ns + ".Ckpt", LL.mod("Kernel.WitMemo"), LL.mod("Kernel.PlanSplit"), LL.mod("Kernel.SegFast"),
          "Mathlib.Data.Fin.VecNotation"]
     wkeys = [tuple(k) for k, _ in c.wit.charWit]
     segkeys = []
@@ -320,7 +320,7 @@ def emit_chain(S, P, root):
 if __name__ == "__main__":
     S = pickle.load(open(sys.argv[1], "rb"))
     budget = int(sys.argv[2])
-    root = sys.argv[3] if len(sys.argv) > 3 else ROOT
+    root = sys.argv[3] if len(sys.argv) > 3 else LL.PKG
     plans = {}
     for name in ("cfgFull", "cfgLow"):
         P = CHN.plan(S, name, PR.wanted_of(S["J"], name), budget)

@@ -25,6 +25,11 @@ OPS_PER_DEF = 200
 DEFS_PER_MOD = 6
 
 
+
+def shmod(*a, **k):
+    """a shared module (namespace `LG00`): the chart's Hamiltonian and its jet serve both tori."""
+    return LL.module(*a, ns=LL.SH, **k)
+
 def chart_of(pkl):
     d = pickle.load(open(pkl, "rb"))
     return CH.Chart(F(d["kappa"]), F(d["ell"]), [F(x) for x in d["s"]], d["K"], form=d.get("form", "taylor"))
@@ -52,9 +57,9 @@ def emit(pkl, root):
         chunks.append(cur)
     cmods = []
     for i, ch_lines in enumerate(chunks):
-        name = "KAM.LG00Cert.Coeffs%d" % i
+        name = LL.mod("Coeffs%d" % i)
         cmods.append(name)
-        files.append(LL.write(root, name, LL.module(
+        files.append(LL.write(root, name, shmod(
             ["Mathlib.Data.Rat.Defs"] if i == 0 else [cmods[0]],
             "# LG00 coefficients, part %d (generated)\n\nThe long rationals of LG00's action-angle table "
             "(`scripts/sjs/lg00cert/lg00_emit_jet.py`)." % i, ch_lines, opens=())))
@@ -62,7 +67,7 @@ def emit(pkl, root):
     hl = ["/-- LG00's secular Hamiltonian (11) in the certificate's chart, sqrt form:",
           "`(κ/ℓ) [A + 2 s₁ s₂ √(1 + x₁) √(1 + x₂) B]` (`lg00_chart.Chart.hamexpr`). -/",
           "def lg00Ham : HamExpr 2 :="] + LL.wrap(ham_text)
-    files.append(LL.write(root, "KAM.LG00Cert.Ham", LL.module(
+    files.append(LL.write(root, LL.mod("Ham"), shmod(
         cmods + ["KAM.Certificate.Expr.Basic"],
         "# The LG00 Hamiltonian (generated)\n\nThe `HamExpr` of the certificate (sqrt form).", hl)))
     # jet ops in chunks
@@ -71,7 +76,7 @@ def emit(pkl, root):
         defs.append(op_texts[i:i + OPS_PER_DEF])
     omods = []
     for m in range(0, len(defs), DEFS_PER_MOD):
-        name = "KAM.LG00Cert.JetOps%d" % (m // DEFS_PER_MOD)
+        name = LL.mod("JetOps%d" % (m // DEFS_PER_MOD))
         omods.append(name)
         lines = []
         for d in range(m, min(m + DEFS_PER_MOD, len(defs))):
@@ -79,7 +84,7 @@ def emit(pkl, root):
             lines.append("def lg00Ops%d : List SlpOp := [" % d)
             lines += LL.wrap(", ".join(defs[d]) + "]")
             lines.append("")
-        files.append(LL.write(root, name, LL.module(
+        files.append(LL.write(root, name, shmod(
             cmods + ["KAM.Certificate.Expr.Slp"],
             "# LG00 jet program, part %d (generated)" % (m // DEFS_PER_MOD), lines)))
     # right-nested explicitly (`++` is left-associative): lg00Ops0 ++ (lg00Ops1 ++ (... ++ lg00OpsN))
@@ -95,7 +100,7 @@ def emit(pkl, root):
     jl += ["  d2 :="] + LL.wrap("[" + ", ".join(LL.key(r) for r in J["d2"]) + "]", indent="    ")
     jl += ["  d3 :="] + LL.wrap("[" + ", ".join("[" + ", ".join(LL.key(r) for r in t) + "]" for t in J["d3"])
                                 + "]", indent="    ")
-    files.append(LL.write(root, "KAM.LG00Cert.Jet", LL.module(
+    files.append(LL.write(root, LL.mod("Jet"), shmod(
         omods + ["KAM.Certificate.Expr.Slp"],
         "# The LG00 jet literal (generated)\n\nThe compiled jet of `lg00Ham` as a literal "
         "(`HamJet`), for the jet bridge.", jl)))
@@ -105,6 +110,6 @@ def emit(pkl, root):
 
 
 if __name__ == "__main__":
-    root = sys.argv[2] if len(sys.argv) > 2 else ROOT
+    root = sys.argv[2] if len(sys.argv) > 2 else LL.PKG
     for f in emit(sys.argv[1], root):
         print(f)

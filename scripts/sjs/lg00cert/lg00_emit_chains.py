@@ -10,12 +10,13 @@ sys.path.insert(0, os.path.join(ROOT, "scripts", "sjs", "lg00"))
 import lg00_gen                  # noqa: E402,F401  (the mirror on the path, for unpickling)
 import lg00_chain as CHN         # noqa: E402
 import lg00_emit_chain as EC     # noqa: E402
+import lg00_lean as LL           # noqa: E402
 import lg00_prune as PR          # noqa: E402
 
 if __name__ == "__main__":
     S = pickle.load(open(sys.argv[1], "rb"))
     budget = int(sys.argv[2])
-    root = sys.argv[3] if len(sys.argv) > 3 else ROOT
+    root = sys.argv[3] if len(sys.argv) > 3 else LL.PKG
     plans = {}
     for name in ("cfgFull", "cfgLow"):
         wanted = PR.wanted_of(S["J"], name)

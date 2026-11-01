@@ -21,8 +21,8 @@ import lg00_lean as LL          # noqa: E402
 import lg00_emit_data as ED     # noqa: E402
 import lg00_gen                 # noqa: E402,F401  (the mirror on the path, for unpickling)
 
-NSD = "KAM.LG00Cert.Data"
-FMT = "KAM.LG00Cert.Format"
+NSD = LL.mod("Data")
+FMT = LL.mod("Format")
 
 
 def is_placeholder(a):
@@ -166,7 +166,7 @@ def emit(S, root):
         ["Mathlib.Data.Rat.Defs"], "# LG00 data: long rationals (generated)", C.body(), opens=())))
     data_mods = leaves + pa.names()
     files.append(LL.write(root, NSD + ".Cert", LL.module(
-        [NSD + ".DCoeffs", "KAM.LG00Cert.Ham"] + data_mods,
+        [NSD + ".DCoeffs", LL.mod("Ham")] + data_mods,
         "# The LG00 certificate (generated)\n\n`lg00Cert : TorusCertificate 2 LGF`: LG00's Hamiltonian (11) in\n"
         "the certificate's chart (sqrt form), its torus, witnesses, advice and parameters.", body)))
     print("emitted %d files; advice entries %s; modules W %d, E %d, A %d, B %d" % (
@@ -188,6 +188,6 @@ def ED_book(pk, name, entries):
 
 if __name__ == "__main__":
     S = pickle.load(open(sys.argv[1], "rb"))
-    root = sys.argv[2] if len(sys.argv) > 2 else ROOT
+    root = sys.argv[2] if len(sys.argv) > 2 else LL.PKG
     for f in emit(S, root):
         pass

@@ -35,7 +35,7 @@ def emit(S, P, root, ns, tag, cfgname, group=GROUP):
     pairs = S["pairs"][name]
     prog = S["prog"]
     files, nthm = [], 0
-    imps = [ns + ".Ckpt", "KAM.LG00Cert.Kernel.ProductMemo"]
+    imps = [ns + ".Ckpt", LL.mod("Kernel.ProductMemo")]
     for j, s in enumerate(P["segs"]):
         if s["kind"] != "P":
             continue
@@ -89,7 +89,7 @@ def emit(S, P, root, ns, tag, cfgname, group=GROUP):
             body += LL.wrap("(" + proofs[q] + ")" + (")" if q == 3 else ""), indent="      ")
         body += ["    (by decide +kernel)"]
         files.append(LL.write(root, ns + ".S%d" % j, LL.module(
-            imps + gmods + ["KAM.LG00Cert.Kernel.Ranges", "Mathlib.Data.Fin.VecNotation"],
+            imps + gmods + [LL.mod("Kernel.Ranges"), "Mathlib.Data.Fin.VecNotation"],
             "# LG00 %s segment %d: the product at slot %d (generated)" % (name, j, i), body)))
         nthm += 1
     return files, nthm

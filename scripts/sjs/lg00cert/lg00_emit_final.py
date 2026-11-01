@@ -24,7 +24,7 @@ import lg00_route as RT          # noqa: E402
 import lg00_emit_balls as EB     # noqa: E402
 from lg00_emit_stage import LL, rat_expr, by_decide   # noqa: E402
 
-NSF = "KAM.LG00Cert.Final"
+NSF = LL.mod("Final")
 OPENS = ("KAM", "KAM.Certificate", "KAM.CertificateSharp", "KAM.CertificateSharp.V2", "CertArith")
 KP, TH, J = 3, F(1, 8), 20
 STATE = None
@@ -36,9 +36,9 @@ def q(x):
 
 def home_of(root, tag, pattern):
     """the generated module of <tag> holding the declaration matching `pattern`."""
-    for f in sorted(glob.glob(os.path.join(root, "KAM", "LG00Cert", tag, "T*.lean"))):
+    for f in sorted(glob.glob(os.path.join(root, *LL.mod(tag).split("."), "T*.lean"))):
         if re.search(pattern, open(f).read()):
-            return "KAM.LG00Cert.%s.%s" % (tag, os.path.basename(f)[:-5])
+            return LL.mod("%s.%s" % (tag, os.path.basename(f)[:-5]))
     raise SystemExit("no module of %s has %s" % (tag, pattern))
 
 
@@ -78,7 +78,7 @@ def emit(S, root):
     files = []
     c = S["c"]
     w, R = witness(S)
-    base = ["KAM.LG00Cert.Data.Cert", "KAM.LG00Cert.FormatQ", "KAM.CertificateSharp.V2.RouteAll"]
+    base = [LL.mod("Data.Cert"), LL.mod("FormatQ"), "KAM.CertificateSharp.V2.RouteAll"]
     # ---- the witness
     core = ("{ Xs := %s, kp := %d, th := %s, c := [%s], cbar := [%s], ctail := %s, sB := %s, sT := %s, sLt := %s, "
             "sN := %s, sNt := %s, t := %s, J := %d }" % (
@@ -128,7 +128,7 @@ def emit(S, root):
             "      rcases (show a = 0 ∨ a = 1 ∨ a = 2 ∨ a = 3 by omega) with rfl | rfl | rfl | rfl",
             "      exacts [lg00HC_d3row0, lg00HC_d3row1, lg00HC_d3row2, lg00HC_d3row3]) lg00HC_d2sum)"]
     files.append(write(root, "HamClaim", [NSF + ".HC_" + j[0] for j in jobs] + [
-        "KAM.LG00Cert.Pilot.JetBridge", "KAM.LG00Cert.Kernel.Bridges"], "checkHamClaim", body))
+        LL.mod("Pilot.JetBridge"), LL.mod("Kernel.Bridges")], "checkHamClaim", body))
     # ---- static, embedding
     files.append(write(root, "Static", base, "checkStatic",
                        ["theorem lg00_checkStatic : checkStatic lg00Cert = true := by", "  decide +kernel"]))
@@ -143,13 +143,13 @@ def emit(S, root):
         body = ["theorem lg00_invRow%d : ble ((invarianceModel 2 lg00Cert.emb lg00Cert.freqBox lg00Cert.params.s" % a,
                 "    lg00Cert.weight lg00Cert.cfgFull lg00Cert.piEnc %s %d).supBound" % (ms, a),
                 "      lg00Cert.weight) (ofRatDown lg00Cert.params.err) = true := by", "  decide +kernel"]
-        files.append(write(root, "InvRow%d" % a, base + ["KAM.LG00Cert.Full.Ckpt", "KAM.LG00Cert.Jet"],
+        files.append(write(root, "InvRow%d" % a, base + [LL.mod("Full.Ckpt"), LL.mod("Jet")],
                            "invariance row %d" % a, body))
     body = ["theorem lg00_energyRes : energyOk 2 lg00Cert.weight lg00Cert.piEnc",
             "    (lg00CkptFull.slotPair lg00Cert.weight lg00Jet.v0).1 lg00Cert.params.E0",
             "    lg00Cert.params.err = true := by",
             "  decide +kernel"]
-    files.append(write(root, "EnergyRes", base + ["KAM.LG00Cert.Full.Ckpt", "KAM.LG00Cert.Jet"], "the energy", body))
+    files.append(write(root, "EnergyRes", base + [LL.mod("Full.Ckpt"), LL.mod("Jet")], "the energy", body))
     body = ["theorem lg00_checkInvariance : checkInvariance lg00Cert = true :=",
             "  checkInvariance_of_ckpt lg00Ham_jet lg00CkptFull lg00PlanFull lg00SegsAllFull lg00WantFull",
             "    (forall_lt_four lg00_invRow0 lg00_invRow1 lg00_invRow2 lg00_invRow3)",
@@ -158,8 +158,8 @@ def emit(S, root):
             "  checkEnergy_of_ckpt lg00Ham_jet lg00CkptFull lg00PlanFull lg00SegsAllFull lg00WantEFull",
             "    lg00_energyRes"]
     files.append(write(root, "Invariance", sorted({full_c, full_p, full_w}) + [
-        NSF + ".InvRow%d" % a for a in range(4)] + [NSF + ".EnergyRes", "KAM.LG00Cert.Pilot.JetBridge",
-                                                    "KAM.LG00Cert.Kernel.StageTwo",
+        NSF + ".InvRow%d" % a for a in range(4)] + [NSF + ".EnergyRes", LL.mod("Pilot.JetBridge"),
+                                                    LL.mod("Kernel.StageTwo"),
                                                     "KAM.CertificateSharp.Kernel.SegBridges"],
         "checkInvariance and checkEnergy", body))
     # ---- torsion
@@ -188,8 +188,8 @@ def emit(S, root):
         "    lg00TStage_6 lg00TStage_7 lg00TStage_8 lg00TStage_9", "",
         "theorem lg00_checkTorsion : checkTorsion lg00Cert = true :=",
         "  (checkTorsion_eq_of lg00GramCheck lg00TorsionModels).trans (by decide +kernel)"]
-    files.append(write(root, "Torsion", [low_c, gram] + stages + base + ["KAM.LG00Cert.Pilot.JetBridge",
-                                                                           "KAM.LG00Cert.Kernel.StageTwo",
+    files.append(write(root, "Torsion", [low_c, gram] + stages + base + [LL.mod("Pilot.JetBridge"),
+                                                                           LL.mod("Kernel.StageTwo"),
                                                                            "KAM.CertificateSharp.Kernel.Stage"],
                        "the torsion", body))
     # ---- frames
@@ -233,6 +233,6 @@ def emit(S, root):
 if __name__ == "__main__":
     STATE = sys.argv[1]
     S = pickle.load(open(STATE, "rb"))
-    root = sys.argv[2] if len(sys.argv) > 2 else ROOT
+    root = sys.argv[2] if len(sys.argv) > 2 else LL.PKG
     files, w = emit(S, root)
     print("%d files; X* = %.4g" % (len(files), float(w["Xs"])))

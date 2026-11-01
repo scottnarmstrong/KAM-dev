@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """LG00-CERT: the generated modules of the run in topological order (untrusted tooling).
 
-Every module under KAM/LG00Cert/<dir> for the given dirs, ordered so that each module follows the generated modules
+Every module under LG00/<TREE>/<dir> of the package (env LG00_TREE) for the given dirs, ordered so that each module follows the generated modules
 it imports; one per line, with its estimated kernel seconds when the emitters recorded one (else 0).
 Usage: python3 -I list_modules.py ESTIMATE_FILES... -- DIR...   (prints to stdout)
 """
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-IMP = re.compile(r"^public import (KAM\.LG00Cert\.\S+)", re.M)
+sys.path.insert(0, HERE)
+import lg00_lean as LL   # noqa: E402
+ROOT = LL.PKG            # the package root (D51)
+IMP = re.compile(r"^public import (LG00\.\S+)", re.M)
 
 
 def main():
@@ -24,7 +26,7 @@ def main():
                 est[p[0]] = float(p[2])
     mods = []
     for d in dirs:
-        base = os.path.join(ROOT, "KAM", "LG00Cert", d)
+        base = os.path.join(ROOT, *LL.TR.split("."), d)
         for dp, _, fs in os.walk(base):
             for f in fs:
                 if f.endswith(".lean"):

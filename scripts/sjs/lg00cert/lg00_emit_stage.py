@@ -70,8 +70,8 @@ W_ = "lg00Cert.weight"
 CFG = "lg00Cert.cfgLow"
 PE = "lg00Cert.piEnc"
 EMB = "lg00Cert.emb"
-BASE = ["KAM.LG00Cert.Data.Cert", "KAM.LG00Cert.FormatK", "KAM.LG00Cert.FormatQ",
-        "KAM.LG00Cert.Kernel.DecodeChunks", "KAM.LG00Cert.Kernel.Ranges"]
+BASE = [LL.mod("Data.Cert"), LL.mod("FormatK"), LL.mod("FormatQ"),
+        LL.mod("Kernel.DecodeChunks"), LL.mod("Kernel.Ranges")]
 
 
 def kterm(k, v):
@@ -126,7 +126,7 @@ def forall_lt(n, proofs):
 class Stage:
     def __init__(self, S, root, tag):
         self.S, self.root, self.tag = S, root, tag
-        self.ns = "KAM.LG00Cert." + tag
+        self.ns = LL.mod(tag)
         c = S["c"]
         self.c = c
         self.B = c.B
@@ -134,8 +134,8 @@ class Stage:
         self.pe = c.piEnc
         self.adv = {tuple(k): a for k, a in S["advice"]["cfgLow"]}
         self.rec = S["stage"]["cfgLow"]
-        imps = ["KAM.LG00Cert.FormatK", "KAM.LG00Cert.FormatQ", "KAM.LG00Cert.Data.Cert",
-                "KAM.LG00Cert.Kernel.DecodeChunks"]
+        imps = [LL.mod("FormatK"), LL.mod("FormatQ"), LL.mod("Data.Cert"),
+                LL.mod("Kernel.DecodeChunks")]
         # leaves (term lists, independent) in V<i>; composites (models, chunks, matrices) in chained D<i>
         self.leaf = ED.Packer(root, self.ns + ".V", imps, "# LG00 %s stage literals: term lists" % tag)
         self.data = ED.Packer(root, self.ns + ".D", imps, "# LG00 %s stage literals (products, chunks, matrices)"
@@ -373,7 +373,7 @@ class Stage:
 def emit_gram(S, root):
     st = Stage(S, root, "Gram")
     c = st.c
-    two = ["KAM.LG00Cert.Kernel.GramTwo"]
+    two = [LL.mod("Kernel.GramTwo")]
 
     def dka(i, j):
         return "dkAngleModel 2 %s %s %s %d %d" % (EMB, W_, PE, i, j)
@@ -465,7 +465,7 @@ STAGES = [
 def emit_torsion(S, root):
     st = Stage(S, root, "Torsion")
     c = st.c
-    two = ["KAM.LG00Cert.Kernel.StageTwo"]
+    two = [LL.mod("Kernel.StageTwo")]
     eps = C.gramInvRadius(st.B, c._gram)
     st.data.add("lg00TEps", ["/-- The radius of the Gram inverse models (`gramInvRadius` of the Gram check). -/",
                              "noncomputable def lg00TEps : LGF := %s" % ED.fx(eps)])
@@ -521,7 +521,7 @@ def emit_torsion(S, root):
 
 if __name__ == "__main__":
     S = pickle.load(open(sys.argv[1], "rb"))
-    root = sys.argv[3] if len(sys.argv) > 3 else ROOT
+    root = sys.argv[3] if len(sys.argv) > 3 else LL.PKG
     st = {"gram": emit_gram, "torsion": emit_torsion}[sys.argv[2]](S, root)
     kinds = {}
     for _, k, _ in st.mods:

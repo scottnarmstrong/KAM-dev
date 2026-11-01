@@ -3,7 +3,7 @@
 # (SO-CSPLIT-GATE's run_probe.sh pattern).  Usage: run_probe.sh CAP LOG MODULE [MODULE...]
 # (CAP in GiB, or with a unit: 5900M)
 cap=$1; log=$2; shift 2
-cd "$(dirname "$0")/../../.." || exit 2
+cd "$(dirname "$0")/../../../applications/lg00" || exit 2   # the package (D51)
 case $cap in *[KMG]) mm=$cap;; *) mm=${cap}G;; esac
 systemd-run --user --scope -q -p MemoryMax=$mm -p MemorySwapMax=0 bash -c '
   cg=/sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup)
