@@ -75,9 +75,10 @@ def tfCoefOk (ps : List (JNode α × JNode α)) (out : JNode α) : Bool :=
       | some c => jExportOk c out
       | none => false
 
-/-- **One coefficient of a sum.** -/
+/-- **One coefficient of a sum**, its norm bound recomputed from the packed value (`jRenorm`: the
+bound of a sum adds the bounds of its terms, which loses every cancellation). -/
 def tfAddOk (a b out : JNode α) : Bool :=
-  match jAdd n jb a b with
+  match (jAdd n jb a b).bind (jRenorm W jb) with
   | some c => jExportOk c out
   | none => false
 
@@ -120,9 +121,9 @@ def tfScaleZOk (z : ℤ) (a out : JNode α) : Bool :=
       | none => false
     | none => false
 
-/-- **One coefficient of `z / 2^P ± a`.** -/
+/-- **One coefficient of `z / 2^P ± a`** (norm bound recomputed, `jRenorm`). -/
 def tfAffZOk (z : ℤ) (neg : Bool) (a out : JNode α) : Bool :=
-  match jAdd n jb (jConstZ n jb z) (if neg then jNeg a else a) with
+  match (jAdd n jb (jConstZ n jb z) (if neg then jNeg a else a)).bind (jRenorm W jb) with
   | some o => jExportOk o out
   | none => false
 
@@ -148,11 +149,11 @@ def tfInvOk (M : ℕ) (nE : List (JNode α)) (rE : α) (nY : List (JNode α)) (c
   decide (c < 1) && ble (tfSup M nE rE) (ofRatDown c) &&
     ble (upMul (upMul (tfSup M nY (ofInt 0)) (tfSup M nE rE)) (ofRatUp (1 / (1 - c)))) out
 
-/-- **The `sqrt` witness**: `‖f - c_A‖ ≤ c_A/2` (nodes `nA`), `‖y - c_S‖ + s₀ ≤ c_S` (nodes `nS`),
-the residual `y² - f` (nodes `nE`); the remainder of `sqrt f` on `y` is `δ / s₀`. -/
+/-- **The `sqrt` witness**: `‖f - c_A‖ ≤ c₁ < c_A` (nodes `nA`), `‖y - c_S‖ + s₀ ≤ c_S`
+(nodes `nS`), the residual `y² - f` (nodes `nE`); the remainder of `sqrt f` on `y` is `δ / s₀`. -/
 def tfSqrtOk (M : ℕ) (nA : List (JNode α)) (rA : α) (nS : List (JNode α)) (rS : α)
-    (nE : List (JNode α)) (rE : α) (cA cS s0 : ℚ) (out : α) : Bool :=
-  decide (0 < cA) && decide (0 < s0) && ble (tfSup M nA rA) (ofRatDown (cA / 2)) &&
+    (nE : List (JNode α)) (rE : α) (cA c1 cS s0 : ℚ) (out : α) : Bool :=
+  decide (c1 < cA) && decide (0 < s0) && ble (tfSup M nA rA) (ofRatDown c1) &&
     ble (upAdd (tfSup M nS rS) (ofRatUp s0)) (ofRatDown cS) &&
     ble (upMul (tfSup M nE rE) (ofRatUp (1 / s0))) out
 
@@ -251,13 +252,14 @@ theorem tfCoefOk_sound {sw Nw : ℕ} (hW : checkWeight W sw Nw = true) (B : JBoo
   · exact absurd h (by simp)
 
 /-- **One coefficient of a sum.** -/
-theorem tfAddOk_sound (B : JBookFacts n W jb) {a b out : JNode α} {f g : (Fin n → ℂ) → ℂ}
-    (ha : JEnc n W jb a f) (hb : JEnc n W jb b g) (h : tfAddOk n jb a b out = true) :
-    JEnc n W jb out (fun θ => f θ + g θ) := by
+theorem tfAddOk_sound {sw Nw : ℕ} (hW : checkWeight W sw Nw = true) (B : JBookFacts n W jb)
+    {a b out : JNode α} {f g : (Fin n → ℂ) → ℂ} (ha : JEnc n W jb a f) (hb : JEnc n W jb b g)
+    (h : tfAddOk n W jb a b out = true) : JEnc n W jb out (fun θ => f θ + g θ) := by
   unfold tfAddOk at h
   split at h
   · rename_i c hc
-    exact jExportOk_enc (jAdd_sound B ha hb hc) h
+    obtain ⟨c0, hc0, hc1⟩ := Option.bind_eq_some_iff.mp hc
+    exact jExportOk_enc (jRenorm_sound hW B (jAdd_sound B ha hb hc0) hc1) h
   · exact absurd h (by simp)
 
 /-- **One coefficient of a rational multiple.** -/
@@ -327,15 +329,18 @@ theorem tfScaleZOk_sound {sw Nw : ℕ} (hW : checkWeight W sw Nw = true) (B : JB
   · exact absurd h (by simp)
 
 /-- **One coefficient of `z / 2^P ± a`.** -/
-theorem tfAffZOk_sound (B : JBookFacts n W jb) {z : ℤ} {neg : Bool} {a out : JNode α}
-    {f : (Fin n → ℂ) → ℂ} (ha : JEnc n W jb a f) (h : tfAffZOk n jb z neg a out = true) :
+theorem tfAffZOk_sound {sw Nw : ℕ} (hW : checkWeight W sw Nw = true) (B : JBookFacts n W jb)
+    {z : ℤ} {neg : Bool} {a out : JNode α} {f : (Fin n → ℂ) → ℂ} (ha : JEnc n W jb a f)
+    (h : tfAffZOk n W jb z neg a out = true) :
     JEnc n W jb out (fun θ => (z : ℂ) / 2 ^ jb.P + (if neg then -f θ else f θ)) := by
   unfold tfAffZOk at h
   split at h
   · rename_i o ho
+    obtain ⟨c0, hc0, hc1⟩ := Option.bind_eq_some_iff.mp ho
     cases neg
-    · exact jExportOk_enc (jAdd_sound B (jConstZ_sound B z) ha ho) h
-    · exact jExportOk_enc (jAdd_sound B (jConstZ_sound B z) (jNeg_sound ha) ho) h
+    · exact jExportOk_enc (jRenorm_sound hW B (jAdd_sound B (jConstZ_sound B z) ha hc0) hc1) h
+    · exact jExportOk_enc (jRenorm_sound hW B (jAdd_sound B (jConstZ_sound B z) (jNeg_sound ha)
+        hc0) hc1) h
   · exact absurd h (by simp)
 
 omit [LawfulCertArith α] in
@@ -491,23 +496,21 @@ theorem tfInvOk_sound {sw Nw : ℕ} (hW : checkWeight W sw Nw = true) {d M : ℕ
 /-- **The `sqrt` witness.** -/
 theorem tfSqrtOk_sound {sw Nw : ℕ} (hW : checkWeight W sw Nw = true) {d M : ℕ}
     {mons : ℕ → List ℕ} {nA nS nE : List (JNode α)} {φA φS φE φY : ℕ → (Fin n → ℂ) → ℂ}
-    {rA rS rE out : α} {cA cS s0 : ℚ} {f : (Fin n → ℂ) → (Fin d → ℂ) → ℂ}
+    {rA rS rE out : α} {cA c1 cS s0 : ℚ} {f : (Fin n → ℂ) → (Fin d → ℂ) → ℂ}
     (hAT : TFRep n d W.rho M mons φA (val rA) (fun θ u => f θ u - (cA : ℂ)))
     (hNA : ∀ k < M, JEnc n W jb (nodeAt nA k) (φA k))
     (hST : TFRep n d W.rho M mons φS (val rS) (fun θ u => tfPoly M mons φY θ u - (cS : ℂ)))
     (hNS : ∀ k < M, JEnc n W jb (nodeAt nS k) (φS k))
     (hET : TFRep n d W.rho M mons φE (val rE) (fun θ u => tfPoly M mons φY θ u ^ 2 - f θ u))
     (hNE : ∀ k < M, JEnc n W jb (nodeAt nE k) (φE k))
-    (h : tfSqrtOk M nA rA nS rS nE rE cA cS s0 out = true) :
+    (h : tfSqrtOk M nA rA nS rS nE rE cA c1 cS s0 out = true) :
     TFRep n d W.rho M mons φY (val out) (fun θ u => sqrtE (f θ u)) := by
   simp only [tfSqrtOk, Bool.and_eq_true, decide_eq_true_eq] at h
   obtain ⟨⟨⟨⟨hcA, hs0⟩, hA⟩, hS⟩, hout⟩ := h
-  have hcA' : (0 : ℝ) < cA := by exact_mod_cast hcA
+  have hcA' : (c1 : ℝ) < cA := by exact_mod_cast hcA
   have hs0' : (0 : ℝ) < s0 := by exact_mod_cast hs0
-  have hA' : val (tfSup M nA rA) ≤ (cA : ℝ) / 2 := by
-    have := (LawfulCertArith.ble_sound _ _ hA).trans (LawfulCertArith.ofRatDown_le _)
-    push_cast at this
-    exact this
+  have hA' : val (tfSup M nA rA) ≤ (c1 : ℝ) :=
+    (LawfulCertArith.ble_sound _ _ hA).trans (LawfulCertArith.ofRatDown_le _)
   have hS' : val (tfSup M nS rS) + s0 ≤ (cS : ℝ) := by
     have h1 := (LawfulCertArith.ble_sound _ _ hS).trans (LawfulCertArith.ofRatDown_le _)
     have h2 := LawfulCertArith.upAdd_ge (tfSup M nS rS) (ofRatUp s0 : α)
