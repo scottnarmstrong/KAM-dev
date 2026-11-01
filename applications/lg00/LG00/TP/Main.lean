@@ -24,7 +24,9 @@ namespace LG00.TP
 open KAM KAM.Certificate LG00 LG00.Confinement KAM.CertificateSharp.V2
 
 /-- **A KAM torus of LG00's secular Sun–Jupiter–Saturn model (11) on the energy level of LG00's
-Table 3 point, with frequency inside LG00's segment `Γ′`** (eq. (51)): `T′` of LG00's Theorem 1.
+Table 3 point, with frequency inside LG00's segment `Γ′`** (eq. (51)): the model-(11) counterpart
+of LG00's `T′` (deviation D-CONF-1: LG00's Theorem 1 is stated for their Hamiltonian (19),
+truncated at order 70, with the Table 4 data).
 
 1. The certificate's Hamiltonian is exactly LG00's (11) in the chart `Ψ`, scaled by `κ/ℓ`.
 2. The certificate's energy level is `E₀ = (κ/ℓ) H₁₁(Table 3)`, exactly (`lg00EStarQ`).

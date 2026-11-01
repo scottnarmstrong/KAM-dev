@@ -129,8 +129,10 @@ def statement(T):
 def main_module(root, T):
     body = [
         "/-- **A KAM torus of LG00's secular Sun–Jupiter–Saturn model (11) on the energy level of LG00's",
-        "Table 3 point, with frequency inside LG00's segment `%s`** (eq. (51)): `%s` of LG00's Theorem 1." % (
-            T["gam"], T["name"]), "",
+        "Table 3 point, with frequency inside LG00's segment `%s`** (eq. (51)): the model-(11) counterpart" %
+        T["gam"],
+        "of LG00's `%s` (deviation D-CONF-1: LG00's Theorem 1 is stated for their Hamiltonian (19)," % T["name"],
+        "truncated at order 70, with the Table 4 data).", "",
         "1. The certificate's Hamiltonian is exactly LG00's (11) in the chart `Ψ`, scaled by `κ/ℓ`.",
         "2. The certificate's energy level is `E₀ = (κ/ℓ) H₁₁(Table 3)`, exactly (`lg00EStarQ`).",
         "3. There are `K∞`, `s∞` with `lg00TorusWith lg00Cert %s K∞ s∞` (the landed" % T["omega"],
