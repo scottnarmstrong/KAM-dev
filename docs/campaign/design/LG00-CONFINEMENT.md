@@ -1,0 +1,347 @@
+# LG00-CONF: design of the confinement theorem (LG00 Theorem 1 for the model (11))
+
+1 November 2026. Brief `/home/scott/kam-tools/briefs/LG00-CONF.md`. Branch `lg00-conf` (moving to `lg00-app`).
+The Lean code lives in the separate package `applications/lg00/` (D51), modules `LG00.Confinement.*`.
+
+## 0. Summary
+
+- **Target.** The solution of Hamilton's equations of LG00's (11), started at the Table 3 point (p. 8), exists for
+  all time and stays between two certified KAM tori `T′` and `T″` of the same energy (LG00 §4.3, last step on
+  p. 23: "a trajectory cannot cross an invariant torus").
+- **Route.** Everything happens in the certificate's chart `(θ, a)` (period-1 angles, actions `I = I_c + ℓ a`).
+  - The orbit is built there, for the chart field `V = X_{Hc}`, `Hc = lg00Hc = (κ/ℓ) H₁₁∘Ψ`.
+  - LG00-PHYS's `lg00_transport` then carries it to physical time `τ = 2πκ t`.
+  - **Barrier.** Each torus is a graph `a₁ = G(φ)` over the angles φ. The barrier is `g(θ, a) = a₁ − G(θ)`.
+  - **Non-crossing.** On the energy level inside an action box `B`, `g = 0` only on the torus, because `a₂` is
+    fixed by the energy (`∂Hc/∂a₂ < 0` on `B`). An orbit touching the torus is a torus orbit, by uniqueness, which
+    the initial point is not.
+  - **Confinement.** The set of times where the orbit is strictly between the tori and inside `B` is open and
+    closed. Closedness uses that the faces `a₂ = α₂, β₂` are off the energy level between the tori.
+  - **Global existence.** The orbit is that of the field clamped to `B`, which is globally Lipschitz and bounded.
+    Since the orbit never leaves `B`, it is an orbit of `V`.
+- **No compactness is used.** The argument runs on the universal cover `ℝ² × ℝ²`; the periodicity of `V` is used
+  only to make it Lipschitz on `ℝ² × B`.
+- **The graph property** comes from kamx-adapt's adapter (V2-ADAPT, core `KAM/Application/`). The confinement lemma
+  takes the continuous inverse `Θ` of the angle map `θ ↦ θ + u(θ)` as data. The input `‖Du∞‖ < 1` on the true
+  torus comes from a Cauchy estimate on `K∞ − K` (`KAM.norm_fderiv_le_of_mem_complexStrip`, core) and a derivative
+  bound on the emitted torus `K` (fact TF4 below).
+- **The certificate-side facts** (§4) are 7 Lean facts per torus, 3 common Lean facts, and rational inequalities.
+  - Every rational inequality is a `decide`/`norm_num` check on the certificates' parameters and a few rational
+    constants chosen by LG00-T2.
+  - The torus ranges in `a` come for free from the domain clause of `CertifiedTorus` (`centre ± (radius − μ/2)`).
+- **Numbers** (double-precision estimate, the existing `T′` torus `lg00_torus_N128.npz`, in `a`-units):
+  - initial point `a₀,₁ = 0.0025060`;
+  - emitted `T′` at the initial angle `A₁(φ₀) = −0.0032755`;
+  - crude localization error `Λ·Ū = 0.104 × 0.01825 = 0.0019`, which leaves a **margin of 0.0039**;
+  - `‖Du‖ = 0.255`.
+
+  LG00 report the same gap: the initial point is at `P′₁ ∈ [1, 2.1]·10⁻⁵` in their Kolmogorov coordinates, and we
+  find `1.56·10⁻⁵` in `I₁`.
+
+## 1. Data of the initial point (exact)
+
+Table 3 (p. 8, checked against the page image):
+- `ξ₁ = 0.013902710681323937`, `η₁ = −0.033461832907706032`;
+- `ξ₂ = 0.021222294541265476`, `η₂ = 0.013936304647086138`.
+
+In Lean (`LG00.Confinement.InitialPoint`, all ℚ, all exact):
+
+| Lean | Meaning | Value (rounded) |
+|---|---|---|
+| `lg00Table3 : (Fin 2 → ℝ) × (Fin 2 → ℝ)` | `(ξ, η)` of Table 3 | — |
+| `lg00EStarQ : ℚ` | `H₁₁(Table 3)`, the ℚ evaluation of the table (122/128-digit numerator/denominator) | `−1.6986715764625·10⁻⁷`, inside LG00 (52) |
+| `lg00X0Q`, `lg00Y0Q : Fin 2 → ℚ` | `X₀ = Qᵀξ`, `Y₀ = Q⁻¹η = (lg00QinvT)ᵀ η` | — |
+| `lg00I0Q j` | `(X₀ⱼ² + Y₀ⱼ²)/2` | `(6.4760805·10⁻⁴, 3.3366036·10⁻⁴)` |
+| `lg00A0Q j` | `(I₀ⱼ − I_c,j)/ℓ`, the chart actions of the initial point | `(0.0025060153, 0.0004643604)` |
+| `lg00IsInitAngle θ` | `∀ j, lg00X θ a₀ j = X₀ⱼ ∧ lg00Y θ a₀ j = Y₀ⱼ` (θ is an angle of the initial point) | `θ₀ ≈ (−0.24092, −0.02315)` |
+
+The module's lemmas:
+- `lg00H11_table3 : lg00H11 lg00Table3.1 lg00Table3.2 = lg00EStarQ`;
+- `exists_isInitAngle` (via `Complex.arg`);
+- `lg00Psi_of_isInitAngle : lg00IsInitAngle θ → lg00Psi (θ, a₀) = lg00Table3` (uses `Q⁻ᵀQᵀ = 1`, LG00-PHYS);
+- `lg00NormalAction_lg00Psi`: on `lg00PositivePhase` the normal-mode action of `Ψ(θ, a)` is `I_c + ℓ a`.
+
+Here
+```lean
+def lg00NormalAction (z : (Fin 2 → ℝ) × (Fin 2 → ℝ)) (j : Fin 2) : ℝ :=
+  ((∑ k, (lg00Q k j : ℝ) * z.1 k) ^ 2 + (∑ k, (lg00QinvT k j : ℝ) * z.2 k) ^ 2) / 2
+```
+is `I_j = (X_j² + Y_j²)/2` with `X = Qᵀξ`, `Y = Q⁻¹η`: the action of LG00's j-th normal mode (eq. (14)).
+
+## 2. The general lemmas (pure mathematics; `LG00/Confinement/`)
+
+`Phase := (Fin 2 → ℝ) × (Fin 2 → ℝ)`, points `(θ, a)`; `boxSet α β := {p | p.2 ∈ Set.Icc α β}`.
+
+### 2.1 ODE (`GlobalODE.lean`, Mathlib only)
+
+```lean
+/-- Global solutions of a bounded globally Lipschitz autonomous field. -/
+theorem exists_global_solution {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {W : E → E} {K : ℝ≥0} (hW : LipschitzWith K W) {C : ℝ} (hC : ∀ x, ‖W x‖ ≤ C) (x₀ : E) :
+    ∃ z : ℝ → E, z 0 = x₀ ∧ ∀ t, HasDerivAt z (W (z t)) t
+```
+
+- **Existence.** Picard–Lindelöf (`IsPicardLindelof.of_time_independent`,
+  `exists_eq_forall_mem_Icc_hasDerivWithinAt₀`) on `[−n−1, n+1]`, with ball radius `C(n+1)`. The pieces are glued
+  by `ODE_solution_unique_of_mem_Icc`.
+- **Uniqueness.** Mathlib's `ODE_solution_unique_univ`.
+- **The clamp.** `clampBox α β a j = max (α j) (min (β j) (a j))` is 1-Lipschitz in the sup norm and the identity on
+  `Icc α β`.
+
+### 2.2 Lipschitz bound of a periodic C¹ field (`Periodic.lean`, Mathlib only)
+
+```lean
+theorem exists_lipschitzOnWith_of_periodic {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {V : Phase → F} {α β : Fin 2 → ℝ} {U : Set Phase} (hU : IsOpen U) (hBU : boxSet α β ⊆ U)
+    (hV : ∀ p ∈ U, ContDiffAt ℝ 1 V p)
+    (hper : ∀ p : Phase, ∀ k : Fin 2 → ℤ, V (p.1 + fun j => (k j : ℝ), p.2) = V p) :
+    ∃ K : ℝ≥0, ∃ C : ℝ, LipschitzOnWith K V (boxSet α β) ∧ ∀ p ∈ boxSet α β, ‖V p‖ ≤ C
+```
+
+The proof bounds `V` and `fderiv V` on the compact `[0,1]² × B`, uses periodicity for the rest of `ℝ² × B`, and
+applies the mean value inequality on the convex `ℝ² × B`.
+
+### 2.3 The two-torus confinement theorem (`TwoTorus.lean`, Mathlib only)
+
+```lean
+/-- A torus that is a graph over the angles: `k`, with a continuous two-sided inverse `Θ` of its angle map,
+carrying the linear flow of frequency `ν` for the field `V`, on the energy level `H = E`, with actions in
+`[lo, hi]`. -/
+structure GraphTorus (V : Phase → Phase) (H : Phase → ℝ) (E : ℝ) (lo hi : Fin 2 → ℝ) where
+  k : (Fin 2 → ℝ) → Phase
+  Θ : (Fin 2 → ℝ) → Fin 2 → ℝ
+  ν : Fin 2 → ℝ
+  continuous_k : Continuous k
+  continuous_Θ : Continuous Θ
+  angle_Θ : ∀ φ, (k (Θ φ)).1 = φ
+  Θ_angle : ∀ θ, Θ (k θ).1 = θ
+  hasDerivAt_orbit : ∀ θ t, HasDerivAt (fun s : ℝ => k (θ + s • ν)) (V (k (θ + t • ν))) t
+  energy : ∀ θ, H (k θ) = E
+  mem_Icc : ∀ θ, (k θ).2 ∈ Set.Icc lo hi
+
+/-- The torus's `a₁` over the angle `φ`. -/
+def GraphTorus.graph₁ (T : GraphTorus V H E lo hi) (φ : Fin 2 → ℝ) : ℝ := (T.k (T.Θ φ)).2 0
+
+theorem twoTorus_confinement {V : Phase → Phase} {H : Phase → ℝ} {E : ℝ}
+    {α β lo₁ hi₁ lo₂ hi₂ : Fin 2 → ℝ} {K : ℝ≥0} {C m : ℝ}
+    (T₁ : GraphTorus V H E lo₁ hi₁) (T₂ : GraphTorus V H E lo₂ hi₂)
+    (hV : LipschitzOnWith K V (boxSet α β)) (hVC : ∀ p ∈ boxSet α β, ‖V p‖ ≤ C)
+    (hH : Continuous H) (hHd : ∀ p ∈ boxSet α β, DifferentiableAt ℝ H p)
+    (hHV : ∀ p ∈ boxSet α β, fderiv ℝ H p (V p) = 0)
+    (hm : 0 < m) (hHm : ∀ p ∈ boxSet α β, fderiv ℝ H p (0, Pi.single 1 1) ≤ -m)
+    (hlo₁ : α ≤ lo₁) (hhi₁ : hi₁ ≤ β) (hlo₂ : α ≤ lo₂) (hhi₂ : hi₂ ≤ β)
+    (hα₀ : α 0 < lo₁ 0) (hβ₀ : hi₂ 0 < β 0)
+    (hface : ∀ θ a, lo₁ 0 ≤ a 0 → a 0 ≤ hi₂ 0 →
+      (a 1 = β 1 → H (θ, a) < E) ∧ (a 1 = α 1 → E < H (θ, a)))
+    {w₀ : Phase} (hw₀ : w₀ ∈ boxSet α β) (hw₀E : H w₀ = E)
+    (hw₀₁ : T₁.graph₁ w₀.1 < w₀.2 0) (hw₀₂ : w₀.2 0 < T₂.graph₁ w₀.1) :
+    ∃ w : ℝ → Phase, w 0 = w₀ ∧ ∀ t, HasDerivAt w (V (w t)) t ∧
+      (∀ j, α j < (w t).2 j ∧ (w t).2 j < β j) ∧ H (w t) = E ∧
+      T₁.graph₁ (w t).1 < (w t).2 0 ∧ (w t).2 0 < T₂.graph₁ (w t).1
+```
+
+The proof uses:
+- the clamped field `W p = V (p.1, clampBox α β p.2)`, globally `K`-Lipschitz and bounded by `C`;
+- §2.1 for `w`;
+- the set `S = {t | w t ∈ O, H (w t) = E, g₁ (w t) > 0, g₂ (w t) > 0}`, with `O = ℝ² × (α, β)`,
+  `g₁ = a₁ − graph₁ T₁`, `g₂ = graph₁ T₂ − a₁` (continuous).
+
+The steps:
+- **`0 ∈ S`.** See "Closed" for `w₀ ∈ O`.
+- **Open.** `O` is open and the `gᵢ` are continuous. `H ∘ w` is constant near `t`: `(H ∘ w)′ = DH(V) = 0` on `O`,
+  via `IsOpen.is_const_of_deriv_eq_zero`.
+- **Closed.** The closed set `{p ∈ ℝ² × B | H p = E, g₁ p ≥ 0, g₂ p ≥ 0}` contains `w (closure S)`, and it lies in
+  `O`:
+  - `a₁ ∈ [lo₁ 0, hi₂ 0] ⊂ (α₀, β₀)`;
+  - `a₂ ≠ α₁, β₁` by `hface`.
+- **No touching.** If `w t ∈ O`, `H = E` and `g₁ = 0`, then `w t = T₁.k (T₁.Θ (w t).1)`, because `a₂` is unique on
+  the fibre: `s ↦ H (θ, (a₁, s))` is strictly antitone on `[α₁, β₁]` (`strictAntiOn_of_deriv_neg`, from `hHm`). The
+  torus orbit through `w t` solves `W` (it stays in `ℝ² × B`), so `w` equals it (`ODE_solution_unique_univ`). Hence
+  `w 0` is on `T₁` and `g₁ (w 0) = 0`, a contradiction.
+- `ℝ` is connected; `W = V` on `ℝ² × B`.
+
+```lean
+/-- The faces from a cone condition: `|∂_{a₁} H| ≤ M`, `∂_{a₂} H ≤ −m` on `ℝ² × B`, and the reference torus `T₁`. -/
+theorem face_of_cone {V H E α β lo₁ hi₁ lo₂ hi₂ m M Wd} (T₁ : GraphTorus V H E lo₁ hi₁)
+    (hHd : ∀ p ∈ boxSet α β, DifferentiableAt ℝ H p)
+    (hHm : ∀ p ∈ boxSet α β, fderiv ℝ H p (0, Pi.single 1 1) ≤ -m)
+    (hHM : ∀ p ∈ boxSet α β, |fderiv ℝ H p (0, Pi.single 0 1)| ≤ M)
+    (hlo₁ : α ≤ lo₁) (hhi₁ : hi₁ ≤ β) (hα₀ : α 0 ≤ lo₁ 0) (hβ₀ : hi₂ 0 ≤ β 0)
+    (hW₁ : hi₁ 0 - lo₁ 0 ≤ Wd) (hW₂ : hi₂ 0 - lo₁ 0 ≤ Wd)
+    (hup : M * Wd < m * (β 1 - hi₁ 1)) (hdn : M * Wd < m * (lo₁ 1 - α 1)) :
+    ∀ θ a, lo₁ 0 ≤ a 0 → a 0 ≤ hi₂ 0 → (a 1 = β 1 → H (θ, a) < E) ∧ (a 1 = α 1 → E < H (θ, a))
+```
+
+The face estimate uses the `T₁` point `q` over θ. Going from `q.2` along `a₁` to `a₀`, then along `a₂` to `β₁`
+gives `H(θ, a) − E ≤ M·Wd − m(β₁ − q₂) < 0`.
+
+### 2.4 From a certified torus to a `GraphTorus` (`Cauchy.lean`, KAM core)
+
+- **Transfer to `K∞`.** `K∞ − K` is holomorphic on `T_{ρ∞}` with `‖K∞ − K‖ ≤ disp`. By the strip Cauchy estimate
+  with `δ = ρ∞/2`, its derivative at real points is at most `2·disp/ρ∞`. The complex mean value inequality on
+  `range ι` then turns the TF4/TF5 bounds of `K` into Lipschitz constants of `u∞ = Re K∞,θ − id` (`λ + 2disp/ρ∞`)
+  and of `A∞,₁ = Re K∞,a₁` (`Λ + 2disp/ρ∞`).
+- **Localization.** `|G∞(φ₀) − A₁(φ₀)| ≤ (Λ + 2disp/ρ∞)(Ū + disp) + disp`, where `A₁` is the emitted torus at an
+  initial angle φ₀. The reason: `G∞(φ₀) = A∞,₁(Θ φ₀)` with `‖Θ φ₀ − φ₀‖ = ‖u∞(Θ φ₀)‖ ≤ Ū + disp`.
+- **Graph.** kamx-adapt's adapter supplies `Θ` from `Lip(u∞) < 1`. This is not duplicated here.
+
+## 3. The LG00 instance and the final theorem
+
+**The two certified-torus statements (hypotheses until LG00-T2 lands them).** For a certificate `c` (any
+`[CertArith α]`), a reference frequency `ω` and a window predicate `P : ℝ → Prop` (eq. (51) for `Γ′`, resp. `Γ″`):
+
+```lean
+∃ (Kinf : (Fin 2 → ℂ) → (Fin 2 → ℂ) × (Fin 2 → ℂ)) (sinf : ℝ), lg00TorusWith c ω Kinf sinf ∧ P sinf
+```
+
+This is conjunct 2 of `lg00_kamTorus`'s shape. LG00-T2's theorems may also carry conjunct 1, the Hamiltonian
+identity; the instance then uses `.2`.
+
+```lean
+/-- The instance, parametric in the two certificates. -/
+theorem lg00_confinement_of {α′ α″ : Type} [CertArith α′] [CertArith α″]
+    {c′ : TorusCertificate 2 α′} {c″ : TorusCertificate 2 α″} {ω′ ω″ : Fin 2 → ℝ} {P′ P″ : ℝ → Prop}
+    (hT′ : ∃ Kinf sinf, lg00TorusWith c′ ω′ Kinf sinf ∧ P′ sinf)
+    (hT″ : ∃ Kinf sinf, lg00TorusWith c″ ω″ Kinf sinf ∧ P″ sinf)
+    (hF : LG00ConfFacts c′ c″) :
+    ∃ z : ℝ → (Fin 2 → ℝ) × (Fin 2 → ℝ),
+      z 0 = lg00Table3 ∧ (∀ t, HasDerivAt z (lg00H11Field (z t)) t) ∧
+      (∀ t, lg00H11 (z t).1 (z t).2 = lg00H11 lg00Table3.1 lg00Table3.2) ∧
+      (∀ t j, (lg00Ic j : ℝ) + lg00Ell * hF.α j < lg00NormalAction (z t) j ∧
+        lg00NormalAction (z t) j < (lg00Ic j : ℝ) + lg00Ell * hF.β j) ∧
+      ∃ (K′ K″ : (Fin 2 → ℂ) → (Fin 2 → ℂ) × (Fin 2 → ℂ)) (s′ s″ : ℝ),
+        lg00TorusWith c′ ω′ K′ s′ ∧ P′ s′ ∧ lg00TorusWith c″ ω″ K″ s″ ∧ P″ s″ ∧
+        ∀ t, ∃ p : (Fin 2 → ℝ) × (Fin 2 → ℝ), p ∈ lg00PositivePhase ∧ lg00Psi p = z t ∧
+          ∃ θ′ θ″ : Fin 2 → ℝ,
+            (realRestriction K′ θ′).1 = p.1 ∧ (realRestriction K″ θ″).1 = p.1 ∧
+            (realRestriction K′ θ′).2 0 < p.2 0 ∧ p.2 0 < (realRestriction K″ θ″).2 0
+```
+
+**Reading.**
+- `z` is a global solution of Hamilton's equations of (11) (LG00's orientation, years) from the Table 3 point. It
+  keeps the energy `E* = H₁₁(Table 3)`.
+- Both normal-mode actions stay in explicit open intervals for all time.
+- At every time, the orbit's chart lift `p = (φ, a)` has the same angle as a point of `T′` and a point of `T″`. Its
+  action `a₁` lies strictly between theirs: the orbit is between the two tori on the energy surface. Both tori are
+  on the level `E*`, by fact TF2 and their energy clause.
+- `T′` lies below the orbit and `T″` above it in `a₁` (the double-precision numbers and LG00's signs on p. 23). If
+  LG00-T2 finds the opposite order, the instance swaps the two roles.
+
+**The final theorem**, once LG00-T2 lands its two theorems and the facts: `LG00.lg00_confinement`. It has the same
+conclusion with `c′, c″, ω′, ω″` and the eq. (51) windows fixed, and no hypotheses.
+
+**Optional conjunct (cheap; added if time permits): "the" solution.** Every solution on an open interval
+`(a, b) ∋ 0` through the Table 3 point agrees with `z` there. The proof: `lg00H11Field` is C¹, hence locally
+Lipschitz, so local uniqueness (`ODE_solution_unique_of_eventually`) holds, and the set where the two agree is
+clopen.
+
+**Instance proof.**
+- **Transport to physical time.** `z τ = lg00Psi (w (τ / (2πκ)))`, with `w` from `twoTorus_confinement` at
+  `V = hamiltonianVectorField lg00Hc`, `H = lg00Hc`, `E = E0`, `w₀ = (θ₀, a₀)` (`lg00IsInitAngle θ₀`). The chain
+  rule and `lg00_transport` give the physical equation.
+- **The tori.** `k = realRestriction K∞`, with orbit and energy from the invariance and energy clauses, exactly as
+  in `lg00_physical_orbits`, using TF1 (`c.H = lg00Cert.H`).
+- **The box hypotheses.** `hV`, `hVC` come from §2.2: `lg00Hc` is analytic on the open `lg00PositivePhase ⊇ ℝ² × B`
+  (CF1) and `ℤ²`-periodic (`lg00Psi_add_int`). `hHV` is the antisymmetry of `X_H`.
+
+## 4. Certificate-side facts for LG00-T2
+
+Names are the fields of `LG00ConfFacts c′ c″` (one structure, so the final theorem lists them once). All rational
+constants are ℚ fields chosen by LG00-T2.
+
+**Notation.**
+- `ι = realInclusion 2`.
+- `ρ∞, disp, μ` are `c.params.rhoInf, .disp, .μ`.
+- `corr c := 2 * c.params.disp / c.params.rhoInf` is the Cauchy transfer at `δ = ρ∞/2`.
+- The torus ranges are free from the domain clause:
+  `lo c j := c.centre.getD j 0 − c.radius.getD j 0 + μ/2` and `hi c j := c.centre.getD j 0 + c.radius.getD j 0 − μ/2`.
+
+### Per torus (`c = c′`, the lower torus; `c = c″`, the upper torus)
+
+| Name | Lean statement | Data used | How (suggested) |
+|---|---|---|---|
+| TF1 `ham` | `c.ham = lg00Ham` (one chart for both tori) | the Hamiltonian expression | `rfl` |
+| TF2 `energy` | `c.params.E0 = lg00Kappa / lg00Ell * lg00EStarQ` (exact, in ℚ) | `E0` | `decide +kernel` / `norm_num` |
+| TF3 `holo` | `DifferentiableOn ℂ c.K (complexStrip 2 c.params.rhoInf)` | the embedding | the soundness of `checkEmbedding` (`G1Hyps.hK` at `ρ ⊇ ρ∞`) |
+| TF4 `dU` | `∀ x, ‖fderiv ℂ (fun θ => (c.K θ).1 - θ) (ι x)‖ ≤ λ` | angle models | row sums of `compDerivModel` sup bounds (as in `angleImOk`) |
+| TF5 `dA` | `∀ x, ‖fderiv ℂ (fun θ => (c.K θ).2 0) (ι x)‖ ≤ Λ` | action model of `a₁` | row 2 of `dkRowUp` (at real points) |
+| TF6 `supU` | `∀ x, ‖(c.K (ι x)).1 - ι x‖ ≤ Ū` | angle models | `supBound` of `angleModel` |
+| TF7 `sep` | lower: `∀ θ, lg00IsInitAngle θ → ((c.K (ι θ)).2 0).re ≤ Â`; upper: `Ǎ ≤ ((c.K (ι θ)).2 0).re` | action model of `a₁` at the initial angle | see below |
+
+Rational inequalities (ℚ, `decide`/`norm_num`):
+
+| Name | Inequality | Estimate for the existing `T′` |
+|---|---|---|
+| TR1 | `λ + corr c < 1` | `0.255 + 3.4·10⁻⁵ < 1` |
+| TR2 (lower) | `Â + (Λ + corr c)·(Ū + disp) + disp < lg00A0Q 0` | `−0.003276 + 0.0019 < 0.002506` |
+| TR2 (upper) | `lg00A0Q 0 < Ǎ − (Λ + corr c)·(Ū + disp) − disp` | LG00: gap ≈ `1.6·10⁻⁵` in `I₁` ≈ `0.005` in `a₁` |
+
+**TF7 in practice.** At an initial angle, `cos 2πθⱼ = X₀ⱼ/ρⱼ` and `sin 2πθⱼ = Y₀ⱼ/ρⱼ`, with `ρⱼ = √(X₀ⱼ² + Y₀ⱼ²)`
+and `X₀, Y₀` rational.
+- The emitted `a₁` at θ₀ is therefore `r₀₀ + r₁₀/ρ₁ + r₀₁/ρ₂ + r₁₁/(ρ₁ρ₂)`, with exact rationals `r` (grouping
+  the modes by the parity of `kⱼ`) and rational enclosures of `1/ρⱼ`.
+- `lg00IsInitAngle θ` unfolds to `√(2 I₀ⱼ) cos 2πθⱼ = X₀ⱼ` and `√(2 I₀ⱼ) sin 2πθⱼ = Y₀ⱼ`.
+- If evaluating at θ₀ is awkward, a rational point `q` and `|θ₀ − q|` with TF5 also work. Tell me and I add the
+  variant.
+
+### Common
+
+| Name | Lean statement | How (suggested) |
+|---|---|---|
+| CF1 `pos` | `∀ j, 0 < lg00Ic j + lg00Ell * α j` (the box `B = [α, β]` lies in positive actions) | `norm_num` |
+| CF2 `der₂` | `∀ p : (Fin 2 → ℝ) × (Fin 2 → ℝ), p.2 ∈ Set.Icc (↑α) (↑β) → fderiv ℝ lg00Hc p (0, Pi.single 1 1) ≤ -m`, with `0 < m` | ball pass of `lg00Ham.jet` on the polydisc over `B` (`d1` slot of `a₂`, `Re c + r ≤ −m`); I supply the real/complex bridge `lg00_der_of_complex` (from `lg00_hamField_real`), so a complex statement on the polydisc is enough |
+| CF3 `der₁` | `∀ p, p.2 ∈ Set.Icc (↑α) (↑β) → \|fderiv ℝ lg00Hc p (0, Pi.single 0 1)\| ≤ M` | the same pass, `d1` slot of `a₁` |
+
+Rational inequalities (ℚ):
+- **RB1, the tori in the box:** `α j ≤ lo c j` and `hi c j ≤ β j` for both tori and `j = 0, 1`.
+- **RB2, strict in `a₁`:** `α 0 < lo c′ 0` and `hi c″ 0 < β 0`.
+- **RB3, the cone:** with `Wd := max (hi c″ 0) (hi c′ 0) − lo c′ 0`, both `M·Wd < m·(β 1 − hi c′ 1)` and
+  `M·Wd < m·(lo c′ 1 − α 1)`.
+- **RB4, the initial point:** `α j ≤ lg00A0Q j ≤ β j`.
+
+**Feasibility** (double-precision estimates):
+- `∂Hc/∂a ≈ κω = (−23.3, −41.5)`, so `M/m ≈ 0.6`–`0.7` after the variation over `B`.
+- With the current domain radii (`0.0106`, `0.0121`), `Wd ≈ 0.03`; the box then needs `a₂`-margins of about `0.02`
+  beyond `hi c′ 1`, `lo c′ 1`.
+- `B ≈ [−0.012, 0.02] × [−0.03, 0.035]` in `a`. In `I₂` that is ±10⁻⁴ around `3.3·10⁻⁴`, still positive.
+- Shrinking the radii toward `sup|A − c| + μ` tightens `Wd`.
+
+**Fallbacks** (tell me which one is needed):
+- **The cone fails:** replace CF3 and RB3 by two face facts:
+  - `∀ p, p.2 1 = β 1 → p.2 0 ∈ [lo c′ 0, hi c″ 0] → lg00Hc p < E0`;
+  - the same with `α 1` and `E0 < lg00Hc p`.
+
+  These feed `hface` directly.
+- **The two tori need different charts:** an affine chart change in `a` (θ unchanged), about 50 lines.
+- **The order is reversed:** swap the roles of `c′` and `c″` in the instance.
+
+## 5. Modules (`applications/lg00/LG00/Confinement/`)
+
+| Module | Imports | Content |
+|---|---|---|
+| `GlobalODE` | Mathlib | clamp, `exists_global_solution` |
+| `Periodic` | Mathlib | `exists_lipschitzOnWith_of_periodic` |
+| `Level` | Mathlib | fibre uniqueness in `a₂`, `face_of_cone` |
+| `TwoTorus` | the three above | `GraphTorus`, `twoTorus_confinement` |
+| `Cauchy` | KAM core (`KAM.Strip.Cauchy`, `KAM.Strip.RealRestriction`), kamx-adapt's adapter | the Lipschitz transfer and localization (§2.4), `GraphTorus` of a certified torus |
+| `InitialPoint` | `LG00` model | §1 |
+| `Facts` | `InitialPoint`, certificate defs | `LG00ConfFacts` |
+| `Instance` | all | `lg00_confinement_of` |
+| `Main` | `Instance` + LG00-T2's two theorems | `lg00_confinement` (written when they land) |
+
+The model names (`lg00Ham`, `lg00Hc`, `lg00Psi`, `lg00TorusWith`, …) are the current `KAM.LG00Cert.*` ones; they are
+re-pointed to wherever the package puts them.
+
+## 6. Deviations and owner questions (overnight: conservative options taken)
+
+- **D-CONF-1, the model.** LG00's Theorem 1 is stated for (19), Birkhoff-normalized and truncated at order 70, with
+  the Table 4 point (p. 3, below Theorem 1; E from (19) truncated at s = 35, p. 22). This design follows the brief:
+  the secular model (11), in which the campaign's tori are certified, with the Table 3 point. The models differ by the
+  truncation remainders of LG00's normalization. `E* = H₁₁(Table 3) = −1.6986715764625·10⁻⁷` lies in LG00 (52).
+  Not an erratum.
+- **D-CONF-2, the region.** "Between the tori" is stated in the chart, over the orbit's own angle, with the
+  separating action `a₁`. This replaces LG00's Kolmogorov coordinates `P′₁, P″₁`. It is the same order statement
+  (LG00 p. 23), up to the near-identity change of variables.
+- **Owner question Q-CONF-1.** Is the normal-mode-action corollary the right "readable" physical form? The
+  alternative is bounds on `(ξ, η)` themselves, or on the eccentricities through eq. (2). The conservative choice
+  is the actions (exact, chart-free).
