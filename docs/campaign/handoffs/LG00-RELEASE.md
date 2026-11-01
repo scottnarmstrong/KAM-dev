@@ -1,0 +1,120 @@
+# LG00-RELEASE handoff: one self-contained Lake package for LG00's result on the packed route
+
+Orchestrator's request (2026-11-01 ~23:00 UTC, after kamx-conf's FINAL OK `ec47bc7b`): one self-contained opt-in Lake
+package that rebuilds the whole LG00 result from source with Lake, instead of today's overlay of oleans from four
+worktrees (`v2-packed-gen-int/.lake/lg00p`, `v2-packed-gen/.lake/lg00-packed`, `v2-packed-cons/.lake/v2-packed-bridge`,
+`lg00-app`); the held F3 docstring fix; a from-scratch build with a ledger; the axioms of `lg00_confinement`; a file
+manifest. Worker kamx-pk-gen (with kamx-conf). Branch `lg00-release` (local, never pushed), worktree
+`/home/scott/KAM-dev-worktrees/lg00-release`; `lg00-app` itself is not written.
+
+Status (2026-11-01 23:35 UTC): package assembled and committed (`9acb20d68`); from-scratch build RUNNING (started
+23:28 UTC, one Lean process at a time); see "Resume after reboot".
+
+## Design: the packed route at LG00's own constants (no copy, no bridge)
+
+| option | what the package contains | cost |
+|---|---|---|
+| A: today's overlay as one package | LG00's certificate data (the confinement facts `Final.Static`, `Final.Conf` read it), and kamx-packed's copy of each certificate, the port of LG00's chain-free proof onto the copy (≈ 2 × 170 modules, ≈ 2 × 1,300 CPU-s) and kamx-pk-cons' bridge `LG00B` | two certificates per torus, the bridge |
+| **B′: the packed route at LG00's own constants (chosen)** | LG00's certificate (unchanged text, advice and witnesses kept) and LG00's own chain-free proofs (as audited); kamx-packed's chains renamed `LG00P` → `LG00`; kamx-pk-gen's packed modules emitted at `LG00.<T>.PK` | ≈ 350 modules and ≈ 0.7 CPU-h less than A; no copy, no bridge |
+| B: B′ with an advice-free `lg00Cert` | as B′ without LG00's advice and witness data | ≈ 2 × 3,400 CPU-s less again; but it changes `lg00Cert`'s definition (fields no statement reads): an owner/audit decision, not taken |
+
+Why B′ is sound: kamx-packed's copy differs from LG00's certificate only in the advice of `cfgLow`/`cfgFull` and in
+the witnesses (`diff` of the two `Data.Cert`s); no packed check reads either (`advice` and `c.wit` occur in
+`KAM/CertificateSharp/Packed/` only on the landed-composition paths, which the jet route does not use); the chains
+are stated at `lg00Cert`'s fields, not at a literal copy; every shared module the chains import (`Format*`,
+`Coeffs*`, `Ham`, `Jet`, `JetOps*`, `JetBridge`) is LG00's own up to the renaming (asserted by the generator).
+Probe (deleted after): kamx-packed's heaviest Low block (`B71`, 31 heavy steps) at LG00's real `lg00Cert`: built in
+13.4 s user, 4.9 GB RSS under the 4 GB charge cap (kamx-packed's at the copy: 12.5 s, 4.7 GB).
+
+## The package (`applications/lg00`, branch `lg00-release`)
+
+- Core: `lg00-app` merged with `v2-packed-gen-int` (`22198b5a5`; the core then equals the integration branch's
+  byte for byte: 0 diff lines in `KAM/`, `lakefile.lean`, `lake-manifest.json`, `lean-toolchain`) and `v2-packed-gen`
+  (`77fa51dcf`). The worktree's `.lake` is seeded from the integration worktree's build (`cp -al`, traces
+  privatized with `kam-tools/privatize-traces.sh`, 10,544 + 72,435 files), so the core is not rebuilt.
+- F3 (AUDIT-LG00-T2-STMT-1): `LG00/Model.lean` docstrings (`25d16c64b`): `s₀ = 1 + 10⁻⁶` the reference scalar,
+  the certificate's own scalar `s₀ λ*`, the physical frequency `(s∞/s₀) ω₂`; the module doc names `Γ″` and the T2
+  audit. Docstrings only.
+- `scripts/release/gen_lg00_release.py` (steps `chains,splits,conf,mains,emit,closure,manifest`) writes:
+  - kamx-packed's chains of both tori renamed (`LG00.<T>.Jet.{Low,Full}.*`, 614 modules, from
+    `v2-packed/.lake/v2-packed-prod/pkg`);
+  - the three 6 GB ball chunks (`LG00.{TP,TPP,Box}.Balls.T38`) split in two at their stored halves (`T38a`, `T38b`,
+    and `T38` with the unchanged statement; `gen_port.split_ball_chunk`; measured 2.9 / 3.6 / 0.6 GB on the copies);
+  - kamx-conf's four new modules from `lg00-conf2` `ec47bc7b` (`Confinement/Final/{BoxCheck,Common,Assembly}`,
+    `Confinement/Theorem1`; `Theorem1` imports `LG00.TP.Packed`, `LG00.TPP.Packed` instead of the bridge and its
+    docstring says so: kamx-conf's requested edit);
+  - `LG00/<T>/Main.lean`: the committed statements of `lg00_kamTorus` (unchanged text) proved `:= pk_kamTorus`;
+    `lg00_kamTorusStatement`, `conf_static`, `conf_hamBounds` unchanged; imports and the proof sentence of the
+    docstring changed;
+  - `LG00/<T>/Packed.lean`: `lg00_kamTorus_packed`, `lg00_kamTorusStatement_packed`, `lg00_certifiedTorus_packed`,
+    `lg00_hamBounds_packed` with the types of kamx-pk-cons' bridge `LG00B.<T>.Main`, from LG00's own theorems;
+  - kamx-pk-gen's packed modules at LG00's constants (`gen_packed.py --prefix LG00 --pk-root LG00.{T}.PK
+    --ham-ported --asm-suffix ''`, 114 per torus, `LG00.PKFormat`);
+  - the root `LG00.lean`: `LG00.Confinement.Theorem1`, `LG00.TP.Packed`, `LG00.TPP.Packed`;
+  - the closure check (fails on any landed `Low`/`Full`/`Gram`/`Torsion` module or landed final stage, any
+    `LG00P`/`LG00B`/`LG00Packed` module, `LG00.ConfCommon`): 1,761 modules, 859 of them generated LG00 modules
+    copied from `lg00-app` (read only);
+  - `RELEASE_MODULES.txt` (the closure) and `RELEASE_MANIFEST.tsv` (SHA-256, bytes, path of the 1,764 files the build
+    reads in the package: 771.9 MB, of which kamx-packed's chain ledgers 695 MB).
+
+| part of the closure | modules |
+|---|---:|
+| certificate data (T′ / T″) | 275 / 274 |
+| ball and disc passes (T′ / T″, with the split) | 77 / 77 |
+| chain-free final facts (T′ / T″: static, embedding, sharp sites, frequency, disc pass, confinement facts) | 49 / 49 |
+| jet chains, Low + Full (T′ / T″) | 307 / 307 |
+| packed modules `PK` (T′ / T″) | 114 / 114 |
+| `Main`, `Packed` (both tori) | 4 |
+| box (`LG00.Box`, with the split) | 67 |
+| confinement | 18 |
+| shared (formats, Hamiltonian, jet, jet bridge, model, window, frequency, …), physical, kernel | 21 + 6 + 2 |
+
+Not in the release closure (tracked, the landed route's kernels): `LG00.FormatK`, `LG00.Kernel.{DecodeChunks,
+GramTwo,PartMemo,PlanSplit,ProductMemo,Ranges,SegFast,StageTwo,WitMemo}`; generated and not copied: the landed
+`Low`, `Full`, `Gram`, `Torsion` trees and final stages, `LG00.ConfCommon` (kamx-conf: killed at 4 GB; replaced by
+`Final/BoxCheck`, `Final/Common`).
+
+Generated sources are not committed (as on `lg00-app`: 772 MB); they are pinned by the manifest and archived in
+`~/kam-data/lg00-release/generated_sources.tar.zst` (list: `generated_files.txt`).
+
+## The build
+
+`scripts/release/build_lg00_release.sh LOGDIR` (driver `run_packed.py`: one `lake build <module>` at a time, imports
+first, `systemd-run --user --scope -p MemoryMax=… -p MemorySwapMax=0`, `nice -n 5`, ledger, resumable; no start after
+`RUN_DEADLINE`): `LG00.JetBridge`'s imports at 4 GB, `LG00.JetBridge` alone at 7152M while user anon < 12 GB (the
+standing exception), then the root's closure at 4 GB. Ledger: `~/kam-data/lg00-release/build/ledger.tsv`; log
+`~/kam-data/lg00-release/build.out`.
+
+Expected cost (from the measured runs of the same modules): data ≈ 2 × 3,400, chains ≈ 4,170 + 3,940, packed
+≈ 2 × 800, chain-free ≈ 2 × 700, balls and box ≈ 1,100 CPU-s: ≈ 5.3 CPU-h, plus ≈ 3 s of Lake per module.
+
+## Resume after reboot (lemma.farm reboots 05:00 UTC Mon 2 Nov; `/tmp` is wiped)
+
+State: the build stops starting Lean processes at 04:30 UTC (`RUN_DEADLINE`) and dies with the reboot; everything
+it built is under `/home` (the worktree's `applications/lg00/.lake`) and its ledger under `~/kam-data/lg00-release/`.
+Next step: rerun the driver (it skips every module whose ledger row passed and every module Lake finds up to date):
+```
+cd /home/scott/KAM-dev-worktrees/lg00-release
+grep '^anon ' /sys/fs/cgroup/user.slice/user-1004.slice/memory.stat     # < 20 GB before any Lean process
+(RUN_DEADLINE=<epoch or omit> bash scripts/release/build_lg00_release.sh /home/scott/kam-data/lg00-release/build \
+  >> /home/scott/kam-data/lg00-release/build.out 2>&1; echo "EXIT $?" >> /home/scott/kam-data/lg00-release/build.out) &
+```
+When it reports `DONE: 1761 passed, 0 failed`: the axioms (one Lean process, 4 GB), then the manifest check, then
+`LG00-RELEASE BUILT <sha>`:
+```
+cd /home/scott/KAM-dev-worktrees/lg00-release/applications/lg00
+lake build --no-build LG00                                              # up to date
+systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 nice -n 5 \
+  lake env lean /home/scott/kam-data/lg00-release/AxR.lean             # lg00_confinement, both tori, the names
+python3 -I ../../scripts/release/gen_lg00_release.py --step closure,manifest && git diff --stat RELEASE_MANIFEST.tsv
+```
+(the manifest must be unchanged). kamx-conf asked for the result and the release commit to re-read its four files
+against `ec47bc7b`.
+
+## Deviations and notes
+
+- `LG00/<T>/Main.lean`: proofs and imports changed, statements unchanged (the release proves the audited theorems by
+  the packed route); `LG00.lean` is now the release root (it imported every module, including the landed route).
+- `Theorem1`: two import lines and one docstring sentence (kamx-conf's text).
+- No change to any core file; no `set_option`, no `sorry`/`axiom`; the generated modules keep LG00's and kamx-packed's
+  text up to the renaming; line lengths ≤ 100 in every file the generator writes.
