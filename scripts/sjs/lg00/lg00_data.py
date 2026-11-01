@@ -103,6 +103,11 @@ OMEGA_PP = ("-0.0001455615260122723", "-0.0002579079711284839")     # omega''
 # eq. (51): omega1/omega2 = (a + b g)/(c + d g), g = (sqrt 5 - 1)/2, and the centre of the omega2 range
 GAMMA_P = dict(a=5797287, b=2625484, c=10316626, d=4672209, omega2="-0.000259234375151694060")
 GAMMA_PP = dict(a=2899483, b=818219, c=5137345, d=1449732, omega2="-0.00025790797112834715")
+# LG00-T2: LG00_GAMMA=2 selects Gamma'' (T'') in the torus solvers and the generator; default Gamma' (T')
+import os as _os
+GAMMA_SEL = _os.environ.get("LG00_GAMMA", "1")
+GAMMA = GAMMA_PP if GAMMA_SEL == "2" else GAMMA_P
+GAMMA_CF = "Gamma2" if GAMMA_SEL == "2" else "Gamma1"
 # sect. 4.3: omega_{-,2}, omega_{+,2} of each curve
 OMEGA2_ENDS = dict(p=("-0.00025923437525826712", "-0.00025923437504512100"),
                    pp=("-0.00025790797123354561", "-0.00025790797102314870"))

@@ -1,0 +1,11 @@
+omega = ['-0.00014567321457810442442082881272', '-0.00025923437515169406']
+  hp step: |E| before = 1.500e-17  <h_K(K)> = -1.69867157646070736e-07  (36 s)
+  hp step: |E| before = 1.197e-30  <h_K(K)> = -1.69867157646070233e-07  (35 s)
+  hp step: |E| before = 2.151e-43  <h_K(K)> = -1.69867157646070233e-07  (33 s)
+  hp step: |E| before = 2.023e-57  <h_K(K)> = -1.69867157646070233e-07  (35 s)
+  hp step: |E| before = 7.569e-60  <h_K(K)> = -1.69867157646070233e-07  (40 s)
+  hp step: |E| before = 7.570e-60  <h_K(K)> = -1.69867157646070233e-07  (35 s)
+  hp step: |E| before = 7.570e-60  <h_K(K)> = -1.69867157646070233e-07  (35 s)
+  hp step: |E| before = 7.570e-60  <h_K(K)> = -1.69867157646070233e-07  (35 s)
+final |E| = 7.570e-60
+saved /home/scott/KAM-dev-worktrees/lg00-prep/scripts/sjs/lg00/results/lg00_hptorus_N256.pkl
