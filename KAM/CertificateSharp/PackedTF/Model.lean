@@ -87,7 +87,8 @@ theorem tfPoly_aff (hM : 0 < M) (h0 : monoDeg d (mons 0) = 0) (c : ℂ) (neg : B
       c + (if neg then -tfPoly M mons φ θ u else tfPoly M mons φ θ u) := by
   unfold tfPoly
   simp only [add_mul, Finset.sum_add_distrib]
-  rw [Finset.sum_eq_single 0 (fun k _ hk => by simp [hk]) (fun h => absurd (Finset.mem_range.mpr hM) h)]
+  rw [Finset.sum_eq_single 0 (fun k _ hk => by simp [hk])
+    (fun h => absurd (Finset.mem_range.mpr hM) h)]
   simp only [↓reduceIte, monoVal_zero_of_deg h0, mul_one]
   cases neg <;> simp [Finset.sum_neg_distrib]
 
@@ -157,7 +158,8 @@ theorem TFModel.scalez {sw Nw : ℕ} (hW : checkWeight W sw Nw = true) (B : JBoo
 
 /-- **A candidate**: every coefficient passing `boxOk` models its own polynomial exactly. -/
 theorem TFModel.cand {sw Nw : ℕ} (hW : checkWeight W sw Nw = true) (B : JBookFacts n W jb)
-    {x : ℕ → PC} (hx : ∀ k < M, boxOk jb.Lb jb.lb (x k).re = true ∧ boxOk jb.Lb jb.lb (x k).im = true) :
+    {x : ℕ → PC}
+    (hx : ∀ k < M, boxOk jb.Lb jb.lb (x k).re = true ∧ boxOk jb.Lb jb.lb (x k).im = true) :
     ∃ φ : ℕ → (Fin n → ℂ) → ℂ, (∀ k < M, JEnc n W jb (jCand W jb (x k) : JNode α) (φ k)) ∧
       TFRep n d W.rho M mons φ (val (ofInt 0 : α)) (tfPoly M mons φ) := by
   have h : ∀ k, ∃ G : (Fin n → ℂ) → ℂ, k < M → JEnc n W jb (jCand W jb (x k) : JNode α)

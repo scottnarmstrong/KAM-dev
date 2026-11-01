@@ -95,7 +95,8 @@ theorem mem_getD {d : List ℤ} {c : ℤ} (h : c ∈ d) : ∃ i < d.length, d.ge
   exact ⟨i, hi, by simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi]⟩
 
 /-- **The ramp of slot data.** -/
-theorem _root_.KAM.CertificateSharp.Packed.SRep.ramp {L : PackLayout} {B K j : ℕ} {Z : ℤ} {d : List ℤ} (h : SRep L B Z d)
+theorem _root_.KAM.CertificateSharp.Packed.SRep.ramp {L : PackLayout} {B K j : ℕ} {Z : ℤ}
+    {d : List ℤ} (h : SRep L B Z d)
     (hw : 0 < L.width) (hB : 2 * B < 2 ^ L.width) (hK : rampKeyOk L j K = true) :
     SRep L (K * B) (rampZ L j Z) (rampSlots L j d) := by
   simp only [rampKeyOk, List.all_eq_true, List.mem_range, decide_eq_true_eq] at hK

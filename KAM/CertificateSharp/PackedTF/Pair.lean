@@ -10,7 +10,8 @@ public import KAM.CertificateSharp.PackedTF.Model
 /-!
 # The cell check of the pair function (`HD11964-PILOT.md` §6.3, the two-angle part of a cell)
 
-The program of one cell that the HD-LAYER measurement runs (`applications/hd11964/scripts/tf_slice.py`):
+The program of one cell that the HD-LAYER measurement runs
+(`applications/hd11964/scripts/tf_slice.py`):
 from Taylor × Fourier models of `dx = q_cx - q_bx`, `dy`, `Px = p_cx + p_bx`, `Py` (the leaves),
 
 * the truncated products `dx²`, `dy²`, `Px²`, `Py²`; the sums `r₂ = dx² + dy²`, `kin = Px² + Py²`;

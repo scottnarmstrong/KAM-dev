@@ -16,10 +16,10 @@ correction `φ` is a fixed point of `T(ψ) = v₀ sin(λ + ψ) - v₁ cos(λ + �
 candidate `φ̃` (an exact polynomial) is validated by its residual:
 
 * `fixed_point_ball`: if `‖T φ̃ - φ̃‖ ≤ ρ`, `T` is `κ`-Lipschitz (`κ < 1`) on the closed ball of
-  radius `δ` about `φ̃`, and `ρ ≤ (1 - κ) δ`, then `T` has exactly one fixed point in that ball, within
-  `ρ / (1 - κ)` of `φ̃` (Banach, `ContractingWith`);
-* `TFRep.fixedPoint`: the same at every point of `T_ρ × D(1)`: the fixed-point function is enclosed by
-  the candidate's coefficients with the remainder `ρ / (1 - κ)`;
+  radius `δ` about `φ̃`, and `ρ ≤ (1 - κ) δ`, then `T` has exactly one fixed point in that ball,
+  within `ρ / (1 - κ)` of `φ̃` (Banach, `ContractingWith`);
+* `TFRep.fixedPoint`: the same at every point of `T_ρ × D(1)`: the fixed-point function is
+  enclosed by the candidate's coefficients with the remainder `ρ / (1 - κ)`;
 * `kepler_lipschitz`: the Kepler map is `(‖a‖ + ‖b‖) e^B`-Lipschitz on a ball where
   `|Im (c + ψ)| ≤ B` (complex domain: `‖cos w‖, ‖sin w‖ ≤ e^{|Im w|}`).
 

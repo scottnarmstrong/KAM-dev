@@ -114,7 +114,8 @@ theorem tfPoly_norm_le_one {φ : ℕ → (Fin n → ℂ) → ℂ} {a : ℕ → �
 
 /-- **The per-cell bound**: on `T_ρ × D(s)`, `s ≤ 1`. -/
 theorem TFRep.norm_le {φ : ℕ → (Fin n → ℂ) → ℂ} {r : ℝ} {f : (Fin n → ℂ) → (Fin d → ℂ) → ℂ}
-    (h : TFRep n d ρ M mons φ r f) {a : ℕ → ℝ} (hb : CoefBd n ρ M φ a) {s : ℝ} (hs1 : s ≤ 1) {θ : Fin n → ℂ} (hθ : θ ∈ complexStrip n ρ) {u : Fin d → ℂ}
+    (h : TFRep n d ρ M mons φ r f) {a : ℕ → ℝ} (hb : CoefBd n ρ M φ a) {s : ℝ} (hs1 : s ≤ 1)
+    {θ : Fin n → ℂ} (hθ : θ ∈ complexStrip n ρ) {u : Fin d → ℂ}
     (hu : u ∈ polyDisc d s) :
     ‖f θ u‖ ≤ ∑ i ∈ Finset.range M, a i * s ^ monoDeg d (mons i) + r := by
   have h1 := h θ hθ u (polyDisc_mono hs1 hu)
