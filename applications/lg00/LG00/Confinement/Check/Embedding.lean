@@ -8,6 +8,7 @@ module
 public import LG00.Confinement.Check.RealFourier
 public import LG00.Confinement.Facts
 public import KAM.Application.GraphCheck
+public import KAM.Application.Observables
 
 /-!
 # LG00-CONF: the per-torus checks (TF2, TF4–TF6, TR1)
@@ -20,6 +21,9 @@ public import KAM.Application.GraphCheck
   (`KAM.Application.checkAngleGraphReal_sound`);
 * `checkActRow c Λ`: the same bound for the action row `a₁` (TF5);
 * `checkAngleSup c Ū`: each angle displacement `(2π)^{d} (|a₀| + Σ 2|c|) ≤ Ū` (TF6);
+* `checkTorusRange c A`: the torus range in the actions, from the domain clause (`A = none`) or
+  from kamx-adapt's real-torus action-range check `checkActionRangeReal` (`A = some (ctr, r)`:
+  `[ctr − r − disp, ctr + r + disp]`, tighter);
 * `torusFacts_of_checks`: `TorusFacts c` from these, `checkStatic`, `checkHamBounds` and the
   Hamiltonian identity `IsLG00Ham c.H` (TF1, conjunct 1 of the certified-torus statement).
 -/
@@ -54,6 +58,23 @@ def checkActRow (c : TorusCertificate 2 α) (Lam : ℚ) : Bool :=
 def checkAngleSup (c : TorusCertificate 2 α) (Ubar : ℚ) : Bool :=
   (List.range 2).all fun i =>
     ble (rowMagUp (c.emb.angleDeg.getD i 0) c.emb.angle[i]?) (ofRatDown Ubar)
+
+/-- The lower end of the torus range: the domain clause, or `ctr − r − disp` (action route). -/
+def torusLo (c : TorusCertificate 2 α) : Option ((Fin 2 → ℚ) × (Fin 2 → ℚ)) → Fin 2 → ℚ
+  | none => rangeLo c
+  | some (ctr, r) => fun j => ctr j - r j - c.params.disp
+
+/-- The upper end of the torus range: the domain clause, or `ctr + r + disp` (action route). -/
+def torusHi (c : TorusCertificate 2 α) : Option ((Fin 2 → ℚ) × (Fin 2 → ℚ)) → Fin 2 → ℚ
+  | none => rangeHi c
+  | some (ctr, r) => fun j => ctr j + r j + c.params.disp
+
+/-- **The torus-range check**: nothing for the domain clause (`none`); kamx-adapt's real-torus
+action-range check `|A_j − ctr_j| ≤ r_j` of the emitted torus for both actions (`some (ctr, r)`). -/
+def checkTorusRange (c : TorusCertificate 2 α) : Option ((Fin 2 → ℚ) × (Fin 2 → ℚ)) → Bool
+  | none => true
+  | some (ctr, r) =>
+    checkActionRangeReal c 0 (ctr 0) (r 0) && checkActionRangeReal c 1 (ctr 1) (r 1)
 
 /-- The action coordinate of `K` is its action component, so its derivative is the component's. -/
 theorem fderiv_eval_snd_apply {n : ℕ} (K : CertEmbedding α) (z w : Fin n → ℂ) (i : Fin n) :
@@ -142,16 +163,36 @@ theorem checkAngleSup_sound {c : TorusCertificate 2 α} {Ubar : ℚ}
   exact (norm_realComp_le_rowMagUp _ _ x).trans
     ((LawfulCertArith.ble_sound _ _ (h i.val i.isLt)).trans (LawfulCertArith.ofRatDown_le Ubar))
 
-/-- **`TorusFacts c` from passing checks** (TF2–TF6, TR1), the static and Hamiltonian-bound
-sub-checks of the certifier, and the Hamiltonian identity (TF1). -/
+/-- **Soundness of the torus-range check.** -/
+theorem checkTorusRange_sound {c : TorusCertificate 2 α} (hs : checkStatic c = true)
+    {A : Option ((Fin 2 → ℚ) × (Fin 2 → ℚ))} (h : checkTorusRange c A = true) :
+    TorusRange c (torusLo c A) (torusHi c A) := by
+  intro j
+  cases A with
+  | none => exact Or.inl ⟨le_rfl, le_rfl⟩
+  | some p =>
+    obtain ⟨ctr, r⟩ := p
+    simp only [checkTorusRange, Bool.and_eq_true] at h
+    refine Or.inr ⟨ctr j, r j, fun x => ?_, le_rfl, le_rfl⟩
+    fin_cases j
+    · exact checkActionRangeReal_sound (i := (0 : Fin 2)) hs h.1 x
+    · exact checkActionRangeReal_sound (i := (1 : Fin 2)) hs h.2 x
+
+/-- **`TorusFacts c` from passing checks** (TF2–TF6, TR1, the torus range), the static and
+Hamiltonian-bound sub-checks of the certifier, and the Hamiltonian identity (TF1). -/
 def torusFacts_of_checks {c : TorusCertificate 2 α} (hid : IsLG00Ham c.H)
     (hs : checkStatic c = true) (hh : checkHamBounds c = true) {lam Lam Ubar : ℚ}
+    {A : Option ((Fin 2 → ℚ) × (Fin 2 → ℚ))}
     (hE : checkEnergyLevel c = true) (hA : checkAngleGraphReal c lam = true)
-    (hL : checkActRow c Lam = true) (hU : checkAngleSup c Ubar = true) : TorusFacts c :=
+    (hL : checkActRow c Lam = true) (hU : checkAngleSup c Ubar = true)
+    (hR : checkTorusRange c A = true) : TorusFacts c :=
   have hang := checkAngleGraphReal_sound hs hA
   { lam := lam
     Lam := Lam
     Ubar := Ubar
+    lo := torusLo c A
+    hi := torusHi c A
+    range := checkTorusRange_sound hs hR
     ham := hid
     energy := checkEnergyLevel_sound hE
     static := hs

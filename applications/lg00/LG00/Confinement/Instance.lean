@@ -63,16 +63,16 @@ theorem lg00_confinement_of {α₁ α₂ : Type} [CertArith α₁] [LawfulCertAr
     have := hF.pos j
     simp only [hαR]
     exact_mod_cast this
-  have hpos₁ : ∀ j, 0 < (lg00Ic j : ℝ) + (lg00Ell : ℝ) * (rangeLo c₁ j : ℝ) := fun j => by
-    have h1 : αR j ≤ rangeLo c₁ j := by simp only [hαR]; exact_mod_cast (hF.rb1 j).1
+  have hpos₁ : ∀ j, 0 < (lg00Ic j : ℝ) + (lg00Ell : ℝ) * (hF.lower.lo j : ℝ) := fun j => by
+    have h1 : αR j ≤ hF.lower.lo j := by simp only [hαR]; exact_mod_cast (hF.rb1 j).1
     nlinarith [hposB j]
-  have hpos₂ : ∀ j, 0 < (lg00Ic j : ℝ) + (lg00Ell : ℝ) * (rangeLo c₂ j : ℝ) := fun j => by
-    have h1 : αR j ≤ rangeLo c₂ j := by simp only [hαR]; exact_mod_cast (hF.rb1 j).2.2.1
+  have hpos₂ : ∀ j, 0 < (lg00Ic j : ℝ) + (lg00Ell : ℝ) * (hF.upper.lo j : ℝ) := fun j => by
+    have h1 : αR j ≤ hF.upper.lo j := by simp only [hαR]; exact_mod_cast (hF.rb1 j).2.2.1
     nlinarith [hposB j]
-  set lo₁ : Fin 2 → ℝ := fun j => (rangeLo c₁ j : ℝ)
-  set hi₁ : Fin 2 → ℝ := fun j => (rangeHi c₁ j : ℝ)
-  set lo₂ : Fin 2 → ℝ := fun j => (rangeLo c₂ j : ℝ)
-  set hi₂ : Fin 2 → ℝ := fun j => (rangeHi c₂ j : ℝ)
+  set lo₁ : Fin 2 → ℝ := fun j => (hF.lower.lo j : ℝ)
+  set hi₁ : Fin 2 → ℝ := fun j => (hF.lower.hi j : ℝ)
+  set lo₂ : Fin 2 → ℝ := fun j => (hF.upper.lo j : ℝ)
+  set hi₂ : Fin 2 → ℝ := fun j => (hF.upper.hi j : ℝ)
   set E : ℝ := ((lg00Kappa / lg00Ell * lg00EStarQ : ℚ) : ℝ) with hEdef
   obtain ⟨T₁, hT₁k, hT₁g⟩ : ∃ T : GraphTorus (hamiltonianVectorField lg00Hc) lg00Hc E lo₁ hi₁,
       T.k = realRestriction K₁ ∧ ∀ φ, |T.graph₁ φ - ((c₁.K (realInclusion 2 φ)).2 0).re| ≤

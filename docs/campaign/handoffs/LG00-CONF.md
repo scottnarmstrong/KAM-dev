@@ -4,6 +4,26 @@ Brief: `/home/scott/kam-tools/briefs/LG00-CONF.md`. Branch `lg00-conf` (from `lg
 `/home/scott/KAM-dev-worktrees/lg00-conf`. Local commits only; never pushed or merged. Design:
 `docs/campaign/design/LG00-CONFINEMENT.md` (facts revision 2, after kamx-adapt's graph adapter).
 
+## LG00-CONF-RANGE (2026-11-01): optional tighter torus ranges
+
+kamx-adapt's real-torus action-range check is wired in as an optional, per-torus source of the torus ranges. The
+domain-clause route is kept as the default (design §4R, revision 5).
+- **`Facts`:** `TorusFacts` carries `lo`, `hi` and `range : TorusRange c lo hi`. Per coordinate, this is either the
+  domain clause `[rangeLo, rangeHi] ⊆ [lo, hi]`, or an emitted-torus bound `|A_j − ctr| ≤ r` on real angles with
+  `[ctr − r − disp, ctr + r + disp] ⊆ [lo, hi]`.
+- **`CertTorus`:** `realRestriction_mem_torusRange` puts the exact torus in `[lo, hi]`. In the action case it uses
+  `|k_j − Re K_j| ≤ disp`.
+- **Instance:** `certGraphTorus` and the instance use the range.
+- **`Check/Embedding`:** `torusLo`, `torusHi` and `checkTorusRange` (kamx-adapt's `checkActionRangeReal` for both
+  actions), and `checkTorusRange_sound`.
+- **`Check/Assemble`:** `TorusCheckData.actRange := none` by default; new hypotheses `checkTorusRange cᵢ
+  dᵢ.actRange`; `checkConfCommon c₁ c₂ d₁ d₂ B`.
+- **Checks:**
+  - every affected module rebuilt in the package (4 GB cap), plus `KAM.Application.Transport`/`Observables`;
+  - no warnings in `LG00/Confinement`; lines ≤ 100;
+  - axioms unchanged, `[propext, Classical.choice, Quot.sound]` (`lg00ConfFacts_of_checks`,
+    `lg00_confinement_of_checks`, …).
+
 ## LG00-CONF-FACTS (2026-11-01): the facts from `Bool` checks
 
 **Result.** Branch `lg00-conf2`, with `v2-adapt 30a0c3ba` merged a second time for kamx-adapt's real-torus checks.

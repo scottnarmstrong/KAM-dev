@@ -20,6 +20,8 @@ the certificates:
   kamx-adapt's real-torus graph check `checkAngleGraphReal` (TF4, TR1); `checkActRow` (TF5);
   `checkAngleSup` (TF6); `checkSepLower` / `checkSepUpper` (TF7, with `checkRhoEncl`);
   `checkTR2Lower` / `checkTR2Upper` (TR2);
+* per torus, optional: `checkTorusRange` (the torus range from kamx-adapt's real-torus
+  action-range check, if `actRange = some (ctr, r)`; trivially true for the domain clause);
 * common: `checkBoxDeriv` on the lower certificate (CF2, CF3) and `checkConfCommon` (CF1, RB1–RB4);
 * the Hamiltonian identity `IsLG00Ham c.H` (TF1) of both certificates, conjunct 1 of the
   certified-torus statements.
@@ -46,6 +48,9 @@ structure TorusCheckData where
   Ubar : ℚ
   /-- the bound `Â` (lower torus) or `Ǎ` (upper torus) of the emitted `a₁` at the initial angle -/
   bound : ℚ
+  /-- optional tighter torus range: `some (ctr, r)` for kamx-adapt's real-torus action-range check
+  `|A_j − ctr_j| ≤ r_j`; `none` (default) for the domain clause -/
+  actRange : Option ((Fin 2 → ℚ) × (Fin 2 → ℚ)) := none
 
 /-- The localization error `(Λ + disp/ρ∞)(Ū + disp) + disp`. -/
 def errQ (c : TorusCertificate 2 α) (d : TorusCheckData) : ℚ :=
@@ -59,17 +64,19 @@ def checkTR2Lower (c : TorusCertificate 2 α) (d : TorusCheckData) : Bool :=
 def checkTR2Upper (c : TorusCertificate 2 α) (d : TorusCheckData) : Bool :=
   decide (lg00A0Q 0 < d.bound - errQ c d)
 
-/-- **CF1, RB1–RB4** (exact rationals). -/
+/-- **CF1, RB1–RB4** (exact rationals), with the tori's ranges `torusLo`, `torusHi` (the domain
+clause, or the action ranges of `dᵢ.actRange`). -/
 def checkConfCommon {α₁ α₂ : Type} [CertArith α₁] [CertArith α₂] (c₁ : TorusCertificate 2 α₁)
-    (c₂ : TorusCertificate 2 α₂) (B : BoxData) : Bool :=
+    (c₂ : TorusCertificate 2 α₂) (d₁ d₂ : TorusCheckData) (B : BoxData) : Bool :=
+  let lo₁ := torusLo c₁ d₁.actRange
+  let hi₁ := torusHi c₁ d₁.actRange
+  let lo₂ := torusLo c₂ d₂.actRange
+  let hi₂ := torusHi c₂ d₂.actRange
   decide ((∀ j, 0 < lg00Ic j + lg00Ell * B.boxLo j) ∧ 0 < B.m ∧
-    (∀ j, B.boxLo j ≤ rangeLo c₁ j ∧ rangeHi c₁ j ≤ B.boxHi j ∧
-      B.boxLo j ≤ rangeLo c₂ j ∧ rangeHi c₂ j ≤ B.boxHi j) ∧
-    (B.boxLo 0 < rangeLo c₁ 0 ∧ rangeHi c₂ 0 < B.boxHi 0) ∧
-    (B.M * (max (rangeHi c₂ 0) (rangeHi c₁ 0) - rangeLo c₁ 0) <
-        B.m * (B.boxHi 1 - rangeHi c₁ 1) ∧
-      B.M * (max (rangeHi c₂ 0) (rangeHi c₁ 0) - rangeLo c₁ 0) <
-        B.m * (rangeLo c₁ 1 - B.boxLo 1)) ∧
+    (∀ j, B.boxLo j ≤ lo₁ j ∧ hi₁ j ≤ B.boxHi j ∧ B.boxLo j ≤ lo₂ j ∧ hi₂ j ≤ B.boxHi j) ∧
+    (B.boxLo 0 < lo₁ 0 ∧ hi₂ 0 < B.boxHi 0) ∧
+    (B.M * (max (hi₂ 0) (hi₁ 0) - lo₁ 0) < B.m * (B.boxHi 1 - hi₁ 1) ∧
+      B.M * (max (hi₂ 0) (hi₁ 0) - lo₁ 0) < B.m * (lo₁ 1 - B.boxLo 1)) ∧
     (∀ j, B.boxLo j ≤ lg00A0Q j ∧ lg00A0Q j ≤ B.boxHi j))
 
 variable {α₁ α₂ : Type} [CertArith α₁] [LawfulCertArith α₁] [CertArith α₂] [LawfulCertArith α₂]
@@ -86,7 +93,8 @@ def lg00ConfFacts_of_checks {c₁ : TorusCertificate 2 α₁} {c₂ : TorusCerti
     (hU₁ : checkAngleSup c₁ d₁.Ubar = true) (hU₂ : checkAngleSup c₂ d₂.Ubar = true)
     (hS₁ : checkSepLower c₁ ρd d₁.bound = true) (hS₂ : checkSepUpper c₂ ρd d₂.bound = true)
     (hT₁ : checkTR2Lower c₁ d₁ = true) (hT₂ : checkTR2Upper c₂ d₂ = true)
-    (hB : checkBoxDeriv c₁ B = true) (hC : checkConfCommon c₁ c₂ B = true) :
+    (hR₁ : checkTorusRange c₁ d₁.actRange = true) (hR₂ : checkTorusRange c₂ d₂.actRange = true)
+    (hB : checkBoxDeriv c₁ B = true) (hC : checkConfCommon c₁ c₂ d₁ d₂ B = true) :
     LG00ConfFacts c₁ c₂ :=
   have hC' := of_decide_eq_true hC
   have hpos : ∀ j, 0 < (lg00Ic j : ℝ) + (lg00Ell : ℝ) * (B.boxLo j : ℝ) := fun j => by
@@ -94,12 +102,12 @@ def lg00ConfFacts_of_checks {c₁ : TorusCertificate 2 α₁} {c₂ : TorusCerti
     exact_mod_cast this
   have hD := checkBoxDeriv_sound hid₁ hB hpos
   { lower :=
-      { toTorusFacts := torusFacts_of_checks hid₁ hs₁ hh₁ hE₁ hA₁ hL₁ hU₁
+      { toTorusFacts := torusFacts_of_checks hid₁ hs₁ hh₁ hE₁ hA₁ hL₁ hU₁ hR₁
         Ahat := d₁.bound
         sep := checkSepLower_sound hS₁
         tr2 := of_decide_eq_true hT₁ }
     upper :=
-      { toTorusFacts := torusFacts_of_checks hid₂ hs₂ hh₂ hE₂ hA₂ hL₂ hU₂
+      { toTorusFacts := torusFacts_of_checks hid₂ hs₂ hh₂ hE₂ hA₂ hL₂ hU₂ hR₂
         Acheck := d₂.bound
         sep := checkSepUpper_sound hS₂
         tr2 := of_decide_eq_true hT₂ }
@@ -131,7 +139,8 @@ theorem lg00_confinement_of_checks {c₁ : TorusCertificate 2 α₁} {c₂ : Tor
     (hU₁ : checkAngleSup c₁ d₁.Ubar = true) (hU₂ : checkAngleSup c₂ d₂.Ubar = true)
     (hS₁ : checkSepLower c₁ ρd d₁.bound = true) (hS₂ : checkSepUpper c₂ ρd d₂.bound = true)
     (hTR₁ : checkTR2Lower c₁ d₁ = true) (hTR₂ : checkTR2Upper c₂ d₂ = true)
-    (hB : checkBoxDeriv c₁ B = true) (hC : checkConfCommon c₁ c₂ B = true) :
+    (hR₁ : checkTorusRange c₁ d₁.actRange = true) (hR₂ : checkTorusRange c₂ d₂.actRange = true)
+    (hB : checkBoxDeriv c₁ B = true) (hC : checkConfCommon c₁ c₂ d₁ d₂ B = true) :
     ∃ z : ℝ → (Fin 2 → ℝ) × (Fin 2 → ℝ),
       z 0 = lg00Table3 ∧ (∀ t, HasDerivAt z (lg00H11Field (z t)) t) ∧
       (∀ (a b : ℝ) (z' : ℝ → (Fin 2 → ℝ) × (Fin 2 → ℝ)), a < 0 → 0 < b → z' 0 = lg00Table3 →
@@ -147,6 +156,6 @@ theorem lg00_confinement_of_checks {c₁ : TorusCertificate 2 α₁} {c₂ : Tor
             (realRestriction K₁ θ₁).1 = p.1 ∧ (realRestriction K₂ θ₂).1 = p.1 ∧
             (realRestriction K₁ θ₁).2 0 < p.2 0 ∧ p.2 0 < (realRestriction K₂ θ₂).2 0 :=
   lg00_confinement_of hT₁ hT₂ (lg00ConfFacts_of_checks ρd d₁ d₂ B hid₁ hid₂ hs₁ hh₁ hs₂ hh₂
-    hE₁ hE₂ hA₁ hA₂ hL₁ hL₂ hU₁ hU₂ hS₁ hS₂ hTR₁ hTR₂ hB hC)
+    hE₁ hE₂ hA₁ hA₂ hL₁ hL₂ hU₁ hU₂ hS₁ hS₂ hTR₁ hTR₂ hR₁ hR₂ hB hC)
 
 end LG00.Confinement

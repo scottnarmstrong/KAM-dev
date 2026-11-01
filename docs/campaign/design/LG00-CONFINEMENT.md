@@ -336,6 +336,17 @@ Rational inequalities (ℚ):
 
 ## 4R. Revision 4 (2026-11-01): the `Bool` checks LG00-T2 emits and decides
 
+**Revision 5 (2026-11-01): optional tighter torus ranges.**
+- `TorusCheckData` has a new field `actRange : Option ((Fin 2 → ℚ) × (Fin 2 → ℚ)) := none`.
+  - With `none` (the default, so data emitted without the field still works), the torus ranges are the domain
+    clause's `centre ± (radius − μ/2)`, as before.
+  - With `some (ctr, r)`, they are `[ctr_j − r_j − disp, ctr_j + r_j + disp]`, justified by kamx-adapt's real-torus
+    action-range check `checkActionRangeReal c j (ctr j) (r j)` for `j = 0, 1`.
+- The new hypotheses are `checkTorusRange cᵢ dᵢ.actRange = true`, trivially `true` for `none`.
+- `checkConfCommon` now takes `d₁ d₂` and uses these ranges (`torusLo`, `torusHi`) in RB1–RB3.
+- In Lean, `TorusFacts` carries the range (`lo`, `hi`, and `range : TorusRange c lo hi`, a certificate-data
+  statement, chosen per coordinate). `certGraphTorus` and the instance use it.
+
 Every field of `LG00ConfFacts c₁ c₂` now comes from passing `Bool` checks, parametric in the certificates
 (`LG00.Confinement.lg00ConfFacts_of_checks`, `applications/lg00/LG00/Confinement/Check/Assemble.lean`).
 - `c₁` is the certificate of `T′` (the lower torus in `a₁`), `c₂` that of `T″` (the upper).
@@ -347,7 +358,7 @@ Every field of `LG00ConfFacts c₁ c₂` now comes from passing `Bool` checks, p
 
 | Record | Fields | Meaning |
 |---|---|---|
-| `TorusCheckData` (`d₁` for `c₁`, `d₂` for `c₂`) | `lam`, `Lam`, `Ubar`, `bound` | `λ` (TF4), `Λ` (TF5), `Ū` (TF6), and `Â` for `d₁` (resp. `Ǎ` for `d₂`) (TF7) |
+| `TorusCheckData` (`d₁` for `c₁`, `d₂` for `c₂`) | `lam`, `Lam`, `Ubar`, `bound`, `actRange` (optional, rev. 5) | `λ` (TF4), `Λ` (TF5), `Ū` (TF6), `Â` for `d₁` (resp. `Ǎ` for `d₂`) (TF7); the action-range data `(ctr, r)` or `none` |
 | `BoxData` (`B`) | `boxLo`, `boxHi : Fin 2 → ℚ`; `m`, `M : ℚ`; `weight : CertWeight`; `centre`, `radius : List ℚ` | the action box `[α, β]`, the derivative bounds (CF2, CF3), and the polydisc `certDomain 2 weight.rho centre radius` over the box for the disc pass |
 | `InitAngleData` | **fixed by me**: `lg00RhoData` (`Check/InitData.lean`, verified by `lg00RhoData_check`) | rational bounds of `ρⱼ = √(X₀ⱼ² + Y₀ⱼ²)` to `10⁻⁴⁴`; pass `ρd := lg00RhoData` |
 
@@ -363,8 +374,9 @@ Every field of `LG00ConfFacts c₁ c₂` now comes from passing `Bool` checks, p
 | 6 | `checkAngleSup cᵢ dᵢ.Ubar = true` | TF6 | `(2π)^{dU_i}(|a₀| + Σ 2(|re c|+|im c|)) ≤ Ū` for both angle rows, cheap |
 | 7 | `checkSepLower c₁ ρd d₁.bound = true`, `checkSepUpper c₂ ρd d₂.bound = true` | TF7 | ball evaluation of `A₁` at the initial angle (`InitEval.lean`); probe: 683 terms with \|kⱼ\| ≤ 24 at `LGF` cost 3.4 s and 0.55 GB of kernel time and memory above the import baseline |
 | 8 | `checkTR2Lower c₁ d₁ = true`, `checkTR2Upper c₂ d₂ = true` | TR2 | `decide`: `Â + err < a₀,₁` and `a₀,₁ < Ǎ − err`, with `err = (Λ + disp/ρ∞)(Ū + disp) + disp` |
+| 8b | `checkTorusRange cᵢ dᵢ.actRange = true` | torus ranges (rev. 5) | `none`: `rfl`; `some (ctr, r)`: kamx-adapt's `checkActionRangeReal` for both actions |
 | 9 | `checkBoxDeriv c₁ B = true` | CF2, CF3 | the disc pass of `c₁.ham.jet.prog` on the box polydisc, which costs as much as `checkHamBounds`' disc pass; prove it by the chunk machinery as `c₁.ham.jet.prog.balls 2 B.weight B.centre B.radius c₁.expOrder = some bs`, then `checkBoxDeriv_of_balls hb (boxInPolydisc …) (boxSlotsOk …)`, whose two `Bool`s are cheap |
-| 10 | `checkConfCommon c₁ c₂ B = true` | CF1, RB1–RB4 | `decide`, exact rationals |
+| 10 | `checkConfCommon c₁ c₂ d₁ d₂ B = true` | CF1, RB1–RB4 | `decide`, exact rationals |
 
 **Conditions inside the checks** (for choosing the data):
 - **`boxInPolydisc`:** `checkWeight B.weight c₁.expHalvings c₁.expOrder`, and `centre_j − radius_j < boxLo_j`,
@@ -390,8 +402,7 @@ coefficient moduli, not sups):
 - `Ū ≈ 0.0210` turns;
 - localization error `≈ 0.0028`, against `a₀,₁ − A₁(φ₀) ≈ 0.0058`, which leaves a margin of `≈ 0.003` in TR2.
 
-**Possible refinement:** kamx-adapt's `checkActionRangeReal` would give tighter torus ranges than the domain clause,
-if RB3 is tight. It is not wired in; ask if needed.
+**Tighter ranges (revision 5):** if RB3 is tight with the domain-clause ranges, set `actRange := some (ctr, r)`.
 
 ## 5. Modules (`applications/lg00/LG00/Confinement/`)
 

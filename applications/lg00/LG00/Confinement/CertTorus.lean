@@ -17,11 +17,12 @@ and a certified torus `lg00TorusWith c ω K∞ s∞`:
 
 * `realHam_eq_lg00Hc`: at real positive-action points the real form of a Hamiltonian with
   `IsLG00Ham` is `lg00Hc`.
-* `re_mem_range_of_ball`: the domain clause puts the torus's real actions in
-  `[rangeLo c, rangeHi c]`.
+* `re_mem_range_of_ball`, `realRestriction_mem_range`: the domain clause puts the torus's real
+  actions in `[rangeLo c, rangeHi c]`; `realRestriction_mem_torusRange`: in the range
+  `[F.lo, F.hi]` of `TorusFacts` (the domain clause or an action-range check, coordinatewise).
 * `certGraphTorus`: `k = Re ∘ K∞ ∘ ι` with `Θ = (torusAngle k)⁻¹` is a `GraphTorus` of
   `X_{lg00Hc}` at the frequency `s∞ ω`, on the level `E₀ = (κ/ℓ) E*`, with actions in
-  `[rangeLo c, rangeHi c]` (kamx-adapt's `CertifiedTorusAt.isRealModelTorus`, `.congr`,
+  `[F.lo, F.hi]` (kamx-adapt's `CertifiedTorusAt.isRealModelTorus`, `.congr`,
   `CertifiedTorusAt.isAngleGraph`).
 * `abs_graph₁_sub_le`: over any angle `φ`, the torus's `a₁` is within `TorusFacts.err` of the
   emitted `Re K_{a₁}(ι φ)` (`abs_act₁_sub_ref_of_angle`).
@@ -111,6 +112,36 @@ theorem realRestriction_mem_range (hT : lg00TorusWith c ω Kinf sinf)
     push_cast
     simpa [realRestriction] using this
 
+/-- **The real torus has its actions in the range `[F.lo, F.hi]`** of its `TorusRange`
+(coordinatewise the domain clause, or the emitted torus's action range widened by `disp`). -/
+theorem realRestriction_mem_torusRange (hT : lg00TorusWith c ω Kinf sinf)
+    (hs : checkStatic c = true) {lo hi : Fin 2 → ℚ} (hR : TorusRange c lo hi) (θ : Fin 2 → ℝ) :
+    (realRestriction Kinf θ).2 ∈ Icc (fun j => (lo j : ℝ)) (fun j => (hi j : ℝ)) := by
+  have S := checkStatic_sound hs
+  have hD := realRestriction_mem_range hT hs θ
+  have hclose := norm_realRestriction_sub_le_of_strip S.hρinf hT.2.2.2.2.2.2.2.2.2.1 θ
+  have hj : ∀ j, (lo j : ℝ) ≤ (realRestriction Kinf θ).2 j ∧
+      (realRestriction Kinf θ).2 j ≤ (hi j : ℝ) := by
+    intro j
+    rcases hR j with ⟨hl, hh⟩ | ⟨ctr, r, hK, hl, hh⟩
+    · have hl' : (lo j : ℝ) ≤ rangeLo c j := by exact_mod_cast hl
+      have hh' : (rangeHi c j : ℝ) ≤ hi j := by exact_mod_cast hh
+      exact ⟨hl'.trans (hD.1 j), (hD.2 j).trans hh'⟩
+    · have h1 : |(realRestriction Kinf θ).2 j - (realRestriction c.K θ).2 j| ≤ c.params.disp :=
+        (Real.norm_eq_abs _ ▸ norm_le_pi_norm ((realRestriction Kinf θ - realRestriction c.K θ).2)
+          j).trans ((norm_snd_le _).trans hclose)
+      have h2 : |(realRestriction c.K θ).2 j - ctr| ≤ r := by
+        have e : (realRestriction c.K θ).2 j - ctr =
+            ((c.K (realInclusion 2 θ)).2 j - ((ctr : ℝ) : ℂ)).re := by
+          simp [realRestriction]
+        rw [e]
+        exact (Complex.abs_re_le_norm _).trans (hK θ)
+      have hl' : (lo j : ℝ) ≤ ctr - r - c.params.disp := by exact_mod_cast hl
+      have hh' : (ctr : ℝ) + r + c.params.disp ≤ hi j := by exact_mod_cast hh
+      rw [abs_le] at h1 h2
+      constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
+  exact ⟨fun j => (hj j).1, fun j => (hj j).2⟩
+
 omit [LawfulCertArith α] in
 /-- The graph margin in real form. -/
 theorem TorusFacts.small (F : TorusFacts c) :
@@ -121,14 +152,14 @@ theorem TorusFacts.small (F : TorusFacts c) :
 
 /-- **A certified LG00 torus is a graph torus of the chart field.** -/
 def certGraphTorus (hT : lg00TorusWith c ω Kinf sinf) (F : TorusFacts c)
-    (hpos : ∀ j, 0 < (lg00Ic j : ℝ) + (lg00Ell : ℝ) * (rangeLo c j : ℝ)) :
+    (hpos : ∀ j, 0 < (lg00Ic j : ℝ) + (lg00Ell : ℝ) * (F.lo j : ℝ)) :
     GraphTorus (hamiltonianVectorField lg00Hc) lg00Hc
       ((lg00Kappa / lg00Ell * lg00EStarQ : ℚ) : ℝ)
-      (fun j => (rangeLo c j : ℝ)) (fun j => (rangeHi c j : ℝ)) :=
+      (fun j => (F.lo j : ℝ)) (fun j => (F.hi j : ℝ)) :=
   have hT' : CertifiedTorusAt c ω Kinf sinf := hT
   have hkpos : ∀ θ, realRestriction Kinf θ ∈ lg00PositivePhase := fun θ =>
-    boxSet_subset_positivePhase (β := fun j => (rangeHi c j : ℝ)) hpos
-      (realRestriction_mem_range hT F.static θ)
+    boxSet_subset_positivePhase (β := fun j => (F.hi j : ℝ)) hpos
+      (realRestriction_mem_torusRange hT F.static F.range θ)
   have hRM : IsRealModelTorus lg00Hc (sinf • ω) (c.params.E0 : ℝ) (realRestriction Kinf) :=
     (hT'.isRealModelTorus F.static F.holo).congr isOpen_lg00PositivePhase' hkpos
       fun _ hy => (realHam_eq_lg00Hc F.ham hy).symm
@@ -142,12 +173,12 @@ def certGraphTorus (hT : lg00TorusWith c ω Kinf sinf) (F : TorusFacts c)
     Θ_angle := fun θ => hG.nearId.invFun_apply hG.lt_one θ
     hasDerivAt_orbit := hRM.flow
     energy := fun θ => (hRM.energy θ).trans (by rw [F.energy])
-    mem_Icc := realRestriction_mem_range hT F.static }
+    mem_Icc := realRestriction_mem_torusRange hT F.static F.range }
 
 /-- **Localization over an angle**: the torus's first action over `φ` is within `TorusFacts.err`
 of the emitted `Re K_{a₁}(ι φ)`. -/
 theorem abs_graph₁_sub_le (hT : lg00TorusWith c ω Kinf sinf) (F : TorusFacts c)
-    (hpos : ∀ j, 0 < (lg00Ic j : ℝ) + (lg00Ell : ℝ) * (rangeLo c j : ℝ)) (φ : Fin 2 → ℝ) :
+    (hpos : ∀ j, 0 < (lg00Ic j : ℝ) + (lg00Ell : ℝ) * (F.lo j : ℝ)) (φ : Fin 2 → ℝ) :
     |(certGraphTorus hT F hpos).graph₁ φ - ((c.K (realInclusion 2 φ)).2 0).re| ≤
       (F.err : ℝ) := by
   have S := checkStatic_sound F.static
