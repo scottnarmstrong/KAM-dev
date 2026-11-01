@@ -77,7 +77,7 @@ GramTwo,PartMemo,PlanSplit,ProductMemo,Ranges,SegFast,StageTwo,WitMemo}`; genera
 Generated sources are not committed (as on `lg00-app`: 772 MB); they are pinned by the manifest and archived in
 `~/kam-data/lg00-release/generated_sources.tar.zst` (list: `generated_files.txt`).
 
-## Independent check (kamx-pk-cons, read only, no Lean; `v2-packed-cons`
+## Independent check (kamx-pk-cons, read only, no Lean; `v2-packed-cons` `ac8109a7c`,
 `docs/campaign/studies/V2-PACKED-CONS-RELEASE-CHECK/report.txt`, script `scripts/packed/cons_release_check.py`)
 
 Of `lg00-release` `e5bdb5681`, all seven PASS: (1) the four theorems of each `Main.lean` are byte-identical in
