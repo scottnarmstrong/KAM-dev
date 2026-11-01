@@ -244,9 +244,9 @@ def plan_blocks(C, D, S, steps, CH, wits):
             put(slot(j), S[j])
             cands[j] = wits[j]
             if ops[j][0] == "inv":
-                lit = ".inv %d %d cand%s_%d" % (a, j, STAGE, j)
+                lit = ".inv %d %d cand%s_%d" % (a, j, STAGE + TAG, j)
             else:
-                lit = ".sqrt %d %d cand%s_%d 1 1 (1 / 2 : ℚ)" % (a, j, STAGE, j)
+                lit = ".sqrt %d %d cand%s_%d 1 1 (1 / 2 : ℚ)" % (a, j, STAGE + TAG, j)
             blocks.append(KB(ops[j][0], lit, [slot(a)], [slot(j)], 2))
             continue
         ch = chunks[v]
