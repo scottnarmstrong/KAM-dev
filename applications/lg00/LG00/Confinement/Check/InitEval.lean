@@ -11,8 +11,8 @@ public import KAM.Certificate.Torsion.Average
 /-!
 # LG00-CONF: the emitted torus at the initial angle (TF7)
 
-An exact evaluation, in the certificate's backend ball arithmetic (`KAM.Certificate.CertBall`), of the
-emitted action `a₁` at an initial angle `θ₀` of the Table 3 point (`lg00IsInitAngle`):
+An exact evaluation, in the certificate's backend ball arithmetic (`KAM.Certificate.CertBall`), of
+the emitted action `a₁` at an initial angle `θ₀` of the Table 3 point (`lg00IsInitAngle`):
 
 * at `θ₀`, `e^{2πiθ₀ⱼ} = (X₀ⱼ + iY₀ⱼ)/ρⱼ` with `ρⱼ = √(X₀ⱼ² + Y₀ⱼ²)`; from rational bounds
   `ρ_lo ≤ ρⱼ ≤ ρ_hi` (`InitAngleData`, checked by `checkRhoEncl`), `e^{2πiθ₀ⱼ}` lies in the rational
@@ -131,9 +131,8 @@ theorem mem_ratBall {w : ℂ} {a b r : ℚ} (h : ‖w - ((a : ℂ) + (b : ℂ) *
       ⟨val (ofRatUp (α := α) a), val (ofRatUp (α := α) b)⟩‖ ≤
       (val (ofRatUp (α := α) a) - a) + (val (ofRatUp (α := α) b) - b) := by
     refine (Complex.norm_le_abs_re_add_abs_im _).trans (le_of_eq ?_)
-    simp only [Complex.sub_re, Complex.add_re, Complex.ofReal_re, Complex.mul_re,
-      Complex.I_re, Complex.ofReal_im, Complex.I_im, Complex.sub_im, Complex.add_im,
-      Complex.mul_im, Complex.ratCast_re, Complex.ratCast_im]
+    simp only [Complex.sub_re, Complex.add_re, Complex.mul_re, Complex.I_re, Complex.I_im,
+      Complex.sub_im, Complex.add_im, Complex.mul_im, Complex.ratCast_re, Complex.ratCast_im]
     rw [abs_of_nonpos (by linarith), abs_of_nonpos (by linarith)]
     ring
   calc ‖w - ⟨val (ofRatUp (α := α) a), val (ofRatUp (α := α) b)⟩‖
@@ -278,6 +277,7 @@ theorem le_foldr_max {L : List ℕ} {x : ℕ} (hx : x ∈ L) : x ≤ L.foldr max
     · exact le_max_left _ _
     · exact (ih hx).trans (le_max_right _ _)
 
+omit [CertArith α] [LawfulCertArith α] in
 theorem le_maxKeyAbs {P : CertRealPoly α} {t : CertKey × CC α} (ht : t ∈ P.half) :
     (t.1.getD 0 0).natAbs ≤ maxKeyAbs P ∧ (t.1.getD 1 0).natAbs ≤ maxKeyAbs P := by
   have h : max (t.1.getD 0 0).natAbs (t.1.getD 1 0).natAbs ≤ maxKeyAbs P :=
@@ -342,7 +342,7 @@ theorem mem_actBallAt {θ : Fin 2 → ℝ} (hθ : lg00IsInitAngle θ) {ρd : Ini
   | none =>
     simp only [Option.map_none, Option.getD_none, mul_zero]
     unfold Mem
-    simp only [CC.toC, LawfulCertArith.val_ofInt, Int.cast_zero, sub_zero]
+    simp only [CC.toC, LawfulCertArith.val_ofInt, Int.cast_zero]
     simp [Complex.ext_iff]
   | some P =>
     simp only [Option.map_some, Option.getD_some]

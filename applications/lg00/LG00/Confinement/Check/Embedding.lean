@@ -16,8 +16,8 @@ public import KAM.Application.GraphCheck
 (no data). They read the emitted embedding `c.K` on **real** angles only (`RealFourier`):
 
 * `checkEnergyLevel c`: `E₀ = (κ/ℓ) H₁₁(Table 3)` (TF2);
-* `checkAngleRowsReal c λ`: `0 ≤ λ`, `λ ρ∞ + disp < ρ∞`, and each angle row
-  `(2π)^{d} 2π Σ 2|c| |k|₁ ≤ λ` (TF4 in its real-torus form, and TR1);
+* TF4 and TR1 come from kamx-adapt's real-torus graph check `checkAngleGraphReal c λ`
+  (`KAM.Application.checkAngleGraphReal_sound`);
 * `checkActRow c Λ`: the same bound for the action row `a₁` (TF5);
 * `checkAngleSup c Ū`: each angle displacement `(2π)^{d} (|a₀| + Σ 2|c|) ≤ Ū` (TF6);
 * `torusFacts_of_checks`: `TorusFacts c` from these, `checkStatic`, `checkHamBounds` and the
@@ -43,13 +43,6 @@ def rowMagUp (d : ℤ) (P : Option (CertRealPoly α)) : α :=
 /-- **TF2**: the energy level is the initial point's, `E₀ = (κ/ℓ) H₁₁(Table 3)` (exact). -/
 def checkEnergyLevel (c : TorusCertificate 2 α) : Bool :=
   decide (c.params.E0 = lg00Kappa / lg00Ell * lg00EStarQ)
-
-/-- **TF4 (real-torus form) and TR1**: `0 ≤ λ`, `λ ρ∞ + disp < ρ∞`, and every angle row of the
-emitted embedding has `sup_{real} ‖DU_i‖ ≤ λ`. -/
-def checkAngleRowsReal (c : TorusCertificate 2 α) (lam : ℚ) : Bool :=
-  decide (0 ≤ lam) && decide (lam * c.params.rhoInf + c.params.disp < c.params.rhoInf) &&
-    (List.range 2).all fun i =>
-      ble (rowDerivUp 2 (c.emb.angleDeg.getD i 0) c.emb.angle[i]?) (ofRatDown lam)
 
 /-- **TF5**: `0 ≤ Λ` and the action row `a₁` of the emitted embedding has
 `sup_{real} ‖DA₁‖ ≤ Λ`. -/
@@ -116,34 +109,6 @@ theorem checkEnergyLevel_sound {c : TorusCertificate 2 α} (h : checkEnergyLevel
     c.params.E0 = lg00Kappa / lg00Ell * lg00EStarQ := by
   simpa [checkEnergyLevel] using h
 
-/-- **Soundness of the real-torus angle check**: `AngleNearId c λ` and the graph margin. -/
-theorem checkAngleRowsReal_sound {c : TorusCertificate 2 α} {lam : ℚ}
-    (h : checkAngleRowsReal c lam = true) (hρ : (0 : ℝ) < c.params.rhoInf) :
-    AngleNearId c lam ∧ lam + corr c < 1 := by
-  simp only [checkAngleRowsReal, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true,
-    List.mem_range] at h
-  obtain ⟨⟨hl0, hm⟩, hrows⟩ := h
-  have hl0' : (0 : ℝ) ≤ lam := by exact_mod_cast hl0
-  refine ⟨⟨hl0', fun x v => ?_⟩, ?_⟩
-  · refine (pi_norm_le_iff_of_nonneg (mul_nonneg hl0' (norm_nonneg v))).2 fun i => ?_
-    have e : ((fderiv ℂ c.K (realInclusion 2 x) (realInclusion 2 v)).1 -
-        realInclusion 2 v) i = fderiv ℂ (c.emb.angleAt 2 i.val) (realInclusion 2 x)
-          (realInclusion 2 v) := by
-      rw [Pi.sub_apply, TorusCertificate.K, fderiv_eval_fst_apply]
-      ring
-    rw [e]
-    refine ((fderiv ℂ (c.emb.angleAt 2 i.val) (realInclusion 2 x)).le_opNorm _).trans ?_
-    rw [norm_realInclusion]
-    refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg v)
-    have hrow := hrows i.val i.isLt
-    exact (norm_fderiv_realComp_le_rowDerivUp _ _ x).trans
-      ((LawfulCertArith.ble_sound _ _ hrow).trans (LawfulCertArith.ofRatDown_le lam))
-  · have hρ' : (0 : ℚ) < c.params.rhoInf := by exact_mod_cast hρ
-    simp only [corr]
-    have : c.params.disp / c.params.rhoInf < 1 - lam := by
-      rw [div_lt_iff₀ hρ']; linarith
-    linarith
-
 /-- **Soundness of the action-row check** (TF5). -/
 theorem checkActRow_sound {c : TorusCertificate 2 α} {Lam : ℚ} (h : checkActRow c Lam = true) :
     0 ≤ (Lam : ℝ) ∧ ∀ x v : Fin 2 → ℝ,
@@ -181,9 +146,9 @@ theorem checkAngleSup_sound {c : TorusCertificate 2 α} {Ubar : ℚ}
 sub-checks of the certifier, and the Hamiltonian identity (TF1). -/
 def torusFacts_of_checks {c : TorusCertificate 2 α} (hid : IsLG00Ham c.H)
     (hs : checkStatic c = true) (hh : checkHamBounds c = true) {lam Lam Ubar : ℚ}
-    (hE : checkEnergyLevel c = true) (hA : checkAngleRowsReal c lam = true)
+    (hE : checkEnergyLevel c = true) (hA : checkAngleGraphReal c lam = true)
     (hL : checkActRow c Lam = true) (hU : checkAngleSup c Ubar = true) : TorusFacts c :=
-  have hang := checkAngleRowsReal_sound hA (checkStatic_sound hs).hρinf
+  have hang := checkAngleGraphReal_sound hs hA
   { lam := lam
     Lam := Lam
     Ubar := Ubar
@@ -194,7 +159,10 @@ def torusFacts_of_checks {c : TorusCertificate 2 α} (hid : IsLG00Ham c.H)
     angle := hang.1
     act := checkActRow_sound hL
     supU := checkAngleSup_sound hU
-    tr1 := hang.2 }
+    tr1 := by
+      have h := hang.2
+      simp only [corr]
+      exact_mod_cast h }
 
 end Lawful
 

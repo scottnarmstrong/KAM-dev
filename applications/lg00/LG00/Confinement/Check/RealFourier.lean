@@ -232,6 +232,7 @@ theorem norm_realComp_real_le (d : ℤ) (P : Option (CertRealPoly α)) (x : Fin 
     simp only [Option.map_some, Option.getD_some, optMagUp]
     exact mul_le_mul h2 (norm_eval_real_le P x) (norm_nonneg _) (ballPiHi_pos d).le
 
+omit [LawfulCertArith α] in
 theorem hasFDerivAt_realComp (d : ℤ) (P : Option (CertRealPoly α)) (θ : Fin n → ℂ) :
     HasFDerivAt (realComp n d P)
       ((2 * (Real.pi : ℂ)) ^ d • (P.map fun P => polyDeriv n P θ).getD 0) θ := by
