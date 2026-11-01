@@ -58,7 +58,7 @@ def box_module():
     radius = [(BOX_HI[j] - BOX_LO[j]) / 2 + PAD for j in range(2)]
     body = ["/-- **The action box** `B = [α, β]` of the confinement, its derivative bounds `m`, `M` (CF2, CF3),",
             "and the polydisc of `checkBoxDeriv`'s disc pass (strip `ρ = 10⁻⁶`, the box plus `10⁻⁶`). -/",
-            "def lg00Box : BoxData where",
+            "def lg00ConfBox : BoxData where",
             "  boxLo := ![%s, %s]" % (lit(BOX_LO[0]), lit(BOX_LO[1])),
             "  boxHi := ![%s, %s]" % (lit(BOX_HI[0]), lit(BOX_HI[1])),
             "  m := %s" % lit(BOX_M_LO),
@@ -67,7 +67,7 @@ def box_module():
     body += LL.wrap("centre := [%s]" % ", ".join(lit(x) for x in centre), indent="  ")
     body += LL.wrap("radius := [%s]" % ", ".join(lit(x) for x in radius), indent="  ")
     text = LL.module(["LG00.Confinement.Check.Box"], "# LG00 confinement: the action box (generated)\n\n"
-                     "`scripts/sjs/lg00cert/lg00_emit_conf.py box`.", body, ns="LG00.Box", opens=CONF_OPENS)
+                     "`scripts/sjs/lg00cert/lg00_emit_conf.py box`.", body, ns="LG00", opens=CONF_OPENS)
     return LL.write(LL.PKG, "LG00.Box.Data", text)
 
 
@@ -88,20 +88,20 @@ def torus_module(pkl):
         LL.TREE, float(lam), float(Lam), float(Ubar), float(bound), float(margin)))
     assert margin > F(1, 10000), "TR2 margin too small"
     sep, tr2 = ("checkSepLower", "checkTR2Lower") if lower else ("checkSepUpper", "checkTR2Upper")
-    body = ["/-- The confinement data of this torus (LG00-CONF revision 4): `λ`, `Λ`, `Ū` and the bound of `a₁` at",
-            "the initial angle (%s). -/" % ("`Â`, lower torus" if lower else "`Ǎ`, upper torus"),
+    body = ["/-- The confinement data of this torus (LG00-CONF revision 4): `λ`, `Λ`, `Ū` and the bound",
+            "of `a₁` at the initial angle (%s). -/" % ("`Â`, lower torus" if lower else "`Ǎ`, upper torus"),
             "def lg00ConfData : TorusCheckData where",
             "  lam := %s" % lit(lam), "  Lam := %s" % lit(Lam), "  Ubar := %s" % lit(Ubar),
             "  bound := %s" % lit(bound), ""]
-    checks = [("checkEnergyLevel", "checkEnergyLevel lg00Cert"),
-              ("checkAngleGraphReal", "checkAngleGraphReal lg00Cert lg00ConfData.lam"),
-              ("checkActRow", "checkActRow lg00Cert lg00ConfData.Lam"),
-              ("checkAngleSup", "checkAngleSup lg00Cert lg00ConfData.Ubar"),
-              ("checkSep", "%s lg00Cert lg00RhoData lg00ConfData.bound" % sep),
-              ("checkTR2", "%s lg00Cert lg00ConfData" % tr2)]
+    checks = [("conf_energy", "checkEnergyLevel lg00Cert"),
+              ("conf_angle", "checkAngleGraphReal lg00Cert lg00ConfData.lam"),
+              ("conf_act", "checkActRow lg00Cert lg00ConfData.Lam"),
+              ("conf_sup", "checkAngleSup lg00Cert lg00ConfData.Ubar"),
+              ("conf_sep", "%s lg00Cert lg00RhoData lg00ConfData.bound" % sep),
+              ("conf_tr2", "%s lg00Cert lg00ConfData" % tr2)]
     for nm, st in checks:
-        body += ["theorem lg00_%s : %s = true := by" % (nm, st), "  decide +kernel", ""]
-    body += ["theorem lg00_checkTorusRange : checkTorusRange lg00Cert lg00ConfData.actRange = true := rfl"]
+        body += ["theorem %s : %s = true := by" % (nm, st), "  decide +kernel", ""]
+    body += ["theorem conf_range : checkTorusRange lg00Cert lg00ConfData.actRange = true := rfl"]
     text = LL.module([LL.mod("Data.Cert"), "LG00.Confinement.Check.Assemble", "LG00.Confinement.Check.InitData",
                       "KAM.Application.GraphCheck"],
                      "# LG00 confinement: the checks of this torus (generated)\n\n"
@@ -112,20 +112,20 @@ def torus_module(pkl):
 
 def common_module():
     body = ["/-- **CF2, CF3**: the disc pass of the jet on the box polydisc, through the jet bridge. -/",
-            "theorem lg00_checkBoxDeriv : checkBoxDeriv LG00.TP.lg00Cert lg00Box = true :=",
+            "theorem conf_box : checkBoxDeriv LG00.TP.lg00Cert lg00ConfBox = true :=",
             "  checkBoxDeriv_of_balls (by",
-            "      show lg00Ham.jet.prog.balls 2 lg00Box.weight lg00Box.centre lg00Box.radius 30 = _",
+            "      show lg00Ham.jet.prog.balls 2 lg00ConfBox.weight lg00ConfBox.centre lg00ConfBox.radius 30 = _",
             "      rw [lg00Ham_jet]",
-            "      exact lg00BoxSlpBalls)",
+            "      exact Box.lg00BoxSlpBalls)",
             "    (by decide +kernel) (by decide +kernel)", "",
             "/-- **CF1, RB1–RB4** of the two certificates and the box. -/",
-            "theorem lg00_checkConfCommon :",
+            "theorem conf_common :",
             "    checkConfCommon LG00.TP.lg00Cert LG00.TPP.lg00Cert LG00.TP.lg00ConfData",
-            "      LG00.TPP.lg00ConfData lg00Box = true := by",
+            "      LG00.TPP.lg00ConfData lg00ConfBox = true := by",
             "  decide +kernel"]
     text = LL.module(["LG00.TP.Final.Conf", "LG00.TPP.Final.Conf", "LG00.Box.Balls.All", "LG00.JetBridge"],
                      "# LG00 confinement: the common checks (generated)\n\n"
-                     "`scripts/sjs/lg00cert/lg00_emit_conf.py common`.", body, ns="LG00.Box", opens=CONF_OPENS)
+                     "`scripts/sjs/lg00cert/lg00_emit_conf.py common`.", body, ns="LG00", opens=CONF_OPENS)
     return LL.write(LL.PKG, "LG00.ConfCommon", text)
 
 

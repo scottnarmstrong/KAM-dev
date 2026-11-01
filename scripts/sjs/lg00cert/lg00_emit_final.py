@@ -144,7 +144,8 @@ def emit(S, root):
                     indent="    ")
     body += ["  apply sitesOk_of", "  intro s hs", "  rw [lg00_kp] at hs", "  interval_cases s"]
     body += ["  · exact ⟨lg00SiteOk_d%d, lg00SiteOk_b%d⟩" % (s_, s_) for s_ in range(KP)]
-    files.append(write(root, "SitesOk", [NSF + ".Wit", NSF + ".SitesSmall"] + [NSF + ".Site_" + x for x in ESI.LARGE] +
+    files.append(write(root, "SitesOk", [NSF + ".Wit", NSF + ".SiteClock"] + [NSF + ".SiteS_" + x for x in ESI.SMALL] +
+                       [NSF + ".Site_" + x for x in ESI.LARGE] +
                        ["Mathlib.Tactic.IntervalCases"], "the certified sites of the witness", body))
     body = ["theorem lg00_refinedCore : refinedCoreS 2 lg00Cert.params lg00Cert.freqBox lg00RW = true :=",
             "  refinedCoreS_of lg00RC0 lg00RC1 lg00RC2 lg00RC3 lg00_sitesOk lg00RC4 lg00RC5"]

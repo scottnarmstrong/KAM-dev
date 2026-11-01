@@ -25,9 +25,9 @@ DOM = LL.mod("Data.Cert")               # the module of the domain
 SLP = ("lg00SlpBalls", "lg00Jet.prog.balls 2 lg00Cert.weightH lg00Cert.centre lg00Cert.radius lg00Cert.expOrder")
 BOX = "--box" in sys.argv               # LG00-T2: the box polydisc of checkBoxDeriv (run with LG00_TREE=Box)
 if BOX:
-    ARGS = "slpBallPrec 2 lg00Box.weight lg00Box.centre lg00Box.radius 30"
+    ARGS = "slpBallPrec 2 lg00ConfBox.weight lg00ConfBox.centre lg00ConfBox.radius 30"
     DOM = "LG00.Box.Data"
-    SLP = ("lg00BoxSlpBalls", "lg00Jet.prog.balls 2 lg00Box.weight lg00Box.centre lg00Box.radius 30")
+    SLP = ("lg00BoxSlpBalls", "lg00Jet.prog.balls 2 lg00ConfBox.weight lg00ConfBox.centre lg00ConfBox.radius 30")
 BALLS_PER_DEF = 120
 
 

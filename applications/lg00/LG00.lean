@@ -6,6 +6,7 @@ Authors: Scott Armstrong, Zohar Komargodski
 module
 
 public import LG00.CFCertificate
+public import LG00.ConfCommon
 public import LG00.Confinement.Instance
 public import LG00.ContFrac
 public import LG00.Format
@@ -33,6 +34,11 @@ public import LG00.Physical.HamIdentity
 public import LG00.Physical.Poly
 public import LG00.Physical.Reify
 public import LG00.Physical.Transport
+public import LG00.TP.Final.Conf
+public import LG00.TP.Main
+public import LG00.TPP.Final.Conf
+public import LG00.TPP.Main
+public import LG00.Window
 
 /-!
 # LG00

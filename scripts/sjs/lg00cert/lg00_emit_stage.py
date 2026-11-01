@@ -36,6 +36,7 @@ ENV = os.environ.get
 GROUP = int(ENV("LG00_GROUP", "1"))                  # shards per group (4 in the products of frozen modules)
 CHUNK_SLOTS = int(ENV("LG00_CHUNK", "1500"))         # product slots per decode chunk
 BIN = float(ENV("LG00_BIN", "30"))                   # estimated kernel seconds per module
+LINES_MAX = 1250                         # body and import lines per packed module (cap 1400 with the header)
 BIN_MAX = int(ENV("LG00_BIN_MAX", "16"))             # pieces per module
 # cost model (kernel seconds; calibrated on the L = 20 run: product parts ran 2.5-3.1x the L = 8 values, residual and
 # radius checks 5-9x, a product segment's final check 25 s; kernel memory accumulates over the declarations of a
@@ -333,17 +334,19 @@ class Stage:
         assert taken <= set(bykey), "frozen pieces missing: %s" % sorted(taken - set(bykey))[:5]
         bins = {i: [bykey[k] for k in ks] for i, ks in frozen.items()}
         free = (i for i in range(10 ** 6) if i not in bins)
-        cur, cost, mem = [], 0.0, 0.0
+        cur, cost, mem, nl = [], 0.0, 0.0, 0
         for p in self.pieces:
             if p[0] in taken:
                 continue
             m = self.mem.get(p[0], M_SMALL)
-            if cur and (cost + p[2] > BIN or mem + m > MEMB or len(cur) >= BIN_MAX):
+            pl = len(p[6]) + 1 + len({dmod(n) for n in p[3]}) + len(p[4]) + len(p[5])   # body and imports
+            if cur and (cost + p[2] > BIN or mem + m > MEMB or len(cur) >= BIN_MAX or nl + pl > LINES_MAX):
                 bins[next(free)] = cur
-                cur, cost, mem = [], 0.0, 0.0
+                cur, cost, mem, nl = [], 0.0, 0.0, 0
             cur.append(p)
             cost += p[2]
             mem += m
+            nl += pl
         if cur:
             bins[next(free)] = cur
         home = {}
@@ -361,6 +364,8 @@ class Stage:
             body = []
             for p in bn:
                 body += p[6] + [""]
+            if len(body) > LINES_MAX + 100:
+                raise SystemExit("module %s too long: pieces %s" % (mod, [(p[0], p[1], len(p[6])) for p in bn]))
             kinds = sorted(set(p[1] for p in bn))
             doc = "# LG00 %s stage, module %d (generated)\n\n" % (self.tag, bi) + "\n".join(LL.wrap(
                 "Pieces: " + ", ".join("%s (%s)" % (p[0], p[1]) for p in bn) + ".", indent=""))

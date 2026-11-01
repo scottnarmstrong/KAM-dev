@@ -5,9 +5,11 @@ From V2-SITES-SIGN's sites JSON (docs/campaign/studies/v2-sites-data/sites_<tp|t
 its block bounds (scripts/certifier/lg00_sites_emit.py, imported): under LG00/<TREE>/Final/ (env LG00_TREE),
   SiteWits.lean     the short reflected box `lg00SiteBox`, `lg00SiteKappa`, `lg00SiteGamma`, and the bite witness
                     `lg00Site_<name> : BiteWit := ⟨E1, l, 8, B⟩` of each site d0..d3, b0..b3
-  SitesSmall.lean   `biteOk` of the sites decided directly (b0, b1, d0, b2), one declaration each
-  Site_<name>.lean  the large sites (d1, d2, d3, b3): the block bounds `U`, one theorem per block of 2^9 fibres, and
-                    `biteOk` by `biteOk_of_shards` (V2-SITES-SIGN's pattern)
+  SiteClock.lean    `clockOk` of the box
+  SiteS_<name>.lean `biteOk` of a site decided directly (b0, b1, d0, b2), one module each
+  SiteD_<name>.lean the data and block bounds `U` of a large site (d1, d2, d3, b3)
+  SiteK_<name>_<g>  its blocks of 2^9 fibres, at most 4 per module (d3's blocks 8-15 one per module)
+  Site_<name>.lean  its `biteOk` by `biteOk_of_shards` (V2-SITES-SIGN's pattern)
 The assembly (`sitesOk` of the witness) is in lg00_emit_final.py.  Usage: imported by lg00_emit_final.py.
 """
 import json, os, sys
@@ -24,6 +26,7 @@ import bite_sign as BS          # noqa: E402
 KP = 4
 SMALL, LARGE = ("b0", "b1", "d0", "b2"), ("d1", "b3", "d2", "d3")
 L0 = 9
+BLOCKS = 4                       # blocks of 2^L0 fibres per module (V2-SITES audit: memory accumulates)
 OPENS = ("KAM", "KAM.Certificate", "KAM.CertificateSharp", "KAM.CertificateSharp.V2")   # not KAM.Sharp2.Examples (another biteData)
 
 
@@ -76,13 +79,18 @@ def emit(root, write):
                  "def lg00Site_%s : BiteWit := ⟨%s, %d, 8, %s⟩" % (name, lit(E1), l, lit(B))]
     files.append(write(root, "SiteWits", ["KAM.CertificateSharp.V2.SiteShard"], "the certified sites' witnesses",
                        body))
-    body = ["theorem lg00_clock : clockOk lg00SiteBox lg00SiteKappa = true := by", "  decide +kernel"]
+    # the clock, and each direct site in a module of its own (a whole l = 10 bite reaches ~5 GB)
+    files.append(write(root, "SiteClock", [LL.mod("Final.SiteWits")], "the clock of the sites' box",
+                       ["theorem lg00_clock : clockOk lg00SiteBox lg00SiteKappa = true := by", "  decide +kernel"]))
     for name in SMALL:
         b, c, E1, l, B, U = sd[name]
-        body += ["", "theorem lg00Bite_%s :" % name,
-                 "    biteOk lg00SiteBox lg00SiteKappa lg00SiteGamma %s %s lg00Site_%s = true := by" % (
-                     lit(b), lit(c), name), "  decide +kernel"]
-    files.append(write(root, "SitesSmall", [LL.mod("Final.SiteWits")], "the small sites, decided directly", body))
+        body = ["theorem lg00Bite_%s :" % name,
+                "    biteOk lg00SiteBox lg00SiteKappa lg00SiteGamma %s %s lg00Site_%s = true := by" % (
+                    lit(b), lit(c), name), "  decide +kernel"]
+        files.append(write(root, "SiteS_" + name, [LL.mod("Final.SiteWits")], "the site `%s`, decided directly" % name,
+                           body))
+    # the large sites: data, blocks in modules of at most BLOCKS (late d3 blocks alone: kernel memory accumulates
+    # across blocks in one process, V2-SITES audit), and the bite
     for name in LARGE:
         b, c, E1, l, B, U = sd[name]
         M = l - L0
@@ -91,17 +99,29 @@ def emit(root, write):
                     name, lit(b), name), "",
                 "/-- The bounds of its blocks. -/", "def lg00SiteU_%s : List ℚ := [" % name]
         body += LL.wrap(", ".join(lit(x) for x in U) + "]", indent="  ")
-        for j in range(2 ** M):
-            body += ["", "theorem lg00SiteShard_%s_%d :" % (name, j),
-                     "    shardOk lg00SiteD_%s %d (%d * 2 ^ %d) (lg00SiteU_%s.getD %d 0) = true := by" % (
-                         name, L0, j, L0, name, j), "  decide +kernel"]
+        files.append(write(root, "SiteD_" + name, [LL.mod("Final.SiteWits")], "the data of the site `%s`" % name, body))
+        groups, j = [], 0
+        while j < 2 ** M:
+            k = 1 if (name == "d3" and j >= 8) else BLOCKS
+            groups.append(list(range(j, min(j + k, 2 ** M))))
+            j += k
+        kmods = []
+        for g, blocks in enumerate(groups):
+            body = []
+            for j in blocks:
+                body += ["theorem lg00SiteShard_%s_%d :" % (name, j),
+                         "    shardOk lg00SiteD_%s %d (%d * 2 ^ %d) (lg00SiteU_%s.getD %d 0) = true := by" % (
+                             name, L0, j, L0, name, j), "  decide +kernel", ""]
+            kmods.append(LL.mod("Final.SiteK_%s_%d" % (name, g)))
+            files.append(write(root, "SiteK_%s_%d" % (name, g), [LL.mod("Final.SiteD_" + name)],
+                               "the site `%s`, blocks %d-%d" % (name, blocks[0], blocks[-1]), body[:-1]))
         cases = ["  · exact lg00SiteShard_%s_%d" % (name, j) for j in range(2 ** M)]
-        body += ["", "theorem lg00Bite_%s :" % name,
-                 "    biteOk lg00SiteBox lg00SiteKappa lg00SiteGamma %s %s lg00Site_%s = true := by" % (
-                     lit(b), lit(c), name),
-                 "  refine biteOk_of_shards (l₀ := %d) (M := %d) rfl lg00SiteU_%s (by decide +kernel)" % (L0, M, name),
-                 "    (by decide +kernel) (by decide +kernel) (fun j hj => ?_) (by decide +kernel) (by decide +kernel)",
-                 "  have hj' : j < %d := hj" % 2 ** M, "  interval_cases j"] + cases
-        files.append(write(root, "Site_" + name, [LL.mod("Final.SiteWits"), "Mathlib.Tactic.IntervalCases"],
+        body = ["theorem lg00Bite_%s :" % name,
+                "    biteOk lg00SiteBox lg00SiteKappa lg00SiteGamma %s %s lg00Site_%s = true := by" % (
+                    lit(b), lit(c), name),
+                "  refine biteOk_of_shards (l₀ := %d) (M := %d) rfl lg00SiteU_%s (by decide +kernel)" % (L0, M, name),
+                "    (by decide +kernel) (by decide +kernel) (fun j hj => ?_) (by decide +kernel) (by decide +kernel)",
+                "  have hj' : j < %d := hj" % 2 ** M, "  interval_cases j"] + cases
+        files.append(write(root, "Site_" + name, kmods + ["Mathlib.Tactic.IntervalCases"],
                            "the large site `%s`, by shards" % name, body))
     return files, dict(gamma=gamma, kappa=kap, bw=bw, sites=sd)
