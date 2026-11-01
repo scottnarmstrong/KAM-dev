@@ -2,7 +2,7 @@
 """HD-LAYER: extrapolate the measured slice to one cell and to the cover (untrusted tooling; every output is an
 *estimate* built on the measured receipts).
 
-  python3 -I extrapolate.py PLAN_DIR LOG_DIR CENSUS.json [--json=OUT]
+  python3 -I extrapolate.py PLAN_DIR LOG_DIR CENSUS.json [--json=OUT] [--scenario=NAME:M:PRODUCTS:PAIRS ...]
 
 Model. A product-coefficient probe costs CPU = c0 + cn * (nodes held) + cp * (pair products) (least squares over the
 measured `coef` probes; kernel time likewise). The other blocks (sums, affine, scalings, candidates, remainders,
@@ -78,6 +78,10 @@ def main():
     fixed_cpu = sum(o["cpu"] for k, o in other.items() if k not in ("lin", "attack"))
     fixed_ker = sum(o["kernel"] for k, o in other.items() if k not in ("lin", "attack"))
     est = {}
+    # extra scenarios: --scenario=name:M:total_mul:total_pairs (e.g. the order-2 identity form, 88 dense products)
+    for sc in [x.split("=", 1)[1] for x in sys.argv if x.startswith("--scenario=")]:
+        nm, Mo, tm, tp = sc.split(":")
+        cen[nm] = dict(M=int(Mo), total_mul=int(tm), total_pairs=int(tp))
     for order, c in sorted(cen.items()):
         Mo = c["M"]
         tp, tm = c["total_pairs"], c["total_mul"]

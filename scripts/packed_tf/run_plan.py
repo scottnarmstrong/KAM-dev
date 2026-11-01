@@ -3,7 +3,7 @@
 summarise the receipts (untrusted tooling).
 
   python3 -I run_plan.py run PLAN_DIR LOG_DIR [--cap=4G] [--only=PREFIX,...] [--stop-at=HH:MM]  (UTC; skips done)
-  python3 -I run_plan.py sum PLAN_DIR LOG_DIR [--json=OUT]
+  python3 -I run_plan.py sum PLAN_DIR LOG_DIR [--json=OUT] [--csv=OUT]
 
 A probe is done when LOG_DIR/<name>.cost exists. `sum` reports, per kind and in total: probes, passes (exit 0, no
 error), wall, CPU (user + sys), kernel time (the profiler's `type checking took`), the largest cgroup charge, OOM
@@ -91,6 +91,14 @@ def main():
                                                                      tot["kernel"], tot["peak"], tot["planned"]))
     if opt("json", ""):
         json.dump(dict(kinds=kinds, total=tot, rows=rows), open(opt("json", ""), "w"), indent=1)
+    if opt("csv", ""):
+        with open(opt("csv", ""), "w") as fh:
+            fh.write("name,kind,nodes,pairs,outputs,ok,wall_s,user_s,sys_s,kernel_s,peak_bytes,oom_kill\n")
+            for r in rows:
+                fh.write("%s,%s,%s,%s,%s,%d,%s,%s,%s,%s,%s,%s\n" % (
+                    r["name"], r["kind"], r.get("nodes", ""), r.get("pairs", ""), len(r.get("outputs", [])),
+                    int(r["ok"]), r["wall_s"], r["user_s"], r["sys_s"], r["kernel_s"],
+                    int(r["cgroup_sampled_peak_bytes"] or 0), int(r["oom_kill"] or 0)))
 
 
 if __name__ == "__main__":

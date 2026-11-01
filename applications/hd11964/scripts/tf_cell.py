@@ -11,7 +11,7 @@ are computed on a grid of N_j values of lam_j with mpmath at PREC bits (Kepler b
 Fourier coefficients by an exact integer DFT at scale 2^FB. Output (JSON): per planet and function the
 coefficients c_k (|k| <= K_j) of each monomial, as integers at scale 2^FB, and the alias and tail estimates.
 
-Usage: python3 -I tf_cell.py OUT.json [--Kc=140] [--Kb=20] [--Nc=512] [--Nb=64] [--ec=0.6]
+Usage: python3 -I tf_cell.py OUT.json [--Kc=140] [--Kb=20] [--Nc=512] [--Nb=64] [--ec=0.6] [--h_xc=3/100 ...]
 Run under the 8 GB cap (systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0 nice -n 10 ...).
 Apache-2.0.
 """
@@ -244,6 +244,8 @@ def main():
     xi_c = mp.sqrt(2 * Gc)
     # polydisc radii (normalised u = (x - centre)/h): design section 8, h ~ 0.3 R at e_c = 0.61
     h = dict(Lc=Fr(11, 10 ** 4), Lb=Fr(4, 10 ** 3), xc=Fr(3, 100), ec=Fr(15, 1000), xb=Fr(8, 100), eb=Fr(8, 100))
+    for key in h:                                       # --h_xc=3/400 etc. override a radius
+        h[key] = Fr(opt("h_" + key, str(h[key])))
     cen_c = (Lc[0], xi_c, mp.mpf(0))
     cen_b = (Lc[1], mp.mpf(0), mp.mpf(0))
     pc = planet(m, 0, cen_c, [HM.R(h["Lc"]), HM.R(h["xc"]), HM.R(h["ec"])], Nc, Kc)
