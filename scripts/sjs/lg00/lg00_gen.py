@@ -299,7 +299,9 @@ def run(pkl, L, rho, mu, cutFull, cutLow, out, kcap=None):
     nrm = C.freqNormLo(box)
     nu = up3(F(1, 10 ** 6) * nrm * F(999, 1000)) * F(99, 100)
     # domain from the embedding (sup over the strip of the angle displacement and the actions)
-    budgets = {"cfgFull": F(1, 10 ** (L + 12)), "cfgLow": F(1, 10 ** 12)}
+    # LG00-T2: the cfgFull rounding budget is capped below by the precision (CertFixed PB cannot meet less than
+    # ~2^-PB per packed product; 10^-(L+12) is 10^-30 at L = 18, finer than 2^-96)
+    budgets = {"cfgFull": max(F(1, 10 ** (L + 12)), F(1, 2 ** (PB - 6))), "cfgLow": F(1, 10 ** 12)}
     eng = PK.PackedEngine(budgets)
     cfgFull = M.Cfg("cfgFull", cutFull, EXP_ORDER, EXP_HALV, None, eng)
     cfgLow = M.Cfg("cfgLow", cutLow, EXP_ORDER, EXP_HALV, None, eng)
