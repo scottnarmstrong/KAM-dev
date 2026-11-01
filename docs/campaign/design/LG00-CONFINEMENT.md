@@ -201,24 +201,29 @@ gives `H(θ, a) − E ≤ M·Wd − m(β₁ − q₂) < 0`.
 This is conjunct 2 of `lg00_kamTorus`'s shape. LG00-T2's theorems may also carry conjunct 1, the Hamiltonian
 identity; the instance then uses `.2`.
 
+As implemented (`LG00/Confinement/Instance.lean`; `′`/`″` are not Lean identifiers, so `c₁, c₂` are the
+certificates of `T′, T″`):
+
 ```lean
-/-- The instance, parametric in the two certificates. -/
-theorem lg00_confinement_of {α′ α″ : Type} [CertArith α′] [CertArith α″]
-    {c′ : TorusCertificate 2 α′} {c″ : TorusCertificate 2 α″} {ω′ ω″ : Fin 2 → ℝ} {P′ P″ : ℝ → Prop}
-    (hT′ : ∃ Kinf sinf, lg00TorusWith c′ ω′ Kinf sinf ∧ P′ sinf)
-    (hT″ : ∃ Kinf sinf, lg00TorusWith c″ ω″ Kinf sinf ∧ P″ sinf)
-    (hF : LG00ConfFacts c′ c″) :
+theorem lg00_confinement_of {α₁ α₂ : Type} [CertArith α₁] [LawfulCertArith α₁] [CertArith α₂]
+    [LawfulCertArith α₂] {c₁ : TorusCertificate 2 α₁} {c₂ : TorusCertificate 2 α₂}
+    {ω₁ ω₂ : Fin 2 → ℝ} {P₁ P₂ : ℝ → Prop}
+    (hT₁ : ∃ Kinf sinf, lg00TorusWith c₁ ω₁ Kinf sinf ∧ P₁ sinf)
+    (hT₂ : ∃ Kinf sinf, lg00TorusWith c₂ ω₂ Kinf sinf ∧ P₂ sinf)
+    (hF : LG00ConfFacts c₁ c₂) :
     ∃ z : ℝ → (Fin 2 → ℝ) × (Fin 2 → ℝ),
       z 0 = lg00Table3 ∧ (∀ t, HasDerivAt z (lg00H11Field (z t)) t) ∧
+      (∀ z' : ℝ → (Fin 2 → ℝ) × (Fin 2 → ℝ), z' 0 = lg00Table3 →
+        (∀ t, HasDerivAt z' (lg00H11Field (z' t)) t) → z' = z) ∧
       (∀ t, lg00H11 (z t).1 (z t).2 = lg00H11 lg00Table3.1 lg00Table3.2) ∧
-      (∀ t j, (lg00Ic j : ℝ) + lg00Ell * hF.α j < lg00NormalAction (z t) j ∧
-        lg00NormalAction (z t) j < (lg00Ic j : ℝ) + lg00Ell * hF.β j) ∧
-      ∃ (K′ K″ : (Fin 2 → ℂ) → (Fin 2 → ℂ) × (Fin 2 → ℂ)) (s′ s″ : ℝ),
-        lg00TorusWith c′ ω′ K′ s′ ∧ P′ s′ ∧ lg00TorusWith c″ ω″ K″ s″ ∧ P″ s″ ∧
+      (∀ t j, ((lg00Ic j + lg00Ell * hF.boxLo j : ℚ) : ℝ) < lg00NormalAction (z t) j ∧
+        lg00NormalAction (z t) j < ((lg00Ic j + lg00Ell * hF.boxHi j : ℚ) : ℝ)) ∧
+      ∃ (K₁ K₂ : (Fin 2 → ℂ) → (Fin 2 → ℂ) × (Fin 2 → ℂ)) (s₁ s₂ : ℝ),
+        lg00TorusWith c₁ ω₁ K₁ s₁ ∧ P₁ s₁ ∧ lg00TorusWith c₂ ω₂ K₂ s₂ ∧ P₂ s₂ ∧
         ∀ t, ∃ p : (Fin 2 → ℝ) × (Fin 2 → ℝ), p ∈ lg00PositivePhase ∧ lg00Psi p = z t ∧
-          ∃ θ′ θ″ : Fin 2 → ℝ,
-            (realRestriction K′ θ′).1 = p.1 ∧ (realRestriction K″ θ″).1 = p.1 ∧
-            (realRestriction K′ θ′).2 0 < p.2 0 ∧ p.2 0 < (realRestriction K″ θ″).2 0
+          ∃ θ₁ θ₂ : Fin 2 → ℝ,
+            (realRestriction K₁ θ₁).1 = p.1 ∧ (realRestriction K₂ θ₂).1 = p.1 ∧
+            (realRestriction K₁ θ₁).2 0 < p.2 0 ∧ p.2 0 < (realRestriction K₂ θ₂).2 0
 ```
 
 **Reading.**
@@ -234,10 +239,9 @@ theorem lg00_confinement_of {α′ α″ : Type} [CertArith α′] [CertArith α
 **The final theorem**, once LG00-T2 lands its two theorems and the facts: `LG00.lg00_confinement`. It has the same
 conclusion with `c′, c″, ω′, ω″` and the eq. (51) windows fixed, and no hypotheses.
 
-**Optional conjunct (cheap; added if time permits): "the" solution.** Every solution on an open interval
-`(a, b) ∋ 0` through the Table 3 point agrees with `z` there. The proof: `lg00H11Field` is C¹, hence locally
-Lipschitz, so local uniqueness (`ODE_solution_unique_of_eventually`) holds, and the set where the two agree is
-clopen.
+**"The" solution (added).** Every global solution through the Table 3 point is `z`
+(`lg00_solution_unique`). The proof: `lg00H11Field` is analytic, hence locally Lipschitz, so local uniqueness
+(`ODE_solution_unique_of_eventually`) holds, and the set of times where the two solutions agree is clopen.
 
 **Instance proof.**
 - **Transport to physical time.** `z τ = lg00Psi (w (τ / (2πκ)))`, with `w` from `twoTorus_confinement` at
