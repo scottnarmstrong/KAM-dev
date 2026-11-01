@@ -196,8 +196,9 @@ def wit_node(C, bk, D, kind, na, lv, aC, lb, ops):
     """The exported node of an `inv` or `sqrt` slot (`JetWit.lean`): the candidate (the landed output, packed) with
     the radius from its residual; constants c_A = c_S = 1, s0 = 1/2 for `sqrt`."""
     L, B = C.Lb, C.B
-    x = (sum(v << (L.w * L.slot(tuple(k))) for k, v in lv["re"]),
-         sum(v << (L.w * L.slot(tuple(k))) for k, v in lv["im"]))
+    re, im, _ = round_leaf(C, lv)                       # the candidate at 2^P (untrusted; V2-PACKED-P64)
+    x = (sum(v << (L.w * L.slot(tuple(k))) for k, v in re),
+         sum(v << (L.w * L.slot(tuple(k))) for k, v in im))
     cand = JG.Node(False, 2 ** lb, P, x, 0, C.pnorm(L, P, x) if bk is not None else None)
     neg = lambda nd: JG.Node(nd.u, nd.A, nd.e, (-nd.x[0], -nd.x[1]), nd.r, nd.nb)
     one = const_node(C, D, "1/0/0", aC, lb)
