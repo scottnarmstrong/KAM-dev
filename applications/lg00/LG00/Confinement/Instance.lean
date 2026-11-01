@@ -14,10 +14,10 @@ public import LG00.Confinement.Bridge
 a predicate `P` on its frequency scalar (the eq. (51) windows of `Γ′` and `Γ″` in the final
 theorem), and the certificate-side facts `LG00ConfFacts c₁ c₂` (design section 4, revision 2):
 the solution of Hamilton's equations of (11) (LG00's orientation, time in years) through the
-Table 3 point exists for all time and is unique among global solutions; it keeps the energy `H₁₁(Table 3)`; its two normal-mode actions
-stay in explicit open intervals; and at every time its chart point lies strictly between the two
-certified tori `T′` (certificate `c₁`) and `T″` (certificate `c₂`): over its own angle, its action
-`a₁` is strictly between the tori's.
+Table 3 point exists for all time and is unique among global solutions; it keeps the energy
+`H₁₁(Table 3)`; its two normal-mode actions stay in explicit open intervals; and at every time
+its chart point lies strictly between the two certified tori `T′` (certificate `c₁`) and `T″`
+(certificate `c₂`): over its own angle, its action `a₁` is strictly between the tori's.
 
 The proof: `twoTorus_confinement` in the chart, with the tori `certGraphTorus` and the faces from
 `face_of_cone`; the chart orbit `w` is carried to LG00's variables by `z(τ) = Ψ(w(τ/(2πκ)))`
