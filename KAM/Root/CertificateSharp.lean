@@ -64,6 +64,7 @@ public import KAM.CertificateSharp.Packed.JetKeyed
 public import KAM.CertificateSharp.Packed.JetKeyedTests
 public import KAM.CertificateSharp.Packed.JetLeaf
 public import KAM.CertificateSharp.Packed.JetLeafR
+public import KAM.CertificateSharp.Packed.JetLeafRTests
 public import KAM.CertificateSharp.Packed.JetNode
 public import KAM.CertificateSharp.Packed.JetSeg
 public import KAM.CertificateSharp.Packed.JetStage
