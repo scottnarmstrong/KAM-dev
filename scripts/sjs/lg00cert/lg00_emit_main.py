@@ -27,6 +27,9 @@ TORI = {
                 window="lg00WindowTPP", w="0.00025790797112834715"),
 }
 OPENS = ("KAM", "KAM.Certificate", "LG00", "LG00.Confinement", "KAM.CertificateSharp.V2")
+# Final.Freq imports no KAM.CertificateSharp.V2 module, so it must not open that namespace (`unknown namespace`;
+# found by kamx-pk-gen, V2-PACKED-GEN 73d2aed2); it uses none of its names
+OPENS_FREQ = OPENS[:-1]
 
 
 def q(x):
@@ -110,7 +113,7 @@ def freq_module(root, T):
     imps = [LL.mod("Data.Cert"), "LG00.Model", "LG00.Window", "LG00.Confinement.Main"]
     text = LL.module(imps, "# LG00 %s final: the reference frequency (generated)\n\n"
                      "`scripts/sjs/lg00cert/lg00_emit_main.py`: `lg00_freqEncloses`, `lg00_diophantine`, "
-                     "`lg00_window`." % T["name"], body, opens=OPENS)
+                     "`lg00_window`." % T["name"], body, opens=OPENS_FREQ)
     return LL.write(root, LL.mod("Final.Freq"), text)
 
 
