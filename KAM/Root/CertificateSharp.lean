@@ -71,6 +71,7 @@ public import KAM.CertificateSharp.Packed.JetConsLoad
 public import KAM.CertificateSharp.Packed.JetConsTests
 public import KAM.CertificateSharp.Packed.JetConsTors
 public import KAM.CertificateSharp.Packed.JetConsTorsSound
+public import KAM.CertificateSharp.Packed.JetFront
 public import KAM.CertificateSharp.Packed.JetIngest
 public import KAM.CertificateSharp.Packed.JetKeyed
 public import KAM.CertificateSharp.Packed.JetKeyedTests
