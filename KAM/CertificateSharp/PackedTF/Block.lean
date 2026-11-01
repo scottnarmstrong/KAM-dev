@@ -95,6 +95,37 @@ def tfScaleOk (q : ℚ) (a out : JNode α) : Bool :=
       | none => false
     | none => false
 
+/-- **One coefficient of `q ± a`** (a constant shift, `1 - a`, `-a`). -/
+def tfAffOk (q : ℚ) (neg : Bool) (a out : JNode α) : Bool :=
+  match jConstQ n W pe cfg jb q with
+  | some c =>
+    match jAdd n jb c (if neg then jNeg a else a) with
+    | some o => jExportOk o out
+    | none => false
+  | none => false
+
+/-- The dyadic constant `z / 2^P` as a node on the one-slot layout (radius `0`). -/
+def jConstZ (z : ℤ) : JNode α :=
+  ⟨true, z.natAbs, jb.P, pcUnit jb.LU0.width (zslot n jb.LU0) z, ofInt 0,
+    ofRatUp ((z.natAbs : ℚ) / 2 ^ jb.P)⟩
+
+/-- **One coefficient of the dyadic multiple `(z / 2^P) a`** (the product with the constant node,
+then the reduce in place to `2^P`). -/
+def tfScaleZOk (z : ℤ) (a out : JNode α) : Bool :=
+  boxP jb a &&
+    match jMul n W jb (jConstZ n jb z) a jb.P with
+    | some m =>
+      match jRed n W jb m jb.P with
+      | some o => jExportOk o out
+      | none => false
+    | none => false
+
+/-- **One coefficient of `z / 2^P ± a`.** -/
+def tfAffZOk (z : ℤ) (neg : Bool) (a out : JNode α) : Bool :=
+  match jAdd n jb (jConstZ n jb z) (if neg then jNeg a else a) with
+  | some o => jExportOk o out
+  | none => false
+
 /-- The remainder of a truncated product, upward, from the coefficient bounds `a`, `b` and the
 remainders `r`, `s` of the factors. -/
 def tfMulRadUp (M : ℕ) (tl : List (ℕ × ℕ)) (a b : List α) (r s : α) : α :=
@@ -247,6 +278,64 @@ theorem tfScaleOk_sound {sw Nw : ℕ} (hW : checkWeight W sw Nw = true)
           ho) h
       · exact absurd h (by simp)
     · exact absurd h (by simp)
+  · exact absurd h (by simp)
+
+/-- **One coefficient of `q ± a`.** -/
+theorem tfAffOk_sound {sw Nw : ℕ} (hW : checkWeight W sw Nw = true)
+    (hpe : checkPiEnclosure pe = true) (B : JBookFacts n W jb) {q : ℚ} {neg : Bool}
+    {a out : JNode α} {f : (Fin n → ℂ) → ℂ} (ha : JEnc n W jb a f)
+    (h : tfAffOk n W pe cfg jb q neg a out = true) :
+    JEnc n W jb out (fun θ => (q : ℂ) + (if neg then -f θ else f θ)) := by
+  unfold tfAffOk at h
+  split at h
+  · rename_i c hc
+    split at h
+    · rename_i o ho
+      have hc' := jConstQ_sound hW hpe B hc
+      cases neg
+      · exact jExportOk_enc (jAdd_sound B hc' ha ho) h
+      · exact jExportOk_enc (jAdd_sound B hc' (jNeg_sound ha) ho) h
+    · exact absurd h (by simp)
+  · exact absurd h (by simp)
+
+/-- The dyadic constant node encloses its constant. -/
+theorem jConstZ_sound (B : JBookFacts n W jb) (z : ℤ) :
+    JEnc n W jb (jConstZ n jb z : JNode α) (fun _ => (z : ℂ) / 2 ^ jb.P) := by
+  refine ⟨fun _ => (z : ℂ), ?_, fun θ _ => ⟨?_, ?_⟩⟩
+  · simpa [jConstZ, jLay] using PCRep.unit (n := n) B.w0 B.s0 z
+  · simp [jConstZ, LawfulCertArith.val_ofInt]
+  · refine le_trans ?_ (LawfulCertArith.ofRatUp_ge _)
+    rw [norm_div, norm_pow, Complex.norm_ofNat, Complex.norm_intCast]
+    push_cast
+    rw [Nat.cast_natAbs, Int.cast_abs]
+    rfl
+
+/-- **One coefficient of a dyadic multiple.** -/
+theorem tfScaleZOk_sound {sw Nw : ℕ} (hW : checkWeight W sw Nw = true) (B : JBookFacts n W jb)
+    {z : ℤ} {a out : JNode α} {f : (Fin n → ℂ) → ℂ} (ha : JEnc n W jb a f)
+    (h : tfScaleZOk n W jb z a out = true) :
+    JEnc n W jb out (fun θ => (z : ℂ) / 2 ^ jb.P * f θ) := by
+  unfold tfScaleZOk at h
+  simp only [Bool.and_eq_true] at h
+  obtain ⟨-, h⟩ := h
+  split at h
+  · rename_i m hm
+    split at h
+    · rename_i o ho
+      exact jExportOk_enc (jRed_sound hW B (jMul_sound hW B (jConstZ_sound B z) ha hm) ho) h
+    · exact absurd h (by simp)
+  · exact absurd h (by simp)
+
+/-- **One coefficient of `z / 2^P ± a`.** -/
+theorem tfAffZOk_sound (B : JBookFacts n W jb) {z : ℤ} {neg : Bool} {a out : JNode α}
+    {f : (Fin n → ℂ) → ℂ} (ha : JEnc n W jb a f) (h : tfAffZOk n jb z neg a out = true) :
+    JEnc n W jb out (fun θ => (z : ℂ) / 2 ^ jb.P + (if neg then -f θ else f θ)) := by
+  unfold tfAffZOk at h
+  split at h
+  · rename_i o ho
+    cases neg
+    · exact jExportOk_enc (jAdd_sound B (jConstZ_sound B z) ha ho) h
+    · exact jExportOk_enc (jAdd_sound B (jConstZ_sound B z) (jNeg_sound ha) ho) h
   · exact absurd h (by simp)
 
 omit [LawfulCertArith α] in
