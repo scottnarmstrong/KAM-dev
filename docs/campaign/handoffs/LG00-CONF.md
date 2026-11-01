@@ -61,6 +61,11 @@ commits only. Steps:
   `twoTorus_confinement`, `certGraphTorus`, `lg00_solution_unique_Ioo`, `der₂_of_complex`, `der₁_of_complex` and
   `exists_global_solution` give `[propext, Classical.choice, Quot.sound]`.
 
+**`scripts/lint_sources.sh`** (this worktree): `check_lean_modules: PASS (3707 Lean files)`, `FROZEN-ANCHOR GUARD
+OK`; no forbidden-token, line-length or generated-root findings. It exits 1 only at the ABI stage, on an olean missing
+from the seeded snapshot (`KAM/Frozen/Planetary/Theorems/FixedSunPlanetaryKAM.olean`; not related to these modules,
+as on `lg00-conf`).
+
 **For the package owner (not mine to edit):** the root `LG00.lean` ("imports every module of the package") does not
 import `LG00.Confinement.*` yet. Adding `public import LG00.Confinement.Instance` (whose closure is all eleven
 modules), or each module, puts them in the default target.
