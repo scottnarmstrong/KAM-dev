@@ -34,7 +34,15 @@ commit; its from-scratch build check in a fresh clone).
   archive); the generator scripts are not shipped yet (they reference the campaign's tooling and inputs: a scrubbed
   `generator/` with the small JSON inputs is the proposal); `LG00Audit` ships, opt-in; the package is
   `lg00-confinement`.
-- **Fresh-clone build check: RUNNING** (`~/kam-data/lg00-repo-check/`): the synced tree in a scratch repository with
+- **Fresh-clone build check: BLOCKED at 11:26 UTC** (environment): user `scott`'s systemd user manager stopped (no
+  login session left; lingering not enabled: `/var/lib/systemd/linger/` lists only `jaume`, `zulip`), so
+  `/run/user/1004` and `user-1004.slice` are gone and `systemd-run --user` (the 4G scopes of every Lean process) fails
+  ("Failed to connect to bus"). The check had built 85 modules (step 1 and `LG00.JetBridge`, 6.08 GB, 26.5 s, from
+  `KAM-dev`'s GitHub source) and its first step-3 modules failed without running (empty logs); stopped by PID
+  (exit 143). To resume: an administrator runs `loginctl enable-linger scott` (or Scott opens a login session), then
+  `export XDG_RUNTIME_DIR=/run/user/1004 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1004/bus` and rerun
+  `bash ~/kam-data/lg00-repo-check/clone_build.sh` (the failed rows are retried; passed modules skipped).
+- **Fresh-clone build check** (`~/kam-data/lg00-repo-check/`): the synced tree in a scratch repository with
   a provisional commit (`src/`, "scratch: fresh-clone build check (not the release commit)"), cloned (`clone/`);
   `lake exe cache get` (Mathlib from its cache; `KAM-dev` cloned from GitHub at `617c5ddb`); then every module built
   from source, the needed `KAM-dev` modules included, one Lean process at a time (`clone_build.sh`:
