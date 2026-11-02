@@ -436,10 +436,19 @@ kamx-pk-gen's T′ table books Data at 326 modules and 3,673 CPU-s, 36 % of the 
     python3 -I scripts/packed/cons_bridge_gen.py --tree=TP && scripts/packed/cons_bridge_build.sh TP 4G
     python3 -I scripts/packed/cons_bridge_gen.py --tree=TPP && scripts/packed/cons_bridge_build.sh TPP 4G
     ```
-- **Lost at reboot (not needed):**
+- **The session's `/tmp` scratchpad is copied to `/home` (2026-11-02 04:05 UTC, 1.8 GB):**
+  `~/kam-data/v2-packed-cons/scratch-20261102/`, verified against the SHA-256 list `scratch-20261102.src.sha256`
+  beside it. Nothing in it is needed, but it holds:
   - the scratch copies of the measured sources (pinned by `PERF/alone/sources_sha256.txt`);
   - the toy driver packages (`cons_perf_drvtest.sh` recreates them);
-  - the T″ script copies (made by the `sed` recipe in `TPP/README.md`).
+  - the T″ script copies (made by the `sed` recipe in `TPP/README.md`);
+  - **the T″ gate's mirrors and chain JSON**, `tpp/{low,full}_mirror.pkl` and `tpp/{low,full}.json`
+    (SHA-256 prefixes `0adc687f01291283`, `6d58a62caacca02e` for the mirrors). `GATE/TPP/cons_plan.json` names them
+    at their old `/tmp/claude-1004/…/scratchpad/tpp/` paths: read those as `~/kam-data/v2-packed-cons/scratch-20261102/tpp/`.
+    They are not kamx-packed's later T″ mirrors (`v2-packed/.lake/v2-packed-prod/tpp/`, prefixes `c3121c2a…`,
+    `a7650f5b…`).
+- **Reboot checkpoint (2026-11-02 04:05 UTC):** nothing of mine runs. I will start no Lean process before the
+  reboot. After it: the only pending item is the type comparison below.
 - **The landing branch `v2-packed-land`** (worktree `/home/scott/KAM-dev-worktrees/v2-packed-land`, local, not
   pushed): `origin/main` plus prod `5ae036075`, cons `08294cfcd`, gen `7a0b1612f`, and `RouteSharpJ`/`JetFront` from
   int `e9d941830`. 14 new core modules built serially (68.9 CPU-s, ≤ 0.58 GB). Its receipt and resume notes are in
