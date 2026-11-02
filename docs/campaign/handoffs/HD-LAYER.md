@@ -1,0 +1,270 @@
+# HD-LAYER handoff: the packed Taylor × Fourier layer and one measured cell slice (HD 11964, phase 2, part B)
+
+Worker kamx-hd-layer, branch `hd-layer` (worktree `/home/scott/KAM-dev-worktrees/hd-layer`), from `origin/main`
+`d29f5b23`. Brief: `/home/scott/kam-tools/briefs/HD11964-P2.md`, part B. Date: 1–2 November 2026. Nothing pushed.
+The data-format note for kamx-hd11964 is `docs/campaign/handoffs/HD-LAYER-interface.md`.
+
+## Result
+
+- **The layer is built and proved** (standard axioms only). New core modules under `KAM/CertificateSharp/PackedTF/`:
+  - the Taylor × Fourier semantics and algebra: `TFRep`, the truncated jet product with a bitmask-checked pair
+    table, sums, scalars, residual witnesses, the per-cell bound;
+  - the kernel blocks, each with its soundness lemma, built on the landed packed jet nodes (`JNode`, `jMul`,
+    `jRedW`, `jRed`, `jRenorm`, unchanged);
+  - whole-model combinators;
+  - **the cell check `pairCellOk` with `pairCellOk_sound`** (the per-cell bound `sup |f̃| ≤ η`), plus its
+    conjunct-by-conjunct assembly `pairCellOk_of`;
+  - the ramp (list walk), the Kepler witness (function level), pinned candidates, a balanced weight table;
+  - toy kernel tests of every block.
+- **One cell slice was measured end to end in the kernel**, block by block: the pair function `f` of the worst
+  order-2 cell (`e_c = 0.6`, box 281 × 41, 352-bit slots, `P = 128`, degree 3 in 6 slow variables).
+  - 412 probes: 6 truncated products (1,938 pair products, 504 output coefficients), 674 linear operations, the
+    `sqrt` and `inv` witnesses, 6 product remainders, the bound.
+  - Every probe passes, in its generated form or in its balanced-table form (`Fast.lean`, equal Booleans). Each of
+    the 5 one-ulp attacks decides `false`.
+  - @@HEADLINE@@
+- **The extrapolation** (*estimated*) is in the section below.
+- **Not built:** the order-2 identity terms' own program; the leaves' kernel check (Kepler); the closed-form ramp
+  (the list walk OOMs at the worst box, measured); the production assembly. See "What is not done".
+
+
+## Files
+
+| file | lines | content |
+|---|---:|---|
+| `KAM/CertificateSharp/PackedTF/Mono.lean` | 440 | Semantics and algebra. `monoVal`, `polyDisc`, `tfPoly`, **`TFRep`** (the model of `f` on `T_ρ × D(1)`), `CoefBd`; `TFRep.add/neg/smul/mono`; the pair table checks `partOk` (one bitmask) and `pgOk`, `partOk_sum`; **`TFRep.mul`** (the truncated jet product); `TFRep.inv`, `TFRep.sqrt` (residual witnesses); **`TFRep.norm_le`** (the bound on `D(s)`). |
+| `KAM/CertificateSharp/PackedTF/Block.lean` | 584 | The kernel blocks and their soundness. **`tfCoefOk`** (one output coefficient of a product: the listed pair products summed on the window, one `jRedW`), `tfAddOk`, `tfAffZOk`, `tfScaleZOk` (dyadic constants `jConstZ`), `tfAffOk`/`tfScaleOk` (rational constants via the landed `jConstQ`), **`tfRadOk`** (a product's remainder), `tfInvOk`, `tfSqrtOk`, **`tfBoundOk`**; **`tfMul_sound`**. |
+| `KAM/CertificateSharp/PackedTF/Model.lean` | 224 | `TFModel` (nodes plus remainder model `f`) and the combinators `mul`, `add`, `affz`, `shift0`, `scalez`, `cand`, `inv`, `sqrt`, `bound`. |
+| `KAM/CertificateSharp/PackedTF/Pair.lean` | 279 | **`pairCellOk`**: the cell check of the measured program, the pair function `f̃ = ½(Px² + Py²) − ν̃/√(dx² + dy²)`. **`pairCellOk_sound`**: given models of the four leaves, `sup ‖f̃‖ ≤ η` on `T_ρ × D(s)`. |
+| `KAM/CertificateSharp/PackedTF/Ramp.lean` | 146 | The axis ramp, list-walk form: `pcRamp`, `packBal`, `rampKeyOk`; `SRep_ramp`, `PCRep.ramp`, `slotSum_rampSlots`. |
+| `KAM/CertificateSharp/PackedTF/Fast.lean` | 235 | The packed norm on a balanced weight table: `natPackB`, **`rowsPack_eq_mul`** (`rowsPack w s₀ C rs = natPack (w s₀) rs · C`), `weightRevB = weightRev`, `packNormB`, `pnormB`. The B-variants `jRedWB`, `jRedB`, `jRenormB`, `jCandB`, `tfCoefOkB`, `tfAddOkB`, `tfAffZOkB`, `tfScaleZOkB`, each **proved equal** to its twin (`…_eq`). |
+| `KAM/CertificateSharp/PackedTF/Assembly.lean` | 142 | Pinned candidates (`candNode`, `candPinOk`, `candPinOk_sound`, `TFModel.candPin`). The assembly lemmas `tfMulOk_of` and **`pairCellOk_of`** (PREVIEW-PACKEDTF-1, K1 and K2). |
+| `KAM/CertificateSharp/PackedTF/BlockTests.lean` | 487 | Generated toy kernel tests: a positive case and a one-ulp negative case for every block (21 theorems, default build, 2.3 s). |
+| `KAM/CertificateSharp/PackedTF/Kepler.lean` | 156 | The Kepler witness at function level: `fixed_point_ball` (Banach on a ball), **`TFRep.fixedPoint`**, `kepler_lipschitz`. |
+| `KAM/CertificateSharp/PackedTF/Tests.lean` | 46 | Cheap default kernel tests of the pair tables (`partOk`/`pgOk`; repeated, missing and wrong pairs are refused). |
+| `scripts/packed_tf/gen_block_tests.py` | 199 | Generates `BlockTests.lean` from the mirror. |
+| `scripts/packed_tf/{summarize,collect_receipts,make_fast,split_probe,merge_probes}.py` | 232 | Receipt summaries; probe transforms (balanced-table form, split per output, merge). |
+| `scripts/packed_tf/tfmirror.py` | 284 | The bit-exact mirror of the blocks (on the jet-node mirror of `scripts/packed/jet_gate_gen.py`), GMP products via ctypes, the book, the probe emitter. |
+| `scripts/packed_tf/run_probe.sh`, `run_plan.py` | 136 | One capped Lean process at a time, receipts, summaries. |
+| `scripts/packed_tf/extrapolate.py`, `ramp_probe.py` | 131 | The cost extrapolation (estimated); the ramp probe. |
+| `applications/hd11964/scripts/tf_cell.py` | 263 | The cell's chart at 224-bit precision: Taylor jets on a grid (Kepler by Newton on jets), then an exact integer DFT at scale 2^200. |
+| `applications/hd11964/scripts/tf_slice.py` | 641 | The slice driver: the leaves; the products, sums, witnesses (candidates `S`, `Y`: float64 grid jets, then exact Newton steps in the mirror's arithmetic); the bound; grouping into probes; the one-ulp attacks. |
+| `KAM/Root/CertificateSharp.lean` | | Regenerated by `gen_root_imports.py` (10 imports added). |
+| `docs/campaign/handoffs/HD-LAYER.md`, `HD-LAYER-interface.md` | | This handoff and the χ data format. |
+| `docs/campaign/studies/HD-LAYER/` | | The receipts: per-probe costs (`costs.csv`), the summary, the plan summary. |
+
+No existing `.lean` file was edited. Nothing under `KAM/CertificateSharp/Packed/` (reused unchanged), the LP lane,
+the Moon track, `KAM/Frozen/**` or `manifest/**`. The probes are generated, not committed: they hold one 1,024-bit
+hexadecimal chunk per line, as the V2-PACKED probes do (`tf_slice.py` regenerates them deterministically).
+
+## The layer (design §7, new layer items 1–3)
+
+**Representation.** A Taylor × Fourier model of `f(θ, u)` is a list of `M` coefficient nodes plus one remainder.
+- Each node is an existing packed jet node `JNode` (`PEnc` on the box, scale `2^P`, radius, norm bound). It is
+  indexed by a monomial of the normalised slow variables `u`; the cell's polydisc is `D(1)`.
+- `TFRep … φ r f` says `‖f − Σ_i φ_i(θ) u^{m_i}‖ ≤ r` on `T_ρ × D(1)`, where node `i` encloses `φ_i`.
+- The model is **streamed coefficient by coefficient**. At the worst cell one model is 84 nodes × 2 parts ×
+  4.06 Mbit ≈ 0.68 Gbit, and the kernel charges ≥ 0.1 GB per ingested node. No process could hold a whole model,
+  so every block holds only the nodes it reads.
+- Kronecker packing of the monomial axes stays rejected (design §7).
+
+**The truncated jet product** (`TFRep.mul`, `tfMul_sound`).
+- Output coefficient `k` is `Σ_{(i,j) ∈ pg k} φ_i ψ_j`. Each output is one kernel block (`tfCoefOk`): the pair
+  products are summed exactly on the window at `2^{2P}` and reduced once to the box (`jRedW`: candidate computed
+  in the kernel, `boxOk`, residual norm into the radius).
+- The other pairs (total degree `> D`, or a factor known to be zero) form the list `tl`. Their bounds
+  `(nb_i + r_i)(nb_j + r_j)`, plus the cross terms of the remainders, are the product's remainder (`tfRadOk`,
+  scalars only).
+- The table is checked once per product: `partOk` (every pair `i, j < M` exactly once, by one bitmask over the
+  `M²` codes) and `pgOk` (each listed pair adds up to its monomial).
+
+**Linear blocks** (`tfAddOk`, `tfAffZOk`, `tfScaleZOk`) recompute the norm bound of the result from its packed
+value (`jRenorm`).
+- Without this a residual loses every cancellation. On the small test cell, sup `|S² − r₂|` was 47 without the
+  recomputation and 0.06 with it.
+
+**Witnesses** (`TFRep.inv`, `TFRep.sqrt`, `tfInvOk`, `tfSqrtOk`).
+- A candidate is a `jCand` node per coefficient (radius 0, every coefficient passing `boxOk`), so it is its own
+  exact polynomial (`TFModel.cand`).
+- The residual models `1 − f y`, `y² − f`, `f − c_A` and `y − c_S` are computed by the blocks above.
+- Their sup bounds close the pointwise estimates `inv_sub_le` and `sqrtE_sub_le` (reused from `JetWit.lean`).
+  `Re f > 0` comes from `‖f − c_A‖ ≤ c₁ < c_A`.
+
+**The per-cell bound** (`TFRep.norm_le`, `tfBoundOk`): `Σ_k (nb_k + r_k) s^{|m_k|} + r₀ ≤ η` on `T_ρ × D(s)`.
+
+**The cell check.** `TFModel` carries the coefficient functions existentially; its combinators chain the blocks.
+`pairCellOk` is the measured program as one Boolean, and `pairCellOk_sound` concludes the per-cell bound from
+models of the four leaves.
+- The order-2 identity terms (`HD11964-P2B`) are the same kind of program, with ramps for `D_k` and `u`-shifts
+  for the slow-variable brackets. That program is not built (below).
+
+**The ramp, list-walk form** (`pcRamp`, `SRep_ramp`, `PCRep.ramp`).
+- Balanced unpacking (`unpackSlots`, reused), then slot `i` times `(keyOf L i)_j`, then balanced repacking
+  (`packBal = packSum`). The key bound `rampKeyOk` is decided once per layout.
+- Proved, but **measured not viable at the worst layout (PREVIEW K4).**
+  - On the small test box (33 × 13 = 429 slots), four ramps take 4.8 s of kernel time and 0.8 GB above the
+    baseline: ≈ 2.5 ms and ≈ 0.5 MB per slot.
+  - On the worst cell's box (281 × 41, 352 bits), `Ramp_dx2_0` is OOM-killed at the 4 GiB cap after 34 s.
+  - Extrapolated: ≈ 30 s and ≈ 5 GB per ramp at that box; the window (561 × 81) is 4× more (`RampW_dx2`, below).
+- **The production cell needs the closed-form masked ramp:** `Σ_k k_j d_k B^k = lo_j Z + Σ_ℓ 2^ℓ · (Z masked to the
+  slots whose key offset has bit ℓ set)`. That is `O(log D_j)` masked ANDs, with the masks in closed form like
+  `boxPat`. Designed here, not built: about 250–400 lines (digit-wise `natPack_land` lemmas, as `Box.lean`).
+
+**The balanced weight table** (`Fast.lean`). The landed `packNorm` builds its reversed weight table `weightRev` by
+`rowsPack`, one accumulator step per row. At the worst window (561 rows of 81 × 352 bits), the kernel keeps one
+growing intermediate per row:
+- measured, the window table alone costs +2.0 GB and +1.3 s of kernel time per process (`D_wrev`), the box table
+  +0.4 GB and +0.55 s (`D_wrevb`);
+- `rowsPack w s₀ C rs = natPack (w s₀) rs · C` (one-line induction), with `natPack` by halving
+  (`natPackB = natPack`), builds the same number in `O(n log n)`;
+- the B-variant blocks are proved equal to the landed ones, so each soundness lemma carries over;
+- measured: a product probe peaks at 1.9 GB instead of 3.9–4.3 GB, kernel time unchanged within noise.
+
+Probes the 4 GiB cap OOM-killed in the generated form were re-run in the balanced-table form (same Boolean).
+
+**The Kepler witness, function level** (`fixed_point_ball`, `TFRep.fixedPoint`, `kepler_lipschitz`).
+- A candidate `φ̃` with residual `‖T φ̃ − φ̃‖ ≤ ρ` and `T` `κ`-Lipschitz on a `δ`-ball (`κ < 1`, `ρ ≤ (1 − κ) δ`)
+  encloses the unique fixed point within `ρ/(1 − κ)`. `κ = (‖v₀‖ + ‖v₁‖) e^B` on the complex domain.
+- The kernel computation of the residual model (`sin`/`cos` of a Taylor × Fourier model by the packed exponential)
+  and the identification of the fixed point with LP's chart are not built.
+
+## The measured cell slice
+
+**What runs.** The pair function `f = |p_c + p_b|²/2 − ν_c ν_b/|q_c − q_b|` of one order-2 cell. It is the
+two-angle core of the chart part, built from `dx = q_cx − q_bx`, `dy`, `Px = p_cx + p_bx` and `Py`:
+- the six truncated products `dx², dy², Px², Py², S·S, s·Y`;
+- the sums;
+- the `sqrt` witness (candidate `S`) and the `inv` witness (candidate `Y`);
+- the dyadic scalings (`½`, and `ν̃ = ν_c` rounded to `2^-128`, error `3.7·10⁻⁴⁰` added to the final remainder);
+- the bound.
+
+Every block is one probe, `decide +kernel`, one Lean process at a time under a 4 GiB cgroup cap
+(`run_probe.sh`).
+
+**The cell** (`tf_cell.py`, design §8, the worst corner):
+- centre `Λ = Λ̂ − (ρ + d)` (corner −1−1), `e_c = 0.6`, `ξ_c = 0.151407`, `η_c = ξ_b = η_b = 0`;
+- polydisc radii `h = (1.1·10⁻³, 4·10⁻³, 0.03, 0.015, 0.08, 0.08)` for
+  `u = (dΛ_c, dΛ_b, dξ_c, dη_c, dξ_b, dη_b)`;
+- the chart at 224 bits: Taylor jets on a grid, Kepler by Newton on jets, then an exact integer DFT at `2^200`.
+
+**The packed parameters.**
+- Box `|k_c| ≤ 140`, `|k_b| ≤ 20`: 281 × 41 = 11,521 slots. Window 561 × 81 = 45,441 slots.
+- Slot width 352 bits. The book needs exactly 352, and `352 × 45,441 = 15.99 Mbit` sits under the kernel's
+  `Nat.pow` cap of `2^24` bits (V2-PACKED-B3).
+- `P = 128`, `lb = 134`, `q = 20`, `ρ = 1/1000`, `w = 1007/1000`.
+- Taylor degree `D = 3` in 6 variables: `M = 84`.
+
+**Producer.** 2,974 s in all. That covers the leaves, the six products, two exact Newton steps for the candidates
+`S` and `Y` (from float64 grid jets), and the emission of 412 probes.
+- Measured in the mirror, the witness checks pass with margins: `sup |r₂ − c_A| = 8.20 < c₁ = 9.69`,
+  `sup |S − c_S| = 1.37 ≤ 2.75`, `sup |S² − r₂| = 0.159`.
+- **Result:** a model of `f̃` with `sup ≤ η = 1.526`, remainder `0.394`. The remainder is Taylor-truncation
+  dominated: kamx-hd11964's finding that this cell is too wide.
+
+@@MEASTABLE@@
+
+@@EXTRAP@@
+
+## PREVIEW-PACKEDTF-1 (kamx-pk-cons, read-only pre-audit of `fad3bdf3`): items acted on
+
+The pre-audit found no unsound radius or remainder handling, no conclusion-shaped hypothesis, and additivity. Its
+kernel-cost and provenance items:
+
+| item | action | where |
+|---|---|---|
+| **K1** candidates recompute `pnorm` in every probe | `candNode` (literal node, radius 0, pinned norm bound) plus `candPinOk` (one block per candidate: `boxOk` both parts, packed norm ≤ the literal), `candPinOk_sound`, `TFModel.candPin` | `Assembly.lean`. Toy test `pin_ok`/`pin_bad`. The measured probes still use `jCand`: their cost includes the repetition, an upper bound. |
+| **K2** assembly granularity | `tfMulOk_of` (table checks + `∀ k < M` coefficient blocks + remainder block ⇒ `tfMulOk`), `pairCellOk_of` (the 27 conjuncts ⇒ `pairCellOk`), `all_range_of` | `Assembly.lean` |
+| **K3** state parts at named constants | The probes already do: every node, list and table is its own `def`, and statements name them. The production assembly must keep that: one constant per node family and table, `PairData`'s fields naming them, and per-conjunct theorems stated at the constants. Recorded for the production step. | this handoff |
+| **K4** the ramp at the worst layout | Measured on the box (281 × 41) and on the window (561 × 81, 352 bits): `Ramp_dx2_0`, `RampW_dx2` | below |
+| **K5** `partOk` scaling | Fine at `M = 84` and at `M = 210`. A sorted-code check beyond that. | noted |
+| **S7** `SRep.ramp` in the landed namespace; docstring overstating the derivative | Renamed `PackedTF.SRep_ramp`. The docstring now says only the slot-sum identity is proved. | `Ramp.lean` |
+| **P1** receipts not committed | committed: `docs/campaign/studies/HD-LAYER/` | below |
+| **P2** kernel tests of the node blocks | `BlockTests.lean` (generated by `gen_block_tests.py`): positive and one-ulp negative cases for `tfCoefOk`, `tfCoefOkB`, `tfAddOk`, `tfAffZOk`, `tfScaleZOk`, `candPinOk`, `tfRadOk`, `tfInvOk`, `tfSqrtOk`, `tfBoundOk`. 21 theorems; default build, 2.3 s. | `BlockTests.lean` |
+| **P3** what is not built | unchanged, stated below | |
+
+@@CHECKS@@
+
+## What is not done, and what is only estimated
+
+- **The full order-2 cell is not run.** The measured part is the pair function `f`, the two-angle core of the
+  chart part of a cell. The five identity terms of `HD11964-P2B` (generators `χ₁`, `χ₂`, their ramps and brackets)
+  are estimated from the census, not measured.
+  - At the measured rates, the whole order-2 cell is `@@CELLH@@` CPU-h of serial kernel processes.
+  - That did not fit tonight's window together with building the layer. Under one-Lean-process-at-a-time, the
+    order-2 cell alone would take `@@CELLWALL@@` h of wall time.
+- **The leaves are given, not checked.**
+  - The chart outputs `dx, dy, Px, Py` enter as hypotheses of `pairCellOk_sound` (`hdx … hpy`).
+  - Their radii (rounding plus Fourier tail) and Taylor remainders are producer estimates (`tf_slice.py`,
+    `leaves`).
+  - Checking them needs the Kepler witness's kernel part (not built) and the one-angle chart program. That program
+    is cheap: one-angle products, thin layouts.
+- **The production assembly is not built**, as for LG00's packed chains (V2-PACKED §12.11).
+  - Every probe is a separate theorem over probe-local copies of the book and of its nodes.
+  - The single theorem `pairCellOk … = true` over all blocks, with the nodes in a shared data module, is not
+    built. It would be the conjunction of the probes' statements, plus the identity of each imported node with
+    an earlier export (checked here by construction in the generator, not in Lean).
+  - The remainder, witness and bound probes take their nodes with the packed value replaced by `⟨0, 0⟩`. They read
+    only `r` and `nb`. In the assembly they would read the shared nodes.
+- **The closed-form ramp, the `u`-derivative Cauchy lemma, the order-2 identity program and the cover** are not
+  built.
+- **Cell size** (kamx-hd11964's finding on this cell, `2cb2fdaf`). The degree-3 Taylor norms of the order-2 terms
+  `T₄`, `T₅` do not decay in `(ξ_c, η_c)` at design §8's radii (`h ≈ 0.3 R`). Radii divided by 4 give
+  `η_c ≈ 1.7·10⁻⁹` (*estimated*). Near the worst corner the cells therefore shrink about 4× in two directions: up
+  to 16× the design's cell count there. The extrapolation below shows both counts.
+
+## Owner questions (the conservative option is taken; nothing blocked)
+
+1. **χ form** (`HD-LAYER-interface.md` §1). Globally polynomial `χ_j` (exact per-cell re-expansion, accuracy
+   cost) or exact-projection `χ_j` with per-cell remainders (needs the Cauchy lemma)? Taken: undecided. The
+   format covers both.
+2. **Precision.** Is `P = 64` acceptable? The order-2 identity terms need only `O(1)` relative accuracy, and every
+   remainder measured here is Taylor-truncation dominated (≥ 10⁻³ relative), not rounding dominated. Taken: the
+   brief's `P = 128` is the baseline; `P = 64` is measured as a comparison (above).
+3. **The 4 GiB cap.** The product blocks peak at 3.4–4.3 GB, near the cap. Moving the window weight table
+   (`weightRev`, built by an accumulator over 561 rows) into a balanced construction needs a new norm module beside
+   `Norm.lean` (no edit there). Taken: not done; measured instead (`D_wrev`, `D_wrevb`).
+
+## Suspected errata and deviations
+
+- **Pinned sources:** none found.
+- **Deviations:**
+  - The cell's polydisc radii are design §8's (`0.3 R`); kamx-hd11964 finds them too large for the order-2 terms
+    (above).
+  - The measured program is the pair function, not the full order-2 cell (brief B.2–3 asked for one order-2
+    cell): see above.
+  - Witness candidates are float64 grid jets refined by exact Newton steps in the mirror. Candidates need not be
+    accurate for soundness; their residuals are checked.
+  - `P = 128` is the baseline as briefed.
+
+## Resume after reboot (05:00 UTC Mon 2 Nov: /tmp is wiped)
+
+- **Everything needed is committed on `hd-layer`, or copied to `~/kam-data/hd11964/hd-layer/`.**
+  - Committed: Lean, scripts, this handoff, the receipts in `docs/campaign/studies/HD-LAYER/`.
+  - Copied: the chart data `cell.json` and `cell80.json`, the plans, the producer logs, and the raw receipts
+    tarball `receipts.tar.gz`.
+- **The probes are not kept** (≈ 1.6 GB of generated literals). They are deterministic; regenerate with:
+  ```
+  cd applications/hd11964/scripts
+  systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0 nice -n 10 \
+    python3 -I tf_cell.py OUT/cell.json --Kc=140 --Nc=512 --Kb=20 --Nb=64          # 18 s
+  systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0 nice -n 10 \
+    python3 -I tf_slice.py OUT/cell.json OUT/full --newton=2 --width=352 --attacks   # ~50 min
+  # interior cell: tf_cell.py --Kc=80 --Nc=384 --ec=0.5915 --h_xc=3/500 --h_ec=3/500; tf_slice.py --newton=1
+  # P = 64: tf_slice.py … --P=64 --lb=70 --width=224
+  ```
+- **Run the probes** one at a time, 4 GiB cap: `python3 -I scripts/packed_tf/run_plan.py run OUT/full LOG`. It skips
+  probes whose receipt exists.
+  - `make_fast.py` turns probes into their balanced-table form (`Fast.lean`).
+  - `split_probe.py` splits a probe the cap OOM-kills.
+  - `merge_probes.py` merges probes.
+- **Summaries:** `run_plan.py sum OUT/full LOG --csv=… --json=…`, then
+  `extrapolate.py OUT/full LOG applications/hd11964/validation/product-census.json --scenario=id2:84:88:40040`.
+- **Next steps** (in order):
+  1. the `u`-derivative Cauchy lemma;
+  2. the `χ*` enclosure: the homological residual through the ramp and an `ω(Λ)` Taylor model;
+  3. the closed-form ramp;
+  4. the five-term program of `HD11964-P2B` as one `cellOk` (`pairCellOk`'s pattern);
+  5. the Kepler witness's kernel part;
+  6. the shared data module plus the assembly theorem;
+  7. the cover.
+
