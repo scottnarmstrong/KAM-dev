@@ -19,6 +19,8 @@
 'KAM.CertificateSharp.PackedTF.forall_lt_succ' does not depend on any axioms
 'KAM.CertificateSharp.PackedTF.TFModelS.cexp_of_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
 
--- the production theorem of cell #28 (generated module tree, not in the library):
+-- the production theorems (generated module trees, not in the library):
+'HDProd.C49.cell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HDProd.C49.cellOk' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HDProd.C28.cell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HDProd.C28.cellOk' depends on axioms: [propext, Classical.choice, Quot.sound]

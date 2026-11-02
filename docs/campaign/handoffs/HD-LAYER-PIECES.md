@@ -21,12 +21,14 @@ Nothing was pushed. All Lean is additive (new modules only, roots regenerated). 
   ABI step fails, for an environmental reason (frozen oleans missing in the worktree, as before).
 - **The 2-cell rehearsal ran:**
   - the order-2 program in the bit-exact mirror on both cells;
-  - the single production theorem of the pair function at full size (cell #28 built; #49: see below);
+  - the single production theorem of the pair function at full size, on both cells: #28 in 2710 CPU-s, #49 in
+    4070 CPU-s; the assemblies take 9–10 s;
   - the new block kinds at full size.
 - **Main finding: the five-term bounds are not usable as designed.**
   - They are dominated by the remainders that the Cauchy factors put on derivatives.
-  - The polynomial parts have the expected order-2 size (`T₄ ≈ 8·10⁻¹¹`, `T₅ ≈ 5·10⁻¹⁰` on #28).
-  - But `a₅ ≈ 0.06` with the producer's input remainders, and `≈ 10⁻⁸` even with exact inputs.
+  - The polynomial parts have the expected order-2 size (`T₄ ≈ 8·10⁻¹¹`, `T₅ ≈ 5·10⁻¹⁰` on #28; `T₁ ≈ 2·10⁻¹⁰` on #49).
+  - But `a₅ ≈ 10⁻²` to `6·10⁻²` with the producer's input remainders, and `≈ 2·10⁻⁸` even with exact inputs
+    (#49), where the polynomial `T₅ ≈ 3·10⁻⁹`.
   - See "The rehearsal" and "Design findings". This is the owner's and orchestrator's decision point, not a bug in
     the blocks.
 
@@ -38,7 +40,7 @@ Nothing was pushed. All Lean is additive (new modules only, roots regenerated). 
 | the order-2 identity program as kernel blocks | **built, both sides.** Lean: the angle derivative `tfDThOk` (ramp × i, pinned), the slow derivative (shift table `dShiftOk`, exact dyadic factors `dShiftZOk`), rescale, tail `tfTailOk`, pins, `TFModelS` products, sums and scales on narrower strips. Mirror: `tf_order2.py` runs the whole program (`T1`–`T5`, `F − Λ`, both planets) as these blocks. Full-size probes of the two new kinds pass. **Not generated:** the program's Lean assembly theorem (the per-conjunct theorems over the 25k blocks); the pair-function production below is that pattern, built. | `Deriv`, `ModelS`, `Mask`, `tf_order2.py`, `order2_probe.py` |
 | the Kepler-part leaves check | **partial.** The analytic pieces are in Lean: `TFModelS.cexp_of_partial` (exp of a model from its truncated series), `sin_eq_exp`/`cos_eq_exp`, with `Kepler.lean`'s `TFRep.fixedPoint` and `kepler_lipschitz`. The leaves' kernel program (producer and probes) is **not built**; see "Kepler leaves: the program". | `KeplerExp.lean` |
 | the rotated (non-diagonal) cell map | **done in the producers and the Lean bound.** `tf_cell.py --plan --cell --R0` reads the exact rational plan cell (centre, half-widths, frame) and expands planet b's pair through `R(a, b) diag(h₄, h₅)`. The generators come from `prod2_hp.py --plan`. The bracket's `(ξ_b, η_b)` term is scaled by `1/(h₄ h₅)` (determinant 1). Cell #28 is a rotated wedge (60°). Lean: `cellMap`, `TFModel.bound_of_cellMap` (earlier); kamx-hd11964's `AffineCell.map_eq_cellMap`. | `tf_cell.py`, `tf_order2.py` |
-| the single production theorem over all probes of one cell | **built at full size for cell #28** (the pair-function program): 361 modules, every conjunct its own theorem at named constants (K3), the assembly `cellOk` by `pairPinOk_of` (K2) and `cell_bound` by `pairPinOk_sound`; standard axioms. It needed the **pinned** cell check `pairPinOk` (K1): `pairCellOk`'s `jCand` candidates recompute 2M packed norms per remainder block (measured 186–204 s per block on a 13 × 49 test box). | `PairPin.lean`, `Production.lean`, `production.py`, `build_prod.sh` |
+| the single production theorem over all probes of one cell | **built at full size for both cells** (the pair-function program): #28 in 361 modules, #49 in 407, every conjunct its own theorem at named constants (K3), the assembly `cellOk` by `pairPinOk_of` (K2) and `cell_bound` by `pairPinOk_sound`; standard axioms. It needed the **pinned** cell check `pairPinOk` (K1): `pairCellOk`'s `jCand` candidates recompute 2M packed norms per remainder block (measured 186–204 s per block on a 13 × 49 test box). | `PairPin.lean`, `Production.lean`, `production.py`, `build_prod.sh` |
 
 ## The rehearsal (P = 64, s = 7/8, R₀ = 64/49, strips 1/1000, 3/4000, 1/2000, 1/4000)
 
@@ -51,12 +53,13 @@ Nothing was pushed. All Lean is additive (new modules only, roots regenerated). 
 
 **Inputs**, all in the base variable `v₀ = u/R₀` (the polydisc `D(1)` is `R₀ ×` the fitted cell):
 
-| input | how | #28 |
-|---|---|---|
-| chart data | `tf_cell.py --plan --cell=K --R0=64/49` | 30 s |
-| pair function `f` | the slice (`tf_slice.slice_run`); its remainder is the producer's Taylor estimate | `r_f = 1.46·10⁻²`; 655 s |
-| `P = μ f` | `μ` rounded to `2^-64`, the rounding into `r_P` | `r_P = 7.6·10⁻⁶` |
-| `χ₁`, `χ₂` | kamx-hd11964's `prod2_hp.py --plan --cell=K` (read-only copy of `hd11964-p2`), rescaled by `R₀^{|m|}`, degree ≤ 3. Remainder estimates: `χ₁` 2 × its degree-4 ℓ¹ norm; `χ₂` the degree-3/degree-2 ratio | `r_χ₁ = 2.6·10⁻⁷`, `r_χ₂ = 1.1·10⁻¹⁰`; generators 3:13, 5.0 GB (#49: 4:56, 7.2 GB) |
+| input | how | #28 | #49 |
+|---|---|---|---|
+| chart data | `tf_cell.py --plan --cell=K --R0=64/49` | 30 s | 15 s |
+| pair function `f` | the slice (`tf_slice.slice_run`); its remainder is the producer's Taylor estimate | `r_f = 1.46·10⁻²`; 655 s | `r_f = 4.3·10⁻³`; 777 s |
+| `P = μ f` | `μ` rounded to `2^-64`, the rounding into `r_P` | `r_P = 7.6·10⁻⁶` | `r_P = 2.3·10⁻⁶` |
+| `χ₁`, `χ₂` | kamx-hd11964's `prod2_hp.py --plan --cell=K` (read-only copy of `hd11964-p2`), rescaled by `R₀^{|m|}`, degree ≤ 3. Remainder estimates: `χ₁` 2 × its degree-4 ℓ¹ norm; `χ₂` the degree-3/degree-2 ratio | `r_χ₁ = 2.6·10⁻⁷`, `r_χ₂ = 1.1·10⁻¹⁰`; generators 3:13, 5.0 GB | `r_χ₁ = 6.3·10⁻⁸`, `r_χ₂ = 2.9·10⁻¹¹`; generators 4:56, 7.2 GB |
+| the order-2 program | `tf_order2.py` (mirror, single-threaded) | 1:25 h, 3.4 GB | 1:17 h, 3.8 GB |
 
 **Figures.** Sup bounds on the real cell, both planets. "exact inputs" means `r_P = r_χ = 0`, with the blocks' own
 rounding and truncation radii kept (`--zero-rem`).
@@ -67,18 +70,25 @@ rounding and truncation radii kept (`--zero-rem`).
 | #28 | producer | b | 0 | 0 | 0 | 5.8e-6 | 6.2e-2 | 3.1e-2 | 7.2e-4 | 32 / 70 |
 | #28 | exact | c | 0 | 0 | 0 | 8.0e-11 | 7.5e-9 | 3.8e-9 | 2.2e-5 | 1.5e-8 / 1.3e-2 |
 | #28 | exact | b | 0 | 0 | 0 | 8.6e-11 | 3.1e-8 | 1.6e-8 | 2.2e-4 | 1.5e-8 / 1.3e-2 |
-C49-ROWS
+| #49 | producer | c | 2.1e-10 | 3.6e-12 | 5.5e-11 | 1.4e-6 | 9.7e-3 | 4.9e-3 | 1.3e-4 | 9.5 / 18 |
+| #49 | producer | b | 1.9e-12 | 6.2e-14 | 1.2e-11 | 1.4e-6 | 9.7e-3 | 4.9e-3 | 1.8e-4 | 9.5 / 18 |
+| #49 | exact | c | 2.1e-10 | 3.6e-12 | 2.6e-11 | 4.8e-10 | 2.0e-8 | 1.1e-8 | 3.2e-5 | 1.4e-8 / 1.1e-2 |
+| #49 | exact | b | 1.9e-12 | 6.2e-14 | 1.2e-11 | 1.5e-10 | 1.8e-8 | 9.3e-9 | 8.5e-5 | 1.4e-8 / 1.1e-2 |
 
 How to read the table:
 - `a₁ = a₂ = a₃ = 0` on #28: the explicit tails `(1 − Π_S)` of the polynomial parts are below `2^-64`. The modes
   beyond `S` decay as `e^{−0.8 |k_c|}` at `e_c ≈ 0.34`.
+- On #49 (`e_c ≈ 0.66`) they are not: `a₁ = 2.1e-10` for planet c. This is the size of kamx-hd11964's high-precision
+  `T1`, which is `2.2e-10` on the slice cell.
 - The tail of the remainder is the crude `(1 + |S|) r / (2π Δρ)` (open item, below).
 - Of `a₅` with exact inputs, the remainder part is 6.9e-9 (c) and 3.1e-8 (b). These are the products' degree-3
   truncation radii carried through two slow levels and three strips.
+- Of `a₅` with exact inputs on #49, the remainder part is 1.7e-8 (c) and 1.75e-8 (b).
 - The polynomial parts:
-  - `T₄ ≈ 7.6e-11` (c) and `8.0e-11` (b);
-  - `T₅ ≈ 5e-10` (c and b);
-  - `|F − Λ| ≈ 2.2e-5` (c) and `2.2e-4` (b).
+  - on #28: `T₄ ≈ 7.6e-11` (c) and `8.0e-11` (b); `T₅ ≈ 5e-10` (c and b); `|F − Λ| ≈ 2.2e-5` (c) and `2.2e-4`
+    (b);
+  - on #49: `T₄ ≈ 4.6e-10` (c) and `1.4e-10` (b); `T₅ ≈ 3.3e-9` (c) and `0.7e-9` (b); `|F − Λ| ≈ 3.2e-5` (c) and
+    `8.5e-5` (b).
 - These agree in size with kamx-hd11964's float figures for the fitted cells (`η_c ≈ 1.6e-9` on #46, b's `F − Λ`
   range `≈ 1.6e-4`).
 - So the blocks compute the right quantities. The bounds are set by the remainders.
@@ -93,19 +103,27 @@ How to read the table:
 | `tfTailOk` | #28 box | 0.62 s kernel, 0.48 GB |
 | attacks | both kinds | the one-ulp attacks are decided `false` |
 | closed-form ramp | #49's box | 0.48 s (rows), 0.11 s (columns) above the 0.77 s literal load |
-C49-KERNEL
+| production of the pair-function cell | #49, all 407 modules (linear groups of 10) | **4070 CPU-s (68 min)**, wall 3782 s; coefficient probes ≤ 1.96 GB, linear ≤ 2.6 GB; 0 kills, 0 failures; **the assembly 10.5 s, 1.1 GB**; standard axioms |
+| per module kind | #49 | data (21) ≤ 46 s each; coefficient probes (300): 1.25 s + 2.37 s/conjunct + 0.19 s/pair (fit); linear: 1.41 s/conjunct; remainder blocks 7–10 s |
+| `tfDThOk` | #49 box (363 × 43), heaviest (`∂_{λ_c}` of the pinned `P`) | 1.77 s kernel, 0.67 GB |
+| `tfTailOk` | #49 box | 1.44 s kernel, 0.57 GB |
+| attacks | #49, both kinds | decided `false` |
 
-**The order-2 program per cell (estimated from the #28 unit costs; `prod_costs.py`).**
-- Blocks: 6048 coefficient blocks (72 products), 15935 linear blocks (sums, affine, the slow-derivative and rescale
-  scalings), 2016 ramps, 168 tails, 504 pins.
-- Estimated **≈ 8.0 CPU-h per cell at #28's layout**:
-  - coefficient blocks 3.3 h (≤ 455 pairs per product);
-  - linear blocks 4.0 h;
-  - ramps 0.6 h;
-  - pins, tails and remainders 0.2 h.
-- Add 0.75 CPU-h for the pair-function program (measured).
-- At #49's layout, scale the linear-size costs by 6.9/4.0 Mbit (≈ 1.7×).
-- This is the cost of the program as designed. Its accuracy is the open problem below.
+**The order-2 program per cell (estimated from each cell's own measured unit costs; `prod_costs.py`).**
+- Blocks per cell:
+  - 6048 coefficient blocks (72 products);
+  - 15.9k (#28) and 16.6k (#49) linear blocks (sums, affine, the slow-derivative and rescale scalings);
+  - 2016 (#28) and 2540 (#49) ramps;
+  - 168 tails and 504 pins.
+- Estimates (CPU-h):
+
+  | cell | coefficients | linear | ramps | the rest | order-2 total | + pair function (measured) | per cell |
+  |---|---:|---:|---:|---:|---:|---:|---:|
+  | #28 | 3.3 | 4.0 | 0.6 | 0.2 | **8.0** | 0.75 | **≈ 8.8** |
+  | #49 | 5.8 | 6.5 | 1.3 | 0.4 | **13.9** | 1.13 | **≈ 15** |
+
+- For the 50-cell cover that is ≈ 450–750 CPU-h at P = 64, *estimated*. It excludes the Kepler leaves, and it
+  assumes the program as designed. Its accuracy is the open problem below.
 
 ## Design findings (for the orchestrator and the owner)
 
@@ -196,7 +214,8 @@ also carry derivative models.
   - `rampCol_eq`, `rampRow_eq`, `SRep_rampM`, `PCRep.rampM`, `hasDerivAt_pcFun_ramp`, `dU_tfPoly`,
     `TFModelS.mul`/`bound`/`rescale`/`pin`, `TFPin.model`, `TFPin.dLam_of_rem`, `TFPin.dU_of_remZ`, `subMask_eq`,
     `SRep_restrict`, `pcFun_pcTail`, `pairPinOk_sound`, `pairPinOk_of`, `TFModelS.cexp_of_partial`, and the
-    production theorems `HDProd.C28.cell_bound` and `HDProd.C28.cellOk`: `[propext, Classical.choice, Quot.sound]`.
+    production theorems `HDProd.C28.cell_bound`, `HDProd.C28.cellOk`, `HDProd.C49.cell_bound` and
+    `HDProd.C49.cellOk`: `[propext, Classical.choice, Quot.sound]`.
   - `forall_lt_succ`: no axioms.
 - **No forbidden constructs**: no `sorry`, `axiom`, `native_decide`, heartbeat or recursion-depth override.
   - The generated production modules hit the heartbeat limit (a nested 6-table list literal) and code-generation
@@ -207,7 +226,8 @@ also carry derivative models.
   - `production-c28-summary.json`, `costs-c28.json`;
   - `order2-c28.json`, `order2z-c28.json`;
   - `block-probes.csv`: the ramp and the order-2 block probes;
-  - the cell-49 files when they land (below).
+  - for cell 49: `production-c49-receipts.csv`, `production-c49-summary.json`, `costs-c49.json`, `order2-c49.json`,
+    `order2z-c49.json`.
 
 ## Deviations
 
@@ -216,14 +236,17 @@ also carry derivative models.
      `/run/user/1004` and `user-1004.slice` disappeared.
    - It killed (SIGTERM, exit 143) the cell-28 production build at `P.lin_10` (326 of 361 modules done) and both
      #49 order-2 runs.
-   - `systemd-run --user` has failed since ("Failed to connect to bus"). Enabling linger is an administrator setting
-     and was not touched.
+   - `systemd-run --user` failed after that ("Failed to connect to bus"). Enabling linger is an administrator setting
+     and was not touched by this worker. The orchestrator enabled it about 12:05 UTC, and the cgroup caps are back.
    - From 11:30 every run went through `scripts/packed_tf/capped.sh`:
      - it uses `systemd-run` when the bus answers;
      - otherwise a watchdog sums the anonymous RSS of the command's process tree every 0.2 s and kills the tree
        above the cap (4 GiB Lean, 8 GiB Python);
      - `anon_gate.sh` reads the 20 GB gate from the processes' `RssAnon`.
-   - The receipts record the mode (`mode watchdog`, `peak_anon_bytes`). One Lean process at a time was kept.
+   - The receipts record the mode (`mode watchdog` or `mode systemd`, `peak_anon_bytes`). One Lean process at a
+     time was kept.
+   - The jobs already running at 12:05 (both #49 order-2 runs, the #49 production generation) finished under the
+     watchdog. Every later launch, including the #49 production build and the probes, ran under `systemd-run`.
    - Under the watchdog the largest Lean peak was `lin_10`'s 3.76 GiB anon. No kill occurred.
 2. **kamx-hd11964's generator producer was run** from a read-only `git archive` copy of `hd11964-p2`
    (`prod2_hp.py --plan … --cell=49` and `--cell=28`), into `~/kam-data/hd11964/hd-layer/gen-c*.json.gz`. Their
@@ -249,9 +272,8 @@ None in the pinned sources.
    - Nothing was changed: the blocks serve both. Option (a) re-uses every block built here.
 2. **`T1`, `T2`**: whose lemma bounds the tail of a remainder, and on which strip? This affects `W.rho`, and with it
    the slot width.
-3. **Lingering for `scott`** (`loginctl enable-linger scott`, administrator).
-   - Without it, every session-less period kills the capped scopes.
-   - The watchdog fallback is in place but is not the cgroup cap the rules name.
+3. **Lingering for `scott`**: resolved. The orchestrator enabled it at about 12:05 UTC. `capped.sh` keeps the
+   watchdog only as a fallback.
 
 ## Resume
 

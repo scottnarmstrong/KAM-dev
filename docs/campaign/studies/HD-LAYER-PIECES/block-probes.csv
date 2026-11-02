@@ -5,8 +5,13 @@ RampM_worst_a0,wall_s=3.08 user_s=2.47 maxrss_kb=2110236 exit=0 cgroup_sampled_p
 RampM_worst_a1,wall_s=2.67 user_s=2.13 maxrss_kb=2064196 exit=0 cgroup_sampled_peak_bytes=579919872 ,type checking took 876ms
 RampM_worst_atk,wall_s=3.13 user_s=2.52 maxrss_kb=2113072 exit=0 cgroup_sampled_peak_bytes=653914112 ,type checking took 1.31s
 RampM_worst_base,wall_s=2.50 user_s=1.96 maxrss_kb=1975008 exit=0 cgroup_sampled_peak_bytes=543846400 ,type checking took 766ms
-O2c28_base,wall_s=2.77 user_s=2.34 maxrss_kb=2030724 exit=0 peak_anon_bytes=468602880 ,type checking took 799ms
-O2c28_rampbad,wall_s=2.97 user_s=2.44 maxrss_kb=2134788 exit=0 peak_anon_bytes=601051136 ,type checking took 971ms
-O2c28_ramp,wall_s=2.99 user_s=2.45 maxrss_kb=2131632 exit=0 peak_anon_bytes=569270272 ,type checking took 1.01s
-O2c28_tailbad,wall_s=2.42 user_s=1.81 maxrss_kb=1992768 exit=0 peak_anon_bytes=485322752 ,type checking took 626ms
-O2c28_tail,wall_s=2.45 user_s=1.83 maxrss_kb=1994692 exit=0 peak_anon_bytes=475045888 ,type checking took 618ms
+O2c28_base,wall_s=2.77 user_s=2.34 maxrss_kb=2030724 exit=0 mode=watchdog peak_anon_bytes=468602880 ,type checking took 799ms
+O2c28_rampbad,wall_s=2.97 user_s=2.44 maxrss_kb=2134788 exit=0 mode=watchdog peak_anon_bytes=601051136 ,type checking took 971ms
+O2c28_ramp,wall_s=2.99 user_s=2.45 maxrss_kb=2131632 exit=0 mode=watchdog peak_anon_bytes=569270272 ,type checking took 1.01s
+O2c28_tailbad,wall_s=2.42 user_s=1.81 maxrss_kb=1992768 exit=0 mode=watchdog peak_anon_bytes=485322752 ,type checking took 626ms
+O2c28_tail,wall_s=2.45 user_s=1.83 maxrss_kb=1994692 exit=0 mode=watchdog peak_anon_bytes=475045888 ,type checking took 618ms
+O2c49_base,wall_s=4.20 user_s=3.54 maxrss_kb=2085412 exit=0 mode=systemd peak_anon_bytes=573042688 ,type checking took 1.63s
+O2c49_rampbad,wall_s=4.15 user_s=3.55 maxrss_kb=2261924 exit=0 mode=systemd peak_anon_bytes=717156352 ,type checking took 1.87s
+O2c49_ramp,wall_s=4.05 user_s=3.36 maxrss_kb=2265556 exit=0 mode=systemd peak_anon_bytes=720928768 ,type checking took 1.77s
+O2c49_tailbad,wall_s=3.44 user_s=2.85 maxrss_kb=2130456 exit=0 mode=systemd peak_anon_bytes=624140288 ,type checking took 1.14s
+O2c49_tail,wall_s=3.58 user_s=2.89 maxrss_kb=2131276 exit=0 mode=systemd peak_anon_bytes=609751040 ,type checking took 1.44s

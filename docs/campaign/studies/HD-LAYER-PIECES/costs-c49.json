@@ -1,0 +1,114 @@
+{
+ "kinds": {
+  "book": {
+   "n": 1,
+   "cpu": 47.26,
+   "wall": 39.88,
+   "peak": 1.502532958984375,
+   "oom": 0,
+   "fail": 0
+  },
+  "data": {
+   "n": 21,
+   "cpu": 957.0899999999999,
+   "wall": 657.83,
+   "peak": 1.6369400024414062,
+   "oom": 0,
+   "fail": 0
+  },
+  "coef": {
+   "n": 300,
+   "cpu": 1929.250000000001,
+   "wall": 1946.1900000000012,
+   "peak": 1.9572982788085938,
+   "oom": 0,
+   "fail": 0,
+   "conj": 504,
+   "pairs": 1938
+  },
+  "rad": {
+   "n": 6,
+   "cpu": 51.91,
+   "wall": 52.029999999999994,
+   "peak": 0.832000732421875,
+   "oom": 0,
+   "fail": 0
+  },
+  "lin": {
+   "n": 76,
+   "cpu": 1066.5,
+   "wall": 1068.0,
+   "peak": 2.5734939575195312,
+   "oom": 0,
+   "fail": 0
+  },
+  "shift": {
+   "n": 1,
+   "cpu": 3.6100000000000003,
+   "wall": 3.61,
+   "peak": 1.5440559387207031,
+   "oom": 0,
+   "fail": 0
+  },
+  "wit": {
+   "n": 1,
+   "cpu": 3.66,
+   "wall": 3.63,
+   "peak": 0.4160652160644531,
+   "oom": 0,
+   "fail": 0
+  },
+  "assembly": {
+   "n": 1,
+   "cpu": 10.450000000000001,
+   "wall": 10.49,
+   "peak": 1.1113967895507812,
+   "oom": 0,
+   "fail": 0
+  }
+ },
+ "total_cpu_s": 4069.730000000001,
+ "total_wall_s": 3781.660000000001,
+ "modules": 407,
+ "coef_fit": {
+  "c0": 1.2469810228431044,
+  "per_conj": 2.365461182777378,
+  "per_pair": 0.18728754232573339
+ },
+ "lin_per_conj_cpu": 1.4107142857142858,
+ "order2_estimate": {
+  "coef_cpu_h": 5.794676317695525,
+  "lin_cpu_h": 6.497514880952381,
+  "ramp_cpu_h": 1.2488333333333335,
+  "tail_cpu_h": 0.0672,
+  "pin_cpu_h": 0.2016,
+  "rad_cpu_h": 0.08651666666666666,
+  "total_cpu_h": 13.896341198647907,
+  "blocks": {
+   "coef": 6048,
+   "lin": 16581,
+   "ramp": 2540,
+   "tail": 168,
+   "pin": 504,
+   "products": 72
+  },
+  "assumptions": "estimated: products x 84 coefficients in groups of 18, <= 455 pairs each, priced by the production fit; scales/sums at the production's per-conjunct linear cost; ramp, tail, pin at the full-size order-2 probes' type-checking time (upper bound: the literals' load included)"
+ },
+ "order2_probes": {
+  "base": {
+   "cpu": 4.5,
+   "kernel_s": 1.63,
+   "peak_gb": 0.5336875915527344
+  },
+  "ramp": {
+   "cpu": 4.33,
+   "kernel_s": 1.77,
+   "peak_gb": 0.671417236328125
+  },
+  "tail": {
+   "cpu": 3.75,
+   "kernel_s": 1.44,
+   "peak_gb": 0.5678749084472656
+  }
+ }
+}
