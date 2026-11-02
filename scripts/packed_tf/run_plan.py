@@ -36,7 +36,11 @@ def parse(log, name):
     tc = re.findall(r"type checking took ([0-9.]+)(m?s)", out)
     c["kernel_s"] = (float(tc[-1][0]) / (1000 if tc[-1][1] == "ms" else 1)) if tc else None
     c["errors"] = len(re.findall(r"error", out))
-    c["ok"] = c["exit"] == 0 and c["errors"] == 0
+    c["signal"] = "terminated by signal" in txt
+    # a run counts only if it exited 0, printed no error, was not OOM-killed and was not killed by a signal
+    # (`/usr/bin/time` reports `exit 0` when the OOM killer takes the Lean process itself)
+    c["ok"] = (c["exit"] == 0 and c["errors"] == 0 and not c["signal"] and (c["oom_kill"] or 0) == 0
+               and c["kernel_s"] is not None)
     return c
 
 
