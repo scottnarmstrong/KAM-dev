@@ -74,20 +74,37 @@ Owner decision (Scott, 2 Nov ~08:20 UTC) on AUDIT-LG00-CONF-PACKED-1 C1/C2: "App
   the template (`lg00_confinement` "applies `lg00_confinement_assembly`"). That remains true of the proof's first
   step.
 
-**Resume after reboot (supersedes the notes below):**
+**Option B release confirmed (2026-11-02, 11:30 UTC):** kamx-pk-gen built the option-B release (advice-free
+`lg00Cert`, grouped chains) on `lg00-release-b` at `b5627c209`: 784/784 modules, 0 failed. I checked it read-only
+from `/home/scott/KAM-dev-worktrees/lg00-release-b`:
+- `applications/lg00/LG00/Confinement/Theorem1.lean` equals `.lake/conf-final/release/Theorem1.lean` (`cmp`).
+  The committed blob, the worktree file and the `RELEASE_MANIFEST.tsv` row (line 95) all have sha256
+  `5a0823589e0120a4…`.
+- `Final/{BoxCheck, Common, Assembly}.lean` at `b5627c209` are byte-identical to `ec47bc7b`.
+- `lg00_confinement_audited` (opt-in `LG00Audit.Confinement`, kamx-pk-gen's file) is `lg00_confinement`'s
+  statement with `LG00.T*.lg00Cert` renamed to `LG00.T*.Audited.lg00Cert`. Its proof is the term
+  `lg00_confinement`. I checked the statements with `diff` after renaming: identical.
+- `#print axioms`, my own run: plain `lean` v4.35.0 against the release's `.lake` builds (application package
+  first, then core and packages), `systemd-run --user --scope -p MemoryMax=4G`, 2.4 s, exit 0. It printed
+  `[propext, Classical.choice, Quot.sound]` for `lg00_confinement`, `lg00_confinement_audited`,
+  `bijective_angle_of_torusFacts` and `E0_eq_orbitEnergy`.
+- The release's generated sources are untracked in that worktree (1,281 files). This is by design (its handoff,
+  "Generated sources are not committed"): `RELEASE_MANIFEST.tsv` pins them and
+  `~/kam-data/lg00-release/generated_sources.tar.zst` archives them.
+
+None of my files needed a change for option B.
+
+**Resume notes (supersede the notes below):**
 - **State:**
-  - `lg00_confinement` has the Revision C statement and is built (`FINAL OK`). Nothing of mine runs.
-  - The release file has been handed to kamx-pk-gen.
-- **Next steps:**
-  1. Confirm kamx-pk-gen's release build of `Theorem1` (`lake build LG00.Confinement.Theorem1` and its axioms).
-     The release file must equal `.lake/conf-final/release/Theorem1.lean`.
-  2. A statement re-audit of the new theorem, if the orchestrator orders one.
+  - `lg00_confinement` has the Revision C statement and is built (`FINAL OK`). Nothing of mine is running.
+  - The option-B release carries it, built and checked (above).
+- **Next step:** a statement re-audit of the new theorem, if the orchestrator orders one.
 - **Commands** (from `/home/scott/KAM-dev-worktrees/lg00-conf`):
   - `scripts/lg00conf/build_final.sh` (about 25 s; prints `FINAL OK`).
   - Check the release file:
     ```
     cmp .lake/conf-final/release/Theorem1.lean \
-      /home/scott/KAM-dev-worktrees/lg00-release/applications/lg00/LG00/Confinement/Theorem1.lean
+      /home/scott/KAM-dev-worktrees/lg00-release-b/applications/lg00/LG00/Confinement/Theorem1.lean
     ```
 
 ## AUDIT-LG00-CONF-PACKED-1 response (2026-11-02, 03:15 UTC)
