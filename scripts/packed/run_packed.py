@@ -39,7 +39,8 @@ MIN_DISK = 30
 DEADLINE = float(os.environ.get("RUN_DEADLINE", "inf"))   # epoch seconds: no Lean process starts after it
 STAGGER = 5                                 # seconds between two starts (the anon gate sees the first one)
 IMP = re.compile(r"^public import (\S+)", re.M)
-LOCAL = ("LG00", "LG00Packed", "LG00P")     # the package-local module roots
+LOCAL = ("LG00", "LG00Packed", "LG00P", "LG00Chains", "LG00Audit")     # the package-local module roots (the LG00
+# release adds its grouped chain library `LG00Chains` and its opt-in audit library `LG00Audit`)
 
 PROBE = r'''
 cg=/sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup)
