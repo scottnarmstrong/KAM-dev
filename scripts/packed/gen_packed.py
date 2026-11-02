@@ -871,8 +871,11 @@ def emit_j(E, SJ, jet):
     if jet.get("ham_ported"):
         # the copy's own proofs (`gen_port.py --ham-port --split-balls=…`): no LG00 data in the closure (LG00's
         # `Balls.HamBounds` and `Final.HamClaim` import its `Data.Cert`, hence all its advice)
+        own = E.pre == "LG00"        # the LG00 release: the packed route at LG00's own constants
         xfer = E.write("Xfer" + sfx, [E.lg("Balls.HamBounds"), E.lg("Final.HamClaim")],
-                       "the Hamiltonian results on the copy",
+                       "the Hamiltonian results" if own else "the Hamiltonian results on the copy",
+                       "`pkHamBounds`, `pkHamClaim`: LG00's own `lg00_hamBounds` and `lg00_hamClaim`, at LG00's own "
+                       "certificate, under the names the packed assembly reads." if own else
                        "`pkHamBounds`, `pkHamClaim`: the copy's `lg00_hamBounds` and `lg00_hamClaim` (LG00's proofs "
                        "ported to the packed copy of the certificate and re-checked there; no LG00 data imported).",
                        "theorem pkHamBounds : checkHamBounds lg00Cert = true :=\n  lg00_hamBounds\n\n"
@@ -892,8 +895,9 @@ def emit_j(E, SJ, jet):
                            lg, lg, lg, lg, lg))
     base = E.write("Asm.BaseJ" + sfx, [tors, inv, en, E.lg("Final.Static"), E.lg("Final.Embedding"), xfer],
                    "the jet base checker",
-                   "`jetBase`: the landed static, Hamiltonian and embedding checks (the tree's facts, on the copy) "
-                   "with the packed Gram, torsion, invariance and energy on the jet.",
+                   "`jetBase`: the landed static, Hamiltonian and embedding checks (the tree's facts%s) "
+                   "with the packed Gram, torsion, invariance and energy on the jet." % (
+                       "" if E.pre == "LG00" else ", on the copy"),
                    "theorem pkBaseJ :\n    (jetBase %s jdLowW pkIBook jdFullW).check lg00Cert = true :=\n"
                    "  jetBase_check_of lg00_checkStatic pkHamBounds lg00_checkEmbedding pkGram pkCheckTorsionJ\n"
                    "    pkCheckInvJ pkCheckEnJ\n" % bk)
@@ -912,13 +916,15 @@ def emit_j(E, SJ, jet):
     stt = ren(re.search(r"theorem lg00_kamTorus :\n(.*?) := by\n", main_src, re.S).group(1))
     opens = ren(re.search(r"^open .*$", main_src, re.M).group(0))
     body = ("%s KAM.CertificateSharp.Packed\n\n"
-            "/-- **The tree's torus theorem through the jet route** (`lg00_kamTorus`'s statement, on the\n"
-            "packed route's certificate; proved from `pk_checkJ`). -/\n"
+            "/-- **The tree's torus theorem through the jet route** (`lg00_kamTorus`'s statement, %s; proved from "
+            "`pk_checkJ`). -/\n"
             "theorem pk_kamTorus :\n%s := by\n"
             "  refine ⟨lg00Ham_identity, by decide +kernel, ?_⟩\n"
             "  obtain ⟨Kinf, sinf, h⟩ := (lg00_certifiedTorus_iff lg00Cert %s).mp\n"
             "    (checkV2With_jetSharp_sound %s jdLowW pk_checkJ\n      lg00_freqEncloses lg00_diophantine)\n"
-            "  exact ⟨Kinf, sinf, h, lg00_window h.2.2.2.2.2.2.2.2.2.2⟩\n") % (opens, stt, omega_of(main_src), bk)
+            "  exact ⟨Kinf, sinf, h, lg00_window h.2.2.2.2.2.2.2.2.2.2⟩\n") % (
+                opens, "at LG00's own\ncertificate" if E.pre == "LG00" else "on the\npacked route's certificate",
+                stt, omega_of(main_src), bk)
     body += stmt_form(main_src, ren)
     return E.write("MainJ" + sfx, [chk, E.lg("Final.Freq"), E.sh("Physical.HamIdentity")],
                    "the torus theorem through the jet route",
