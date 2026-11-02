@@ -115,7 +115,8 @@ def emit_jet(data, pkg):
               "theorem magBase_jet : %s.ham.jet = magJet := magHam_jet\n" % CERT)
     write(pkg, "MagP.JetBridge", ["MagP.Jet", "MagP.Data.Cert", "KAM.Certificate.Expr.Diff",
                                   "KAM.CertificateSharp.Kernel.SegDefs"], "The MAG jet bridge",
-          "`magHamExpr.jet = magJet` (`HamJet.eq_of_segBeq`), and the same at the certificate's `ham`.", bridge, src)
+          "`magHamExpr.jet = magJet` (`HamJet.eq_of_segBeq`), and the same at the certificate's `ham`.", bridge, src,
+          opens="KAM KAM.Certificate")
     print("jet: %d operations, %d parts" % (len(ops), len(parts)))
 
 
