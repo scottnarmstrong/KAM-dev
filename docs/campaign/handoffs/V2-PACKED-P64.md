@@ -13,6 +13,14 @@ landing branch; this branch is not part of that landing). Commits:
   (`R.jSpread`) and `49849dde` (the tagged candidates);
 - the final commit: the receipts and this handoff.
 
+## Verdict (orchestrator, 2 Nov): P = 64 is not adopted
+
+- The kernel gains only 10% (block theorems 1,111.9 → 1,007.3 CPU-s), and the wanted slots' radii are about 1e7
+  worse (2.7e-15 → 7.9e-8 at the largest).
+- LG00's chains stay at P = 128 (`v2-packed-prod`).
+- The forked stack `Packed/R`, the rounding leaf `JetLeafR` and its tests stay out of every landing. This branch
+  (`v2-packed-p64`) is kept as the record of the measurement only. It is not merged.
+
 ## The rounding leaf (Lean; `KAM/CertificateSharp/Packed/JetLeafR.lean`, new, built)
 
 - **`jLeafR W pe cfg jb u A m`** has `jLeaf`'s signature. It reads the box-truncated degree-0 model's mantissas at
@@ -164,10 +172,9 @@ them, stands by inspection; it was not rerun.
 
 ## Next
 
-- Keep P = 128 for LG00's chains (Result). If the owner wants P = 64's data savings, the decision rests on the
-  torsion consumer's tolerance of radii near 1e-7, which kamx-pk-cons can check with `R.jetPacked_sound`.
-- The `R` stack is not needed for P = 128. If P = 64 is not adopted, `Packed/R` and `JetLeafR` can stay off the
-  landing (this branch is separate from `v2-packed-prod`).
+- None for P = 64: it is not adopted (Verdict). LG00's chains stay at P = 128.
+- `Packed/R`, `JetLeafR` and `JetLeafRTests` stay off every landing (this branch is separate from
+  `v2-packed-prod`).
 
 ## Resume after reboot (lemma.farm reboots at 05:00 UTC Mon 2 Nov; /tmp is wiped)
 
