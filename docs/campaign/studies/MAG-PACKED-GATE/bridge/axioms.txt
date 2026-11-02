@@ -1,0 +1,15 @@
+# cd .lake/mag-packed/pkg3; systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 lake env lean MagAxioms.lean
+# MagAxioms.lean:
+#   import MagB.Bridge
+#   #check @MagB.mag_certifiedTorus_mag
+#   #print axioms MagB.mag_certifiedTorus_mag
+#   #print axioms MagB.base_params
+#   #print axioms MagB.base_K
+@MagB.mag_certifiedTorus_mag : ∀ {ωstar : Fin 2 → ℝ},
+  KAM.Certificate.FreqEncloses 2 KAM.Magnetic.Data.Mag.base.freqBox ωstar →
+    KAM.IsDiophantine (↑KAM.Magnetic.Data.Mag.base.params.γ) (↑KAM.Magnetic.Data.Mag.base.params.tau) ωstar →
+      KAM.Certificate.CertifiedTorus KAM.Magnetic.Data.Mag.base ωstar
+'MagB.mag_certifiedTorus_mag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagB.base_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagB.base_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+4.57 s 4943756 KB

@@ -1,0 +1,4 @@
+pkg3 MagB/Data (MAG's names, mag_data_emit.py --keep-ns --root=MagB) vs pkg MagP/Data (the gate):
+168 files; 168 identical after mapping the import prefix MagP.Data./MagB.Data., the namespace MagP.Data/KAM.Magnetic.Data.Mag and the gate's added open line; differ: []
+gate's added open lines: {'open KAM.Magnetic KAM.Magnetic.Data': 167, 'open KAM.Magnetic': 1}
+EMIT.json identical: False

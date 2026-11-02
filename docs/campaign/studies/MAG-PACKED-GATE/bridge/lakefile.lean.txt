@@ -1,0 +1,21 @@
+import Lake
+
+open Lake DSL
+
+/-- AUDIT-MAG-PACKED-GATE-1 C1 (scratch, opt-in): MAG's certificate data under its own declaration names (`MagB.Data.*`,
+namespace `KAM.Magnetic.Data.Mag`) and the bridge from the gate's theorem to `KAM.Magnetic.Data.Mag.base`, on top of
+the core `kam` and the MAG-PACKED-GATE package `kam-magp` (read only). -/
+package «kam-magb» where
+
+require kam from "../../.."
+require «kam-magp» from "../pkg"
+
+/-- The core's Lean options (`lakefile.lean` of `kam`). -/
+def magbLeanOptions : Array LeanOption := #[
+  ⟨`autoImplicit, false⟩,
+  ⟨`relaxedAutoImplicit, false⟩
+]
+
+/-- The bridge modules (`MagB.*`). -/
+lean_lib «MagB» where
+  leanOptions := magbLeanOptions
