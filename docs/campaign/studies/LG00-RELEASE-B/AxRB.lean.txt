@@ -11,3 +11,7 @@ import LG00Audit
 #print axioms LG00.TPP.lg00_kamTorus_audited
 #print axioms LG00Audit.TP.cfgLow_eq
 #print axioms LG00Audit.TPP.wit_eq
+#print axioms LG00Audit.TP.conf_static_audited
+#print axioms LG00Audit.TP.conf_hamBounds_audited
+#print axioms LG00Audit.TPP.conf_static_audited
+#print axioms LG00Audit.TPP.conf_hamBounds_audited

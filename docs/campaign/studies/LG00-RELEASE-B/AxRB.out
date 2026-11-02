@@ -9,3 +9,7 @@
 'LG00.TPP.lg00_kamTorus_audited' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LG00Audit.TP.cfgLow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LG00Audit.TPP.wit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LG00Audit.TP.conf_static_audited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LG00Audit.TP.conf_hamBounds_audited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LG00Audit.TPP.conf_static_audited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LG00Audit.TPP.conf_hamBounds_audited' depends on axioms: [propext, Classical.choice, Quot.sound]

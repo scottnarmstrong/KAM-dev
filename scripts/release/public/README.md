@@ -106,6 +106,11 @@ BUILD_FIGURES
   code is identical to the repository's ([`generator/README.md`](generator/README.md)).
 - `docs/`: the statements and the errata and deviations.
 
+Generated data. The certificate data, the ball and disc passes, the final facts, the jet chains and the packed
+modules are generated (see `generator/`). The style limits of the hand-written modules (lines of at most 100
+characters, files of at most 1,500 lines) do not apply to them: the 94 ledger modules of the jet chains
+(`LG00Chains/<T>/Jet/<S>/Led*.lean`) have up to 126,000 lines of numeric literals each.
+
 ## Errata and deviations
 
 | source | errata | deviations |

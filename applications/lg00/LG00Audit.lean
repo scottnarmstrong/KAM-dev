@@ -7,8 +7,10 @@ module
 
 public import LG00Audit.TP.Fields
 public import LG00Audit.TP.Statement
+public import LG00Audit.TP.Checks
 public import LG00Audit.TPP.Fields
 public import LG00Audit.TPP.Statement
+public import LG00Audit.TPP.Checks
 public import LG00Audit.Confinement
 
 /-!

@@ -97,6 +97,10 @@ def mains(out):
           "import LG00.TPP.Packed\n\n/-!\n# LG00\n-/\n")
 
 
+CONGR_BODY = "public import KAM.Certificate.Defs\n\n/-!\n# The static check depends only on the fields it reads\n\n`checkStatic` reads a certificate's parameters, frequency box, domain (centre and radius), the\ntwo weights, the exponential data and the enclosure of `π`: two certificates that agree on these\nfields pass it together (`checkStatic_congr`, for any two certificates).\n-/\n\n@[expose] public section\n\nnamespace LG00Audit\n\nopen KAM KAM.Certificate\n\ntheorem checkStatic_congr {n : ℕ} {α : Type} [CertArith α] {c c' : TorusCertificate n α}\n    (hp : c.params = c'.params) (hf : c.freqBox = c'.freqBox) (hce : c.centre = c'.centre)\n    (hr : c.radius = c'.radius) (hw : c.weight = c'.weight) (hh : c.expHalvings = c'.expHalvings)\n    (ho : c.expOrder = c'.expOrder) (hwh : c.weightH = c'.weightH) (hpi : c.piEnc = c'.piEnc) :\n    checkStatic c = checkStatic c' := by\n  unfold checkStatic\n  rw [hp, hf, hce, hr, hw, hh, ho, hwh, hpi]\n\nend LG00Audit\n"
+CHECKS = "public import LG00.%(t)s.Main\npublic import LG00Audit.%(t)s.Fields\npublic import LG00Audit.Congr\npublic import KAM.CertificateSharp.Packed.CertCongr\n\n/-!\n# LG00 %(t)s: the static check and the Hamiltonian bounds of LG00's audited certificate\n\n`conf_static` and `conf_hamBounds` of `LG00.%(t)s.Main` about LG00's audited certificate, carried\nover by the congruence lemmas on the fields the two checks read (`Fields`); no check is evaluated.\n-/\n\n@[expose] public noncomputable section\n\nnamespace LG00Audit.%(t)s\n\nopen KAM KAM.Certificate\n\n/-- `conf_static` about LG00's audited certificate. -/\ntheorem conf_static_audited : checkStatic LG00.%(t)s.Audited.lg00Cert = true :=\n  (checkStatic_congr params_eq freqBox_eq centre_eq radius_eq weight_eq expHalvings_eq expOrder_eq\n    weightH_eq piEnc_eq).symm.trans LG00.%(t)s.conf_static\n\n/-- `conf_hamBounds` about LG00's audited certificate. -/\ntheorem conf_hamBounds_audited : checkHamBounds LG00.%(t)s.Audited.lg00Cert = true :=\n  (KAM.CertificateSharp.Packed.checkHamBounds_congr ham_eq weightH_eq centre_eq radius_eq\n    expOrder_eq (congrArg CertParams.M params_eq)).symm.trans LG00.%(t)s.conf_hamBounds\n\nend LG00Audit.%(t)s\n"
+
+
 def audit(out):
     for t in TREES:
         c, a = "LG00.%s.lg00Cert" % t, "LG00.%s.Audited.lg00Cert" % t
@@ -128,8 +132,11 @@ def audit(out):
           "LG00Audit.TP.CertAudited\npublic import LG00Audit.TPP.CertAudited\n\n/-!\n# Confinement\n-/\n\n"
           "@[expose] public noncomputable section\n\nnamespace LG00.Confinement\n\n%s\n\ntheorem "
           "lg00_confinement_audited :\n%s :=\n  lg00_confinement\n\nend LG00.Confinement\n" % (opens, stmt))
+    write(out, "LG00Audit/Congr.lean", COPY + CONGR_BODY)
+    for t in TREES:
+        write(out, "LG00Audit/%s/Checks.lean" % t, COPY + CHECKS % dict(t=t))
     write(out, "LG00Audit.lean", COPY + "".join("public import LG00Audit.%s.%s\n" % (t, m) for t in TREES
-                                                 for m in ("Fields", "Statement")) +
+                                                 for m in ("Fields", "Statement", "Checks")) +
           "public import LG00Audit.Confinement\n\n/-!\n# LG00Audit\n-/\n")
 
 

@@ -1,5 +1,5 @@
 # LG00-RELEASE-B manifest: sha256, bytes, path (package-relative) of the release's closure
-# (RELEASE_MODULES.txt) and the audit's (RELEASE_AUDIT_MODULES.txt); branch lg00-release-b at 5e8b0ea4ef5a8d8044ba305d02860da8e806edb7
+# (RELEASE_MODULES.txt) and the audit's (RELEASE_AUDIT_MODULES.txt); branch lg00-release-b at 026dd9b72e2fedebdd8c3002924ae73c21a1d48e
 # (core and hand-written modules tracked there; generated modules pinned here)
 9dee46b7c4448c6479dfc16cbeda0843390f09c6d2303456d60e0fe8a222cc48	1647	lakefile.lean
 3d6b6daf84db8df41a126f3bb16d787fb0ff1274f98e861d7862f9c1151d9b01	3377	lake-manifest.json
@@ -1151,12 +1151,15 @@ b32df2e3df4ba37f904c063f14c3fe37bdd6c09350d0f723ca27226729caf0ef	1024	LG00/TPP/P
 9433088f92cf932a37ada73152bd8d5b7ad759b18c60dce252a19bd4823b4cf7	966	LG00/TPP/PK/Xfer.lean
 a66773ac711300de31f2db8c6eaaa1833ce462e5b55e9011ddb4290b4385ce83	2269	LG00/TPP/Packed.lean
 51052538d6bd9ab7e174997a1455e50ef28a868ca467f3586a169ce3ad85fa56	3051	LG00/Window.lean
-4795ab2f93531f2a1d09e64332576cf44745cb6db1577d59ec8569ea89a3fbf8	575	LG00Audit.lean
+146c9a95f3d3c694c61e4c069370ef3546a2b3edbaf7208db582a599682a5180	644	LG00Audit.lean
 fef942cf8d1f268f54d1c4ca59759fc5d1b164e7db1b776b167376d6ca7c2b56	2695	LG00Audit/Confinement.lean
+99fa64d752fd1266e1b421433119fe772aaccb5c9d479b6b4b2c2816ed9fd993	1142	LG00Audit/Congr.lean
 ca21f745a5aa01800c1f740a1240c6187fe16df6b0d9fd55473a948f33d56f57	13559	LG00Audit/TP/CertAudited.lean
+85b2a0bf4cf66c1a1c5c5e91b1294232830c21d13126a8d82575f36df0f11a7b	1346	LG00Audit/TP/Checks.lean
 217ad69f88bf92b43128fba8ee7049fdad64917d01af37e12c06c5b15ac896b0	2355	LG00Audit/TP/Fields.lean
 92d092c919b5d7204e4b142b3c48dd23750e7dcc14f4832b0b00b7d90cb9c85d	1677	LG00Audit/TP/Statement.lean
 3a1004669d573d545cf6ef11baa2f54da57391bc2d43df6d135bc83c4361df59	13818	LG00Audit/TPP/CertAudited.lean
+83839f4f5283c08f0aa710c4033863c4f0aaa5ec8f039928853f65e21b9aefc4	1356	LG00Audit/TPP/Checks.lean
 9345d3f7e60275daf9cbb5a2d9148eaba0337a9ea49d6c50e9f8c73ab6b7a897	2400	LG00Audit/TPP/Fields.lean
 08b319c9d272748b8dfa0b86f6f24c1a31d2f198e833fc23a9188e1bd2d2bcfb	1685	LG00Audit/TPP/Statement.lean
 2f8b3fea61c70bd9b4b709bb6b0c8d0f9d49907a7bac20c0302630b4623b2080	1361	LG00Chains/TP/Jet/Full/Book.lean
