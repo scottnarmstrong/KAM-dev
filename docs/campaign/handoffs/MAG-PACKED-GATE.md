@@ -4,6 +4,56 @@ Brief: `/home/scott/kam-tools/briefs/MAG-PACKED-GATE.md` (2026-11-02). Worker ka
 `origin/main` `747ef8e4b` (local, not pushed). Input: the MAG packed-gate package `certificates/magnetic/` at
 `origin/mag-pilot` `0098a031`, copied read-only to `~/kam-data/mag-packed/data/`.
 
+## Progress after the ruling (orchestrator, ~11:45 UTC: option 1, shifts in new files; the probe first)
+
+**Correction to step 0.** Low, Gram and torsion do not fit at a small box after all. The core's exact `DK` memo
+(`pgEntryOk`, `ptPackOk`) must hold the embedding's whole support, 223 × 131 keys. The rounded torsion packs
+everything on one box, and the Low jet must use that same box (`jetLowOk`: `layoutEq jd.jb.Lb rb.Lb`). So the whole
+route runs at the data box: windows of 116k slots, about 45 Mbit. The shift variants cover all of these stages.
+
+**1. Memory probe** (`docs/campaign/studies/MAG-PACKED-GATE/feasibility/normprobe/`, 11:47 UTC):
+- the landed weight table `weightRev` is killed by the 4 GB scope at 116k and at 161k slots;
+- a table built by halving the row list passes: the whole norm costs about 0.5 s over the import at 161k slots;
+- at LG00's size the two tables are equal (checked in the kernel).
+- So the balanced table is needed, and it is enough.
+
+**2. The shift layer: new core files, standard axioms** (`KAM/CertificateSharp/Packed/Shift/`, 1,165 lines):
+- `Base`: the window-sized leaves as shifts (`periodicS`, `boxPatS`, `boxOkS`, `digitShiftS`, `packAbsS`, the
+  halved weight table `weightRevS`, `packNormS`, `pnormS`, `pcUnitS`, `pcUnitSubS`, `zPartS`, `zResS`, `slotAtS`,
+  `jSpreadS`), each with an equality lemma `…S_eq` to the landed definition;
+- `Node` and `Chain`: the jet node operations, segments, character and Taylor blocks. The block check
+  `JBlockT.okS` implies the landed `ok` (`JBlockT.okS_ok`; it returns `false` only on `inv`/`sqrt` witness blocks,
+  which MAG's program does not have);
+- `Cons`: the invariance row and the energy test;
+- `Tors`: the Gram core, the rounded torsion stages, `trTCheck`, `trYCheckJ` and the frame tests.
+- Every generated check is proved as `rw [← …S_eq]; decide +kernel`, so the landed soundness theorems apply
+  unchanged. `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` (`…/shift/axioms.txt`).
+
+**3. MAG's data, from MAG's own emitter.** `scripts/packed/mag_data_emit.py` runs `mag_sofx_lean.py`
+(read from `origin/mag-pilot`) and changes only the namespace (`KAM.Magnetic.Data.Mag` becomes `MagP.Data`) and
+the import `KAM.Magnetic.Support.Format` (mag-pilot's path) to main's `KAM.Magnetic.Data.Format` (the same file).
+The result is 168 modules and 16.6 MB, of which 143 are the advice books. The packed route never evaluates them, but
+the certificate's own definition includes them. They take 30–70 s each, about 1.6 CPU-h in all, which is MAG's cost
+on either route.
+
+**4. 23 core modules were missing from this worktree's build snapshot** (the Magnetic and SpinOrbit chain,
+`Certificate.Clock`, `Positivity`, `Model.FixedEq`, `Kernel.SegDefs`). They were built serially: 57 CPU-s
+(`~/kam-data/mag-packed/corebuild/ledger.tsv`).
+
+**5. The jet literal and its bridge.**
+- `MagP.magJet` (810 operations) comes from `adv_jet.jet(2, mag_ham_expr())`.
+- The bridge `magHamExpr.jet = magJet` (`HamJet.eq_of_segBeq`, `decide +kernel`) passes in 4.9 CPU-s
+  (`…/jetbridge/`). So the Python mirror of the jet compiler agrees with Lean's.
+
+**6. Generators** (new scripts; the LG00 generators are unchanged and are imported, with patches made at import):
+- `mag_jet_extract.py`: the chain input from MAG's JSON (program, live slots, leaves) on a rectangular box;
+- `mag_jet.py`: `jet_low_gen`'s mirror on the rectangular box, with GMP products (`gmpmul.py`, via ctypes) and a
+  cached `periodic` computed by doubling;
+- `mag_tors.py`: the Gram, torsion, frames and invariance mirrors from MAG's JSON;
+- `mag_prod_gen.py`: the chain modules (`okS` blocks, `jSpreadS` ledger) and the jet literal;
+- `mag_pk_gen.py`: the data, stage, consumer and assembly modules, and the final theorem `mag_certifiedTorus`.
+- Measured so far: the Gram core mirror passes, with δ = 8.3·10⁻¹² and β = 2.47 (MAG's landed mirror: β = 2.47).
+
 ## Step 0: feasibility (2026-11-02, 11:16–11:45 UTC)
 
 **Verdict: CONDITIONAL.**
