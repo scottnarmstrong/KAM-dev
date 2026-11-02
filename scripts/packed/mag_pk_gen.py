@@ -172,8 +172,8 @@ def gram_parts(D):
 
 def valthm(name, lhs, v):
     """`lhs = ⟨v⟩` (a backend value), the mantissa decided in the kernel."""
-    return ("theorem %s :\n%s\n  rw [show (⟨%d⟩ : %s) = ⟨(%s).m⟩ by\n    congr 1\n    decide +kernel]\n"
-            % (name, swrap("%s = (⟨%d⟩ : %s) := by" % (lhs, v, BACK)), v, BACK, lhs))
+    return ("theorem %s :\n%s\n  rw [show (⟨%d⟩ : %s) = ⟨((%s : %s)).m⟩ by\n    congr 1\n    decide +kernel]\n"
+            % (name, swrap("%s = (⟨%d⟩ : %s) := by" % (lhs, v, BACK)), v, BACK, lhs, BACK))
 
 
 def emit_format(E):
