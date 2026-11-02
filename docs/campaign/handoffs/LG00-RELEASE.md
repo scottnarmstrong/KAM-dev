@@ -34,7 +34,8 @@ commit; its from-scratch build check in a fresh clone).
   archive); the generator scripts are not shipped yet (they reference the campaign's tooling and inputs: a scrubbed
   `generator/` with the small JSON inputs is the proposal); `LG00Audit` ships, opt-in; the package is
   `lg00-confinement`.
-- **Fresh-clone build check: BLOCKED at 11:26 UTC** (environment): user `scott`'s systemd user manager stopped (no
+- **Fresh-clone build check: RESUMED 11:47 UTC** after the orchestrator enabled linger for `scott` (`/run/user/1004`
+  back; `scott` in `/var/lib/systemd/linger/`). It had been **blocked at 11:26 UTC** (environment): user `scott`'s systemd user manager stopped (no
   login session left; lingering not enabled: `/var/lib/systemd/linger/` lists only `jaume`, `zulip`), so
   `/run/user/1004` and `user-1004.slice` are gone and `systemd-run --user` (the 4G scopes of every Lean process) fails
   ("Failed to connect to bus"). The check had built 85 modules (step 1 and `LG00.JetBridge`, 6.08 GB, 26.5 s, from
