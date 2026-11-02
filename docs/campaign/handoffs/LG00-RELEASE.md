@@ -7,8 +7,10 @@ worktrees (`v2-packed-gen-int/.lake/lg00p`, `v2-packed-gen/.lake/lg00-packed`, `
 manifest. Worker kamx-pk-gen (with kamx-conf). Branch `lg00-release` (local, never pushed), worktree
 `/home/scott/KAM-dev-worktrees/lg00-release`; `lg00-app` itself is not written.
 
-Status (2026-11-01 23:35 UTC): package assembled and committed (`9acb20d68`); from-scratch build RUNNING (started
-23:28 UTC, one Lean process at a time); see "Resume after reboot".
+Status (2026-11-02 03:00 UTC): package assembled and committed; from-scratch build RUNNING (started 23:31 UTC, one
+Lean process at a time): 940 of 1,761 modules built, none failed, none built twice, `LG00.JetBridge` 6.08 GB (the
+exception), every other ≤ 3.72 GB; T′'s Low chain (`LG00.TP.jetLow_check_cert`) built at LG00's own constants. It
+stops starting modules at 04:30 UTC; see "Resume after reboot".
 
 ## Design: the packed route at LG00's own constants (no copy, no bridge)
 
@@ -88,6 +90,17 @@ statement unchanged, exactly the two imports and one docstring sentence differ; 
 landed chain, landed final stage or `ConfCommon`; (5) `Jet/**` equals kamx-packed's 307 + 307 files up to the
 renaming; (6) the three `T38` statements equal `lg00-app`'s; (7) the manifest's 1,764 SHA-256 and sizes match. After
 the build: the elaborated type of `lg00_kamTorus` against run18's (kamx-pk-cons) and the axioms.
+
+## AUDIT-LG00-CONF-PACKED-1 C3 (the packaging list), item by item
+
+| C3 item | in `lg00-release` |
+|---|---|
+| the packed-route core modules only on `v2-packed-gen-int` | none left: the release's core closure is 432 `KAM.*` modules, all present on `main` `617c5ddb` (`v2-packed-land`); one differs, `KAM.CertificateSharp.Packed.JetCheck`, by a docstring re-wrap only (`main`'s lint fix); the release's core is the integration branch's, built |
+| the `LG00P` copies (1,042 modules) and the bridge sources (untracked) | not needed: the release runs the packed route at LG00's own constants; its closure has no `LG00P`, `LG00B` or `LG00Packed` module (the generator's closure check; kamx-pk-cons' check (4)); kamx-packed's chains are included renamed `LG00.<T>.Jet.*` and the bridge's names are `LG00.<T>.Packed` |
+| the 64 `LG00.Box.*` sources (untracked, in no manifest) | in the closure (67 with the split `T38a`, `T38b`), pinned in `RELEASE_MANIFEST.tsv`, archived in `~/kam-data/lg00-release/generated_sources.tar.zst` |
+| the TP/TPP trees match the committed SHA-256 manifest | checked against `docs/campaign/studies/lg00-t2/generated_trees.sha256.tsv` (`d9aa4c509`, 10,473 entries): the release's 799 LG00 tree modules that it lists match byte for byte (size and SHA-256) except the 4 intended edits (`TP`/`TPP` `Balls.T38`, split; `TP`/`TPP` `Main`, proved by the packed route); the other 848 `LG00.TP*` modules of the release are new (`T38a`, `T38b`, the renamed chains, `PK`, `Packed`) |
+| `lg00OmegaStarPP` missing from `lg00-conf2`'s `Model.lean` | the release's `Model.lean` is `lg00-app`'s (with F3), which defines `lg00OmegaStarPP` (line 161); from `lg00-conf2` (`ec47bc7b`) the release takes only `Confinement/Final/{BoxCheck,Common,Assembly}` and `Theorem1` (its 18 confinement files equal the release's except `Theorem1`, the intended edit) |
+| solo builds for the > 4 GB modules | one: `LG00.JetBridge`, alone at 7152M while anon < 12 GB (built: 6.08 GB); the three 6 GB ball chunks are split (`TP`, `TPP`, `Box` `Balls.T38`: halves ≤ 3.63 GB); every other module so far ≤ 3.72 GB (`LG00.TP.Jet.Low.B71`) |
 
 ## The build
 
