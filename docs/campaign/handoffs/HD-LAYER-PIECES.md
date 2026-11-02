@@ -297,3 +297,158 @@ For cell 49, use `--Kc=181 --Kb=21 --Nc=544 --Nb=64` and, for the production, `-
 
 The data are under `~/kam-data/hd11964/hd-layer/` (chart, generators, order-2 summaries and samples, the
 production trees). They are not in git.
+
+## Scope: derivative models without Cauchy (HD-LAYER-FWD-SCOPE, 2 Nov, after the rehearsal)
+
+The orchestrator asked for a design scope and estimates only: no build. Scott decides.
+
+### 1. What actually breaks (the data behind the choice)
+
+The rehearsal lost about 10⁶ on `a₅` (#49 c: 9.7e-3 against the polynomial `T₅ ≈ 3e-9`). Almost all of it is the
+**angle** Cauchy factor, `1/(2πΔρ) ≈ 637` per angle derivative, nested up to three times in `T₅`. Its root cause is
+that **the remainder of a model is one sup bound**.
+
+Measured on the two cells' leaves (degree-4 against degree-≤3 Taylor size per Fourier mode,
+`studies/HD-LAYER-PIECES/leaf-mode-remainders.json`):
+
+| #49 planet c, mode k | 1–5 | 10 | 20 | 40 | 60 | 80 | 100 | 150 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| deg 4 / deg ≤ 3 | < 1e-4 | 2e-4 | 5e-3 | 0.07 | 0.19 | 0.37 | 0.56 | 1.1 |
+
+Weighted by `|k|^p` (p derivatives in λ), the worst leaf has:
+
+| cell | p = 0 | p = 1 | p = 2 | p = 3 |
+|---|---:|---:|---:|---:|
+| #49 (c / b) | 3.6e-4 / 1.3e-4 | 1.8e-3 / 5.3e-4 | 5.5e-3 / 2.0e-3 | 1.2e-2 / 6.9e-3 |
+| #28 (c / b) | 5.3e-4 / 5.7e-4 | 2.0e-3 / 2.2e-3 | 6.4e-3 / 7.5e-3 | 1.5e-2 / 2.1e-2 |
+
+Three things follow from these numbers.
+- **Per mode, a derivative's remainder is a small fraction of its own term.** Even after three angle derivatives it
+  is ≤ 2%.
+- **A sup-bounded remainder hides this.** The Cauchy estimate treats all of it as if it sat at `|k| ≈ 1/(2πΔρ)`.
+- **Sup-only remainders also make two items uncertifiable, on any strip.**
+  - The `χ*` enclosure: `Σ_{k∈S} |R̂_k| / |k·ω|`, bounded through a sup, is about 1e-2 against `|χ₁| ≈ 2e-5`, even
+    with the remainder bounded on a wide strip (λ-width 0.12).
+  - `T₁`: `D_i (1 − Π_S) R` needs the remainder's modes beyond `S`.
+
+So the fix is **the remainder's representation**: a remainder per Fourier mode.
+
+### 2. Recommended design: per-mode (majorant) remainders, with forward-mode angle derivatives built in
+
+**The model.** A model of `f` is:
+- the coefficient nodes (as now);
+- **a majorant array** `ρ`: a nonnegative packed array on the window layout, at `2^P`, with
+  `sup_{u ∈ D(1)} |R̂_k(u)| ≤ ρ_k`, where `R = f − poly`;
+- a scalar tail `τ` for the modes beyond the window, in a `(1 + |k|)³`-weighted ℓ¹ norm.
+
+**The blocks.**
+
+| operation | the remainder of the result | kernel |
+|---|---|---|
+| product `fg` | `|φ|∗ρ_g + ρ_f∗|ψ| + ρ_f∗ρ_g` + the truncation, majorized by degree classes: `Σ_{d₁+d₂ ≥ 4} A_{d₁} ∗ B_{d₂}` (`A_d = Σ_{deg i = d} |φ_i|`) | about 9 extra packed convolutions per product, against its 455 pair products (≈ +2%) |
+| reduce (window → box, `2^P`) | the out-of-box part per mode (`|·|` of the masked complement) plus one ulp per slot | one abs and one mask per output node, like `tfTailOk` (0.6–1.4 s) |
+| sum, scale, affine | sum of majorants, scale | packed adds |
+| **angle derivative** `∂_{λ_i}` | **`|k_i| ρ_k`**: the closed-form ramp of the majorant. No Cauchy and no strip ladder. | one `rampZM` (≈ 0.5 s) |
+| tail `(1 − Π_S)` | the majorant masked to `k ∉ S` (exact) | one mask |
+| slow derivative `∂_{u_j}` | Cauchy per mode, `ρ_k / (1 − s)` at `s = 7/8`. This is acceptable: per-mode `ε ≈ 1e-4..1e-2` gives ≤ 18% inflation per level | none new |
+| `χ*` witness (kamx-hd11964) | `δχ_k ≤ (ρ_E)_k / |k·ω|` on `S` | the residual's majorant |
+
+The angle direction is exactly what forward mode would give: the remainder of `∂_λ f` comes from the remainder of
+`f`, mode by mode, never by Cauchy. The slow direction keeps Cauchy, per mode. Full forward mode in the slow
+directions would remove the ×8 per level, but the budget does not need it (§4).
+
+**The leaves** (the Kepler check) must produce majorants too. The fixed point `φ = T(φ)` is solved in the majorant
+cone:
+- `|T(a) − T(b)| ≼ M ∗ |a − b|`, with `M` the majorant of `(|v₀| + |v₁|) e^{|Im|}`-type terms;
+- hence `δ ≼ Σₙ M^{∗n} ∗ res`: a packed geometric series of about 20 convolutions, valid when `‖M‖ < 1`.
+
+That is a majorant version of `TFRep.fixedPoint`. Without it the leaves' remainder is a sup bound again, and the
+disease re-enters at the leaves.
+
+**Strip ladder and width.**
+- None is needed: everything stays on `T_{1/1000}`.
+- No wide strip either. A wide strip costs 50–80 bits of slot width; at #49 the window `725 × 85 × w` passes the
+  2^24-bit numeral cap for `w ≳ 272`.
+
+**`T₁`, `T₂`.** The explicit polynomial tail plus the majorant tail `Σ_{k∉S} |k_i| ρ_k`, both exact. At #49 c, where
+the modes beyond 80 carry relative remainders of 0.4–1.5, the bound is `a₁ ≤ (1.4–2.5) ×` the true tail.
+
+### 3. Lean and producer size
+
+| piece | lines (estimate) |
+|---|---:|
+| `Abs.lean`: digit-wise `|x|`. The sign mask is bit `l` of the offset digits, used through `maskSel` (`RampM`). | 150 |
+| `Major.lean`: the majorant model (`TFModelM`); its link to the Fourier coefficients of `f − poly` on the real torus (`KAM.Strip` torus coefficients), to the sup, and to strips | 350 |
+| majorant product, sum, scale and pin rules (convolution of nonnegative packed arrays: `SRep.mul` + monotonicity; the truncation by degree classes) | 400 |
+| majorant reduce `jRedWM` (out-of-box per mode, rounding) | 250 |
+| angle derivative and tail on majorants (ramp, mask; the `(1 + |k|)³` tail) | 200 |
+| slow derivative: the per-mode conditional Cauchy helper | 80 |
+| the majorant fixed point (Kepler) | 250 |
+| the production assembly adapted to the majorant conjuncts | 100 |
+| **total, this worker** | **≈ 1800** (the current layer is ≈ 1900) |
+| kamx-hd11964: the per-mode Cauchy in `u`, the `χ*` witness with the residual's majorant, the link | (theirs) |
+| producers: majorants through `tf_slice`, `tf_order2` and a `tf_leaves.py` (abs, convolutions, per-mode Taylor estimates) | ≈ 400 Python |
+
+### 4. Estimates: `a₁..a₅`, `η` (estimated, not certified)
+
+- **Baseline.** kamx-hd11964's float per-cell figures (`cover2-fit-k0.2-d2e-3.json`: exact derivatives of the
+  degree-5 jets, ℓ¹ of the degree-≤3 parts plus their Taylor-remainder estimate). This is what derivative models
+  certify at best.
+- **Cross-check.** My exact-input mirror reproduces those figures within 1.2–1.3×. On #49 c:
+
+  | quantity | mirror | float |
+  |---|---:|---:|
+  | `a₁` | 2.1e-10 | 1.8e-10 |
+  | `a₄` | 4.6e-10 | 3.7e-10 |
+  | `T₅` | 3.3e-9 | 2.8e-9 |
+  | `F − Λ` | 3.2e-5 | 3.1e-5 |
+
+- **Factor applied.** `F = 1.25` (the weighted norm at `ρ = 1/1000` and the `R₀` enlargement, as measured), times
+  `(1 + δ)`:
+  - `δ` = slow Cauchy per level, `8 · ε_mode(R₀)`: 4–18%;
+  - angle majorants: the table in §1, ≤ 2%;
+  - `B₁`'s own truncation under one slow level: 10–30%.
+- **Resulting factor.** `F = 1.4–1.9` on #49 and `1.5–2.5` on #28. `a₁` gets `1.75–3.1` on #49.
+
+| cell, planet | `a₁` | `a₂` | `a₃` | `a₄` | `a₅` | **`η`** | float `η` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| #49 c | 3.2e-10 – 5.6e-10 | 2.6e-12 – 3.5e-12 | 8.4e-12 – 1.1e-11 | 5.2e-10 – 7.1e-10 | 4.0e-9 – 5.4e-9 | **2.9e-9 – 4.0e-9** | 1.98e-9 |
+| #49 b | 2.9e-12 – 5.1e-12 | ≤ 1e-13 | ≤ 1e-13 | 1.4e-10 – 2.0e-10 | 7.8e-10 – 1.1e-9 | **5.4e-10 – 7.3e-10** | 3.84e-10 |
+| #28 c | ≤ 1e-15 | ≤ 1e-17 | ≤ 1e-17 | 8.9e-11 – 1.5e-10 | 6.2e-10 – 1.0e-9 | **4.0e-10 – 6.6e-10** | 2.65e-10 |
+| #28 b | ≤ 1e-15 | ≤ 1e-17 | ≤ 1e-17 | 8.9e-11 – 1.5e-10 | 5.2e-10 – 8.6e-10 | **3.5e-10 – 5.8e-10** | 2.32e-10 |
+
+**Against the budget.**
+- Every `η` is at least **68×** below the budget `2.7·10⁻⁷`.
+- `η` is near the `≈ 10⁻⁹` target: #49 c is 3–4× above it. That excess is the term-by-term loss kamx-hd11964 already
+  measured (`η ≈ 4×` the true rate), not a remainder.
+- `F − Λ` needs only first derivatives. The ±3.1e-5 (c) and ±8.4e-5 (b) grow by about 1.25–1.5×. The critical
+  `F_b − Λ_b` width keeps about ×2 of room against kamx-hd11964's 2.98 (margin about 4–4.7, down from 5.9).
+
+**Uncertainties.**
+- The factors rest on the measured per-mode ratios of the leaves. The pair function's own per-mode ratios are
+  inferred, not measured.
+- A mirror run of the majorant program on #49 (≈ 2 h, no Lean) would replace this range by a figure. It is the first
+  step if Scott says go.
+
+### 5. Cost per cell and the alternatives
+
+All rows are at P = 64, from the rehearsal's measured unit costs, and *estimated*.
+
+| design | per cell #28 / #49 (CPU-h) | 50-cell cover | Lean (this worker) | outcome |
+|---|---:|---:|---:|---|
+| as rehearsed (sup remainders, Cauchy) | 8.8 / 15 | ≈ 550 | built | `η ≈ 10⁻²`: unusable |
+| **A. majorant remainders + slow Cauchy (recommended)** | ≈ 11 / 18 | ≈ 700, ≈ 800 with the majorant Kepler leaves | ≈ 1800 | `η ≈ 3e-10 – 4e-9` (§4) |
+| B. forward-mode angle derivatives (product rule through the pair program) + a wide strip, sup remainders | ≈ 13 / 22 | ≈ 900 | ≈ 800 | angle Cauchy gone; but `χ*`, `T₁`, `T₂` not certifiable with sup remainders (§1); the wide strip breaks the 2^24 cap at #49 |
+| C. full forward mode (8 directions; `χ₁` to order 3, `P` to order 2) on top of A | 50–150 / — | 2500–7500 | ≈ 2500 | removes the slow ×8 per level too; not needed for the budget |
+| D. higher Taylor degree + smaller cells, Cauchy kept | — | infeasible | 0 | the angle factor needs `ε ≲ 1e-6`, i.e. degree ≈ 10 (`M = C(16, 6) = 8008`); smaller cells do not touch the angle factor; `χ*`/`T₁` stay uncertifiable |
+
+**Recommendation: A.**
+- It is forward mode where it matters, the angle direction, by the cheapest exact mechanism: the remainder's
+  Fourier modes themselves. It re-uses every block of this layer: ramp, mask, products, assembly.
+- It makes `T₁`, `T₂` and the `χ*` enclosure exact, and it keeps the strip and the slot width unchanged.
+
+**If Scott says go, the order of work:**
+1. the majorant mirror on #49 (confirms §4, about 2 h);
+2. `Abs`, `Major` and the majorant product at #49's size (a cost probe);
+3. the majorant Kepler fixed point on one planet;
+4. the majorant program, then the production assembly.
