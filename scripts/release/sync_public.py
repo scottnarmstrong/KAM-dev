@@ -93,12 +93,11 @@ RULES = [
     (r"witnesses, which it drops \(owner decision of 2 Nov 2026\)\.", "witnesses, which it drops."),
     (r"\n\(LG00 release, owner decision of 2 Nov 2026\)\. The audited certificate", "\nThe audited certificate"),
     (r"\(owner ruling, 2 Nov 2026: per library, never\na `set_option` line, never the core\)", "(a Lake option)"),
-    (r"LG00's\nTheorem 1 is stated", "LG00's\nTheorem 1 is stated"),
 ]
 # the lint: none of these may remain anywhere in the shipped tree
 FORBIDDEN = re.compile(
     r"kamx-|\bV2-[A-Z]|\bLG00-(T2|CONF|STMT|SPLIT|PHYS|CERT|RELEASE|APP)|\bAUDIT-|owner (decision|ruling)|"
-    r"orchestrator|handoff|worktree|campaign|/home/|/tmp/|docs/campaign|scripts/(packed|sjs|release)|lg00-app|"
+    r"orchestrator|handoff|worktree|campaign|/home/|/tmp/|docs/campaign|scripts/(sjs|release)|lg00-app|"
     r"lg00-conf\d*\b|\brun18\b|\bD51\b|D-CONF|RELEASE_MODULES|RELEASE_MANIFEST|LG00B\b|LG00P\b|Claude")
 COMMENT = re.compile(r"/-.*?-/|--[^\n]*", re.S)
 

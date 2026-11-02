@@ -65,7 +65,7 @@ All three theorems depend only on the axioms `propext`, `Classical.choice` and `
   domain, the approximate torus, the reference frequency and the data the checks read. The check of each certificate
   is decided in Lean's kernel in parts: static checks, Hamiltonian bounds, the embedding, the jet of the Hamiltonian
   along the torus (the chains of `LG00Chains`), the Gram and torsion inverses, frame bounds, and certified sharp
-  sites. These modules are generated and checked like any other.
+  sites. These modules are generated (`generator/`) and checked like any other.
 - Theorem 1 combines the two tori with a barrier argument in the certificate's chart: on the energy level inside an
   action box, the orbit cannot cross a torus that is a graph over the angles.
 
@@ -102,6 +102,8 @@ BUILD_FIGURES
 - `LG00Chains/`: the jet chains of both tori.
 - `LG00/Box/`, `LG00/Confinement/`: the action box and the confinement argument; `Theorem1.lean` holds Theorem 1.
 - `LG00Audit/`: the complete certificates (opt-in).
+- `generator/`: the scripts and inputs that regenerate the generated modules, and a check that the regenerated
+  code is identical to the repository's ([`generator/README.md`](generator/README.md)).
 - `docs/`: the statements and the errata and deviations.
 
 ## Errata and deviations
