@@ -7,13 +7,10 @@ worktrees (`v2-packed-gen-int/.lake/lg00p`, `v2-packed-gen/.lake/lg00-packed`, `
 manifest. Worker kamx-pk-gen (with kamx-conf). Branch `lg00-release` (local, never pushed), worktree
 `/home/scott/KAM-dev-worktrees/lg00-release`; `lg00-app` itself is not written.
 
-Status (2026-11-02 04:05 UTC): package assembled and committed; from-scratch build RUNNING (started 23:31 UTC, one
-Lean process at a time): 1,395 of 1,761 modules built (16,888 CPU-s), none failed; one module rebuilt inside
-another's build (`LG00.TP.PK.Xfer`, after the docstring re-emission; `extra.tsv`); `LG00.JetBridge` 6.08 GB (the
-exception), every other ≤ 3.72 GB. T′ is complete at LG00's own constants: `LG00.TP.PK.MainJ`, `LG00.TP.Main`
-(`lg00_kamTorus`, the committed statement), `LG00.TP.Packed`. Left: T″'s Low and Full chains, T″'s packed modules,
-`LG00.TPP.Main`, `LG00.TPP.Packed`, the confinement assembly and `Theorem1`, the root (≈ 366 modules, ≈ 1 h). The
-build stops starting modules at 04:30 UTC; see "Resume after reboot".
+Status (2026-11-02 04:30 UTC, REBOOT CHECKPOINT): package assembled and committed; the from-scratch build stopped
+cleanly at the 04:30 deadline with 1,637 of 1,761 modules built (18,408 CPU-s), none failed; T′ complete at LG00's own
+constants (`LG00.TP.Main`, `LG00.TP.Packed`), T″'s Low chain built, T″'s Full chain at block 71. Nothing of mine
+runs. Continue after the reboot: see "Resume after reboot".
 
 ## Design: the packed route at LG00's own constants (no copy, no bridge)
 
@@ -120,8 +117,10 @@ Expected cost (from the measured runs of the same modules): data ≈ 2 × 3,400,
 
 **State.** The from-scratch build stopped cleanly at the 04:30 UTC deadline (`RUN_DEADLINE`: no module started after
 it; the module in flight finished and wrote its olean before the harness exited, `STOP: deadline` then `EXIT` in
-`~/kam-data/lg00-release/build.out`). Built modules: (recorded at the stop, below; ≥ 1,400) of 1,761 (ledger
-`~/kam-data/lg00-release/build/ledger.tsv`; every row exit 0). Everything built is under `/home` (the worktree's
+`~/kam-data/lg00-release/build.out`). Built modules: 1,637 of 1,761 (stopped 04:30:06 UTC, last `LG00.TPP.Jet.Full.B71`; 18,408 CPU-s; ledger
+`~/kam-data/lg00-release/build/ledger.tsv`; every row exit 0). Left (124): T″'s Full chain from block 72 with
+`Chain` and `ChainCert` (105), T″'s packed modules after it (13), 2 of T″'s `Final`, `LG00.TPP.Main`,
+`LG00.TPP.Packed`, `LG00.Confinement.Theorem1`, the root `LG00`: ≈ 25 min. Everything built is under `/home` (the worktree's
 `applications/lg00/.lake/build`, the core's `.lake` seeded from the integration worktree) and survives. Committed: the
 package's tracked part, the generator, the driver, the manifest (`applications/lg00/RELEASE_MANIFEST.tsv`); the
 generated sources (untracked, in the worktree) are also archived in `~/kam-data/lg00-release/generated_sources.tar.zst`.
