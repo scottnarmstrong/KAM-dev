@@ -88,6 +88,10 @@ public import KAM.CertificateSharp.Packed.Product
 public import KAM.CertificateSharp.Packed.Round
 public import KAM.CertificateSharp.Packed.RouteSharp
 public import KAM.CertificateSharp.Packed.RouteSharpJ
+public import KAM.CertificateSharp.Packed.Shift.Base
+public import KAM.CertificateSharp.Packed.Shift.Chain
+public import KAM.CertificateSharp.Packed.Shift.Cons
+public import KAM.CertificateSharp.Packed.Shift.Node
 public import KAM.CertificateSharp.Packed.Slots
 public import KAM.CertificateSharp.Packed.Stage
 public import KAM.CertificateSharp.Packed.StageZ
