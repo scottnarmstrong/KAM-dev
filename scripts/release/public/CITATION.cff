@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "LG00 confinement: kernel-checked KAM tori and confinement in Locatelli–Giorgilli's secular Sun–Jupiter–Saturn model"
+type: software
+authors:
+  - family-names: Armstrong
+    given-names: Scott
+    affiliation: "CNRS, Sorbonne Université, Courant Institute"
+  - family-names: Komargodski
+    given-names: Zohar
+    affiliation: "Simons Center for Geometry and Physics, Stony Brook University"
+license: Apache-2.0
+references:
+  - type: article
+    authors:
+      - family-names: Locatelli
+        given-names: Ugo
+      - family-names: Giorgilli
+        given-names: Antonio
+    title: "Invariant tori in the secular motions of the three-body planetary systems"
+    journal: "Celestial Mechanics and Dynamical Astronomy"
+    volume: 78
+    start: 47
+    end: 74
+    year: 2000
