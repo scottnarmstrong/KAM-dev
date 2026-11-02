@@ -1,0 +1,13 @@
+#!/bin/bash
+# one capped Lean process at a time; LEAN_NAT_MAX_SIZE raised for this probe only
+export XDG_RUNTIME_DIR=/run/user/1004 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1004/bus
+S=$(cd $(dirname $0) && pwd); cd /home/scott/KAM-dev-worktrees/mag-packed
+for f in "$@"; do
+  while :; do a=$(ps -u scott -o rss= | awk '{s+=$1} END {print int(s/1e6)}'); [ "$a" -lt 18 ] && break; sleep 30; done
+  echo "== $f $(date -u +%H:%M:%S) anon~${a}G"
+  case $f in *_pn) X="env LEAN_NAT_MAX_SIZE=1073741824";; *) X=env;; esac
+  $X /usr/bin/time -f "%e s wall %U s user %M KB maxrss exit %x" timeout 900 nice -n 5 \
+    systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 \
+    lake env lean $S/$f.lean > $S/$f.out 2>&1; echo "rc=$?" >> $S/$f.out
+  echo "rc=$?"; tail -3 $S/$f.out
+done

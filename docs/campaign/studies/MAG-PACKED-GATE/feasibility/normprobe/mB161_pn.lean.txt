@@ -1,0 +1,16 @@
+import KAM.CertificateSharp.Packed.Norm
+open KAM KAM.Certificate KAM.CertificateSharp.Packed
+def W : CertWeight := ⟨3/1000, 1019028332424713206046767874549/1000000000000000000000000000000⟩
+def L : PackLayout := ⟨[-260, -154], [521, 309], [309, 1], 408, 1⟩
+/-- Balanced `rowsPack` (probe only, not proved here): halves of the row list joined by one shift. -/
+def rpB (w s0 Cpk : ℕ) : ℕ → List ℕ → ℕ
+  | 0, rs => rowsPack w s0 Cpk rs
+  | f + 1, rs => if rs.length ≤ 1 then rowsPack w s0 Cpk rs else
+      rpB w s0 Cpk f (rs.take (rs.length / 2)) +
+        (rpB w s0 Cpk f (rs.drop (rs.length / 2)) <<< (w * s0 * (rs.length / 2)))
+def weightRevB (W : CertWeight) (q : ℕ) (L : PackLayout) : ℕ :=
+  rpB L.width (L.stride.getD 0 0) (natPack L.width (colsRev W q L)) 12 (rowsRev W q L)
+def packNormB (W : CertWeight) (q l : ℕ) (L : PackLayout) (Z : ℤ) : ℕ :=
+  ((packAbs L.width L.denseLen l Z * weightRevB W q L) >>>
+    (L.width * (L.dims.getD 0 0 * L.stride.getD 0 0 - 1))) &&& (2 ^ L.width - 1)
+theorem t : (packNormB W 24 325 L ((periodic 408 (521 * 309) 3 : ℕ) : ℤ) == 0) = false := by decide +kernel

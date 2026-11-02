@@ -1,0 +1,22 @@
+Window-norm memory probe (2026-11-02 11:47-11:49 UTC), branch mag-packed (main 747ef8e4b oleans), one `lake env lean FILE`
+per probe under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0`, nice 5, two at a time (`run.sh`).
+`*_pn` probes call `periodic`/`packAbs` and need LEAN_NAT_MAX_SIZE raised (probe only; production uses shifts).
+Layouts: LG00's Full window 193 x 193 (w 400); MAG 445 x 261 (w 408, the data box 111 x 65); MAG 521 x 309 (w 408, box 130 x 77).
+Weight: MAG's certificate weight, q = 24. Max RSS includes the mmapped Mathlib/KAM oleans (about 3.4-4.0 GB).
+
+probe      what                                       window slots   result
+lg_wr      landed weightRev (rowsPack)                37,249         exit 0, 1.78 s user, 3.96 GB maxrss
+lg_pn      landed packNorm                            37,249         exit 0, 1.36 s user, 4.00 GB maxrss
+m116_wr    landed weightRev                           116,145        KILLED by the 4 GB scope (137) after 1.70 s user
+m116_pn    landed packNorm                            116,145        KILLED (137) after 1.77 s user
+m161_wr    landed weightRev                           160,989        KILLED (137) after 1.88 s user
+m161_pn    landed packNorm                            160,989        KILLED (137) after 2.04 s user
+lgB_eq     balanced table == landed weightRev         37,249         exit 0 (true), 1.64 s user
+mB116_wr   balanced table                             116,145        exit 0, 1.79 s user, 3.48 GB maxrss
+mB161_wr   balanced table                             160,989        exit 0, 2.02 s user, 3.57 GB maxrss
+mB116_pn   packNorm with the balanced table           116,145        exit 0, 2.18 s user, 3.62 GB maxrss
+mB161_pn   packNorm with the balanced table           160,989        exit 0, 2.19 s user, 3.75 GB maxrss
+
+Reading: the landed table keeps every accumulator step of `rowsPack` (445-521 rows, intermediates up to 46-66 Mbit) and
+exceeds 4 GB at MAG's windows; halving the row list recursively (`rpB`, depth 12) keeps O(log rows) levels and costs
+about 0.5 s over the import at 161k slots. The balanced table is needed and sufficient.

@@ -1,0 +1,6 @@
+import KAM.CertificateSharp.Packed.Norm
+open KAM KAM.Certificate KAM.CertificateSharp.Packed
+/-- MAG's certificate weight (`mag_cert.json`). -/
+def W : CertWeight := ⟨3/1000, 1019028332424713206046767874549/1000000000000000000000000000000⟩
+def L : PackLayout := ⟨[-96, -96], [193, 193], [193, 1], 400, 1⟩
+theorem t : (packNorm W 24 325 L ((periodic 400 (193 * 193) 3 : ℕ) : ℤ) == 0) = false := by decide +kernel
