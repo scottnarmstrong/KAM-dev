@@ -8,6 +8,7 @@ for m in "$@"; do
   while [ "$(anon)" -gt 20 ]; do echo "gate: anon $(anon) GB, waiting"; sleep 30; done
   mkdir -p "$CF/olean/$(dirname "$rel")" "$CF/logs"
   log=$CF/logs/$m.log
+  rm -f "$log"   # a scope that fails to start must not leave an old "exit 0" behind
   systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 bash -c "
     cg=/sys/fs/cgroup\$(cut -d: -f3 /proc/self/cgroup)
     LEAN_NUM_THREADS=1 /usr/bin/time -f 'time %e s, user %U s, maxrss %M KB' nice -n 5 \

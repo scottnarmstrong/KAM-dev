@@ -12,3 +12,6 @@ LP=$CF/olean
 LP=$LP:$LG00P_PKG/.lake/build/lib/lean:$LG00_PKG/.lake/build/lib/lean:$INT/.lake/build/lib/lean
 for p in $INT/.lake/packages/*/; do LP=$LP:${p}.lake/build/lib/lean; done
 export LEAN_PATH=$LP
+# after a reboot the shell may lack the user bus; systemd-run --user --scope then fails silently
+export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/1004}
+export DBUS_SESSION_BUS_ADDRESS=${DBUS_SESSION_BUS_ADDRESS:-unix:path=/run/user/1004/bus}

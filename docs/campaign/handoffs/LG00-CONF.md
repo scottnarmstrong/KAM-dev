@@ -4,6 +4,92 @@ Brief: `/home/scott/kam-tools/briefs/LG00-CONF.md`. Branch `lg00-conf` (from `lg
 `/home/scott/KAM-dev-worktrees/lg00-conf`. Local commits only; never pushed or merged. Design:
 `docs/campaign/design/LG00-CONFINEMENT.md` (facts revision 2, after kamx-adapt's graph adapter).
 
+## LG00-CONF-V2: Revision C adopted as THE theorem (2026-11-02, 08:35 UTC)
+
+Owner decision (Scott, 2 Nov ~08:20 UTC) on AUDIT-LG00-CONF-PACKED-1 C1/C2: "Approve v2, replace".
+`LG00.Confinement.lg00_confinement` now has the Revision C statement (design §7).
+
+**Files (`lg00-conf2`):**
+- `applications/lg00/LG00/Confinement/Theorem1.lean` (113 lines):
+  - the helpers `bijective_angle_of_torusFacts` and `E0_eq_orbitEnergy`;
+  - `lg00_confinement` with the new statement;
+  - the module docstring rewritten for the new conclusion.
+- `docs/campaign/design/LG00-CONFINEMENT.md`: §7 "Revision C (ADOPTED and implemented)"; Revision P marked
+  superseded; §5 module table.
+- `scripts/lg00conf/env.sh`: exports `XDG_RUNTIME_DIR` and `DBUS_SESSION_BUS_ADDRESS`. Without them,
+  `systemd-run --user --scope` fails after a reboot.
+- `scripts/lg00conf/lean1.sh`: deletes a module's log before its run, so that a scope that fails to start cannot
+  leave an old `exit 0` behind.
+
+**Approach.**
+- **The old statement does not survive as a declaration.** Its proof, `lg00_confinement_of_tori` applied to the
+  three packed-route theorems, is inlined as the first `obtain` of the new proof.
+- **The new clauses are rebuilt from the same checks.** `TorusFacts` for each certificate comes from
+  `torusFacts_of_checks` (TF1 from `lg00_kamTorusStatement_packed.1`, the rest from the `conf_*` checks). Their
+  fields give:
+  - TF1, `IsLG00Ham`;
+  - TF2, the energy pin, rewritten to `(κ/ℓ) H₁₁(Table 3)` with `lg00H11_table3`;
+  - the graph property, from `CertifiedTorusAt.isAngleGraph … |>.bijective`.
+- **The `∀ θ₁ θ₂` clause** comes from the old `∃ θ₁ θ₂` clause and injectivity.
+- **The helpers sit in `Theorem1.lean`,** not in `CertTorus`/`InitialPoint`. The 14 shared `LG00.Confinement`
+  modules therefore stay byte-identical to `lg00-app`'s and `lg00-packed`'s, and the release changes one file only.
+
+**Checks (2026-11-02 08:30 UTC, after the reboot):**
+- **`scripts/lg00conf/build_final.sh`:** `FINAL OK`.
+  - Reuse 67 + 1 compiled; overlay; 822 shared files identical.
+  - Compile times: `TPP/Final/Conf` 11.0 s, `BoxCheck` 3.0 s, `Common` 1.2 s, `Assembly` 1.4 s, `Theorem1` 2.3 s
+    (2.6 GB).
+  - All processes ran under the 4 GB cap; the whole run took 25 s.
+- **`#print axioms`:** `[propext, Classical.choice, Quot.sound]` for:
+  - `LG00.Confinement.lg00_confinement`;
+  - `LG00.TP.lg00_kamTorusStatement_packed`;
+  - `LG00.TPP.lg00_kamTorusStatement_packed`;
+  - `LG00.TPP.lg00_hamBounds_packed`.
+- **Binders of `lg00_confinement`:** none.
+- **Package options:** `Theorem1` also compiles under the LG00 package's options (`autoImplicit false`,
+  `relaxedAutoImplicit false` and the five linters) with exit 0 and no messages.
+- **`scripts/lint_sources.sh`:**
+  - `check_lean_modules` PASS (3758 files);
+  - `FROZEN-ANCHOR GUARD OK`;
+  - the ABI step fails because this worktree has no `.olean` for
+    `KAM.Frozen.Planetary.Theorems.FixedSunPlanetaryKAM`. That is a gap in the worktree's build files, unrelated
+    to this change; I built no frozen modules.
+- **Lean files:** at most 100 characters per line; no `sorry`, `axiom` or heartbeat options.
+
+**Release (kamx-pk-gen, `lg00-release`):**
+- **Port check:** the earlier port of `ec47bc7b` checks out. The three `Final/` files are identical, and
+  `Theorem1` differs only in import lines 9–10 and docstring lines 23–24 (checked 08:33 UTC).
+- **The release variant of the new `Theorem1.lean`:**
+  `/home/scott/KAM-dev-worktrees/lg00-conf/.lake/conf-final/release/Theorem1.lean`, sha256 `5a0823589e0120a4…`.
+  It is this commit's file with three lines changed:
+  - lines 9–10: `public import LG00B.TP.Main`/`LG00B.TPP.Main` become `public import LG00.TP.Packed`/
+    `LG00.TPP.Packed`;
+  - line 28: `LG00's own certificates (kamx-pk-cons' bridge `LG00B`, from kamx-pk-gen's jet route):` becomes
+    `LG00's own certificates (`LG00.TP.Packed`, `LG00.TPP.Packed`):`.
+- **Nothing else changes in the release.** The proof uses only names that `Final/Assembly` already uses, plus
+  shared `LG00.Confinement` and core lemmas.
+
+**Deviations, errata:**
+- None new. The module docstring of `LG00.Confinement.Main` (a shared module, left byte-identical) still describes
+  the template (`lg00_confinement` "applies `lg00_confinement_assembly`"). That remains true of the proof's first
+  step.
+
+**Resume after reboot (supersedes the notes below):**
+- **State:**
+  - `lg00_confinement` has the Revision C statement and is built (`FINAL OK`). Nothing of mine runs.
+  - The release file has been handed to kamx-pk-gen.
+- **Next steps:**
+  1. Confirm kamx-pk-gen's release build of `Theorem1` (`lake build LG00.Confinement.Theorem1` and its axioms).
+     The release file must equal `.lake/conf-final/release/Theorem1.lean`.
+  2. A statement re-audit of the new theorem, if the orchestrator orders one.
+- **Commands** (from `/home/scott/KAM-dev-worktrees/lg00-conf`):
+  - `scripts/lg00conf/build_final.sh` (about 25 s; prints `FINAL OK`).
+  - Check the release file:
+    ```
+    cmp .lake/conf-final/release/Theorem1.lean \
+      /home/scott/KAM-dev-worktrees/lg00-release/applications/lg00/LG00/Confinement/Theorem1.lean
+    ```
+
 ## AUDIT-LG00-CONF-PACKED-1 response (2026-11-02, 03:15 UTC)
 
 The audit (`/home/scott/kam-tools/audits/AUDIT-LG00-CONF-PACKED-1.md`) returned PASS WITH CHANGES: the claim was
