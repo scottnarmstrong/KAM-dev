@@ -65,7 +65,10 @@ def main():
             # mag-pilot moved `KAM/Magnetic/Data/Format.lean` to `KAM/Magnetic/Support/` (same text, same namespace)
             t = t.replace("public import KAM.Magnetic.Support.Format\n", "public import KAM.Magnetic.Data.Format\n")
             n0 = t.count("namespace KAM.Magnetic.Data.Mag\n")
-            t = t.replace("namespace KAM.Magnetic.Data.Mag\n", "namespace MagP.Data\n\nopen KAM.Magnetic KAM.Magnetic.Data\n")
+            # `KAM.Magnetic.Data` exists only where the format module is in scope (directly or through a data module)
+            fmt = "public import KAM.Magnetic.Data.Format\n" in t or "public import MagP.Data." in t
+            opens = "KAM.Magnetic KAM.Magnetic.Data" if fmt else "KAM.Magnetic"
+            t = t.replace("namespace KAM.Magnetic.Data.Mag\n", "namespace MagP.Data\n\nopen %s\n" % opens)
             t = t.replace("end KAM.Magnetic.Data.Mag\n", "end MagP.Data\n")
             assert n0 == 1 and "KAM.Magnetic.Data.Mag" not in t, f
             open(os.path.join(out, f), "w", encoding="utf-8").write(t)

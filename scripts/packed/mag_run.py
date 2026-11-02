@@ -12,5 +12,20 @@ import run_packed as RP  # noqa: E402
 RP.LOCAL = ("MagP",)
 RP.ANON_MAX = 18 * 10 ** 9
 
+
+def predict_stale(pkg, mods, deps, lg00_core):
+    """`run_packed.predict_stale` for the MAG package: every `MagP` module is built here, against this core, so it
+    is stale only if its olean is missing or it imports a stale package module (the core's own staleness is checked
+    by the harness's `lake build --no-build`, and the prediction by Lake)."""
+    stale = set()
+    for m in mods:
+        olean = os.path.join(pkg, ".lake", "build", "lib", "lean", *m.split(".")) + ".olean"
+        if not os.path.exists(olean) or any(d in stale for d in deps[m]):
+            stale.add(m)
+    return stale
+
+
+RP.predict_stale = predict_stale
+
 if __name__ == "__main__":
     sys.exit(RP.main())
