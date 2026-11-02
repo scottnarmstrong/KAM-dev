@@ -731,6 +731,16 @@ LG00.TP.Balls.HB_d2sum
 LG00.TP.Balls.HamBounds
 LG00.TPP.Final.Static
 LG00.Confinement.Final.Assembly
+LG00.TP.Final.SiteWits
+LG00.TP.Final.Wit
+LG00.TP.Final.HC_d1sum
+LG00.TP.Final.HC_d2rows
+LG00.TP.Final.HC_d3row0
+LG00.TP.Final.HC_d3row1
+LG00.TP.Final.HC_d3row2
+LG00.TP.Final.HC_d3row3
+LG00.TP.Final.HC_d2sum
+LG00.TP.Final.HamClaim
 LG00B.TP.Main
 LG00B.TPP.Fields
 LG00B.TPP.Main

@@ -4,6 +4,75 @@ Brief: `/home/scott/kam-tools/briefs/LG00-CONF.md`. Branch `lg00-conf` (from `lg
 `/home/scott/KAM-dev-worktrees/lg00-conf`. Local commits only; never pushed or merged. Design:
 `docs/campaign/design/LG00-CONFINEMENT.md` (facts revision 2, after kamx-adapt's graph adapter).
 
+## AUDIT-LG00-CONF-PACKED-1 response (2026-11-02, 03:15 UTC)
+
+The audit (`/home/scott/kam-tools/audits/AUDIT-LG00-CONF-PACKED-1.md`) returned PASS WITH CHANGES: the claim was
+not refuted, the theorem has 0 binders, and its axioms are the standard three. `lg00_confinement` and all Lean on
+`lg00-conf2` are unchanged. This commit is docs-only, plus the corrected closure list.
+
+**C1, C2 (statement; need Scott's approval):**
+- The successor statement `lg00_confinement_v2` is in the design doc, §7 "Revision C (PROPOSAL)", with its helpers
+  and proof.
+- It adds:
+  - `IsLG00Ham` of both certificate Hamiltonians;
+  - both `E₀ = (κ/ℓ) H₁₁(Table 3)`;
+  - "each torus is a graph over the angles" (`Function.Bijective` of the angle map);
+  - the order clause for every torus point over the orbit's angle (`∀ θ₁ θ₂`).
+- The successor statement elaborates, and it is proved from `lg00_confinement` and lemmas already in its closure.
+  - The run: one plain `lean` process in the `FINAL OK` environment, 4 GB cap. Exit 0, no messages, 2.5 s,
+    2.6 GB.
+  - Axioms: `[propext, Classical.choice, Quot.sound]`.
+  - The scratch file is `.lake/conf-final/probe/LG00Probe/ConfV2.lean`, untracked. The design doc holds its text.
+- Nothing is implemented until Scott decides.
+
+**C3 (packaging):** the LG00-RELEASE package (kamx-pk-gen, `lg00-release`) addresses it. It needs no change from
+me.
+
+**C4 (provenance):**
+- **Two `lg00-packed` build records name the removed worktree.** They are the Lake traces of
+  `LG00.Confinement.Check.RealFourier` and `LG00.Confinement.Localize` in
+  `v2-packed-gen/.lake/lg00-packed/.lake/build/lib/lean/LG00/Confinement/{Check/RealFourier,Localize}.trace`.
+  - They were seeded from the old `lg00-conf2` worktree's build, and they name its sources:
+    `/home/scott/KAM-dev-worktrees/lg00-conf2/applications/lg00/LG00/Confinement/{Check/RealFourier,Localize}.lean`
+    and its `.lake` paths.
+  - That worktree is gone. The branch `lg00-conf2` is now checked out at `/home/scott/KAM-dev-worktrees/lg00-conf`.
+  - The two files there have the recorded source hashes (audit §4.2, Lake's hash functions). They are byte-identical
+    to `lg00-app`'s (sha256 `3f7468bbb65091a0…`, `f94fb2599b5d7d8e…`, rechecked 03:05 UTC).
+  - The artifacts are right; their provenance can be reconstructed only by hash.
+- **The counts, in three senses:**
+  - **`reuse.py`'s root set:** "341 of 343 reusable" (LG00-CONF-PACKED below) counts these.
+  - **Import closure:** Lean's own module list for `Theorem1` (`importModules`) has 744 `LG00.*` modules:
+    - 341 hardlinked from `lg00-app`, all of `reuse.py`'s;
+    - 398 symlinked to `lg00-packed`;
+    - 5 compiled in `$CF`.
+
+    It also has 3 `LG00B` and 1,057 `LG00P` modules.
+  - **Axiom walk:** the audit's 339 `lg00-app`, 394 `lg00-packed` and 5 compiled count the 738 `LG00.*` modules
+    whose constants its walk reaches.
+- **Correction to `scripts/lg00conf/theorem1_closure.txt`.**
+  - It had 737 modules and missed 10 `LG00.TP.Final.*` modules: `HC_d1sum`, `HC_d2rows`, `HC_d2sum`,
+    `HC_d3row0`–`HC_d3row3`, `HamClaim`, `SiteWits` and `Wit`.
+  - `Theorem1` reaches them only through `LG00P.TP.PK.Xfer` (`public import LG00.TP.Final.HamClaim`), and my
+    walk had stopped at `LG00P`.
+  - Regenerated from Lean's module list (dependencies first): 747 modules. kamx-pk-gen is told.
+
+**Resume after reboot (supersedes the notes below):**
+- Nothing of mine runs, and `lg00_confinement` is built and audited.
+- Pending:
+  - Scott's decision on Revision C. If Scott approves, implement it as §7 says and ask for a statement re-audit.
+  - kamx-pk-gen's release port, to re-read against `ec47bc7b`: only `Theorem1`'s two import lines and docstring
+    lines 23–24 may differ.
+- After the reboot:
+  - `scripts/lg00conf/build_final.sh` re-confirms `FINAL OK` (see the release section).
+  - The probe re-runs with:
+    ```
+    ( . scripts/lg00conf/env.sh; P=$CF/probe; systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 \
+        env LEAN_NUM_THREADS=1 nice -n 5 $LEAN -R $P $P/LG00Probe/ConfV2.lean )
+    ```
+- Scratch survives the reboot under `/home/scott/KAM-dev-worktrees/lg00-conf/.lake/conf-final`:
+  - `probe/LG00Probe/ConfV2.lean`;
+  - `probe/mods/` (the module-list script and its output).
+
 ## LG00-RELEASE support (2026-11-01, 23:30 UTC; for kamx-pk-gen's `lg00-release`)
 
 The audited branch is `lg00-conf2` at `ec47bc7b`; AUDIT-LG00-CONF-PACKED-1 runs on it. Its Lean stays as it is, and
@@ -13,8 +82,10 @@ this section is a docs-only addition. When asked, I port the confinement part in
 - **Modules:** the 14 existing `LG00.Confinement.*` modules, byte-identical to `lg00-app`'s and `lg00-packed`'s,
   and the 4 new ones: `Final/{BoxCheck, Common, Assembly}` and `Theorem1`.
 - **Import closure:** `Theorem1`'s full LG00 import closure, dependencies first, is in
-  `scripts/lg00conf/theorem1_closure.txt` (737 modules: 549 certificate data, 65 box, 14 + 4 confinement, 3 bridge,
-  the rest shared LG00 modules). Outside LG00 it reaches only KAM, Mathlib and `LG00P.TP/TPP` (through the bridge).
+  `scripts/lg00conf/theorem1_closure.txt`.
+  - Corrected 2026-11-02 (see the audit response above): 747 modules, namely 362 `LG00.TP`, 276 `LG00.TPP`,
+    65 box, 14 + 4 confinement, 23 shared LG00 modules and 3 bridge.
+  - Outside LG00 it reaches only KAM, Mathlib and `LG00P.TP/TPP` (through the bridge).
 - **Do not build `LG00/ConfCommon.lean`:** it is killed at 4 GB (erratum above). `conf_boxDeriv` and
   `conf_commonChecks` replace its two theorems.
 - **Bridge names:** `Theorem1` imports `LG00B.TP.Main` and `LG00B.TPP.Main`. If the release renames those modules,

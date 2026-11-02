@@ -446,6 +446,111 @@ re-pointed to wherever the package puts them.
 
 ## 7. The final theorem (template, filled in when LG00-T2's kernel run finishes)
 
+**Revision C (PROPOSAL, 2026-11-02; AUDIT-LG00-CONF-PACKED-1 C1, C2; needs Scott's approval; not implemented).**
+`lg00_confinement` (Revision P below) stays as built and audited. The proposal adds a successor theorem next to it,
+`lg00_confinement_v2` (placeholder name), which exports two things the audited statement leaves inside its proof:
+- **C1, the model and the energy surface:** both certificate Hamiltonians are model (11) in the chart
+  (`IsLG00Ham`, TF1). Both certificate energy levels are the orbit's: `E₀ = (κ/ℓ) H₁₁(Table 3)`, the TF2 pin
+  `E₀ = κ/ℓ · lg00EStarQ` rewritten with `lg00H11_table3`. With the energy clause of `lg00TorusWith`
+  (`c.H (K∞ θ) = E₀` on the strip), both tori then lie on the orbit's energy surface, read off the statement alone.
+- **C2, "between" as stated:** each torus is a graph over the angles (`θ ↦ (realRestriction K θ).1` is a bijection of
+  `ℝ²`). The order clause holds for **every** torus point over the orbit's angle, not for some point (`∀ θ₁ θ₂`
+  in place of `∃ θ₁ θ₂`). By the graph clause there is exactly one such point on each torus, so the clause is not
+  vacuous.
+
+Every other conjunct is `lg00_confinement`'s, verbatim. The new statement implies the old one: surjectivity gives
+the `θ`'s. The statement:
+
+```lean
+theorem lg00_confinement_v2 :
+    IsLG00Ham LG00.TP.lg00Cert.H ∧ IsLG00Ham LG00.TPP.lg00Cert.H ∧
+    ((LG00.TP.lg00Cert.params.E0 : ℚ) : ℝ) =
+      ((lg00Kappa / lg00Ell : ℚ) : ℝ) * lg00H11 lg00Table3.1 lg00Table3.2 ∧
+    ((LG00.TPP.lg00Cert.params.E0 : ℚ) : ℝ) =
+      ((lg00Kappa / lg00Ell : ℚ) : ℝ) * lg00H11 lg00Table3.1 lg00Table3.2 ∧
+    ∃ z : ℝ → (Fin 2 → ℝ) × (Fin 2 → ℝ),
+      z 0 = lg00Table3 ∧ (∀ t, HasDerivAt z (lg00H11Field (z t)) t) ∧
+      (∀ (a b : ℝ) (z' : ℝ → (Fin 2 → ℝ) × (Fin 2 → ℝ)), a < 0 → 0 < b → z' 0 = lg00Table3 →
+        (∀ t ∈ Set.Ioo a b, HasDerivAt z' (lg00H11Field (z' t)) t) →
+          ∀ t ∈ Set.Ioo a b, z' t = z t) ∧
+      (∀ t, lg00H11 (z t).1 (z t).2 = lg00H11 lg00Table3.1 lg00Table3.2) ∧
+      (∀ t j, ((lg00Ic j + lg00Ell * lg00ConfBox.boxLo j : ℚ) : ℝ) < lg00NormalAction (z t) j ∧
+        lg00NormalAction (z t) j < ((lg00Ic j + lg00Ell * lg00ConfBox.boxHi j : ℚ) : ℝ)) ∧
+      ∃ (K₁ K₂ : (Fin 2 → ℂ) → (Fin 2 → ℂ) × (Fin 2 → ℂ)) (s₁ s₂ : ℝ),
+        lg00TorusWith LG00.TP.lg00Cert lg00OmegaStar K₁ s₁ ∧ lg00WindowTP s₁ ∧
+        lg00TorusWith LG00.TPP.lg00Cert lg00OmegaStarPP K₂ s₂ ∧ lg00WindowTPP s₂ ∧
+        Function.Bijective (fun θ : Fin 2 → ℝ => (realRestriction K₁ θ).1) ∧
+        Function.Bijective (fun θ : Fin 2 → ℝ => (realRestriction K₂ θ).1) ∧
+        ∀ t, ∃ p : (Fin 2 → ℝ) × (Fin 2 → ℝ), p ∈ lg00PositivePhase ∧ lg00Psi p = z t ∧
+          ∀ θ₁ θ₂ : Fin 2 → ℝ, (realRestriction K₁ θ₁).1 = p.1 →
+            (realRestriction K₂ θ₂).1 = p.1 →
+              (realRestriction K₁ θ₁).2 0 < p.2 0 ∧ p.2 0 < (realRestriction K₂ θ₂).2 0
+```
+
+It sits in `LG00.Confinement.Theorem1` (namespace `LG00.Confinement`, Theorem1's `open` line), after
+`lg00_confinement`. Its proof uses only lemmas already in `lg00_confinement`'s closure: the per-torus facts are
+rebuilt from the same checks (`torusFacts_of_checks`), and the graph property is kamx-adapt's
+`CertifiedTorusAt.isAngleGraph`. Two helpers are needed:
+
+```lean
+/-- A certified LG00 torus with its per-torus facts is a graph over the angles. -/
+theorem bijective_angle_of_torusFacts {α : Type} [CertArith α] [LawfulCertArith α]
+    {c : TorusCertificate 2 α} {ω : Fin 2 → ℝ}
+    {Kinf : (Fin 2 → ℂ) → (Fin 2 → ℂ) × (Fin 2 → ℂ)} {sinf : ℝ}
+    (hT : lg00TorusWith c ω Kinf sinf) (F : TorusFacts c) :
+    Function.Bijective fun θ : Fin 2 → ℝ => (realRestriction Kinf θ).1 :=
+  (CertifiedTorusAt.isAngleGraph (c := c) hT F.static F.angle F.small).bijective
+
+/-- The energy pin in the orbit's terms: `E₀ = (κ/ℓ) H₁₁(Table 3)`. -/
+theorem E0_eq_orbitEnergy {α : Type} [CertArith α] {c : TorusCertificate 2 α}
+    (h : c.params.E0 = lg00Kappa / lg00Ell * lg00EStarQ) :
+    ((c.params.E0 : ℚ) : ℝ) =
+      ((lg00Kappa / lg00Ell : ℚ) : ℝ) * lg00H11 lg00Table3.1 lg00Table3.2 := by
+  rw [h, lg00H11_table3]
+  push_cast
+  ring
+```
+
+The proof of `lg00_confinement_v2`:
+
+```lean
+  := by
+  have F₁ : TorusFacts LG00.TP.lg00Cert :=
+    torusFacts_of_checks LG00.TP.lg00_kamTorusStatement_packed.1 LG00.TP.lg00_checkStatic
+      LG00.TP.lg00_hamBounds LG00.TP.conf_energy LG00.TP.conf_angle LG00.TP.conf_act
+      LG00.TP.conf_sup LG00.TP.conf_range
+  have F₂ : TorusFacts LG00.TPP.lg00Cert :=
+    torusFacts_of_checks LG00.TPP.lg00_kamTorusStatement_packed.1 LG00.TPP.lg00_checkStatic
+      LG00.TPP.lg00_hamBounds_packed LG00.TPP.conf_energy LG00.TPP.conf_angle
+      LG00.TPP.conf_act LG00.TPP.conf_sup LG00.TPP.conf_range
+  obtain ⟨z, h0, hz, hu, hen, hI, K₁, K₂, s₁, s₂, hT₁, hW₁, hT₂, hW₂, hb⟩ := lg00_confinement
+  have hG₁ := bijective_angle_of_torusFacts hT₁ F₁
+  have hG₂ := bijective_angle_of_torusFacts hT₂ F₂
+  refine ⟨F₁.ham, F₂.ham, E0_eq_orbitEnergy F₁.energy, E0_eq_orbitEnergy F₂.energy, z, h0, hz,
+    hu, hen, hI, K₁, K₂, s₁, s₂, hT₁, hW₁, hT₂, hW₂, hG₁, hG₂, fun t => ?_⟩
+  obtain ⟨p, hp, hΨ, θ₁, θ₂, h₁, h₂, hlo, hhi⟩ := hb t
+  refine ⟨p, hp, hΨ, fun θ₁' θ₂' h₁' h₂' => ?_⟩
+  obtain rfl : θ₁' = θ₁ := hG₁.1 (h₁'.trans h₁.symm)
+  obtain rfl : θ₂' = θ₂ := hG₂.1 (h₂'.trans h₂.symm)
+  exact ⟨hlo, hhi⟩
+```
+
+**Checked (2026-11-02 03:00 UTC):**
+- **What ran:** this statement, the two helpers and the proof, as one module importing
+  `LG00.Confinement.Theorem1` (also with the statement alone as a `Prop` definition).
+- **Environment:** the environment of the `FINAL OK` build (`scripts/lg00conf/env.sh`): one plain `lean` process,
+  4 GB cap, `LEAN_NUM_THREADS=1`.
+- **Result:** exit 0, no messages, 2.5 s, max RSS 2.6 GB. `#print axioms LG00.Confinement.lg00_confinement_v2`
+  gives `[propext, Classical.choice, Quot.sound]`. Like `lg00_confinement`, it has no binders.
+- **Scratch file:** `.lake/conf-final/probe/LG00Probe/ConfV2.lean`, untracked. It holds the text above, verbatim.
+
+**If Scott approves:**
+- Add the helpers and `lg00_confinement_v2` to `Theorem1.lean` (about +70 lines; on `lg00-conf2` and in
+  kamx-pk-gen's release port).
+- Re-run the audit's statement checks on the new theorem: binders, conjunct table, axiom walk.
+- The final name is Scott's: keep `_v2` beside `lg00_confinement`, or let it replace `lg00_confinement` under the
+  old name.
+
 **Revision P (packed route, owner decision 2026-11-01; implemented).** The final theorem is
 `LG00.Confinement.lg00_confinement` in `LG00/Confinement/Theorem1.lean`. It is `lg00_confinement_of_tori`
 (`Final/Assembly.lean`) applied to kamx-pk-cons' bridge theorems `LG00.TP.lg00_kamTorusStatement_packed`,
