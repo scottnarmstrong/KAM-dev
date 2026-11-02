@@ -56,22 +56,41 @@ me.
     walk had stopped at `LG00P`.
   - Regenerated from Lean's module list (dependencies first): 747 modules. kamx-pk-gen is told.
 
-**Resume after reboot (supersedes the notes below):**
-- Nothing of mine runs, and `lg00_confinement` is built and audited.
-- Pending:
-  - Scott's decision on Revision C. If Scott approves, implement it as §7 says and ask for a statement re-audit.
-  - kamx-pk-gen's release port, to re-read against `ec47bc7b`: only `Theorem1`'s two import lines and docstring
-    lines 23–24 may differ.
-- After the reboot:
-  - `scripts/lg00conf/build_final.sh` re-confirms `FINAL OK` (see the release section).
-  - The probe re-runs with:
+**Resume after reboot (REBOOT CHECKPOINT 2026-11-02 04:05 UTC; supersedes the notes below):**
+- **State:**
+  - `lg00_confinement` is built (`FINAL OK`) and audited (PASS WITH CHANGES). No Lean change since `ec47bc7b`.
+  - Nothing of mine runs, and nothing of mine is in `/tmp`. All my scratch is under `/home`:
+    `/home/scott/KAM-dev-worktrees/lg00-conf/.lake/conf-final`, with `probe/LG00Probe/ConfV2.lean` and
+    `probe/mods/` (the module-list script and its output).
+  - **kamx-pk-gen's release build** (`lg00-release`):
+    - status at 03:10 UTC: 999 modules built, no failures, serial; it resumes after the reboot;
+    - its closure (`RELEASE_MODULES.txt`, 1,761 modules) already has the 10 modules missing from my old list;
+    - it copies my 4 files from `ec47bc7b` itself.
+- **Next steps (in this order, each only when its trigger arrives):**
+  1. **Scott's decision on Revision C** (design §7):
+     - if approved, add the two helpers and `lg00_confinement_v2` to `Theorem1.lean` exactly as §7 gives them, and
+       rebuild with `scripts/lg00conf/build_final.sh`;
+     - then send kamx-pk-gen the `Theorem1` diff, and ask the orchestrator for a statement re-audit.
+  2. **kamx-pk-gen's port result or commit:** compare the 4 ported files with `ec47bc7b`. Only `Theorem1`'s
+     import lines 9–10 (`LG00B.X.Main` → `LG00.X.Packed`) and docstring lines 23–24 may differ.
+  3. Otherwise: wait. Start no Lean build unless asked.
+- **Exact commands** (from `/home/scott/KAM-dev-worktrees/lg00-conf`, one Lean process at a time):
+  - Re-confirm the final theorem (under 1 minute, under 2.5 GB; needs the bridge and the packed packages in
+    place, paths in `scripts/lg00conf/env.sh`):
+    ```
+    scripts/lg00conf/build_final.sh
+    ```
+  - Re-run the Revision C probe (2.5 s, 2.6 GB):
     ```
     ( . scripts/lg00conf/env.sh; P=$CF/probe; systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 \
         env LEAN_NUM_THREADS=1 nice -n 5 $LEAN -R $P $P/LG00Probe/ConfV2.lean )
     ```
-- Scratch survives the reboot under `/home/scott/KAM-dev-worktrees/lg00-conf/.lake/conf-final`:
-  - `probe/LG00Probe/ConfV2.lean`;
-  - `probe/mods/` (the module-list script and its output).
+  - Check the release port:
+    ```
+    R=/home/scott/KAM-dev-worktrees/lg00-release/applications/lg00/LG00/Confinement
+    for f in Final/BoxCheck Final/Common Final/Assembly Theorem1; do echo "== $f"
+      diff <(git show ec47bc7b:applications/lg00/LG00/Confinement/$f.lean) $R/$f.lean; done
+    ```
 
 ## LG00-RELEASE support (2026-11-01, 23:30 UTC; for kamx-pk-gen's `lg00-release`)
 
