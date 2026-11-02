@@ -110,6 +110,7 @@ public import KAM.CertificateSharp.PackedTF.BlockTests
 public import KAM.CertificateSharp.PackedTF.Deriv
 public import KAM.CertificateSharp.PackedTF.Fast
 public import KAM.CertificateSharp.PackedTF.Kepler
+public import KAM.CertificateSharp.PackedTF.Mask
 public import KAM.CertificateSharp.PackedTF.Model
 public import KAM.CertificateSharp.PackedTF.ModelS
 public import KAM.CertificateSharp.PackedTF.Mono

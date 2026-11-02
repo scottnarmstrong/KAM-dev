@@ -393,6 +393,83 @@ theorem TFPin.dU_of_rem {sw Nw : ℕ} (hW : checkWeight W sw Nw = true)
     have := hR θ hθ v hv
     rwa [e] at this
 
+/-- **`(z/2^P) f`** on `T_ρ` (`tfScaleZOk`). -/
+theorem TFModelS.scalez {sw Nw : ℕ} (hW : checkWeight W sw Nw = true) (B : JBookFacts n W jb)
+    {ρ : ℝ} (hρ0 : 0 < ρ) {z : ℤ} {nA nC : ℕ → JNode α} {r rC : α}
+    {f : (Fin n → ℂ) → (Fin d → ℂ) → ℂ} (hf : TFModelS n W jb ρ d M mons nA r f)
+    (hC : ∀ k < M, tfScaleZOk n W jb z (nA k) (nC k) = true)
+    (hr : ble (upMul (ofRatUp ((z.natAbs : ℚ) / 2 ^ jb.P)) r) rC = true) :
+    TFModelS n W jb ρ d M mons nC rC (fun θ u => (z : ℂ) / 2 ^ jb.P * f θ u) := by
+  have hr0 := hf.rad_nonneg hρ0
+  obtain ⟨φ, hA, hT⟩ := hf
+  refine ⟨_, fun k hk => tfScaleZOk_sound hW B (hA k hk) (hC k hk),
+    (hT.smul ((z : ℂ) / 2 ^ jb.P)).mono_rad ?_⟩
+  have hq := LawfulCertArith.ofRatUp_ge (α := α) ((z.natAbs : ℚ) / 2 ^ jb.P)
+  have hc : ‖(z : ℂ) / 2 ^ jb.P‖ = (((z.natAbs : ℚ) / 2 ^ jb.P : ℚ) : ℝ) := by
+    rw [norm_div, norm_pow, Complex.norm_ofNat, Complex.norm_intCast]
+    push_cast
+    rw [Nat.cast_natAbs, Int.cast_abs]
+  rw [hc]
+  refine (mul_le_mul_of_nonneg_right hq hr0).trans ?_
+  exact (LawfulCertArith.upMul_ge _ _ ((by rw [← hc]; exact norm_nonneg _ : (0 : ℝ) ≤ _).trans
+    hq) hr0).trans (LawfulCertArith.ble_sound _ _ hr)
+
+omit [LawfulCertArith α] in
+/-- **Perturbation**: a model of `g` is a model of any `f` within `ε` of `g` on `T_ρ × D(1)`. -/
+theorem TFModelS.perturb {ρ ε : ℝ} {N : ℕ → JNode α} {r r' : α}
+    {f g : (Fin n → ℂ) → (Fin d → ℂ) → ℂ} (hg : TFModelS n W jb ρ d M mons N r g)
+    (hfg : ∀ θ ∈ complexStrip n ρ, ∀ u ∈ polyDisc d 1, ‖f θ u - g θ u‖ ≤ ε)
+    (hr : val r + ε ≤ val r') : TFModelS n W jb ρ d M mons N r' f := by
+  obtain ⟨φ, hN, hT⟩ := hg
+  refine ⟨φ, hN, fun θ hθ u hu => ?_⟩
+  calc ‖f θ u - tfPoly M mons φ θ u‖ = ‖(f θ u - g θ u) + (g θ u - tfPoly M mons φ θ u)‖ := by
+        ring_nf
+    _ ≤ ε + val r := (norm_add_le _ _).trans (add_le_add (hfg θ hθ u hu) (hT θ hθ u hu))
+    _ ≤ _ := by linarith
+
+/-- The dyadic coefficients of `∂_{u_j}` at a dyadic scale `s`: `z k' / 2^P = dShiftQ … k'`. -/
+def dShiftZOk (d M : ℕ) (mons : ℕ → List ℕ) (j : ℕ) (src : ℕ → Option ℕ) (s : ℚ) (P : ℕ)
+    (z : ℕ → ℤ) : Bool :=
+  (List.range M).all fun k' => decide ((z k' : ℚ) / 2 ^ P = dShiftQ d mons j src s k')
+
+/-- **Conditional helper: the slow-variable derivative of a pinned model at a dyadic scale.** As
+`TFPin.dU_of_rem`, with the exact dyadic multiples `tfScaleZOk` (no rounding of the factor). -/
+theorem TFPin.dU_of_remZ {sw Nw : ℕ} (hW : checkWeight W sw Nw = true) (B : JBookFacts n W jb)
+    (hw : 0 < jb.Lb.width) (hlw : 2 * 2 ^ jb.lb < 2 ^ jb.Lb.width) (hM : 0 < M) {j : Fin d}
+    {src : ℕ → Option ℕ} (hsh : dShiftOk d M mons j src = true) {s : ℚ} {z : ℕ → ℤ}
+    (hz : dShiftZOk d M mons j src s jb.P z = true) {x : ℕ → PC} {nb : ℕ → α}
+    (hx : ∀ k < M, candPinOk W jb (x k) (nb k) = true) {N' : ℕ → JNode α}
+    (hC : ∀ k' < M, tfScaleZOk n W jb (z k')
+      (candNode jb (x ((src k').getD 0)) (nb ((src k').getD 0))) (N' k') = true)
+    {ρ : ℝ} {r' : α} {f : (Fin n → ℂ) → (Fin d → ℂ) → ℂ}
+    (hR : ∀ θ ∈ complexStrip n ρ, ∀ v ∈ polyDisc d 1,
+      ‖dU j f θ ((s : ℂ) • v) - dU j (pinPoly n jb M mons x) θ ((s : ℂ) • v)‖ ≤ val r') :
+    TFModelS n W jb ρ d M mons N' r' (fun θ v => dU j f θ ((s : ℂ) • v)) := by
+  obtain ⟨hs1, -, -⟩ := dShiftOk_spec hsh
+  simp only [dShiftZOk, List.all_eq_true, List.mem_range, decide_eq_true_eq] at hz
+  have hsrc : ∀ k' < M, (src k').getD 0 < M := by
+    intro k' hk'
+    cases hk : src k' with
+    | none => simpa using hM
+    | some k => simpa using (hs1 k' hk' k hk).1
+  refine ⟨fun k' θ => (dShiftQ d mons j src s k' : ℂ) *
+      (pcFun jb.Lb n (x ((src k').getD 0)) θ / 2 ^ jb.P), fun k' hk' => ?_, fun θ hθ v hv => ?_⟩
+  · have := tfScaleZOk_sound hW B (candNode_enc hW B hw hlw (hx _ (hsrc k' hk'))) (hC k' hk')
+    refine PEnc.congr this fun θ _ => ?_
+    have hq : ((z k' : ℂ) / 2 ^ jb.P) = ((dShiftQ d mons j src s k' : ℚ) : ℂ) := by
+      rw [← hz k' hk']
+      push_cast
+      rfl
+    simp only [hq]
+  · have hd := dU_tfPoly hsh (fun k θ => pcFun jb.Lb n (x k) θ / 2 ^ jb.P) s θ v
+    have e : dU j (pinPoly n jb M mons x) θ ((s : ℂ) • v) = tfPoly M mons (fun k' θ =>
+        (dShiftQ d mons j src s k' : ℂ) * (pcFun jb.Lb n (x ((src k').getD 0)) θ / 2 ^ jb.P))
+        θ v := by
+      unfold dU
+      exact hd.deriv
+    have := hR θ hθ v hv
+    rwa [e] at this
+
 end Sound
 
 end KAM.CertificateSharp.PackedTF
