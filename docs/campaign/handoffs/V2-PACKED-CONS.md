@@ -401,6 +401,14 @@ kamx-pk-gen's T′ table books Data at 326 modules and 3,673 CPU-s, 36 % of the 
 
 ## Resume after reboot (lemma.farm reboots 2026-11-02 05:00 UTC; `/tmp` is wiped)
 
+- **V2-PACKED-APPLY (done, branch `v2-packed-apply` `00d1c7de0`, worktree `/home/scott/KAM-dev-worktrees/v2-packed-apply`,
+  from `origin/main`).** The design note `docs/campaign/design/V2-PACKED-APPLY.md` and the driver
+  `scripts/packed/apply_packed.py` regenerate LG00's T′ and T″ packed sources byte for byte, in both layouts:
+  - the copy layout against `v2-packed-gen-int/.lake/lg00p`;
+  - the own layout against `lg00-release`.
+  Receipts are in that branch's `docs/campaign/studies/V2-PACKED-APPLY/`; its handoff is
+  `docs/campaign/handoffs/V2-PACKED-APPLY.md`. Nothing runs. Do not build in that worktree: it has no build snapshot.
+
 - **State:** everything is committed on `v2-packed-cons`. Nothing of this task lives only in `/tmp`:
   - the PERF receipts are under `docs/campaign/studies/V2-PACKED-CONS-GATE/PERF/`;
   - `runJ/` carries the ledger and the `Built` lines of kamx-pk-gen's `/tmp` logs, which the reboot will lose;
