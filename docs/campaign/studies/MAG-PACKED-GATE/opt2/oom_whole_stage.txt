@@ -1,0 +1,6 @@
+MagT.PK.TorsJ.StDN (run-opt2, whole stage): 	Maximum resident set size (kbytes): 5498888
+MagT.PK.TorsJ.StDN (run-opt2, whole stage): 	Exit status: 1
+MagT.PK.TorsJ.StDN (run-opt2, whole stage): oom_kill 1
+MagT.PK.TorsJ.StXN (run-opt2, whole stage): 	Maximum resident set size (kbytes): 5500056
+MagT.PK.TorsJ.StXN (run-opt2, whole stage): 	Exit status: 1
+MagT.PK.TorsJ.StXN (run-opt2, whole stage): oom_kill 1

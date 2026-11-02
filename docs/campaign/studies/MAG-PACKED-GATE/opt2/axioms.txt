@@ -1,0 +1,13 @@
+# cd .lake/mag-packed/pkg2; systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 lake env lean MagAxioms.lean
+# MagAxioms.lean:
+#   import MagT.PK.Main
+#   #check @MagP.mag_certifiedTorusT
+#   #print axioms MagP.mag_certifiedTorusT
+#   #print axioms MagP.pk_checkJT
+@MagP.mag_certifiedTorusT : ∀ {ωstar : Fin 2 → ℝ},
+  KAM.Certificate.FreqEncloses 2 MagP.Data.base.freqBox ωstar →
+    KAM.IsDiophantine (↑MagP.Data.base.params.γ) (↑MagP.Data.base.params.tau) ωstar →
+      KAM.Certificate.CertifiedTorus MagP.Data.base ωstar
+'MagP.mag_certifiedTorusT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagP.pk_checkJT' depends on axioms: [propext, Classical.choice, Quot.sound]
+4.68 s 4364668 KB

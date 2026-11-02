@@ -1,0 +1,372 @@
+{
+ "gate": {
+  "top": "MagP.PK.Main",
+  "modules": 806,
+  "cpu_s": 14735.4,
+  "no_peak": [],
+  "peak_gb": 6.48,
+  "stages": [
+   {
+    "stage": "MAG's data: advice books",
+    "modules": 143,
+    "cpu_s": 6636.6,
+    "peak_gb": 1.03,
+    "est": 9
+   },
+   {
+    "stage": "MAG's data: embedding, witnesses, certificate",
+    "modules": 24,
+    "cpu_s": 104.2,
+    "peak_gb": 0.57,
+    "est": 0
+   },
+   {
+    "stage": "MAG's landed checks",
+    "modules": 13,
+    "cpu_s": 155.6,
+    "peak_gb": 2.2,
+    "est": 0
+   },
+   {
+    "stage": "jet literal, bridge, route witness",
+    "modules": 3,
+    "cpu_s": 15.2,
+    "peak_gb": 1.02,
+    "est": 2
+   },
+   {
+    "stage": "Low chain (gate, data box)",
+    "modules": 247,
+    "cpu_s": 3411.9,
+    "peak_gb": 3.81,
+    "est": 0
+   },
+   {
+    "stage": "Full chain",
+    "modules": 146,
+    "cpu_s": 1561.5,
+    "peak_gb": 4.23,
+    "est": 0
+   },
+   {
+    "stage": "packed data, fronts (gate)",
+    "modules": 108,
+    "cpu_s": 469.4,
+    "peak_gb": 1.34,
+    "est": 0
+   },
+   {
+    "stage": "Gram (gate: entries)",
+    "modules": 8,
+    "cpu_s": 134.8,
+    "peak_gb": 1.82,
+    "est": 0
+   },
+   {
+    "stage": "Gram (gate: core, defect)",
+    "modules": 11,
+    "cpu_s": 187.7,
+    "peak_gb": 6.48,
+    "est": 0
+   },
+   {
+    "stage": "torsion (gate)",
+    "modules": 82,
+    "cpu_s": 1792.7,
+    "peak_gb": 5.53,
+    "est": 0
+   },
+   {
+    "stage": "frames (gate)",
+    "modules": 8,
+    "cpu_s": 142.5,
+    "peak_gb": 5.0,
+    "est": 0
+   },
+   {
+    "stage": "invariance, energy (gate)",
+    "modules": 9,
+    "cpu_s": 92.6,
+    "peak_gb": 1.92,
+    "est": 0
+   },
+   {
+    "stage": "assembly and statement",
+    "modules": 4,
+    "cpu_s": 30.6,
+    "peak_gb": 0.51,
+    "est": 0
+   }
+  ],
+  "estimated": [
+   "MagP.Data.AdvFull005",
+   "MagP.Data.AdvFull011",
+   "MagP.Data.AdvFull027",
+   "MagP.Data.AdvFull064",
+   "MagP.Data.AdvFull070",
+   "MagP.Data.AdvFull086",
+   "MagP.Data.AdvLow002",
+   "MagP.Data.AdvLow012",
+   "MagP.Data.AdvLow016",
+   "MagP.Jet",
+   "MagP.WitnessP"
+  ],
+  "over_4G": [
+   {
+    "module": "MagP.PK.FramesJ.T_0_0",
+    "cap": "8G",
+    "peak_gb": 4.93
+   },
+   {
+    "module": "MagP.PK.FramesJ.T_0_1",
+    "cap": "8G",
+    "peak_gb": 4.79
+   },
+   {
+    "module": "MagP.PK.FramesJ.T_1_0",
+    "cap": "8G",
+    "peak_gb": 5.0
+   },
+   {
+    "module": "MagP.PK.FramesJ.T_1_1",
+    "cap": "8G",
+    "peak_gb": 4.76
+   },
+   {
+    "module": "MagP.PK.Gram.Dn0_0",
+    "cap": "8G",
+    "peak_gb": 6.44
+   },
+   {
+    "module": "MagP.PK.Gram.Dn0_1",
+    "cap": "8G",
+    "peak_gb": 6.46
+   },
+   {
+    "module": "MagP.PK.Gram.Dn1_0",
+    "cap": "8G",
+    "peak_gb": 6.38
+   },
+   {
+    "module": "MagP.PK.Gram.Dn1_1",
+    "cap": "8G",
+    "peak_gb": 6.48
+   },
+   {
+    "module": "MagP.PK.TorsJ.StDG_0_1",
+    "cap": "8G",
+    "peak_gb": 5.34
+   },
+   {
+    "module": "MagP.PK.TorsJ.StDG_1_0",
+    "cap": "8G",
+    "peak_gb": 5.35
+   },
+   {
+    "module": "MagP.PK.TorsJ.StDN_0_0",
+    "cap": "8G",
+    "peak_gb": 5.53
+   },
+   {
+    "module": "MagP.PK.TorsJ.StDN_0_1",
+    "cap": "8G",
+    "peak_gb": 5.38
+   },
+   {
+    "module": "MagP.PK.TorsJ.StDN_2_0",
+    "cap": "8G",
+    "peak_gb": 5.5
+   },
+   {
+    "module": "MagP.PK.TorsJ.StDN_2_1",
+    "cap": "8G",
+    "peak_gb": 5.5
+   },
+   {
+    "module": "MagP.PK.TorsJ.StDN_3_0",
+    "cap": "8G",
+    "peak_gb": 5.53
+   },
+   {
+    "module": "MagP.PK.TorsJ.StDN_3_1",
+    "cap": "8G",
+    "peak_gb": 5.41
+   },
+   {
+    "module": "MagP.PK.TorsJ.StXN_0_0",
+    "cap": "8G",
+    "peak_gb": 4.56
+   },
+   {
+    "module": "MagP.PK.TorsJ.StXN_0_1",
+    "cap": "8G",
+    "peak_gb": 4.47
+   },
+   {
+    "module": "MagP.PK.TorsJ.StXN_2_0",
+    "cap": "8G",
+    "peak_gb": 4.68
+   },
+   {
+    "module": "MagP.PK.TorsJ.StXN_2_1",
+    "cap": "8G",
+    "peak_gb": 4.78
+   },
+   {
+    "module": "MagP.PK.TorsJ.StXN_3_0",
+    "cap": "8G",
+    "peak_gb": 4.78
+   },
+   {
+    "module": "MagP.PK.TorsJ.StXN_3_1",
+    "cap": "8G",
+    "peak_gb": 4.66
+   },
+   {
+    "module": "MagP.PK.TorsJ.T_0_0",
+    "cap": "8G",
+    "peak_gb": 4.6
+   },
+   {
+    "module": "MagP.PK.TorsJ.T_0_1",
+    "cap": "8G",
+    "peak_gb": 4.5
+   },
+   {
+    "module": "MagP.PK.TorsJ.T_1_0",
+    "cap": "8G",
+    "peak_gb": 4.61
+   },
+   {
+    "module": "MagP.PK.TorsJ.T_1_1",
+    "cap": "8G",
+    "peak_gb": 4.45
+   }
+  ]
+ },
+ "opt2": {
+  "top": "MagT.PK.Main",
+  "modules": 523,
+  "cpu_s": 10686.8,
+  "no_peak": [
+   "MagT.PK.Data.RMemo29"
+  ],
+  "peak_gb": 4.23,
+  "stages": [
+   {
+    "stage": "MAG's data: advice books",
+    "modules": 143,
+    "cpu_s": 6636.6,
+    "peak_gb": 1.03,
+    "est": 9
+   },
+   {
+    "stage": "MAG's data: embedding, witnesses, certificate",
+    "modules": 24,
+    "cpu_s": 104.2,
+    "peak_gb": 0.57,
+    "est": 0
+   },
+   {
+    "stage": "MAG's landed checks",
+    "modules": 13,
+    "cpu_s": 155.6,
+    "peak_gb": 2.2,
+    "est": 0
+   },
+   {
+    "stage": "jet literal, bridge, route witness",
+    "modules": 3,
+    "cpu_s": 15.2,
+    "peak_gb": 1.02,
+    "est": 2
+   },
+   {
+    "stage": "Low chain on the small box",
+    "modules": 68,
+    "cpu_s": 593.5,
+    "peak_gb": 1.63,
+    "est": 0
+   },
+   {
+    "stage": "Full chain",
+    "modules": 146,
+    "cpu_s": 1561.5,
+    "peak_gb": 4.23,
+    "est": 0
+   },
+   {
+    "stage": "packed data, fronts (gate)",
+    "modules": 8,
+    "cpu_s": 30.6,
+    "peak_gb": 0.59,
+    "est": 0
+   },
+   {
+    "stage": "packed data, fronts (option 2)",
+    "modules": 48,
+    "cpu_s": 326.6,
+    "peak_gb": 1.43,
+    "est": 0
+   },
+   {
+    "stage": "Gram (gate: entries)",
+    "modules": 8,
+    "cpu_s": 134.8,
+    "peak_gb": 1.82,
+    "est": 0
+   },
+   {
+    "stage": "Gram on the small box",
+    "modules": 9,
+    "cpu_s": 259.9,
+    "peak_gb": 3.0,
+    "est": 0
+   },
+   {
+    "stage": "torsion on the small box",
+    "modules": 36,
+    "cpu_s": 727.1,
+    "peak_gb": 3.76,
+    "est": 0
+   },
+   {
+    "stage": "frames on the small box",
+    "modules": 4,
+    "cpu_s": 37.7,
+    "peak_gb": 2.79,
+    "est": 0
+   },
+   {
+    "stage": "invariance, energy (option 2)",
+    "modules": 9,
+    "cpu_s": 80.3,
+    "peak_gb": 1.91,
+    "est": 0
+   },
+   {
+    "stage": "assembly and statement",
+    "modules": 4,
+    "cpu_s": 23.1,
+    "peak_gb": 0.5,
+    "est": 0
+   }
+  ],
+  "estimated": [
+   "MagP.Data.AdvFull005",
+   "MagP.Data.AdvFull011",
+   "MagP.Data.AdvFull027",
+   "MagP.Data.AdvFull064",
+   "MagP.Data.AdvFull070",
+   "MagP.Data.AdvFull086",
+   "MagP.Data.AdvLow002",
+   "MagP.Data.AdvLow012",
+   "MagP.Data.AdvLow016",
+   "MagP.Jet",
+   "MagP.WitnessP"
+  ],
+  "over_4G": []
+ },
+ "shared": 345,
+ "adv_mean": 46.41
+}

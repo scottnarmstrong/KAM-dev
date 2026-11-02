@@ -7,8 +7,10 @@ The route is `checkV2With_jetBaseLTPackedJLT_sound` (`KAM/CertificateSharp/Packe
     with `MAG_ROOT=MagT MAG_TAG=T`): the truncated `DK` memo `pkGMemoT` (`pgEntryOkT`), the truncated `D²K` memo
     `pkTMemoT` (`ptD2OkT`), the inverse witness `bwT pkGBookT base` (the certificate's `gramInv` on the box), the
     rounded nodes `pkRMemoT` on the box (`mag_tors_t.py`'s mirrors);
-  - the invariance on the gate's exact full-box memo `pkGMemo`, from the gate's theorems (`pkGramEntries` moved to
-    the new book's scale, `pkFullOk`, `pkIvGuard`, `pkIvRow*`), the energy `pkCheckEnJ` and MAG's landed checks
+  - the invariance on the gate's exact full-box memo `pkGMemo`: the gate's entries `pkGramE_*`, assembled here
+    without the gate's Gram core and its 8 GB defect modules, then moved to the new book's scale; the gate's guard,
+    rows, Full chain check and energy, re-emitted with `T` names over a Full-only front `jdFullWT` (the gate's
+    front module imports its Low ledger, which option 2 replaces); MAG's landed checks
     (`magStatic`, `magHamBounds`, `magEmbedding`, `magHamClaim`, `magRefinedCore`) as they are;
   - the witness `refinedWitP` (the gate's packed claims).
 Modules `MagT.PK.*`; declarations in the namespace `MagP` with names suffixed `T` (the gate's names stay usable).
@@ -280,10 +282,35 @@ def emit_tors(E, S, data, front, gram):
         ("DN", "trStDN 2 %s %s %s pkRBookT pkGMemoT pkRMemoT pkEpsT" % (Bi, W, cfg), "trStDNS_eq", []),
         ("XN", "trStXNJ 2 %s %s %s pkRBookT pkRMemoT" % (J, jsL, W), "trStXNJS_eq", ["MagT.Jet.LowT.Data"]),
     ]
+    # DN and XN (14,693 node terms each) as whole stages were OOM-killed at the 4 GB cap (run-opt2): entry by entry,
+    # as the gate (`mag_pk_gen.emit_j`: `stageOkS` per entry, `stageAllS_of`)
+    rbS = ("pkRBookT.q pkRBookT.lW pkRBookT.lR pkRBookT.Lw pkRBookT.Lb pkRBookT.Lu pkRBookT.bR (2 * pkRBookT.P) "
+           "pkRBookT.P")
+    split = {"DN": ("trStDNS", "trMDNS 2 %s %s %s pkRBookT pkGMemoT pkRMemoT pkEpsT" % (Bi, W, cfg), 2 * n),
+             "XN": ("trStXNJS", "trMXNJ 2 %s %s pkRBookT pkRMemoT" % (J, jsL), 2 * n)}
     for nm, full_st, eq, extra in stages:
-        st[nm] = E.write("TorsJ.St%s" % nm, imp + extra, "the node %s on the box" % nm,
-                         "The node `%s` against the exact products of its inputs (through its shift variant)." % nm,
-                         thmS("pkTrSt%sT" % nm, full_st + " = true", eq))
+        if nm not in split:
+            st[nm] = E.write("TorsJ.St%s" % nm, imp + extra, "the node %s on the box" % nm,
+                             "The node `%s` against the exact products of its inputs (through its shift variant)."
+                             % nm, thmS("pkTrSt%sT" % nm, full_st + " = true", eq))
+            continue
+        sdef, M, R_ = split[nm]
+        es = []
+        for i, j in itertools.product(range(R_), range(n)):
+            es.append(E.write("TorsJ.St%s_%d_%d" % (nm, i, j), imp + extra,
+                              "the node %s on the box, entry (%d, %d)" % (nm, i, j),
+                              "One entry of the node `%s` against the exact product of its inputs (`stageOkS`)." % nm,
+                              thm("pkTrSt%sT_%d_%d" % (nm, i, j), "stageOkS 2 %s %s ((%s).x %d %d) ((%s).r %d %d) "
+                                  "(nodeAt pkRMemoT.%s %d %d) = true" % (W, rbS, M, i, j, M, i, j, nm, i, j))))
+        body = ("theorem pkTrSt%sT :\n%s\n  rw [← %s]\n  unfold %s trStageS\n"
+                "  refine stageAllS_of fun i hi j hj => ?_\n"
+                "  have hi' : i < %d := hi\n  have hj' : j < 2 := hj\n"
+                "  interval_cases i <;> interval_cases j\n%s\n") % (
+            nm, swrap(full_st + " = true := by"), eq, sdef, R_,
+            "\n".join("  · exact pkTrSt%sT_%d_%d" % (nm, i, j) for i in range(R_) for j in range(n)))
+        st[nm] = E.write("TorsJ.St%s" % nm, es + ["Mathlib.Tactic.IntervalCases"] + extra,
+                         "the node %s on the box" % nm, "`%s` from its %d entries (`stageAllS_of`)." % (sdef, R_ * n),
+                         body)
     tT = "(trT (α := %s) 2 pkRBookT pkRMemoT)" % BACK
     st["T"] = E.write("TorsJ.T", imp, "the averages of T", "`trTCheck` (through `trTCheckS`).",
                       thmS("pkTrTT", "trTCheck (α := %s) 2 pkRBookT pkRMemoT = true" % BACK, "trTCheckS_eq"))
@@ -327,32 +354,93 @@ def emit_tors(E, S, data, front, gram):
     return tors, frames
 
 
-def emit_asm(E, data, tors, frames):
+def emit_full_side(E, full_wanted):
+    """The gate's invariance and energy statements over a Full-only front, with `T` names.
+
+    The gate's `MagP.PK.Data.Front` defines both fronts, so it imports the gate's Low ledger `MagP.Jet.Low.Data`
+    (87 modules), which option 2 replaces by the Low chain on the box. `frontFullT`/`jdFullWT` are the gate's
+    `frontFull`/`jdFullW` (same text) without it; the guard, rows, Full chain check and energy are the gate's
+    (`mag_pk_gen.emit_front`, `emit_j`) over them. The gate's full-box memo `pkGMemo`, its book `pkGBook` and the
+    invariance book `pkIBook` are imported as they are."""
+    lit = T.wrap("[" + ", ".join("(slotK %d, nFull_s%d)" % (j, j) for j in full_wanted) + "]")
+    body = ("def frontFullT : JLedger :=\n%s\n\n"
+            "/-- The `cfgFull` chain with its wanted nodes in front of the ledger (the gate's `jdFullW`). -/\n"
+            "def jdFullWT : JetData := jdFull.withFront frontFullT\n") % lit
+    dmod = E.write("Data.FrontF", ["MagP.Jet.Full.Data", "KAM.CertificateSharp.Packed.JetFront"],
+                   "the Full chain with its wanted nodes in front",
+                   "`frontFullT` and `jdFullWT`: the gate's `frontFull` and `jdFullW`, without the gate's Low "
+                   "ledger.", body)
+    parts = []
+    for t in range(0, len(full_wanted), 5):
+        parts.append(E.write("Front.FullF%d" % (t // 5), [dmod], "front entries of the Full chain",
+                             "Each front entry is the ledger's own (one ledger lookup each).",
+                             "\n".join(thm("pkFrontFullT_%d" % j, "lookOk jdFull (slotK %d) nFull_s%d = true" % (j, j))
+                                       for j in full_wanted[t:t + 5])))
+    body = ("theorem pkFrontFullTOk : frontOk jdFull frontFullT = true := by\n"
+            "  simp only [frontOk, frontFullT, List.all_cons, List.all_nil, %s, Bool.and_self]\n") % (
+        ", ".join("pkFrontFullT_%d" % j for j in full_wanted))
+    full = E.write("Front.FullF", parts, "the front of the Full chain", "`frontOk` from its entries.", swrapl(body))
+    jsF = "(jetSlotsL (α := %s) 2 jdFullWT)" % BACK
+    iimp = ["MagP.PK.Data.IBook", "MagP.PK.Data.Gram", "MagP.Data.Cert", "MagP.Jet.Full.Data", dmod, "MagP.Jet",
+            "KAM.CertificateSharp.Packed.Shift.Cons"]
+    guard = E.write("InvJ.Guard", iimp, "the invariance guard", "`ivGuard` (the gate's).",
+                    thm("pkIvGuardT", "ivGuard 2 %s %s %s pkIBook pkGMemo = true" % (W, box, sv)))
+    rows = [E.write("InvJ.Row%d" % a, iimp, "invariance row %d" % a, "`ivRowOk` (through `ivRowOkS`): the packed "
+                    "weighted norm of the invariance array plus its radius is at most `err` (the gate's row).",
+                    thmS("pkIvRowT%d" % a, "ivRowOk 2 %s %s %s %s %s pkIBook pkGMemo %s.params.err %d = true"
+                         % (W, box, sv, J, jsF, c, a), "ivRowOkS_eq")) for a in range(2 * n)]
+    fullok = E.write("InvJ.FullOk", iimp + ["MagP.Jet.Full.ChainCert", full], "the jet's Full chain at the invariance",
+                     "`jetFullOk`: the box and scale (checked), and the chain theorem `jetFull_check_cert`.",
+                     "theorem pkFullOkT : jetFullOkL pkIBook jdFullWT %s = true := by\n"
+                     "  simp only [jetFullOkL, Bool.and_eq_true]\n"
+                     "  exact ⟨⟨by decide +kernel, by decide +kernel⟩,\n"
+                     "    (jetCheckL_withFront pkFrontFullTOk _ _).trans jetFull_check_cert⟩\n" % c)
+    enp = E.write("EnJ.Parts", iimp, "the energy's guard and value", "`enGuard`, `enOk` (through `enOkS`).",
+                  thm("pkEnGuardT", "enGuard 2 pkIBook = true") + "\n" +
+                  thmS("pkEnOkT", "enOk 2 %s %s pkIBook %s.params.E0 %s.params.err = true" % (J, jsF, c, c),
+                       "enOkS_eq"))
+    en = E.write("EnJ", [enp, fullok, "MagP.JetBridge"], "the packed energy on the jet",
+                 "`checkEnergyJ` from its parts (the gate's).",
+                 "theorem pkCheckEnJT : checkEnergyJL pkIBook jdFullWT %s = true :=\n"
+                 "  checkEnergyJL_of pkFullOkT pkEnGuardT (by %s; exact pkEnOkT)\n" % (c, RWJ))
+    return dict(guard=guard, rows=rows, fullok=fullok, en=en)
+
+
+def emit_asm(E, data, tors, frames, fs):
     """The invariance on the gate's exact memo, the energy and the landed checks from the gate, the assembly."""
-    gate_inv = ["MagP.PK.Gram", "MagP.PK.Data.IBook", "MagP.PK.InvJ.Guard", "MagP.PK.InvJ.FullOk"] + \
-        ["MagP.PK.InvJ.Row%d" % a for a in range(2 * n)]
-    body = ("/-- The gate's exact `DK` entries at the new Gram book (only its scale `P` is read). -/\n"
+    # The gate's entry modules only: the gate's `MagP.PK.Gram` imports its Gram core, whose defect entries
+    # `Gram.Dn*` are four of the gate's 8 GB modules; the entries are assembled here instead.
+    ents = ["MagP.PK.Gram.E%d_%d" % (r, a) for r in range(2 * n) for a in range(n)]
+    gate_inv = ents + ["MagP.PK.Data.IBook", fs["guard"], fs["fullok"]] + fs["rows"]
+    hs = "\n".join("  · exact pkGramE_%d_%d" % (r, a) for r in range(2 * n) for a in range(n))
+    body = ("/-- The gate's exact `DK` entries (the gate's `pkGramEntries`, from its entry modules only). -/\n"
+            "theorem pkGramEntriesF :\n%s\n"
+            "  refine pgEntries_of (h := fun r hr a ha => ?_)\n"
+            "  have hr' : r < 4 := hr\n  have ha' : a < 2 := ha\n"
+            "  interval_cases r <;> interval_cases a\n%s\n\n" % (
+                swrap("pgEntries 2 %s.emb %s %s %s.piEnc pkGBook pkGMemo = true := by" % (c, W, cfg, c)), hs) +
+            "/-- The gate's exact `DK` entries at the new Gram book (only its scale `P` is read). -/\n"
             "theorem pkGramEntriesFT :\n%s\n%s\n    unfold pgEntries pgEntryOk\n    rfl\n"
-            "  rw [h]\n  exact pkGramEntries\n\n"
-            "theorem pkCheckInvJT : checkInvarianceJLT pkGBookT pkGMemo pkIBook jdFullW %s = true := by\n"
-            "  refine checkInvarianceJLT_of pkGramEntriesFT rfl pkFullOk pkIvGuard fun a ha => ?_\n"
+            "  rw [h]\n  exact pkGramEntriesF\n\n"
+            "theorem pkCheckInvJT : checkInvarianceJLT pkGBookT pkGMemo pkIBook jdFullWT %s = true := by\n"
+            "  refine checkInvarianceJLT_of pkGramEntriesFT rfl pkFullOkT pkIvGuardT fun a ha => ?_\n"
             "  %s\n  have ha' : a < 4 := ha\n  interval_cases a\n%s\n") % (
         swrap("pgEntries 2 %s.emb %s %s %s.piEnc pkGBookT pkGMemo = true := by" % (c, W, cfg, c)),
         swrap("have h : pgEntries 2 %s.emb %s %s %s.piEnc pkGBookT pkGMemo = pgEntries 2 %s.emb %s %s %s.piEnc "
               "pkGBook pkGMemo := by" % (c, W, cfg, c, c, W, cfg, c), first=2, cont=6), c, RWJ,
-        "\n".join("  · exact pkIvRow%d" % a for a in range(4)))
+        "\n".join("  · exact pkIvRowT%d" % a for a in range(4)))
     inv = E.write("InvJ", [data["G"]] + gate_inv + ["MagP.JetBridge", "Mathlib.Tactic.IntervalCases"],
                   "the packed invariance on the exact memo", "`checkInvarianceJLT` from the gate's invariance "
                   "theorems (the full-box memo, the Full chain, the guard, the rows).", body)
     bk = "pkGBookT pkGMemoT pkRBookT pkTMemoT pkRMemoT"
     landed = ["MagP.PK.Landed.%s" % m for m in ("Static", "HamBounds", "Embedding", "HamClaim", "RefinedCore")]
-    base = E.write("Asm.BaseJ", [tors, inv, "MagP.PK.EnJ"] + landed[:3], "the base checker on truncated memos",
+    base = E.write("Asm.BaseJ", [tors, inv, fs["en"]] + landed[:3], "the base checker on truncated memos",
                    "`jetBaseLT`: the landed static, Hamiltonian and embedding checks, the truncated Gram and torsion, "
                    "the exact invariance and the energy.",
                    "theorem pkBaseJT :\n    (jetBaseLT pkGBookT pkGMemoT pkGMemo pkRBookT pkTMemoT pkRMemoT jdLowWT pkIBook "
-                   "jdFullW).check\n      %s = true :=\n"
+                   "jdFullWT).check\n      %s = true :=\n"
                    "  jetBaseLT_check_of magStatic magHamBounds magEmbedding pkGramT pkCheckTorsionJT pkCheckInvJT\n"
-                   "    pkCheckEnJ\n" % c)
+                   "    pkCheckEnJT\n" % c)
     eng = E.write("Asm.EngineJ", [frames] + landed[3:], "route A refined on the packed frames on the box",
                   "The test of `routeARefinedPackedJLT`.",
                   "theorem pkEngineJT :\n    refinedTestPackedJLT %s jdLowWT %s %s = true := by\n"
@@ -363,7 +451,7 @@ def emit_asm(E, data, tors, frames):
                   "/-- **The v2 certifier passes on the MAG certificate through the packed route on truncated\n"
                   "memos.** -/\n"
                   "theorem pk_checkJT :\n    checkV2With (jetBaseLT pkGBookT pkGMemoT pkGMemo pkRBookT pkTMemoT "
-                  "pkRMemoT jdLowWT pkIBook\n      jdFullW) (routeARefinedPackedJLT %s jdLowWT) %s %s = true :=\n"
+                  "pkRMemoT jdLowWT pkIBook\n      jdFullWT) (routeARefinedPackedJLT %s jdLowWT) %s %s = true :=\n"
                   "  checkV2With_jetBaseLTPackedJLT_of pkBaseJT pkEngineJT\n" % (bk, c, WIT))
     body = ("/-- **The MAG torus is certified through the packed route on truncated memos** (option 2): the\n"
             "certificate's `CertifiedTorus` at every frequency of its box that is Diophantine. -/\n"
@@ -371,7 +459,7 @@ def emit_asm(E, data, tors, frames):
             "    (hdio : IsDiophantine (%s.params.γ : ℝ) (%s.params.tau : ℝ) ωstar) :\n"
             "    CertifiedTorus %s ωstar :=\n"
             "  checkV2With_jetBaseLTPackedJLT_sound pkGBookT pkGMemoT pkGMemo pkRBookT pkTMemoT pkRMemoT jdLowWT\n"
-            "    pkIBook jdFullW pk_checkJT hω hdio\n" % (c, c, c, c))
+            "    pkIBook jdFullWT pk_checkJT hω hdio\n" % (c, c, c, c))
     return E.write("Main", [chk], "the MAG torus through the packed route on truncated memos",
                    "`mag_certifiedTorusT`: `CertifiedTorus` of the MAG certificate (option 2).", body)
 
@@ -381,7 +469,7 @@ def main():
     opts = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--"))
     data, lowj, lowc, fullj, fullc, pkg, wpath = args[:7]
     hk, hl = (int(x) for x in opts["box"].split(","))
-    low = json.load(open(lowj))
+    low, full = json.load(open(lowj)), json.load(open(fullj))
     assert tuple(low["box"]) == (hk, hl)
     src = "the MAG packed-gate package (mag-pilot %s), box %dx%d" % (low["source"]["mag_pilot"][:9], hk, hl)
     D = MTT.load_mag_t(data, hk, hl)
@@ -397,7 +485,8 @@ def main():
     gram = emit_gram(E, data_)
     front = emit_front(E, sorted(set(low["wanted"])))
     tors, frames = emit_tors(E, S, data_, front, gram)
-    main_mod = emit_asm(E, data_, tors, frames)
+    fs = emit_full_side(E, sorted(set(full["wanted"])))
+    main_mod = emit_asm(E, data_, tors, frames, fs)
     with open(os.path.join(pkg, "modules_PKT.txt"), "w") as f:
         f.write("\n".join(m for m, _ in E.mods) + "\n")
     json.dump(dict(torsion=S["info"], frames={k: str(v) for k, v in fr["edges"].items()},

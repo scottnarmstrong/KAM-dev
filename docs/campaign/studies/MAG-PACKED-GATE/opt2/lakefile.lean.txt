@@ -1,0 +1,21 @@
+import Lake
+
+open Lake DSL
+
+/-- MAG option 2 (scratch, opt-in): the MAG packed route on truncated boundary memos (`MagT.*`), on top of the
+core `kam` and the MAG-PACKED-GATE package `kam-magp` (read only: its data, Full chain, invariance, energy and
+landed checks are reused as built). -/
+package «kam-magt» where
+
+require kam from "../../.."
+require «kam-magp» from "../pkg"
+
+/-- The core's Lean options (`lakefile.lean` of `kam`). -/
+def magtLeanOptions : Array LeanOption := #[
+  ⟨`autoImplicit, false⟩,
+  ⟨`relaxedAutoImplicit, false⟩
+]
+
+/-- The option-2 modules (`MagT.*`). -/
+lean_lib «MagT» where
+  leanOptions := magtLeanOptions

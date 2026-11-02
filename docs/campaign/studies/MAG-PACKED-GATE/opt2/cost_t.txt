@@ -1,0 +1,39 @@
+advice-book estimate: 46.4 CPU-s (mean of 134 measured)
+== MagP.PK.Main: 806 modules, 14735 CPU-s (4.09 CPU-h), largest charged peak 6.48 GB
+stage                                              mods     CPU-s  peakGB  est
+MAG's data: advice books                            143    6636.6    1.03    9
+MAG's data: embedding, witnesses, certificate        24     104.2    0.57    0
+MAG's landed checks                                  13     155.6    2.20    0
+jet literal, bridge, route witness                    3      15.2    1.02    2
+Low chain (gate, data box)                          247    3411.9    3.81    0
+Full chain                                          146    1561.5    4.23    0
+packed data, fronts (gate)                          108     469.4    1.34    0
+Gram (gate: entries)                                  8     134.8    1.82    0
+Gram (gate: core, defect)                            11     187.7    6.48    0
+torsion (gate)                                       82    1792.7    5.53    0
+frames (gate)                                         8     142.5    5.00    0
+invariance, energy (gate)                             9      92.6    1.92    0
+assembly and statement                                4      30.6    0.51    0
+estimated (no built row): 11 ['MagP.Data.AdvFull005', 'MagP.Data.AdvFull011', 'MagP.Data.AdvFull027', 'MagP.Data.AdvFull064', 'MagP.Data.AdvFull070', 'MagP.Data.AdvFull086', 'MagP.Data.AdvLow002', 'MagP.Data.AdvLow012', 'MagP.Data.AdvLow016', 'MagP.Jet', 'MagP.WitnessP']
+charged peak not sampled (short processes): 0
+built above the 4 GB cap or charged above 4 GiB: 26 [('MagP.PK.FramesJ.T_0_0', '8G', 4.93), ('MagP.PK.FramesJ.T_0_1', '8G', 4.79), ('MagP.PK.FramesJ.T_1_0', '8G', 5.0), ('MagP.PK.FramesJ.T_1_1', '8G', 4.76), ('MagP.PK.Gram.Dn0_0', '8G', 6.44), ('MagP.PK.Gram.Dn0_1', '8G', 6.46), ('MagP.PK.Gram.Dn1_0', '8G', 6.38), ('MagP.PK.Gram.Dn1_1', '8G', 6.48), ('MagP.PK.TorsJ.StDG_0_1', '8G', 5.34), ('MagP.PK.TorsJ.StDG_1_0', '8G', 5.35), ('MagP.PK.TorsJ.StDN_0_0', '8G', 5.53), ('MagP.PK.TorsJ.StDN_0_1', '8G', 5.38), ('MagP.PK.TorsJ.StDN_2_0', '8G', 5.5), ('MagP.PK.TorsJ.StDN_2_1', '8G', 5.5), ('MagP.PK.TorsJ.StDN_3_0', '8G', 5.53), ('MagP.PK.TorsJ.StDN_3_1', '8G', 5.41), ('MagP.PK.TorsJ.StXN_0_0', '8G', 4.56), ('MagP.PK.TorsJ.StXN_0_1', '8G', 4.47), ('MagP.PK.TorsJ.StXN_2_0', '8G', 4.68), ('MagP.PK.TorsJ.StXN_2_1', '8G', 4.78), ('MagP.PK.TorsJ.StXN_3_0', '8G', 4.78), ('MagP.PK.TorsJ.StXN_3_1', '8G', 4.66), ('MagP.PK.TorsJ.T_0_0', '8G', 4.6), ('MagP.PK.TorsJ.T_0_1', '8G', 4.5), ('MagP.PK.TorsJ.T_1_0', '8G', 4.61), ('MagP.PK.TorsJ.T_1_1', '8G', 4.45)]
+== MagT.PK.Main: 523 modules, 10687 CPU-s (2.97 CPU-h), largest charged peak 4.23 GB
+stage                                              mods     CPU-s  peakGB  est
+MAG's data: advice books                            143    6636.6    1.03    9
+MAG's data: embedding, witnesses, certificate        24     104.2    0.57    0
+MAG's landed checks                                  13     155.6    2.20    0
+jet literal, bridge, route witness                    3      15.2    1.02    2
+Low chain on the small box                           68     593.5    1.63    0
+Full chain                                          146    1561.5    4.23    0
+packed data, fronts (gate)                            8      30.6    0.59    0
+packed data, fronts (option 2)                       48     326.6    1.43    0
+Gram (gate: entries)                                  8     134.8    1.82    0
+Gram on the small box                                 9     259.9    3.00    0
+torsion on the small box                             36     727.1    3.76    0
+frames on the small box                               4      37.7    2.79    0
+invariance, energy (option 2)                         9      80.3    1.91    0
+assembly and statement                                4      23.1    0.50    0
+estimated (no built row): 11 ['MagP.Data.AdvFull005', 'MagP.Data.AdvFull011', 'MagP.Data.AdvFull027', 'MagP.Data.AdvFull064', 'MagP.Data.AdvFull070', 'MagP.Data.AdvFull086', 'MagP.Data.AdvLow002', 'MagP.Data.AdvLow012', 'MagP.Data.AdvLow016', 'MagP.Jet', 'MagP.WitnessP']
+charged peak not sampled (short processes): 1
+built above the 4 GB cap or charged above 4 GiB: 0 []
+gate modules shared by both closures: 345
