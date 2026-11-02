@@ -549,6 +549,13 @@ integration workspace `lake build --no-build LG00.TPP.Data.Cert`: `All targets u
 
 ## Resume after reboot (lemma.farm reboots 05:00 UTC Mon 2 Nov; `/tmp` is wiped)
 
+**CURRENT TASK (since 2026-11-01 23:00 UTC): LG00-RELEASE** (the orchestrator's request after kamx-conf's FINAL OK):
+one self-contained Lake package for LG00's result. Branch `lg00-release`, worktree
+`/home/scott/KAM-dev-worktrees/lg00-release`; its handoff `docs/campaign/handoffs/LG00-RELEASE.md` there has the
+state and the exact resume commands (the from-scratch build, serial, ledger `~/kam-data/lg00-release/build/`, started
+23:31 UTC, stops starting Lean processes at 04:30 UTC; rerun `scripts/release/build_lg00_release.sh` to resume). The
+rest of this section is the V2-PACKED-GEN state, all done.
+
 **State.** Committed:
 - `v2-packed-gen` (landable): `RouteSharp`, `TorsRAsm`, `CertCongr`, the scripts, this handoff, the receipts under
   `docs/campaign/studies/V2-PACKED-GEN/`.
