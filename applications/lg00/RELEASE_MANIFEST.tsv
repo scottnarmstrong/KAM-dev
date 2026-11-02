@@ -1,4 +1,4 @@
-# LG00-RELEASE manifest: sha256, bytes, path (package-relative); branch lg00-release at 18822c40a4138d724355e441cd00760b297f22d8 (core and
+# LG00-RELEASE manifest: sha256, bytes, path (package-relative); branch lg00-release at f3f45dc24def9622ab899353a43d5905395f7434 (core and
 # hand-written modules tracked there; generated modules pinned here)
 d44a0310fb649d4d2079ac2404de66f47070ee9934cba843764c34db61c65180	941	lakefile.lean
 3d6b6daf84db8df41a126f3bb16d787fb0ff1274f98e861d7862f9c1151d9b01	3377	lake-manifest.json

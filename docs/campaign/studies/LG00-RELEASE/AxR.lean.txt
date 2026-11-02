@@ -1,0 +1,7 @@
+import LG00
+#print axioms LG00.Confinement.lg00_confinement
+#print axioms LG00.TP.lg00_kamTorus
+#print axioms LG00.TPP.lg00_kamTorus
+#print axioms LG00.TP.lg00_kamTorusStatement_packed
+#print axioms LG00.TPP.lg00_kamTorusStatement_packed
+#print axioms LG00.TPP.lg00_hamBounds_packed

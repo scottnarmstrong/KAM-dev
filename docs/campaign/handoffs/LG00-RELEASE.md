@@ -7,10 +7,55 @@ worktrees (`v2-packed-gen-int/.lake/lg00p`, `v2-packed-gen/.lake/lg00-packed`, `
 manifest. Worker kamx-pk-gen (with kamx-conf). Branch `lg00-release` (local, never pushed), worktree
 `/home/scott/KAM-dev-worktrees/lg00-release`; `lg00-app` itself is not written.
 
-Status (2026-11-02 04:30 UTC, REBOOT CHECKPOINT): package assembled and committed; the from-scratch build stopped
-cleanly at the 04:30 deadline with 1,637 of 1,761 modules built (18,408 CPU-s), none failed; T′ complete at LG00's own
-constants (`LG00.TP.Main`, `LG00.TP.Packed`), T″'s Low chain built, T″'s Full chain at block 71. Nothing of mine
-runs. Continue after the reboot: see "Resume after reboot".
+Status (2026-11-02 08:35 UTC): **the B′ release BUILT** (the baseline; below). Next, by the owner's decisions of
+2 Nov (below): option B (advice-free certificates), the v2 confinement statement and the grouped chains, on branch
+`lg00-release-b`; then the public repository.
+
+## The B′ release: BUILT (2026-11-02 08:33 UTC)
+
+The from-scratch build (`scripts/release/build_lg00_release.sh`; 23:31–04:30 and 08:15–08:33 UTC, interrupted by the
+reboot at the 04:30 deadline and resumed from the ledger): **1,761 of 1,761 modules, 0 failed, 19,356 CPU-s (5.38
+CPU-h)**, one Lean process at a time. `LG00.JetBridge` 6.08 GB charged (alone at 7152M, the standing exception);
+every other module ≤ 4.13 GB (`LG00.TPP.Jet.Full.B72`, the first module after the reboot, cold page cache; 4.13e9 <
+4 GiB = 4.29e9 bytes); before the reboot ≤ 3.72 GB. One module rebuilt inside another's build: `LG00.TP.PK.Xfer`
+(1.2 s, after the docstring re-emission; `extra.tsv`). `lake build --no-build LG00`: `All targets up-to-date (5458
+jobs)`. The manifest regenerated after the build: every one of the 1,764 rows unchanged (only the header's commit).
+
+`#print axioms` (`lake env lean AxR.lean`, 4 GB scope; receipt `docs/campaign/studies/LG00-RELEASE/AxR.out`): each of
+`LG00.Confinement.lg00_confinement`, `LG00.TP.lg00_kamTorus`, `LG00.TPP.lg00_kamTorus`,
+`LG00.TP.lg00_kamTorusStatement_packed`, `LG00.TPP.lg00_kamTorusStatement_packed`, `LG00.TPP.lg00_hamBounds_packed`
+depends on `[propext, Classical.choice, Quot.sound]`.
+
+| stage | modules | CPU-s | largest charge |
+|---|---:|---:|---:|
+| LG00's certificate data (advice, witnesses, …; both tori) | 549 | 9,109.7 | 1.11 GB |
+| jet chains (both tori, Low + Full, ungrouped) | 614 | 6,347.7 | 4.13 GB |
+| ball and disc passes (both tori, split `T38`) | 154 | 889.4 | 3.70 GB |
+| chain-free final facts (sites, disc pass, static, embedding, frequency, confinement facts) | 101 | 961.5 | 3.05 GB |
+| packed modules (both tori) | 228 | 1,395.3 | 2.84 GB |
+| `Main`, `Packed` (both tori) | 4 | 17.7 | 0.54 GB |
+| shared, box, confinement, root | 111 | 643.7 | 6.08 GB (`JetBridge`) |
+| **total** | **1,761** | **19,356.0** | |
+
+Receipts: `docs/campaign/studies/LG00-RELEASE/` (ledger, summary, extra, log, axioms).
+
+## Owner decisions, 2 Nov 2026 (relayed by the orchestrator)
+
+1. **The v2 confinement statement** (AUDIT-LG00-CONF-PACKED-1 C1/C2, design §7 Revision C: "Approve v2, replace"):
+   kamx-conf's new `Theorem1.lean` (`lg00-conf2` `05fb31f4` plus the release's three edits; sha256 `5a082358…`) is
+   THE `lg00_confinement`. It adds the Hamiltonian and energy conjuncts and the graph-over-angles property of both
+   tori and quantifies the confinement over the angles; it reads `lg00Cert`'s `H` and `params` only.
+2. **Advice-free certificates** (option B of the design table): the release's `lg00Cert` (T′, T″) drops the advice
+   and witness fields, which no statement reads. Its text is `prod_cert_gen.cert_text` of LG00's audited certificate
+   at prefix `LG00`, which equals kamx-packed's copy byte for byte up to `LG00P` → `LG00` (checked, both tori): the
+   certificate the chains and the ported chain-free proofs were checked against. Statements unchanged in meaning:
+   `rfl` on every field besides the advice and the witnesses, and the statements transferred to the audited
+   certificate by definitional unfolding (an opt-in audit library), and kamx-pk-cons' type comparison.
+3. **Grouped chains**: both tori's chains re-emitted with kamx-packed's `--group=8` (Low: `--group-alone=64,71`),
+   `v2-packed-group` `97c5f236`, in a chain library `LG00Chains` whose Lake options add `Elab.async false` (never a
+   `set_option`, never the core).
+6. **A separate public repository** (proposed `scottnarmstrong/LG00-confinement`), prepared locally in
+   `/home/scott/LG00-confinement` with fresh history after the option-B build; nothing created on GitHub.
 
 ## Design: the packed route at LG00's own constants (no copy, no bridge)
 
