@@ -24,3 +24,16 @@ def lg00LeanOptions : Array LeanOption := #[
 @[default_target]
 lean_lib «LG00» where
   leanOptions := lg00LeanOptions
+
+/-- The jet chains of both tori, grouped (`LG00Chains.*`: kamx-packed's `jet_prod_gen.py
+--group=8`, Low with blocks 64 and 71 alone): several block theorems per module, checked one after
+another. `Elab.async false` is this library's option (owner ruling, 2 Nov 2026: per library, never
+a `set_option` line, never the core). -/
+lean_lib «LG00Chains» where
+  leanOptions := lg00LeanOptions.push ⟨`Elab.async, false⟩
+
+/-- The audit of the release's certificates (opt-in: `lake build LG00Audit`): LG00's audited
+certificates with their advice and witnesses, `rfl` on every field the release keeps, and the
+release's theorems about them. -/
+lean_lib «LG00Audit» where
+  leanOptions := lg00LeanOptions

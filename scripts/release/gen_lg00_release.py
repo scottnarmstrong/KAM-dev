@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
-"""LG00-RELEASE: assemble the self-contained LG00 package (applications/lg00) on the packed route (untrusted tooling;
-every module it writes is checked by the kernel when the package is built).
+"""LG00-RELEASE-B: assemble the self-contained LG00 package (applications/lg00) on the packed route (untrusted
+tooling; every module it writes is checked by the kernel when the package is built).
+
+Option B (the owner's decisions of 2 Nov 2026): the certificates are advice-free (`advicefree`: LG00's audited
+`Data.Cert` without the advice and the witnesses, which no statement reads and the packed route does not use; the
+audited certificate itself, with `rfl` on every other field and the statements transferred to it by unfolding, is the
+opt-in library `LG00Audit`, step `audit`); the confinement theorem is kamx-conf's v2 statement (`lg00-conf2`
+`05fb31f4`); the jet chains are grouped (kamx-packed's `jet_prod_gen.py --group=8`, `v2-packed-group`) in the chain
+library `LG00Chains` (`Elab.async false`, a Lake option of that library).
 
 The release proves LG00's two torus theorems (`LG00.TP.lg00_kamTorus`, `LG00.TPP.lg00_kamTorus`, statements as
 committed and audited, AUDIT-LG00-T2-STMT-1) and the confinement theorem `LG00.Confinement.lg00_confinement`
@@ -41,7 +48,7 @@ IMP = re.compile(r"^public import (\S+)", re.M)
 TREES = ("TP", "TPP")
 BANNED = re.compile(r"^(LG00\.(TP|TPP)\.(Low|Full|Gram|Torsion)\.|LG00\.(TP|TPP)\.Final\.(Check|Torsion|Frames|"
                     r"FrameL|FrameN|FrameT|Invariance|InvRow\d|EnergyRes)$|LG00P\.|LG00B\.|LG00Packed\.|"
-                    r"LG00\.ConfCommon$)")
+                    r"LG00\.ConfCommon$|LG00\.(TP|TPP)\.Jet\.|LG00\.(TP|TPP)\.Data\.(?!(DCoeffs|E0|W8|Cert)$)|LG00Audit\.)")
 SHARED = ["Format", "FormatQ", "FormatK", "Coeffs0", "Coeffs1", "Ham", "Jet", "JetBridge"] + \
     ["JetOps%d" % i for i in range(7)]
 
@@ -54,7 +61,14 @@ def opt(name, default):
 APP = opt("--app", "/home/scott/KAM-dev-worktrees/lg00-app/applications/lg00")
 PROD = opt("--prod", "/home/scott/KAM-dev-worktrees/v2-packed/.lake/v2-packed-prod")
 CONF_REV = opt("--conf-rev", "ec47bc7b")
-STEPS = opt("--step", "chains,splits,conf,mains,emit,closure,manifest").split(",")
+APP_REV = opt("--app-rev", "d9aa4c509")      # lg00-app's commit: LG00's committed (audited) Main.lean and root
+THEOREM1_REV = opt("--theorem1-rev", "05fb31f4")        # kamx-conf's v2 statement (Revision C)
+THEOREM1_SHA = "5a0823589e0120a4561dcf501844574c43f1363a9a33a429f15a1d6fab37fc7c"   # kamx-conf's release file
+EMIT = opt("--chains", "/home/scott/kam-data/lg00-release-b/emit")     # the grouped emission (`emitchains`)
+STEPS = opt("--step", "advicefree,chains,splits,conf,mains,emit,audit,closure,manifest").split(",")
+# the grouped chains (owner decision 3): kamx-packed's recipe (V2-PACKED-GROUP), at LG00's own constants
+GROUP_ARGS = {"Low": ["--seg-io=40", "--led-nodes=40", "--group=8", "--group-alone=64,71"],
+              "Full": ["--seg-io=13", "--led-nodes=40", "--group=8"]}
 
 
 def path(root, m):
@@ -69,23 +83,69 @@ def write(m, text):
     return m
 
 
-def chains():
-    """kamx-packed's jet chains of both trees, renamed LG00P -> LG00."""
-    pk = os.path.join(PROD, "pkg")
-    for s in SHARED:                          # what the chains import from kamx-packed is LG00's own
-        a = re.sub(r"\bLG00P\b", "LG00", open(path(pk, "LG00P." + s), encoding="utf-8").read())
-        assert a == open(path(APP, "LG00." + s), encoding="utf-8").read(), "shared module differs: " + s
-    n = 0
+def emitchains():
+    """Both tori's chains, grouped, emitted at LG00's constants into EMIT (kamx-packed's `jet_prod_gen.py`, merged from
+    `v2-packed-group`; module root `LG00Chains`, no tag: the ungrouped chains' names). Skips a chain already emitted."""
     for t in TREES:
-        root = os.path.join(pk, "LG00P", t, "Jet")
-        for d, _, fs in os.walk(root):
-            for f in sorted(fs):
-                if f.endswith(".lean"):
-                    rel = os.path.relpath(os.path.join(d, f), pk)[:-5].replace(os.sep, ".")
-                    txt = re.sub(r"\bLG00P\b", "LG00", open(os.path.join(d, f), encoding="utf-8").read())
-                    write("LG00" + rel[len("LG00P"):], txt)
-                    n += 1
-    print("chains: %d modules renamed LG00P -> LG00" % n)
+        for st in ("Low", "Full"):
+            lst = os.path.join(EMIT, "modules_%s.txt" % st if t == "TP" else "modules_%s_%s.txt" % (t, st))
+            if os.path.exists(lst):
+                continue
+            d = os.path.join(PROD, t.lower())
+            r = subprocess.run(["bash", os.path.join(CORE, "scripts", "packed", "py_capped.sh"),
+                                os.path.join(CORE, "scripts", "packed", "jet_prod_gen.py"),
+                                os.path.join(d, st.lower() + ".json"), os.path.join(d, st.lower() + "_mirror.pkl"),
+                                EMIT, "--stage=" + st, "--tree=" + t, "--prefix=LG00", "--modroot=LG00Chains"] +
+                               GROUP_ARGS[st], capture_output=True, text=True)
+            assert r.returncode == 0, r.stderr[-3000:]
+    print("emitchains: done")
+
+
+def chains():
+    """The grouped chains of both tori (`LG00Chains.<T>.Jet.{Low,Full}.*`) from the emission; the ungrouped ones
+    (`LG00.<T>.Jet`) removed from the package."""
+    for s_ in SHARED:                         # what the chains import is LG00's own (the release's shared modules)
+        assert os.path.exists(path(PKG, "LG00." + s_)), s_
+    n = 0
+    for d, _, fs in os.walk(os.path.join(EMIT, "LG00Chains")):
+        for f in sorted(fs):
+            if f.endswith(".lean"):
+                rel = os.path.relpath(os.path.join(d, f), EMIT)[:-5].replace(os.sep, ".")
+                txt = open(os.path.join(d, f), encoding="utf-8").read()
+                assert "LG00P" not in txt.replace("LG00Packed", ""), rel
+                write(rel, txt)
+                n += 1
+    for t in TREES:
+        old = os.path.join(PKG, "LG00", t, "Jet")
+        if os.path.isdir(old):
+            shutil.rmtree(old)
+    print("chains: %d grouped modules (LG00Chains); the ungrouped LG00.<T>.Jet removed" % n)
+
+
+def advicefree():
+    """The release's certificates: LG00's audited `Data.Cert` without the advice and the witnesses
+    (`prod_cert_gen.cert_text` at the prefix `LG00`: kamx-packed's copy's text, byte for byte up to the prefix); the
+    audited certificate kept as `LG00Audit.<T>.CertAudited` (namespace `LG00.<T>.Audited`)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pcg", os.path.join(CORE, "scripts", "packed", "prod_cert_gen.py"))
+    pcg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pcg)
+    for t in TREES:
+        src = open(path(APP, "LG00.%s.Data.Cert" % t), encoding="utf-8").read()
+        new = pcg.cert_text(src, "LG00", t)
+        a = ("its torus and parameters. The packed route's copy\n(V2-PACKED-PROD, "
+             "`scripts/packed/prod_cert_gen.py`): no advice, no witnesses.")
+        assert new.count(a) == 1, t
+        new = new.replace(a, "its torus and parameters: LG00's audited certificate\nwithout its advice and "
+                          "witnesses, which no statement reads and the packed route does not use\n(LG00 release, owner "
+                          "decision of 2 Nov 2026). The audited certificate, and `rfl` on every field\nkept here: "
+                          "`LG00Audit.%s`." % t)
+        write("LG00.%s.Data.Cert" % t, new)
+        old = src.replace("namespace LG00.%s\n" % t, "namespace LG00.%s.Audited\n" % t, 1)
+        old = old.replace("\nend LG00.%s\n" % t, "\nend LG00.%s.Audited\n" % t, 1)
+        assert old.count("namespace LG00.%s.Audited\n" % t) == 1 and old.count("end LG00.%s.Audited" % t) == 1, t
+        write("LG00Audit.%s.CertAudited" % t, old)
+    print("advicefree: LG00.<T>.Data.Cert advice-free; the audited certificates in LG00Audit.<T>.CertAudited")
 
 
 def splits():
@@ -101,24 +161,25 @@ def conf():
     for f in ("Final/BoxCheck", "Final/Common", "Final/Assembly", "Theorem1"):
         txt = subprocess.run(["git", "show", "%s:%s%s.lean" % (CONF_REV, base, f)], cwd=CORE, check=True,
                              capture_output=True, text=True).stdout
-        if f == "Theorem1":
+        if f == "Theorem1":                  # kamx-conf's v2 statement (owner decision 1)
+            txt = subprocess.run(["git", "show", "%s:%s%s.lean" % (THEOREM1_REV, base, f)], cwd=CORE, check=True,
+                                 capture_output=True, text=True).stdout
             for a, b in (("public import LG00B.TP.Main\n", "public import LG00.TP.Packed\n"),
                          ("public import LG00B.TPP.Main\n", "public import LG00.TPP.Packed\n"),
-                         ("packed route's theorems about LG00's own certificates (kamx-pk-cons' bridge `LG00B`, "
-                          "from\nkamx-pk-gen's jet route):",
-                          "packed route's theorems about LG00's own certificates (`LG00.TP.Packed`, "
-                          "`LG00.TPP.Packed`):")):
+                         ("LG00's own certificates (kamx-pk-cons' bridge `LG00B`, from kamx-pk-gen's jet route):",
+                          "LG00's own certificates (`LG00.TP.Packed`, `LG00.TPP.Packed`):")):
                 assert txt.count(a) == 1, (f, a)
                 txt = txt.replace(a, b)
+            assert hashlib.sha256(txt.encode()).hexdigest() == THEOREM1_SHA, "Theorem1 != kamx-conf's release file"
         write("LG00.Confinement." + f.replace("/", "."), txt)
-    print("conf: 4 modules from %s" % CONF_REV)
+    print("conf: 3 modules from %s, Theorem1 from %s" % (CONF_REV, THEOREM1_REV))
 
 
 def mains():
     """`LG00/<T>/Main.lean`: the committed statements, proved by the packed route; `Packed.lean`; the root."""
     for t in TREES:
         p = path(PKG, "LG00.%s.Main" % t)
-        src = subprocess.run(["git", "show", "HEAD:applications/lg00/LG00/%s/Main.lean" % t], cwd=CORE,
+        src = subprocess.run(["git", "show", "%s:applications/lg00/LG00/%s/Main.lean" % (APP_REV, t)], cwd=CORE,
                              check=True, capture_output=True, text=True).stdout
         imps = re.search(r"^(public import .*\n)+", src, re.M)
         src = src.replace(imps.group(0), "public import LG00.%s.PK.MainJ\npublic import LG00.%s.Final.Static\n"
@@ -181,7 +242,7 @@ theorem lg00_hamBounds_packed : checkHamBounds lg00Cert = true :=
 end LG00.%(t)s
 ''') % dict(t=t, stmt=stmt.group(1), omega=omega, window=window)
         write("LG00.%s.Packed" % t, body)
-    root = subprocess.run(["git", "show", "HEAD:applications/lg00/LG00.lean"], cwd=CORE, check=True,
+    root = subprocess.run(["git", "show", "%s:applications/lg00/LG00.lean" % APP_REV], cwd=CORE, check=True,
                           capture_output=True, text=True).stdout
     head = root[:root.index("public import")]
     old = ("The root of the default library `LG00`: it imports every module\nof the package.\n-/")
@@ -207,22 +268,83 @@ def emit():
                 "--prefix", "LG00", "--cert", os.path.join(APP, "LG00", t), "--pkg", PKG, "--stages", "jet",
                 "--ham-ported", "--asm-suffix", "", "--pk-root", "LG00.{T}.PK", "--pk-format", "LG00.PKFormat",
                 "--jet-low", os.path.join(PROD, tl, "low_mirror.pkl"),
-                "--jet-full", os.path.join(PROD, tl, "full_mirror.pkl")]
+                "--jet-full", os.path.join(PROD, tl, "full_mirror.pkl"), "--jet-modroot", "LG00Chains"]
         r = subprocess.run(["bash", os.path.join(CORE, "scripts", "packed", "py_capped.sh")] + args[2:],
                            capture_output=True, text=True)
         assert r.returncode == 0, r.stderr[-3000:]
         print("emit %s: %s" % (t, [l for l in r.stdout.splitlines() if l.startswith("module list")]))
 
 
-def closure():
+COPY = ("/-\nCopyright (c) 2026 Scott Armstrong, Zohar Komargodski. All rights reserved.\nReleased under Apache 2.0 "
+        "license as described in the file LICENSE.\nAuthors: Scott Armstrong, Zohar Komargodski\n-/\nmodule\n\n")
+FIELDS = ["params", "ham", "weightH", "centre", "radius", "freqBox", "emb", "weight", "gramInv", "torsInv", "piEnc",
+          "expHalvings", "expOrder"]
+
+
+def audit():
+    """The opt-in library `LG00Audit` (`lake build LG00Audit`; not part of the release's root): for each torus, `rfl`
+    on every field of the release's certificate against LG00's audited one (each model configuration with its
+    advice emptied; the witnesses empty), and LG00's statements transferred to the audited certificates by
+    unfolding (`lg00_kamTorus`, `lg00_kamTorusStatement`, `lg00_confinement`)."""
+    for t in TREES:
+        c, a = "LG00.%s.lg00Cert" % t, "LG00.%s.Audited.lg00Cert" % t
+        one = lambda f: "theorem %s_eq : %s.%s = %s.%s := rfl\n\n" % (f, c, f, a, f)
+        two = lambda f: "theorem %s_eq :\n    %s.%s = %s.%s :=\n  rfl\n\n" % (f, c, f, a, f)
+        body = "".join(one(f) if len(one(f).split("\n")[0]) <= 100 else two(f) for f in FIELDS)
+        body += "".join("/-- The model configuration, its advice emptied. -/\ntheorem %s_eq :\n    %s.%s = { %s.%s with "
+                        "advice := [] } :=\n  rfl\n\n" % (f, c, f, a, f) for f in ("cfgFull", "cfgLow"))
+        body += "/-- No witnesses. -/\ntheorem wit_eq : %s.wit = ⟨[], [], [], []⟩ := rfl\n" % c
+        write("LG00Audit.%s.Fields" % t, COPY + "public import LG00.%s.Data.Cert\npublic import LG00Audit.%s.CertAudited"
+              "\n\n/-!\n# LG00 %s: the release's certificate is LG00's audited one without advice and witnesses\n\n"
+              "`%s` (the release) and `%s`\n(LG00's audited certificate, `LG00Audit.%s.CertAudited`) have the same "
+              "fields, by `rfl`,\nexcept the advice of the two model configurations, which the release empties, and "
+              "the\nwitnesses, which it drops (owner decision of 2 Nov 2026). No statement reads them.\n-/\n\n"
+              "@[expose] public noncomputable section\n\nnamespace LG00Audit.%s\n\nopen KAM KAM.Certificate\n\n"
+              % (t, t, t, c, a, t, t) + body + "\nend LG00Audit.%s\n" % t)
+        main = open(path(PKG, "LG00.%s.Main" % t), encoding="utf-8").read()
+        stmt = re.search(r"theorem lg00_kamTorus :\n(.*?) :=\n  pk_kamTorus\n", main, re.S).group(1)
+        om = re.search(r"theorem lg00_kamTorusStatement : LG00TorusStatement lg00Cert (\w+) (\w+)", main)
+        opens = re.search(r"^open .*$", main, re.M).group(0)
+        write("LG00Audit.%s.Statement" % t, COPY + "public import LG00.%s.Main\npublic import LG00Audit.%s.CertAudited"
+              "\n\n/-!\n# LG00 %s: the torus theorem about LG00's audited certificate\n\n`lg00_kamTorus` and "
+              "`lg00_kamTorusStatement` with LG00's audited certificate\n`Audited.lg00Cert` in place of the release's "
+              "`lg00Cert`, from the release's theorems by\ndefinitional unfolding (the two certificates differ only "
+              "in the advice and the witnesses, which\nthe statements do not read).\n-/\n\n"
+              "@[expose] public noncomputable section\n\nnamespace LG00.%s\n\n%s\n\n"
+              "/-- `lg00_kamTorus` about LG00's audited certificate. -/\ntheorem lg00_kamTorus_audited :\n%s :=\n"
+              "  lg00_kamTorus\n\n/-- `lg00_kamTorusStatement` about LG00's audited certificate. -/\n"
+              "theorem lg00_kamTorusStatement_audited :\n    LG00TorusStatement Audited.lg00Cert %s %s :=\n"
+              "  lg00_kamTorusStatement\n\nend LG00.%s\n"
+              % (t, t, t, t, opens, re.sub(r"\blg00Cert\b", "Audited.lg00Cert", stmt), om.group(1), om.group(2), t))
+    th = open(path(PKG, "LG00.Confinement.Theorem1"), encoding="utf-8").read()
+    stmt = re.search(r"theorem lg00_confinement :\n(.*?) := by\n", th, re.S).group(1)
+    for t in TREES:
+        stmt = stmt.replace("LG00.%s.lg00Cert" % t, "LG00.%s.Audited.lg00Cert" % t)
+    opens = re.search(r"^open .*$", th, re.M).group(0)
+    write("LG00Audit.Confinement", COPY + "public import LG00.Confinement.Theorem1\npublic import "
+          "LG00Audit.TP.CertAudited\npublic import LG00Audit.TPP.CertAudited\n\n/-!\n# LG00's Theorem 1 about "
+          "LG00's audited certificates\n\n`lg00_confinement` with LG00's audited certificates in place of the "
+          "release's, from the release's\ntheorem by definitional unfolding (they differ only in the advice and the "
+          "witnesses, which the\nstatement does not read).\n-/\n\n@[expose] public noncomputable section\n\n"
+          "namespace LG00.Confinement\n\n%s\n\n/-- `lg00_confinement` about LG00's audited certificates. -/\n"
+          "theorem lg00_confinement_audited :\n%s :=\n  lg00_confinement\n\nend LG00.Confinement\n" % (opens, stmt))
+    root = COPY + "".join("public import LG00Audit.%s.%s\n" % (t, m) for t in TREES for m in ("Fields", "Statement")) + \
+        "public import LG00Audit.Confinement\n\n/-!\n# LG00Audit\n\nThe audit of the LG00 release's certificates "\
+        "(opt-in: `lake build LG00Audit`): `rfl` on the\nfields, and the torus theorems and Theorem 1 about LG00's "\
+        "audited certificates.\n-/\n"
+    open(os.path.join(PKG, "LG00Audit.lean"), "w", encoding="utf-8").write(root)
+    print("audit: LG00Audit (Fields, Statement per torus; Confinement)")
+
+
+def closure(root="LG00", out="RELEASE_MODULES.txt", banned=BANNED):
     """The root's import closure inside the package; generated LG00 modules are copied from LG00's application."""
-    seen, stack, copied = set(), ["LG00"], 0
+    seen, stack, copied = set(), [root], 0
     while stack:
         m = stack.pop()
         if m in seen:
             continue
         seen.add(m)
-        assert not BANNED.match(m), "banned module in the release closure: " + m
+        assert not (banned and banned.match(m)), "banned module in the release closure: " + m
         p = path(PKG, m)
         if not os.path.exists(p):
             s = path(APP, m)
@@ -231,10 +353,10 @@ def closure():
             shutil.copy2(s, p)
             copied += 1
         for d in IMP.findall(open(p, encoding="utf-8").read()):
-            if d.split(".")[0] == "LG00":
+            if d.split(".")[0] in ("LG00", "LG00Chains", "LG00Audit"):
                 stack.append(d)
     mods = sorted(seen)
-    open(os.path.join(PKG, "RELEASE_MODULES.txt"), "w").write("\n".join(mods) + "\n")
+    open(os.path.join(PKG, out), "w").write("\n".join(mods) + "\n")
     print("closure: %d modules (%d copied from LG00's application)" % (len(mods), copied))
     return mods
 
@@ -248,8 +370,9 @@ def manifest(mods):
         rows.append("%s\t%d\t%s" % (hashlib.sha256(b).hexdigest(), len(b), f))
     core = subprocess.run(["git", "rev-parse", "HEAD"], cwd=CORE, capture_output=True, text=True).stdout.strip()
     open(os.path.join(PKG, "RELEASE_MANIFEST.tsv"), "w").write(
-        "# LG00-RELEASE manifest: sha256, bytes, path (package-relative); branch lg00-release at %s (core and\n"
-        "# hand-written modules tracked there; generated modules pinned here)\n" % core + "\n".join(rows) + "\n")
+        "# LG00-RELEASE-B manifest: sha256, bytes, path (package-relative) of the release's closure\n"
+        "# (RELEASE_MODULES.txt) and the audit's (RELEASE_AUDIT_MODULES.txt); branch lg00-release-b at %s\n"
+        "# (core and hand-written modules tracked there; generated modules pinned here)\n" % core + "\n".join(rows) + "\n")
     print("manifest: %d files, %.1f MB" % (len(rows), sum(int(r.split("\t")[1]) for r in rows) / 1e6))
 
 
@@ -257,8 +380,10 @@ def main():
     for s in STEPS:
         if s == "closure":
             mods = closure()
+            amods = closure("LG00Audit", "RELEASE_AUDIT_MODULES.txt", None)
         elif s == "manifest":
-            manifest(mods if "closure" in STEPS else open(os.path.join(PKG, "RELEASE_MODULES.txt")).read().split())
+            rd = lambda f: open(os.path.join(PKG, f)).read().split()
+            manifest(sorted(set(rd("RELEASE_MODULES.txt")) | set(rd("RELEASE_AUDIT_MODULES.txt"))))
         else:
             globals()[s]()
 
