@@ -10,6 +10,17 @@ authors:
     given-names: Zohar
     affiliation: "Simons Center for Geometry and Physics, Stony Brook University"
 license: Apache-2.0
+repository-code: "https://github.com/scottnarmstrong/LG00-confinement"
+abstract: >-
+  Lean 4 formalization: two KAM tori of Locatelli and Giorgilli's secular Sun-Jupiter-Saturn model (11), certified
+  in Lean's kernel, and the confinement of the orbit of their Table 3 point between them, for all time. Funded by
+  the European Research Council (ERC), grant agreement No. 101200828.
+keywords:
+  - Lean 4
+  - KAM theory
+  - celestial mechanics
+  - computer-assisted proof
+  - Sun-Jupiter-Saturn
 references:
   - type: article
     authors:
@@ -23,3 +34,4 @@ references:
     start: 47
     end: 74
     year: 2000
+    doi: "10.1023/A:1011139523256"

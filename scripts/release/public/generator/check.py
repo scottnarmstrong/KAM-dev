@@ -7,8 +7,9 @@ Stages (untrusted tooling: whatever it writes, the kernel checks when the packag
 3. the packed modules `LG00/<T>/PK/` and `LG00/PKFormat.lean`: `gen_packed.py` (this directory), on LG00's
    certificate tree (the repository's `LG00/<T>/` with LG00's statement file and complete certificate);
 4. the assembled modules: `assemble.py`.
-Then every regenerated module is compared with the repository's outside comments (the comments of the shipped
-modules were edited for publication): the Lean code must be identical, token for token.
+Then every regenerated module is compared with the repository's: the Lean code outside comments must be identical,
+token for token, and the whole text, comments included, word for word (the shipped comments are wrapped at 100
+columns, so line breaks may differ).
 Usage: python3 -I generator/check.py WORKDIR [--jobs N]
        (from the repository's root; KAM_DEV: a checkout of KAM-dev at the pinned commit, by default the one Lake
        fetched into `.lake/packages/kam`; about 3 GB of memory per mirror, N mirrors at a time, default 2)
@@ -39,6 +40,10 @@ def run(cmd, log):
 
 def code(path):
     return COMMENT.sub(" ", open(path, encoding="utf-8").read()).split()
+
+
+def words(path):
+    return open(path, encoding="utf-8").read().split()
 
 
 def main():
@@ -91,7 +96,7 @@ def main():
     run(py + [os.path.join(HERE, "assemble.py"), out], os.path.join(work, "assemble.log"))
     print("assembly: done")
     # the comparison
-    same, diff, missing = 0, [], []
+    same, diff, missing, wdiff = 0, [], [], []
     for d, _, fs in os.walk(out):
         for f in fs:
             if not f.endswith(".lean"):
@@ -101,6 +106,8 @@ def main():
                 missing.append(rel)
             elif code(os.path.join(d, f)) == code(os.path.join(REPO, rel)):
                 same += 1
+                if words(os.path.join(d, f)) != words(os.path.join(REPO, rel)):
+                    wdiff.append(rel)
             else:
                 diff.append(rel)
     expected = []
@@ -110,9 +117,11 @@ def main():
     absent = [e for e in expected if not os.path.exists(os.path.join(out, e))]
     print("regenerated %d modules: %d identical in code, %d different, %d not in the repository; %d repository "
           "modules not regenerated" % (same + len(diff) + len(missing), same, len(diff), len(missing), len(absent)))
-    for x in (diff + missing + absent)[:20]:
+    print("comments: %d of the %d identical in code are identical word for word, %d differ"
+          % (same - len(wdiff), same, len(wdiff)))
+    for x in (diff + missing + absent + ["comments: " + w for w in wdiff])[:30]:
         print("  " + x)
-    return 0 if not (diff or missing or absent) else 1
+    return 0 if not (diff or missing or absent or wdiff) else 1
 
 
 if __name__ == "__main__":

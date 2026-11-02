@@ -61,12 +61,65 @@ EDITS = {
         ("LG00's own proofs (orchestrator, 2026-11-01), carried over", "LG00's own proofs, carried over"),
         ("kamx-packed's mirror caches of the two chains", "the mirror caches of the two chains"),
         ("Usage: python3 -I scripts/packed/gen_packed.py", "Usage: python3 -I generator/gen_packed.py"),
+        # REVIEW-LG00-PUBLIC-1 G1: the docstring and the default module root, for this repository
+        ("""From an LG00-format certificate tree (`gen_cert.Cert`: LG00 T' = `applications/lg00/LG00/TP`, T'' = `TPP`), emits
+the packed modules of the kernel proof into the scratch package of `gen_pkg.py` (library `LG00Packed`, modules
+`LG00Packed.<TREE>.**`, namespace `LG00.<TREE>`, names prefixed `pk`), and writes the module list in emission
+order (`modules_<TREE>.json`) for the run harness `run_packed.py`.""",
+         """From a certificate tree `LG00/<T>/` (as prepared by `check.py`; read by KAM-dev's `gen_cert.Cert`), writes the
+packed modules `LG00/<T>/PK/**` of the kernel proof (`--pk-root 'LG00.{T}.PK'`, `--pk-format LG00.PKFormat`, the
+defaults; namespace `LG00.<T>`, names prefixed `pk`) and the module list in emission order (`modules_<T>.json`)."""),
+        ("  sharp   the A gate: `refinedCoreS` (LG00's own `Final.RefinedCore`, reused) and the frame tests, with the\n"
+         "          one-ulp attacks (`Gate/*`: the largest packed sum is accepted, one ulp below it is rejected).\n",
+         "  sharp   the frame check: `refinedCoreS` (the tree's `Final.RefinedCore`, reused) and the frame tests, with\n"
+         "          the one-ulp negative controls (`Gate/*`: the largest packed sum is accepted, one ulp below it is\n"
+         "          rejected);\n"
+         "  jet     the jet-fed route, by itself (the mirrors of the two chains `--jet-low`, `--jet-full`; the chains'\n"
+         "          module root `--jet-modroot`): the modules `PK/**` of this repository.\n"),
+        ("""`--prefix LG00` (default) writes on LG00's real certificate (library `LG00Packed`, reusing LG00's built data);
+`--prefix P` on a copy of the certificate (`P.<T>.Data.Cert`, modules `P.<T>.PK.**`); the numbers are read
+from LG00's tree either way.""",
+         """`--prefix P` writes on a copy of the certificate (`P.<T>.Data.Cert`, modules `P.<T>.PK.**`); the numbers are
+read from the tree either way."""),
+        ("""        # LG00's real certificate: library `LG00Packed`; a copy `<P>`: `<P>.<T>.PK`; the LG00
+        # release package: `LG00.<T>.PK` at LG00's own constants (`--pk-root`, `--pk-format`)
+        self.root = "LG00Packed.%s" % tree if prefix == "LG00" else "%s.%s.PK" % (prefix, tree)
+        self.fmt = "LG00Packed.Format" if prefix == "LG00" else "%s.PKFormat" % prefix""",
+         """        # the module root and the format module: `<P>.<T>.PK`, `<P>.PKFormat` unless given (`--pk-root`, `--pk-format`)
+        self.root = "%s.%s.PK" % (prefix, tree)
+        self.fmt = "%s.PKFormat" % prefix"""),
+        ('own = E.pre == "LG00"        # the LG00 release: the packed route at LG00\'s own constants',
+         'own = E.pre == "LG00"        # the packed route on the tree\'s own certificate'),
+        ("# the chains' module root (the release's grouped chain library)", "# the chains' module root (`LG00Chains`)"),
+        # G3: the frame check's wording
+        ('"""The packed frame tests at the claims of the route witness, and the one-ulp attacks (gate)."""',
+         '"""The packed frame tests at the claims of the route witness, and the one-ulp negative controls."""'),
+        ('"Sharp control of the A gate: the packed', '"Sharp control of the frame check: the packed'),
+        ('"attack: one ulp below is rejected"', '"negative control: one ulp below is rejected"'),
+        ('"Negative control (one-ulp attack) of the A gate: the bound', '"Negative control of the frame check: the bound'),
+        ('"""The A gate\'s assembly: the frame tests', '"""The frame check\'s assembly: the frame tests'),
+        ('"/-- **The A gate**: the final packed', '"/-- **The frame check**: the final packed'),
+        ('to the B3b route (`refinedTestPackedS_of`', 'to the rounded torsion route (`refinedTestPackedS_of`'),
+        ('E.write("GateA", imp, "the A gate",', 'E.write("GateA", imp, "the frame check",'),
+        ("End to end through B3b's `torsRBase`", "End to end through `torsRBase`"),
+        ('"The certifier with B3b\'s base checker and', '"The certifier with the rounded torsion base checker and'),
     ],
 }
-FORBIDDEN = re.compile(
-    r"kamx-|\bV2-[A-Z]|\bLG00-(T2|CONF|STMT|SPLIT|PHYS|CERT|RELEASE|APP)|\bAUDIT-|owner (decision|ruling)|"
-    r"orchestrator|handoff|worktree|campaign|/home/|/tmp/|docs/campaign|lg00-app|lg00-conf\d*\b|\brun18\b|"
-    r"\bD51\b|D-CONF|LG00B\b|LG00P\b|Claude")
+# words, after the exact edits (each pattern must match at least once in its file); the shipped modules get the
+# same rewording from `sync_public.py`'s rules, and `check.py` compares the comments as well as the code
+WORDS = {
+    "gen_packed.py": [(r" \((B2|B3b)\)", ""), (r"\blanded ", "")],
+    "jet_prod_gen.py": [(r"; built once, above 4 GiB", "")],
+}
+def _sync_public():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("sync_public", os.path.join(HERE, "sync_public.py"))
+    sp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sp)
+    return sp
+
+
+FORBIDDEN = _sync_public().FORBIDDEN          # the sync's lint, extended by REVIEW-LG00-PUBLIC-1
 
 
 CHAINS = "/home/scott/KAM-dev-worktrees/v2-packed/.lake/v2-packed-prod"     # the chains' inputs (JSON, read only)
@@ -145,6 +198,9 @@ def main():
         for a, b in edits:
             assert s.count(a) == 1, (f, a[:70], s.count(a))
             s = s.replace(a, b)
+        for a, b in WORDS.get(f, []):
+            s, n = re.subn(a, b, s)
+            assert n >= 1, (f, a)
         old = re.search(r"HERE = os\.path\.dirname\(os\.path\.abspath\(__file__\)\)\n(sys\.path\.insert\(0, HERE\)\n)?", s)
         s = s.replace(old.group(0), PATH, 1)
         compile(s, f, "exec")

@@ -1,26 +1,27 @@
 #!/usr/bin/env python3
 """The whole-torus packed generator (untrusted tooling; the kernel re-checks everything).
 
-From an LG00-format certificate tree (`gen_cert.Cert`: LG00 T' = `applications/lg00/LG00/TP`, T'' = `TPP`), emits
-the packed modules of the kernel proof into the scratch package of `gen_pkg.py` (library `LG00Packed`, modules
-`LG00Packed.<TREE>.**`, namespace `LG00.<TREE>`, names prefixed `pk`), and writes the module list in emission
-order (`modules_<TREE>.json`) for the run harness `run_packed.py`.
+From a certificate tree `LG00/<T>/` (as prepared by `check.py`; read by KAM-dev's `gen_cert.Cert`), writes the
+packed modules `LG00/<T>/PK/**` of the kernel proof (`--pk-root 'LG00.{T}.PK'`, `--pk-format LG00.PKFormat`, the
+defaults; namespace `LG00.<T>`, names prefixed `pk`) and the module list in emission order (`modules_<T>.json`).
 
 Stages (`--stages`, comma-separated; default `frames,gram,tors,sharp`):
-  data    the shared data modules: the Gram book and memo (B2), the torsion boundary memo and the rounded node
-          memo with its book and tables (B3b), the Gram radius; one definition per entry, split under the line cap;
+  data    the shared data modules: the Gram book and memo, the torsion boundary memo and the rounded node
+          memo with its book and tables, the Gram radius; one definition per entry, split under the line cap;
   frames  the packed frame tests at the route witness's claims (`trFrameLOk`, `trFrameNOk`, `trFrameTOk`);
-  gram    the packed Gram stage (B2): the 8 boundary entries, the core, the assembly `checkGramPacked`;
-  tors    the rounded packed torsion stage (B3b) without its composition: the 36 boundary entries, the guards,
+  gram    the packed Gram stage: the 8 boundary entries, the core, the assembly `checkGramPacked`;
+  tors    the rounded packed torsion stage without its composition: the 36 boundary entries, the guards,
           the 7 stages (`DN`, `XN` entry by entry), the averages and the final test;
-  sharp   the A gate: `refinedCoreS` (LG00's own `Final.RefinedCore`, reused) and the frame tests, with the
-          one-ulp attacks (`Gate/*`: the largest packed sum is accepted, one ulp below it is rejected).
-The assembly through the landed `cfgLow` composition (`torsRBase`) and the jet-fed route (`jetBase`) are emitted by
+  sharp   the frame check: `refinedCoreS` (the tree's `Final.RefinedCore`, reused) and the frame tests, with
+          the one-ulp negative controls (`Gate/*`: the largest packed sum is accepted, one ulp below it is
+          rejected);
+  jet     the jet-fed route, by itself (the mirrors of the two chains `--jet-low`, `--jet-full`; the chains'
+          module root `--jet-modroot`): the modules `PK/**` of this repository.
+The assembly through the `cfgLow` composition (`torsRBase`) and the jet-fed route (`jetBase`) are emitted by
 `--stages assembly` once their inputs exist (the Low chain of the tree).
 
-`--prefix LG00` (default) writes on LG00's real certificate (library `LG00Packed`, reusing LG00's built data);
-`--prefix P` on a copy of the certificate (`P.<T>.Data.Cert`, modules `P.<T>.PK.**`); the numbers are read
-from LG00's tree either way.
+`--prefix P` writes on a copy of the certificate (`P.<T>.Data.Cert`, modules `P.<T>.PK.**`); the numbers are
+read from the tree either way.
 Usage: python3 -I generator/gen_packed.py [--tree TP] [--prefix LG00] [--cert DIR] [--pkg DIR] [--stages LIST]
 """
 import json
@@ -84,10 +85,9 @@ class Emit:
     def __init__(self, pkg, tree, cert_root, prefix="LG00", root=None, fmt=None):
         self.pkg, self.tree, self.cert_root, self.pre = pkg, tree, cert_root, prefix
         self.ns = "%s.%s" % (prefix, tree)
-        # LG00's real certificate: library `LG00Packed`; a copy `<P>`: `<P>.<T>.PK`; the LG00
-        # release package: `LG00.<T>.PK` at LG00's own constants (`--pk-root`, `--pk-format`)
-        self.root = "LG00Packed.%s" % tree if prefix == "LG00" else "%s.%s.PK" % (prefix, tree)
-        self.fmt = "LG00Packed.Format" if prefix == "LG00" else "%s.PKFormat" % prefix
+        # the module root and the format module: `<P>.<T>.PK`, `<P>.PKFormat` unless given (`--pk-root`, `--pk-format`)
+        self.root = "%s.%s.PK" % (prefix, tree)
+        self.fmt = "%s.PKFormat" % prefix
         self.root, self.fmt = (root.replace("{T}", tree) if root else self.root), (fmt or self.fmt)
         self.mods = []
 
@@ -248,16 +248,16 @@ def emit_data(E, S, jet=False):
     D, rb, memos = S["D"], S["rb"], S["memos"]
     fmt = E.fmt
     out = {}
-    # the Gram memo (B2) and book
+    # the Gram memo and book
     gb = gram_book(D)
     S["gbook"] = gb
     defs = []
     for (r, a), e in sorted(D["gm"].items()):
         defs.append(("re", ldef("pkGMre_%d_%d" % (r, a), "List (CertKey × ℤ)", zlist(e[0]))))
         defs.append(("im", ldef("pkGMim_%d_%d" % (r, a), "List (CertKey × ℤ)", zlist(e[1]))))
-    parts = E.chunks("Data.GMemo", [fmt], "the Gram memo (the landed DK models' mantissas)",
-                     "The memoized `DK` entries of the packed Gram stage (B2), checked entry by entry against the "
-                     "landed `dkModel` by `pgEntryOk`.", defs)
+    parts = E.chunks("Data.GMemo", [fmt], "the Gram memo (the DK models' mantissas)",
+                     "The memoized `DK` entries of the packed Gram stage, checked entry by entry against the "
+                     "`dkModel` by `pgEntryOk`.", defs)
     rows = lambda pf: "[" + ", ".join("[" + ", ".join("%s_%d_%d" % (pf, r, a) for a in range(n)) + "]"
                                       for r in range(2 * n)) + "]"
     rads = "[" + ", ".join("[" + ", ".join(qlit(D["gm"][(r, a)][2]) for a in range(n)) + "]"
@@ -268,8 +268,8 @@ def emit_data(E, S, jet=False):
     body += "\n/-- The Gram core's `(δ, β)` (mirror). -/\ndef pkGDB : LGF × LGF := (⟨%d⟩, ⟨%d⟩)\n" % db
     body += "\n/-- `gramInvRadius pkGDB` (mirror). -/\ndef pkEps : LGF := ⟨%d⟩\n" % eps
     out["G"] = E.write("Data.Gram", parts, "the Gram book and memo",
-                       "`pkGBook`, `pkGMemo` (B2) and the Gram core's value `pkGDB`, `pkEps` (re-checked).", body)
-    # the torsion boundary memo (B3b)
+                       "`pkGBook`, `pkGMemo` and the Gram core's value `pkGDB`, `pkEps` (re-checked).", body)
+    # the torsion boundary memo
     defs = []
     names = {}
     for kind in ("d2", "ax", "d1"):
@@ -281,13 +281,13 @@ def emit_data(E, S, jet=False):
                          ldef(nm + "_im", "List (CertKey × ℤ)", zlist(e[1])) + "\n" +
                          "def %s : MemoEntry :=\n  (%s_re, %s_im,\n    %s)\n" % (nm, nm, nm, qlit(e[2]))))
     parts = E.chunks("Data.TMemo", [fmt], "the torsion boundary memo",
-                     "The memoized boundary entries of the rounded packed torsion stage (B3b): `D²K`, `DX_H ∘ K`, "
-                     "`DH ∘ K`, checked entry by entry against the landed models (`ptD2Ok`, `ptAOk`, `ptD1Ok`).",
+                     "The memoized boundary entries of the rounded packed torsion stage: `D²K`, `DX_H ∘ K`, "
+                     "`DH ∘ K`, checked entry by entry against the models (`ptD2Ok`, `ptAOk`, `ptD1Ok`).",
                      defs)
     body = "def pkTMemo : PTorsMemo where\n" + "".join(
         "  %s :=\n%s\n" % (k, T.wrap("[" + ", ".join(names[k]) + "]")) for k in ("d2", "ax", "d1"))
-    out["T"] = E.write("Data.Tors", parts, "the torsion boundary memo", "`pkTMemo` (B3b).", body)
-    # the rounded node memo, its book and tables (B3b)
+    out["T"] = E.write("Data.Tors", parts, "the torsion boundary memo", "`pkTMemo`.", body)
+    # the rounded node memo, its book and tables
     defs = []
     for nm in NODES:
         memo, mats = memos[nm]
@@ -302,7 +302,7 @@ def emit_data(E, S, jet=False):
                                  e, e, e, qlit(F(mats[(i, j)][1], 2 ** P)), qlit(F(mats[(i, j)][2], 2 ** P)))))
     parts = E.chunks("Data.RMemo", [fmt], "the rounded node memo",
                      "The memoized nodes `N`, `D L`, `DG`, `C`, `D(G⁻¹)`, `DN`, `X_N` of the rounded packed torsion "
-                     "chain (B3b), each checked by its exact residual on the window (`stageOk`).", defs)
+                     "chain, each checked by its exact residual on the window (`stageOk`).", defs)
     tab = lambda nm: T.wrap("[" + ", ".join("[" + ", ".join("pkR%s_%d_%d" % (nm, i, j) for j in range(SHAPE[nm][1]))
                                             + "]" for i in range(SHAPE[nm][0])) + "]")
     CT, RT, CY, RY = S["CT"], S["RT"], S["CY"], S["RY"]
@@ -323,13 +323,13 @@ def emit_data(E, S, jet=False):
     body += "  CY := %s\n" % ("[" + ", ".join("pkCY_%d" % j for j in range(n)) + "]")
     body += "  RY := %s\n" % ("[" + ", ".join("pkRY_%d" % j for j in range(n)) + "]")
     out["R"] = E.write("Data.Nodes", parts, "the rounded node memo, its book and tables",
-                       "`pkRBook` and `pkRMemo` (B3b): the box of half-width 25, its window, the loads, the nodes, "
+                       "`pkRBook` and `pkRMemo`: the box of half-width 25, its window, the loads, the nodes, "
                        "the averages of `T` and `Y`.", body)
     return out
 
 
 def emit_frames(E, S, data, fr):
-    """The packed frame tests at the claims of the route witness, and the one-ulp attacks (gate)."""
+    """The packed frame tests at the claims of the route witness, and the one-ulp negative controls."""
     imp = [data["G"], data["R"], E.lg("Final.Wit")]
     W = "lg00Cert.weight"
     stL = "trFrameLOk (α := LGF) 2 %s pkRBook pkGMemo %s = %s"
@@ -353,25 +353,25 @@ def emit_frames(E, S, data, fr):
                           ("Nt", stN, lambda q: (cl + "bN", qlit(q))), ("T", stT, lambda q: (W, qlit(q)))):
         e = ed[key]
         gate[key + "_hi"] = E.write("Gate.Frame%sHi" % key, imp, "control: the largest packed sum is accepted",
-                                    "Sharp control of the A gate: the packed test with the bound at its largest sum "
+                                    "Sharp control of the frame check: the packed test with the bound at its largest sum "
                                     "(mirror, exact) decides `true`.",
                                     thm("pkFrame%sHi" % key, st % (args(e) + ("true",))))
-        gate[key + "_lo"] = E.write("Gate.Frame%sLo" % key, imp, "attack: one ulp below is rejected",
-                                    "Negative control (one-ulp attack) of the A gate: the bound one ulp (2⁻¹²⁸) below "
+        gate[key + "_lo"] = E.write("Gate.Frame%sLo" % key, imp, "negative control: one ulp below is rejected",
+                                    "Negative control of the frame check: the bound one ulp (2⁻¹²⁸) below "
                                     "the largest packed sum decides `false`.",
                                     thm("pkFrame%sLo" % key, st % (args(e - ulp) + ("false",))))
     return mods, gate
 
 
 def emit_sharp(E, frames_mods):
-    """The A gate's assembly: the frame tests and `refinedCoreS` on the tree's data, as one theorem."""
+    """The frame check's assembly: the frame tests and `refinedCoreS` on the tree's data, as one theorem."""
     imp = list(frames_mods.values()) + [E.lg("Final.RefinedCore")]
-    body = ("/-- **The A gate**: the final packed frame sums at the route witness's claims\n"
+    body = ("/-- **The frame check**: the final packed frame sums at the route witness's claims\n"
             "and `refinedCoreS` (the certified sharp sites), decided on the tree's data. It establishes neither\n"
             "`refinedTestPackedS … lg00Cert lg00RW = true` nor the frame bounds (`FrameMajorants`): the sums run\n"
             "on memos (`pkRBook`, `pkGMemo`, `pkRMemo`) verified only by the stage conjuncts the packed frames\n"
             "share with `checkTorsionR` (`gramPackedCheck`, `ptPackOk`, `trStN`, …), which are left, with\n"
-            "`checkHamClaim` and `checkFrameOmega`, to the B3b route (`refinedTestPackedS_of`,\n"
+            "`checkHamClaim` and `checkFrameOmega`, to the rounded torsion route (`refinedTestPackedS_of`,\n"
             "`checkFrameMajorantsR_of`). -/\n"
             "theorem pkGateA :\n"
             "    trFrameLOk (α := LGF) 2 lg00Cert.weight pkRBook pkGMemo lg00RW.base.R.bL = true ∧\n"
@@ -379,19 +379,19 @@ def emit_sharp(E, frames_mods):
             "    trFrameTOk (α := LGF) 2 lg00Cert.weight pkRBook pkRMemo lg00RW.base.R.bT = true ∧\n"
             "    refinedCoreS 2 lg00Cert.params lg00Cert.freqBox lg00RW = true :=\n"
             "  ⟨pkFrameL, pkFrameN, pkFrameT, lg00_refinedCore⟩\n")
-    return E.write("GateA", imp, "the A gate", "The packed frame tests and the certified sharp sites on the tree's "
+    return E.write("GateA", imp, "the frame check", "The packed frame tests and the certified sharp sites on the tree's "
                    "data.", body)
 
 
 def emit_gram(E, data):
-    """The packed Gram stage (B2): entries, core, assembly."""
+    """The packed Gram stage: entries, core, assembly."""
     imp = [data["G"], E.lg("Data.Cert")]
     args = "2 lg00Cert.emb lg00Cert.weight lg00Cert.cfgLow lg00Cert.piEnc pkGBook pkGMemo"
     ents = []
     for r in range(2 * n):
         for a in range(n):
             ents.append(E.write("Gram.E%d_%d" % (r, a), imp, "Gram entry (%d, %d)" % (r, a),
-                                "One boundary entry of the packed Gram stage: the landed `dkModel` against the memo.",
+                                "One boundary entry of the packed Gram stage: the `dkModel` against the memo.",
                                 thm("pkGramE_%d_%d" % (r, a), "pgEntryOk %s %d %d = true" % (args, r, a))))
     sig = "(lg00Cert.params.σB - lg00Cert.params.μ)"
     core = E.write("Gram.Core", imp + ["KAM.CertificateSharp.Kernel.SegDefs"], "the Gram core", "The core of the packed Gram check (`gramPackedCore`): it "
@@ -408,11 +408,11 @@ def emit_gram(E, data):
             "theorem pkGram :\n    gramPackedCheck 2 lg00Cert.emb lg00Cert.gramInv lg00Cert.weight lg00Cert.cfgLow "
             "lg00Cert.piEnc\n      pkGBook pkGMemo %s = some pkGDB := by\n"
             "  rw [gramPackedCheck_eq_core (h := pkGramEntries)]\n  exact pkGramCore\n\n"
-            "/-- **The packed Gram sub-check passes** (B2). -/\n"
+            "/-- **The packed Gram sub-check passes**. -/\n"
             "theorem pkCheckGram : checkGramPacked pkGBook pkGMemo lg00Cert = true := by\n"
             "  simp only [checkGramPacked, pkGram, Option.isSome_some]\n") % (
         swrap("pgEntries %s = true := by" % args), hs, sig)
-    return E.write("Gram", ents + [core, "Mathlib.Tactic.IntervalCases"], "the packed Gram stage (B2)",
+    return E.write("Gram", ents + [core, "Mathlib.Tactic.IntervalCases"], "the packed Gram stage",
                    "`checkGramPacked pkGBook pkGMemo lg00Cert = true` from its entries and its core.", body)
 
 
@@ -451,7 +451,7 @@ def cached_compute(cert, pkg, tree):
 
 
 def emit_tms(E, D):
-    """The 20 jet slot models read by the torsion (the landed `cfgLow` composition), copied from the tree's
+    """The 20 jet slot models read by the torsion (the `cfgLow` composition), copied from the tree's
     `Torsion/{D0, V*}.lean` and renamed `pkTMs*` (re-proved equal to the composition by `--stages assembly`)."""
     import re
     cert = D["cert"]
@@ -467,12 +467,12 @@ def emit_tms(E, D):
     top = re.sub(r"\blg00TMs", "pkTMs", G.grab(d0, "lg00TMs").replace("noncomputable def", "def"))
     parts = E.chunks("Data.TMs", [E.fmt], "the jet slot models of the torsion",
                      "The models of the `2n` first and `(2n)²` second derivatives of `H` along `K` at `cfgLow`, as "
-                     "the tree's landed composition returns them (`Torsion/D0.lean`).", defs)
+                     "the tree's composition returns them (`Torsion/D0.lean`).", defs)
     return E.write("Data.TMsAll", parts, "the jet slot models of the torsion", "`pkTMs`.", top)
 
 
 def emit_tors(E, data, tms):
-    """The rounded packed torsion stage (B3b) without its composition: entries, guards, stages, tables."""
+    """The rounded packed torsion stage without its composition: entries, guards, stages, tables."""
     imp = [data["G"], data["T"], data["R"], E.lg("Data.Cert")]
     c = "lg00Cert"
     W, Bi, cfg, box, sv = c + ".weight", c + ".gramInv", c + ".cfgLow", c + ".freqBox", c + ".params.s"
@@ -482,18 +482,18 @@ def emit_tors(E, data, tms):
         for j in range(n):
             for l in range(n):
                 ents.append(E.write("Tors.ED2_%d_%d_%d" % (r, j, l), imp, "torsion entry D²K (%d, %d, %d)" % (r, j, l),
-                                    "One boundary entry: the landed `d2kModel` against the memo.",
+                                    "One boundary entry: the `d2kModel` against the memo.",
                                     thm("pkTorsD2_%d_%d_%d" % (r, j, l),
                                         "ptD2Ok 2 %s.emb %s %s %s.piEnc pkRBook.toT pkTMemo %d %d %d = true"
                                         % (c, W, cfg, c, r, j, l))))
     for a in range(2 * n):
         for b in range(2 * n):
             ents.append(E.write("Tors.EA_%d_%d" % (a, b), imp + [tms], "torsion entry DX_H ∘ K (%d, %d)" % (a, b),
-                                "One boundary entry: the landed `DX_H ∘ K` entry at degree 0 against the memo.",
+                                "One boundary entry: the `DX_H ∘ K` entry at degree 0 against the memo.",
                                 thm("pkTorsA_%d_%d" % (a, b), "ptAOk 2 %s %s %s.piEnc pkRBook.toT pkTMemo pkTMs %d %d "
                                     "= true" % (W, cfg, c, a, b))))
         ents.append(E.write("Tors.ED1_%d" % a, imp + [tms], "torsion entry DH ∘ K (%d)" % a,
-                            "One boundary entry: the landed `DH ∘ K` entry at degree 0 against the memo.",
+                            "One boundary entry: the `DH ∘ K` entry at degree 0 against the memo.",
                             thm("pkTorsD1_%d" % a, "ptD1Ok 2 %s %s %s.piEnc pkRBook.toT pkTMemo pkTMs %d = true"
                                 % (W, cfg, c, a))))
     import itertools
@@ -552,10 +552,10 @@ def emit_tors(E, data, tms):
     st["Y"] = E.write("Tors.Y", imp, "the averages of Y", "`trYCheck`.",
                       thm("pkTrY", "trYCheck (α := LGF) 2 %s pkRBook pkTMemo pkRMemo = true" % W))
     sig = "(%s.params.σT - %s.params.μ)" % (c, c)
-    st["F"] = E.write("Tors.Final", imp, "the averaged test", "The landed averaged test on the tables (`tabFinal`).",
+    st["F"] = E.write("Tors.Final", imp, "the averaged test", "The averaged test on the tables (`tabFinal`).",
                       thm("pkTrFinal", "tabFinal 2 %s pkRBook.P (trCentre 2 %s %s pkRMemo) (trRad 2 %s %s pkRMemo) "
                           "%s.torsInv %s = true" % (cfg, box, sv, box, sv, c, sig)))
-    body = ("/-- **The core of the rounded packed torsion check** (B3b) of the certificate. -/\n"
+    body = ("/-- **The core of the rounded packed torsion check** of the certificate. -/\n"
             "theorem pkTorsCore :\n%s\n"
             "  torsRCore_of pkTrLay pkTrNorm pkTrPack pkTrStN pkTrStDL pkTrStDG pkTrStC pkTrStDGi pkTrStDN\n"
             "    pkTrStXN pkTrT pkTrY pkTrFinal\n") % swrap(
@@ -567,15 +567,15 @@ def emit_tors(E, data, tms):
 
 
 def emit_assembly(E, data, gram, tors, frames, tms, sharp_engine="routeARefinedPackedS"):
-    """End to end through B3b's `torsRBase` and the packed sharp-site engine, with the tree's landed `cfgLow`
-    composition (its `Low` chain) for the torsion boundary and the frames, and the tree's landed `Final` facts for
+    """End to end through `torsRBase` and the packed sharp-site engine, with the tree's `cfgLow`
+    composition (its `Low` chain) for the torsion boundary and the frames, and the tree's `Final` facts for
     the other sub-checks; then the tree's main statement (`Main.lean`'s `lg00_kamTorus`, verbatim), re-proved."""
     import re
     t = E.tree
     bk = "pkGBook pkGMemo pkRBook pkTMemo pkRMemo"
     comp = E.write("Asm.Compose", [tms, E.lg("Low.T1931"), E.lg("Low.Ckpt"), E.sh("JetBridge"),
                                    E.sh("Kernel.StageTwo")],
-                   "the landed cfgLow composition", "The tree's landed `cfgLow` composition (`lg00ComposeLow`, the "
+                   "the cfgLow composition", "The tree's `cfgLow` composition (`lg00ComposeLow`, the "
                    "`Low` chain) returns the torsion's jet slot models `pkTMs`.",
                    "theorem pkTMs_eq :\n    (torsionSlots 2 lg00Jet).map (fun i => (lg00CkptLow.slotPair "
                    "lg00Cert.weight i).1) =\n      pkTMs :=\n  eq_of_modelsBeq (by decide +kernel)\n\n"
@@ -584,8 +584,8 @@ def emit_assembly(E, data, gram, tors, frames, tms, sharp_engine="routeARefinedP
                    "some pkTMs := by\n"
                    "  rw [show lg00Cert.ham.jet = lg00Jet from lg00Ham_jet, lg00ComposeLow, pkTMs_eq]\n")
     ctors = E.write("Asm.Tors", [gram, tors["E"], tors["C"], comp], "the packed torsion sub-check",
-                    "`checkTorsionR` of the certificate (B3b).",
-                    "/-- **The rounded packed torsion sub-check passes** (B3b). -/\n"
+                    "`checkTorsionR` of the certificate.",
+                    "/-- **The rounded packed torsion sub-check passes**. -/\n"
                     "theorem pkCheckTorsion : checkTorsionR %s lg00Cert = true :=\n"
                     "  checkTorsionR_of pkGram pkEps_eq pkComposeLow rfl pkTorsEntries pkTorsCore\n" % bk)
     om = "checkFrameOmega lg00Cert (lg00RW.base.R.frame lg00Cert.freqBox).bOm = true"
@@ -600,12 +600,12 @@ def emit_assembly(E, data, gram, tors, frames, tms, sharp_engine="routeARefinedP
                  "    pkFrameOm\n" % bk)
     eng = E.write("Asm.Engine", [fr, E.lg("Final.HamClaim"), E.lg("Final.RefinedCore")],
                   "the packed sharp-site engine", "The test of `routeARefinedPackedS` on the certificate and its "
-                  "route witness: the landed disc pass, the packed frames, the certified sharp sites.",
+                  "route witness: the disc pass, the packed frames, the certified sharp sites.",
                   "theorem pkEngine :\n    refinedTestPackedS %s lg00Cert lg00RW = true :=\n"
                   "  refinedTestPackedS_of %s\n    lg00_hamClaim pkFrames lg00_refinedCore\n" % (bk, bk))
     base = E.write("Asm.Base", [gram, ctors, E.lg("Final.Static"), E.lg("Final.Embedding"),
                                 E.lg("Final.Invariance"), E.lg("Balls.HamBounds")],
-                   "the packed base checker", "`torsRBase`: the landed static, Hamiltonian, embedding, invariance and "
+                   "the packed base checker", "`torsRBase`: the static, Hamiltonian, embedding, invariance and "
                    "energy sub-checks (the tree's `Final` facts) with the packed Gram and torsion sub-checks.",
                    "theorem pkBase : (torsRBase %s).check lg00Cert = true := by\n"
                    "  show (checkStatic lg00Cert && checkHamBounds lg00Cert && checkEmbedding lg00Cert &&\n"
@@ -614,7 +614,7 @@ def emit_assembly(E, data, gram, tors, frames, tms, sharp_engine="routeARefinedP
                    "  rw [lg00_checkStatic, lg00_hamBounds, lg00_checkEmbedding, lg00_checkInvariance, "
                    "lg00_checkEnergy,\n    pkCheckGram, pkCheckTorsion]\n  rfl\n" % (bk, bk))
     chk = E.write("Asm.Check", [eng, base], "the v2 certifier on the packed route",
-                  "The certifier with B3b's base checker and the packed sharp-site engine passes on the certificate.",
+                  "The certifier with the rounded torsion base checker and the packed sharp-site engine passes on the certificate.",
                   "/-- **The v2 certifier passes on `lg00Cert` through the packed route** (`torsRBase`,\n"
                   "`routeARefinedPackedS`, witness `lg00RW`). -/\n"
                   "theorem pk_check :\n    checkV2With (torsRBase %s)\n"
@@ -743,7 +743,7 @@ def emit_j(E, SJ, jet):
     d2 = []
     for r, j, l in itertools.product(range(2 * n), range(n), range(n)):
         d2.append(E.write("TorsJ.ED2_%d_%d_%d" % (r, j, l), imp, "torsion entry D²K (%d, %d, %d)" % (r, j, l),
-                          "One boundary entry: the landed `d2kModel` against the memo.",
+                          "One boundary entry: the `d2kModel` against the memo.",
                           thm("pkTorsD2_%d_%d_%d" % (r, j, l), "ptD2Ok 2 %s.emb %s %s %s.piEnc pkRBook.toT pkTMemo "
                               "%d %d %d = true" % (c, W, cfg, c, r, j, l))))
     body = ("theorem pkD2All :\n%s\n  refine ptD2All_of fun r hr j hj l hl => ?_\n"
@@ -801,7 +801,7 @@ def emit_j(E, SJ, jet):
     st["Y"] = E.write("TorsJ.Y", imp + [lowd], "the averages of Y", "`trYCheckJ` (`DH` from the jet).",
                       thm("pkTrY", "trYCheckJ 2 %s %s pkRBook pkRMemo = true" % (J, jsL)))
     sig = "(%s.params.σT - %s.params.μ)" % (c, c)
-    st["F"] = E.write("TorsJ.Final", imp, "the averaged test", "The landed averaged test on the tables (`tabFinal`).",
+    st["F"] = E.write("TorsJ.Final", imp, "the averaged test", "The averaged test on the tables (`tabFinal`).",
                       thm("pkTrFinal", "tabFinal 2 %s pkRBook.P (trCentre 2 %s %s pkRMemo) (trRad 2 %s %s pkRMemo) "
                           "%s.torsInv %s = true" % (cfg, box, sv, box, sv, c, sig)))
     core = E.write("TorsJ.Core", list(st.values()) + [lowd], "the torsion core on the jet",
@@ -872,7 +872,7 @@ def emit_j(E, SJ, jet):
     if jet.get("ham_ported"):
         # the copy's own proofs (`gen_port.py --ham-port --split-balls=…`): no LG00 data in the closure (LG00's
         # `Balls.HamBounds` and `Final.HamClaim` import its `Data.Cert`, hence all its advice)
-        own = E.pre == "LG00"        # the LG00 release: the packed route at LG00's own constants
+        own = E.pre == "LG00"        # the packed route on the tree's own certificate
         xfer = E.write("Xfer" + sfx, [E.lg("Balls.HamBounds"), E.lg("Final.HamClaim")],
                        "the Hamiltonian results" if own else "the Hamiltonian results on the copy",
                        "`pkHamBounds`, `pkHamClaim`: LG00's own `lg00_hamBounds` and `lg00_hamClaim`, at LG00's own "
@@ -896,7 +896,7 @@ def emit_j(E, SJ, jet):
                            lg, lg, lg, lg, lg))
     base = E.write("Asm.BaseJ" + sfx, [tors, inv, en, E.lg("Final.Static"), E.lg("Final.Embedding"), xfer],
                    "the jet base checker",
-                   "`jetBase`: the landed static, Hamiltonian and embedding checks (the tree's facts%s) "
+                   "`jetBase`: the static, Hamiltonian and embedding checks (the tree's facts%s) "
                    "with the packed Gram, torsion, invariance and energy on the jet." % (
                        "" if E.pre == "LG00" else ", on the copy"),
                    "theorem pkBaseJ :\n    (jetBase %s jdLowW pkIBook jdFullW).check lg00Cert = true :=\n"
@@ -964,7 +964,7 @@ def main():
         assert all(fr["ok"].values()), fr["ok"]
         v0, d1, _ = GC.ham_jet(cert)
         fn, wf = GC.jet_nodes(fullc, [v0] + d1, 48)
-        jr = opt("--jet-modroot", None)        # the chains' module root (the release's grouped chain library)
+        jr = opt("--jet-modroot", None)        # the chains' module root (`LG00Chains`)
         jm = (lambda r: "%s.%s.%s" % (jr, tree, r)) if jr else E.lg
         jet = dict(low=jm("Jet.Low.ChainCert"), full=jm("Jet.Full.ChainCert"), low_data=jm("Jet.Low.Data"),
                    full_data=jm("Jet.Full.Data"), wfull=wf, ham_ported=ham_ported, suffix=suffix,
@@ -995,7 +995,7 @@ def main():
             tms = emit_tms(E, S["D"])
             tors = emit_tors(E, data, tms)
         if "assembly" in stages:
-            assert prefix == "LG00", "the torsRBase assembly reads the tree's landed Low chain (LG00's data only)"
+            assert prefix == "LG00", "the torsRBase assembly reads the tree's Low chain (LG00's data only)"
             emit_assembly(E, data, gram, tors, fm, tms)
         info.update(gram_book={k: (v if not isinstance(v, int) or v < 2 ** 63 else v.bit_length())
                                for k, v in S["gbook"].items()})

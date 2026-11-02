@@ -8,12 +8,13 @@ regenerate the modules below from the inputs in `inputs/`.
 | modules | written by | from |
 |---|---|---|
 | `LG00Chains/<T>/Jet/<S>/` (the jet chains, `T ∈ {TP, TPP}`, `S ∈ {Low, Full}`) | `jet_prod_gen.py` | `inputs/chains/<T>_<S>.json` and its mirror (KAM-dev's `scripts/packed/jet_low_gen.py --mirror-only`) |
-| `LG00/<T>/PK/`, `LG00/PKFormat.lean` (the packed proof of each torus) | `gen_packed.py` | LG00's certificate tree `LG00/<T>/`, the torsion slot models `inputs/torsion/` and the mirrors of both chains |
-| `LG00/<T>/Data/Cert.lean`, `LG00/{TP,TPP,Box}/Balls/T38{,a,b}.lean`, `LG00/<T>/{Main,Packed}.lean`, `LG00Audit/`, `LG00.lean` | `assemble.py` | the complete certificates `LG00Audit/<T>/CertAudited.lean` and `inputs/originals/` |
+| `LG00/<T>/PK/`, `LG00/PKFormat.lean` (the packed proof of each torus) | `gen_packed.py` | the certificate tree `LG00/<T>/`, the torsion slot models `inputs/torsion/` and the mirrors of both chains |
+| `LG00/<T>/Data/Cert.lean`, `LG00/{TP,TPP,Box}/Balls/T38{,a,b}.lean`, `LG00/<T>/{Main,Packed}.lean`, `LG00Audit/` (except `CertAudited.lean`, an input), `LG00Audit.lean`, `LG00.lean` | `assemble.py` | the complete certificates `LG00Audit/<T>/CertAudited.lean` and `inputs/originals/` |
 
 The remaining generated modules (`LG00/TP/`, `LG00/TPP/`, `LG00/Box/` apart from the files above: certificate data,
-ball and disc passes, final facts) are the output of LG00's certificate generator, which also produced the chain
-inputs `inputs/chains/` from its state. They are shipped as generated.
+ball and disc passes, final facts) are the output of the certificate generator of this project, which is not included
+here; it also produced the chain inputs `inputs/chains/`. These modules are shipped as generated and are checked by
+the kernel like every other module.
 
 ## Requirements
 
@@ -29,8 +30,8 @@ python3 -I generator/check.py ../lg00-gen --jobs 2
 
 This computes the four chain mirrors (about 20 to 45 minutes and 3 GB of memory each, two at a time), emits the chains,
 the packed modules and the assembled modules into `../lg00-gen/out`, and compares every regenerated module with the
-repository's. The comments of the shipped modules were edited for publication, so the comparison is on the Lean code
-outside comments, token by token; it must be identical.
+repository's: the Lean code outside comments must be identical token by token, and the whole text, comments
+included, word by word (the shipped comments are wrapped at 100 columns, so only line breaks may differ).
 
 The steps by hand, for one torus `T` and chain `S`:
 

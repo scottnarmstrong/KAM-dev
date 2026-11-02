@@ -13,8 +13,8 @@ public import KAM.CertificateSharp.V2.RouteARefinedS
 /-!
 # LG00 T″: the torus theorem (generated)
 
-The statement of `docs/STATEMENT.md`;
-the certificate generator.
+The torus theorem of `T″`; its statement and its correspondence with [LG00] are in
+`docs/STATEMENT.md`.
 -/
 
 @[expose] public noncomputable section
@@ -30,11 +30,10 @@ Hamiltonian (19), truncated at order 70, with the Table 4 data).
 
 1. The certificate's Hamiltonian is exactly LG00's (11) in the chart `Ψ`, scaled by `κ/ℓ`.
 2. The certificate's energy level is `E₀ = (κ/ℓ) H₁₁(Table 3)`, exactly (`lg00EStarQ`).
-3. There are `K∞`, `s∞` with `lg00TorusWith lg00Cert lg00OmegaStarPP K∞ s∞` (the landed
+3. There are `K∞`, `s∞` with `lg00TorusWith lg00Cert lg00OmegaStarPP K∞ s∞` (KAM-dev's
    `CertifiedTorus`: an analytic, primary, real torus invariant for the flow of `lg00Cert.H` with
-   frequency `s∞ ω*`, on the energy level `E₀`), and its physical frequency
-   `ω₂ = (s∞/s₀) ω₂,centre` lies in `Γ″`:
-   `|1 + ω₂/0.00025790797112834715| ≤ 5·10⁻¹⁰`.
+   frequency `s∞ ω*`, on the energy level `E₀`), and its physical frequency `ω₂ = (s∞/s₀) ω₂,centre`
+   lies in `Γ″`: `|1 + ω₂/0.00025790797112834715| ≤ 5·10⁻¹⁰`.
 
 Proved from the kernel check of `lg00Cert` at route A refined with the certified sharp sites
 (`lg00_check`, `checkTorusCertificateV2_sound`), `lg00Ham_identity`, and the window lemma. -/

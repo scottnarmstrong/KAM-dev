@@ -476,7 +476,7 @@ def main():
                   % (C_, C_, CFG, C_, C_, wlc, CFG, C_, C_, wlc.replace("lg00Cert.ham", "lg00Ham"), C_))
     write(out, base + ".ChainCert", [base + ".Chain", PRE + ".JetBridge"],
           "The %s chain at the certificate's jet" % C_, "`jet%s_check` moved to `lg00Cert.ham.jet` by the jet "
-          "bridge (LG00's shared `lg00Ham_jet`; built once, above 4 GiB)." % C_, cert_chain, src)
+          "bridge (LG00's shared `lg00Ham_jet`)." % C_, cert_chain, src)
     tag = "" if TREE == "TP" else TREE
     with open(os.path.join(out, "modules_%s%s.txt" % (tag + "_" if tag else "", C_)), "w") as f:
         f.write("\n".join(mods) + "\n")

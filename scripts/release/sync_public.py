@@ -31,6 +31,95 @@ KAM_REV = "617c5ddb0b3ade0d488818b4fbb0a1c890fc1042"   # KAM-dev main: the core 
 
 # --- the scrub: (pattern, replacement) on comment text only, applied in order ---------------------------------------
 RULES = [
+    # --- REVIEW-LG00-PUBLIC-1: whole sentences, matched on the private text first ---------------------------------
+    # L1: the torus theorems' docstrings
+    (r"# LG00 (T′|T″): the torus theorem \(generated\)\n\nThe statement of `docs/campaign/handoffs/LG00-T2-STATEMENT"
+     r"\.md`;\n`scripts/sjs/lg00cert/lg00_emit_main\.py`\.",
+     r"# LG00 \1: the torus theorem (generated)\n\nThe torus theorem of `\1`; its statement and its correspondence "
+     r"with [LG00] are in\n`docs/STATEMENT.md`."),
+    # L2: the frequency facts
+    (r"`scripts/sjs/lg00cert/lg00_emit_main\.py`: `lg00_freqEncloses`",
+     "The frequency facts of the certificate: `lg00_freqEncloses`"),
+    # L3: the shipped certificates' docstring
+    (r"`lg00Cert : TorusCertificate 2 LGF`: LG00's Hamiltonian \(11\) in the certificate's chart \(sqrt form\), its "
+     r"torus and parameters: LG00's audited certificate without its advice and witnesses, which no statement reads "
+     r"and the packed route does not use \(LG00 release, owner decision of 2 Nov 2026\)\. The audited certificate, "
+     r"and `rfl` on every field kept here: `LG00Audit\.(TPP|TP)`\.",
+     r"`lg00Cert : TorusCertificate 2 LGF`: LG00's Hamiltonian (11) in the certificate's chart (sqrt form), its torus "
+     r"and parameters, with the multiplication advice and the arithmetic witnesses left empty (no statement reads "
+     r"them). The complete certificate, and `rfl` on every other field: `LG00Audit.\1`."),
+    # L4: the box check
+    (r"(?s)`conf_boxDeriv : checkBoxDeriv LG00\.TP\.lg00Cert lg00ConfBox = true`\. This is the statement of"
+     r".*?\(`LG00\.Box\.lg00BoxSlpBalls`\)\.",
+     "`conf_boxDeriv : checkBoxDeriv LG00.TP.lg00Cert lg00ConfBox = true`, decided in the kernel after rewriting "
+     "the certificate's jet to the literal jet (`lg00Ham_jet`), so that the kernel does not recompute the "
+     "Hamiltonian's jet. The disc pass is `LG00.Box.lg00BoxSlpBalls`."),
+    # L5: the common checks
+    (r"`conf_commonChecks`: the statement of LG00-T2's `LG00\.conf_common` \(`LG00/ConfCommon\.lean`\), decided in "
+     r"the kernel, without the box disc pass in the same module\.",
+     "`conf_commonChecks`: CF1 and RB1–RB4 of the two certificates and the box, decided in the kernel."),
+    # L6: the confinement assembly's last paragraph
+    (r"(?s)The hypothesis-free `lg00_confinement` applies `lg00_confinement_assembly` to LG00-T2's theorems,"
+     r".*?`LG00\.TPP` land\)\.",
+     "The hypothesis-free theorem is `LG00.Confinement.lg00_confinement` (`LG00/Confinement/Theorem1.lean`)."),
+    # L7: section numbers, not the preprint's pages
+    (r"\(Sect\. 4\.3, p\. 23\)", "(Sect. 4.3)"),
+    (r"Table 3 \(p\. 8\)", "Table 3 (Sect. 2.2)"),
+    (r"Table 3 of LG00 \(p\. 8\)", "Table 3 of LG00 (Sect. 2.2)"),
+    # L8: the internal design document
+    (r" \(design section \d+(, revision \d+)?\)", ""),
+    # L9: the jet bridge and the disc-pass bridges
+    (r"the landed compiler's jet of the LG00 Hamiltonian equals the mirror's literal \(SO-CSPLIT mechanism M0, "
+     r"`HamJet\.eq_of_segBeq`\)",
+     "the jet that KAM-dev's compiler produces from `lg00Ham` equals the literal `lg00Jet` (`HamJet.eq_of_segBeq`)"),
+    (r" \(SO-CSPLIT mechanism M0\)", ""),
+    (r" \(SO-CSPLIT's optional item O4\)", ""),
+    # L11: "landed" (merged into KAM-dev)
+    (r"\(mirror of the landed compiler\)", "(mirror of KAM-dev's compiler)"),
+    (r"[Tt]he landed `CertifiedTorus`", "KAM-dev's `CertifiedTorus`"),
+    (r"The landed pass of a program from the reversed pass\.", "The disc pass `Slp.balls` of a program, from the "
+     "reversed pass."),
+    (r"the landed pass of the literal jet", "the disc pass of the literal jet"),
+    (r"no landed definition changes", "no definition of KAM-dev changes"),
+    (r"an unfolding of the landed body", "an unfolding of the KAM-dev definition"),
+    # L12: the audit library
+    (r"# LG00 (TPP|TP): the release's certificate is LG00's audited one without advice and witnesses\n\n"
+     r"`LG00\.(TPP|TP)\.lg00Cert` \(the release\) and `LG00\.(TPP|TP)\.Audited\.lg00Cert` \(LG00's audited "
+     r"certificate, `LG00Audit\.(TPP|TP)\.CertAudited`\) have the same fields, by `rfl`, except the advice of the two "
+     r"model configurations, which the release empties, and the witnesses, which it drops \(owner decision of 2 Nov "
+     r"2026\)\. No statement reads them\.",
+     r"# LG00 \1: the shipped certificate is the complete one with its advice and witnesses left empty\n\n"
+     r"`LG00.\2.lg00Cert` (the shipped certificate) and `LG00.\3.Audited.lg00Cert` (the complete certificate, "
+     r"`LG00Audit.\4.CertAudited`) have the same fields, by `rfl`, except the advice of the two model configurations "
+     r"and the witnesses, which the shipped certificate leaves empty. No statement reads them."),
+    (r"in place of the release's `lg00Cert`, from the release's theorems by",
+     "in place of the shipped `lg00Cert`, from the theorems about it by"),
+    (r"# LG00's Theorem 1 about LG00's audited certificates", "# Theorem 1 about the complete certificates"),
+    (r"in place of the release's, from the release's theorem by",
+     "in place of the shipped ones, from the theorem about them by"),
+    (r"The audit of the LG00 release's certificates", "The audit of the shipped certificates"),
+    (r"LG00's audited certificate", "the complete certificate"),
+    # L13: the packed route's names
+    (r"LG00's torus theorem \(`lg00_kamTorus`, the committed statement\), under the bridge's name\.",
+     "The torus theorem `lg00_kamTorus`, under the name the confinement assembly reads."),
+    (r"LG00's Hamiltonian bounds \(`checkHamBounds` of LG00's certificate\), under the bridge's name\.",
+     "The Hamiltonian bounds (`checkHamBounds` of the certificate), under the name the confinement assembly reads."),
+    (r"under the bridge's name\.", "under the name the confinement assembly reads."),
+    (r"`CertifiedTorus` of LG00's certificate, from the packed route", "`CertifiedTorus` of the certificate, from "
+     "the packed route"),
+    (r" \(application package `kam-lg00`, decision D51\)", ""),
+    # the review of the shipped docstrings: articles and unshipped modules
+    (r"kamx-adapt's real-torus", "the real-torus"),
+    (r"physical corollary `lg00_physical_orbits` \(`LG00/Physical/Orbits\.lean`\); the orientation is derived from "
+     r"LG00 eq\. \(2\) in AUDIT-LG00-STMT-1 §3\.",
+     "solutions of Theorem 1 (`LG00.Confinement.lg00_confinement`); the orientation is derived from LG00 eq. (2)."),
+    (r" \(used by the physical corollary\)", ""),
+    (r"theorems about LG00's own certificates", "theorems about the two certificates"),
+    # L14: build notes, the assembly's heading
+    (r"# LG00-CONF final assembly: the confinement theorem at LG00's two certificates",
+     "# The confinement theorem at the two certificates"),
+    (r"; built once, above 4 GiB", ""),
+    (r"; the unsplit chunk needs \d+ GB", ""),
     # generated-module provenance lines
     (r"Generated by `scripts/packed/gen_packed\.py` \(V2-PACKED-GEN\) from `LG00/(TPP|TP)`\.",
      r"Generated from the certificate tree `LG00/\1`."),
@@ -49,9 +138,9 @@ RULES = [
     (r"# LG00-CONF: ", "# "),
     (r"# LG00-PHYS: ", "# "),
     # workers and teams
+    (r"kamx-packed's own wanted nodes", "the chains' own wanted nodes"),
     (r"kamx-[\w-]+'s ", ""),
     (r" \(kamx-[\w-]+\)", ""),
-    (r"kamx-packed's own wanted nodes", "the chains' own wanted nodes"),
     (r"of kamx-packed \(", "("),
     # internal task names
     (r"LG00-CONF's assembly", "the confinement assembly"),
@@ -93,12 +182,22 @@ RULES = [
     (r"witnesses, which it drops \(owner decision of 2 Nov 2026\)\.", "witnesses, which it drops."),
     (r"\n\(LG00 release, owner decision of 2 Nov 2026\)\. The audited certificate", "\nThe audited certificate"),
     (r"\(owner ruling, 2 Nov 2026: per library, never\na `set_option` line, never the core\)", "(a Lake option)"),
+    # --- REVIEW-LG00-PUBLIC-1: words, applied last ---------------------------------------------------------------
+    (r" \((B2|B3b)\)", ""),                                   # L10: internal work items
+    (r"\blanded ", ""),                                         # L11
+    (r" at LG00's own constants", ""),                          # L1, L13
+    (r"(?m)^# ([a-z])", lambda m: "# " + m.group(1).upper()),   # a heading left in lower case by a removal
 ]
 # the lint: none of these may remain anywhere in the shipped tree
 FORBIDDEN = re.compile(
     r"kamx-|\bV2-[A-Z]|\bLG00-(T2|CONF|STMT|SPLIT|PHYS|CERT|RELEASE|APP)|\bAUDIT-|owner (decision|ruling)|"
     r"orchestrator|handoff|worktree|campaign|/home/|/tmp/|docs/campaign|scripts/(sjs|release)|lg00-app|"
-    r"lg00-conf\d*\b|\brun18\b|\bD51\b|D-CONF|RELEASE_MODULES|RELEASE_MANIFEST|LG00B\b|LG00P\b|Claude")
+    r"lg00-conf\d*\b|\brun18\b|\bD51\b|D-CONF|RELEASE_MODULES|RELEASE_MANIFEST|LG00B\b|LG00P\b|Claude|"
+    # REVIEW-LG00-PUBLIC-1's extended lint (phrases: `checkConfCommon`, the modules `….Data.B2` are code)
+    r"\((B2|B3b)\)|\bB3b\b|\bA gate\b|SO-CSPLIT|\b[Ll]anded\b|design section|ConfCommon\.lean|\bconf_common\b|"
+    r"LG00Packed|applications/|\b[Tt]he release\b|[Rr]elease's|LG00's audited|committed statement|bridge's name|"
+    r"own constants|scratch package|one-ulp attack|\bp\. \d|\brevision \d|application package|item O4|"
+    r"mechanism M0|\bLG00-T2\b|\bpilot\b")
 COMMENT = re.compile(r"/-.*?-/|--[^\n]*", re.S)
 
 
@@ -106,10 +205,13 @@ FLEX = [(re.sub(r"(\\n|\n| )+", r"\\s+", p), r) for p, r in RULES]     # a space
 
 
 def reflow(c, width=100):
-    """Re-wrap the paragraphs of a comment that has a line over `width` (headings, bullets kept as such)."""
+    """Re-wrap the items of a comment that have a line over `width`: an item is a paragraph or a bullet or numbered
+    item of one (kept with its hanging indent); items within `width`, headings, tables and code blocks are kept as
+    they are, and code spans (`…`) are never broken."""
     if all(len(l) <= width for l in c.split("\n")):
         return c
     import textwrap
+    item = re.compile(r"\s*([*-]|\d+\.) ")
     out = []
     for para in re.split(r"\n\s*\n", c):
         lines = para.split("\n")
@@ -117,19 +219,24 @@ def reflow(c, width=100):
             out.append(para)
             continue
         items, cur = [], []
-        for l in lines:                          # bullets start new items
-            if re.match(r"\s*[*-] ", l) and cur:
+        for l in lines:                          # bullets and numbered items start new items
+            if item.match(l) and cur:
                 items.append(cur)
                 cur = []
             cur.append(l)
         items.append(cur)
         wrapped = []
         for it in items:
-            lead = re.match(r"\s*([*-] )?", it[0]).group(0)
+            if all(len(l) <= width for l in it):
+                wrapped.append("\n".join(it))
+                continue
+            m = item.match(it[0])
+            ws = it[0][:len(it[0]) - len(it[0].lstrip())]
+            hang = " " * len(m.group(0)) if m else ws
             body = " ".join(x.strip() for x in it)
-            ind = " " * len(lead) if lead.strip() else ""
-            wrapped.append(textwrap.fill(body, width=width, initial_indent=lead[:len(lead) - len(lead.lstrip())],
-                                         subsequent_indent=ind, break_long_words=False, break_on_hyphens=False))
+            body = re.sub(r"`[^`]*`", lambda k: k.group(0).replace(" ", "\x00"), body)   # code spans: unbreakable
+            wrapped.append(textwrap.fill(body, width=width, initial_indent=ws, subsequent_indent=hang,
+                                         break_long_words=False, break_on_hyphens=False).replace("\x00", " "))
         out.append("\n".join(wrapped))
     return "\n\n".join(out)
 
@@ -212,9 +319,10 @@ def main():
                 t = open(p, encoding="utf-8").read()
             except UnicodeDecodeError:
                 continue
-            for i, line in enumerate(t.split("\n"), 1):
-                if FORBIDDEN.search(line):
-                    bad.append("%s:%d: %s" % (os.path.relpath(p, dest), i, line.strip()[:140]))
+            if FORBIDDEN.search(t):                   # the whole file first, then its lines
+                for i, line in enumerate(t.split("\n"), 1):
+                    if FORBIDDEN.search(line):
+                        bad.append("%s:%d: %s" % (os.path.relpath(p, dest), i, line.strip()[:140]))
             if f.endswith(".lean"):                   # comments within 100 columns (generated data excepted)
                 for c in COMMENT.findall(t):
                     for line in c.split("\n"):

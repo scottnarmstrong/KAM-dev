@@ -74,7 +74,8 @@ theorem lg00_kamTorus :
         0.00025790797112834715| ≤ 5e-10
 ```
 
-(the first in namespace `LG00.TP`, the second in `LG00.TPP`). In words: the certificate's Hamiltonian is (11) in the
+(the first in namespace `LG00.TP`, the second in `LG00.TPP`, both read under
+`open KAM KAM.Certificate LG00 LG00.Confinement KAM.CertificateSharp.V2`). In words: the certificate's Hamiltonian is (11) in the
 chart; its energy level is the Table 3 energy, exactly; and there is a KAM torus `K∞` of the certificate's
 Hamiltonian on that level, with frequency `s∞ ω*`, such that the physical frequency `ω₂ = (s∞/s₀) ω₂,centre`
 (`s₀ = 1 + 10⁻⁶`) lies in LG00's window (51): `|1 + ω₂/0.000259234375151694060| ≤ 5·10⁻¹⁰` for `Γ′`,
@@ -87,12 +88,25 @@ Hamiltonian on that level, with frequency `s∞ ω*`, such that the physical fre
 | `lg00H11`, `lg00H11Field` | `LG00/Model.lean`, `LG00/Physical/Defs.lean` | LG00's secular Hamiltonian (11) (coefficient table of their Appendix A, verbatim) and its Hamiltonian vector field |
 | `lg00Act`, `lg00Xi`, `lg00Eta`, `lg00Kappa`, `lg00Ell`, `lg00Ic`, `lg00PositivePhase`; `lg00Psi` | `LG00/Model.lean`; `LG00/Physical/Chart.lean` | the certificate's chart `Ψ` (reference actions `I_c`, scales `κ = 160000`, `ℓ = 3/1000`) |
 | `IsLG00Ham` | `LG00/Confinement/Facts.lean` | a Hamiltonian is `(κ/ℓ) H₁₁ ∘ Ψ` |
-| `lg00Table3`, `lg00EStarQ` | `LG00/Confinement/InitialPoint.lean` | LG00's Table 3 point (p. 8) and its energy `H₁₁(Table 3) ≈ −1.6986715764625·10⁻⁷`, inside LG00's (52) |
+| `lg00Table3`, `lg00EStarQ` | `LG00/Confinement/InitialPoint.lean` | LG00's Table 3 point (Sect. 2.2) and its energy `H₁₁(Table 3) ≈ −1.6986715764625·10⁻⁷`, inside LG00's (52) |
 | `lg00OmegaStar`, `lg00OmegaStarPP` | `LG00/Model.lean` | the reference frequencies `(κ ω₂/s₀)(r, 1)` on LG00's directions `Γ′` (ratio `r′`) and `Γ″` (ratio `r″`), eq. (51) |
 | `lg00TorusWith` | `LG00/Model.lean` | the certified KAM torus of the KAM library (`CertifiedTorus`), with its embedding `K∞` and frequency scalar `s∞` named |
 | `lg00WindowTP`, `lg00WindowTPP` | `LG00/Confinement/Main.lean` | LG00's windows (51) around `Γ′`, `Γ″` |
 | `lg00ConfBox`; `lg00NormalAction` | `LG00/Box/Data.lean`; `LG00/Confinement/InitialPoint.lean` | the action box of the orbit and the normal-mode actions |
 | `LG00.TP.lg00Cert`, `LG00.TPP.lg00Cert` | `LG00/TP/Data/Cert.lean`, `LG00/TPP/Data/Cert.lean` | the two torus certificates |
+
+From KAM-dev, at the pinned commit `617c5ddb0b3ade0d488818b4fbb0a1c890fc1042`:
+
+| name | module | meaning |
+|---|---|---|
+| `TorusCertificate`, `TorusCertificate.H` | `KAM/Certificate/Defs.lean` (lines 91, 119) | the certificate format, and the Hamiltonian its program evaluates |
+| `CertifiedTorus` | `KAM/Certificate/Defs.lean` (line 356) | a KAM torus of the certificate's Hamiltonian, with its frequency and energy |
+| `realRestriction` | `KAM/Strip/RealRestriction.lean` (line 80) | the real torus `θ ↦ Re K(ι θ)` of a complex embedding `K` |
+| `complexStrip`, `invarianceError`, `IsPrimaryOnStrip`, `IsRealOnReals` | `KAM/Frozen/Defs/ComplexStrip.lean`, `InvarianceError.lean`, `IsPrimaryOnStrip.lean`, `IsRealOnReals.lean` | the strip of complex angles, the invariance defect, and the primary and real-on-reals conditions on an embedding |
+
+The frequency directions `(r′, 1)` and `(r″, 1)` are also proved Diophantine, with `τ = 1` and `γ = 9/40`, `7/100`
+(`LG00/Frequency.lean`), and so is each certificate's reference frequency, with the certificate's own `γ`
+(`lg00_diophantine`). The checks use this; it is not part of the exported statements.
 
 ## The certificates
 
@@ -114,7 +128,7 @@ The opt-in library `LG00Audit` contains the complete certificates (`LG00.TP.Audi
   (enclosure of `ω*`, Diophantine condition) and the window are separate lemmas.
 - **Theorem 1.** In the certificate's chart, each torus is a graph over the angles, and the orbit cannot cross it on
   the energy level inside the action box (uniqueness of solutions). The set of times at which the orbit lies
-  strictly between the two tori and inside the box is open and closed, hence everything. Global existence follows
+  strictly between the two tori and inside the box is open and closed in ℝ and contains 0, hence all of ℝ. Global existence follows
   because the orbit never leaves the box.
 
 All theorems above depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`
