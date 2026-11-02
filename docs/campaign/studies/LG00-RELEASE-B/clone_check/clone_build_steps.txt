@@ -1,0 +1,31 @@
+=== start 11:18:31
+84 modules, 0 already passed
+DONE: 84 passed, 0 failed []
+85 modules, 84 already passed
+DONE: 85 passed, 0 failed []
+1216 modules, 85 already passed
+EXIT 143
+=== resume 11:47:04 (after linger)
+84 modules, 93 already passed
+DONE: 84 passed, 0 failed []
+85 modules, 93 already passed
+DONE: 85 passed, 0 failed []
+1216 modules, 93 already passed
+EXIT 143
+=== resume 12:03:00 (all imports followed)
+84 modules, 249 already passed
+DONE: 84 passed, 0 failed []
+85 modules, 249 already passed
+DONE: 85 passed, 0 failed []
+1219 modules, 249 already passed
+EXIT 143
+=== resume 12:17:15 (final tree)
+84 modules, 304 already passed
+DONE: 84 passed, 0 failed []
+85 modules, 304 already passed
+DONE: 85 passed, 0 failed []
+1219 modules, 304 already passed
+DONE: 1219 passed, 0 failed []
+1771 modules, 1219 already passed
+DONE: 1771 passed, 0 failed []
+EXIT 0

@@ -7,9 +7,10 @@ worktrees (`v2-packed-gen-int/.lake/lg00p`, `v2-packed-gen/.lake/lg00-packed`, `
 manifest. Worker kamx-pk-gen (with kamx-conf). Branch `lg00-release` (local, never pushed), worktree
 `/home/scott/KAM-dev-worktrees/lg00-release`; `lg00-app` itself is not written.
 
-Status (2026-11-02 11:20 UTC): **the option-B release BUILT** on branch `lg00-release-b` (below); the B′ release
-(baseline) BUILT on `lg00-release`. Next: the public repository (prepared in `/home/scott/LG00-confinement`, no
-commit; its from-scratch build check in a fresh clone).
+Status (2026-11-02 18:10 UTC): **the public repository READY** in `/home/scott/LG00-confinement` (no commit, nothing
+on GitHub): its fresh-clone build check and generator check pass (below). The option-B release BUILT on branch
+`lg00-release-b`; the B′ release (baseline) BUILT on `lg00-release`. Next: review, then Scott's sign-off (the
+release commit, the GitHub name, publication).
 
 ## AUDIT-LG00-RELEASE-B-1 (PASS WITH CHANGES): the changes
 
@@ -63,14 +64,24 @@ commit; its from-scratch build check in a fresh clone).
   regenerated: **432 modules, 432 identical in code** (outside comments, token for token), 0 different, 0 extra, 0
   repository module not regenerated (`docs/campaign/studies/LG00-RELEASE-B/generator_check.out`). Its first run
   stopped at the packed step (no `Torsion/D0.lean` in the certificate tree): hence `inputs/torsion/`.
-- **Fresh-clone build check** (`~/kam-data/lg00-repo-check/`): the synced tree in a scratch repository with
-  a provisional commit (`src/`, "scratch: fresh-clone build check (not the release commit)"), cloned (`clone/`);
-  `lake exe cache get` (Mathlib from its cache; `KAM-dev` cloned from GitHub at `617c5ddb`); then every module built
-  from source, the needed `KAM-dev` modules included, one Lean process at a time (`clone_build.sh`:
-  `run_packed.py --fresh --src-root …/kam --local KAM`; `LG00.JetBridge` alone at 7152M), started 11:18 UTC; ledger
-  `~/kam-data/lg00-repo-check/build/`. Then `lake env lean scripts/Axioms.lean` in the clone and the build figures
-  into the README (`BUILD_FIGURES`). Resume: rerun `bash ~/kam-data/lg00-repo-check/clone_build.sh` (export
-  `XDG_RUNTIME_DIR=/run/user/1004` and `DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1004/bus` after a reboot).
+- **Fresh-clone build check: PASS** (2026-11-02 18:05 UTC; `~/kam-data/lg00-repo-check/`, receipts in
+  `docs/campaign/studies/LG00-RELEASE-B/clone_check/`): the synced tree committed in a scratch repository (`src/`,
+  provisional commits "scratch N: … (not the release commit)", the last `b16f26b` = the final tree) and cloned
+  (`clone/`); `lake exe cache get` (Mathlib from its cache; `KAM-dev` cloned from GitHub at `617c5ddb`); then every
+  module built from source, the needed `KAM-dev` modules included, one Lean process at a time (`clone_build.sh`:
+  `run_packed.py --fresh --src-root …/kam --local KAM`, 4G each, `LG00.JetBridge` alone at 7152M). **1,772 of 1,772
+  modules passed, 0 failed**: the ledger is exactly the import closure of `LG00` and `LG00Audit` in the clone. From
+  scratch: `lake build` 1,220 modules (436 `KAM-dev`, 784 the package), 11,325 CPU-s (3.15 CPU-h); `LG00Audit` 552
+  more, 9,947 CPU-s (2.76 CPU-h); total 21,272 CPU-s (5.91 CPU-h). Peaks: `LG00.JetBridge` 5.66 GB, every other
+  module ≤ 3.46 GB (91 above 2 GB), `LG00Audit`'s ≤ 0.90 GB (`figures.txt`). At the final tree: `lake build
+  --no-build LG00 LG00Audit`: `All targets up-to-date (5035 jobs)`; `lake env lean scripts/Axioms.lean`: the three
+  theorems, `scripts/AxiomsAudit.lean`: the three audited theorems and the four N2 transfers, all `[propext,
+  Classical.choice, Quot.sound]`. Interruptions (all resumed from the ledger, passed modules skipped): the systemd
+  user manager stopping at 11:26 (linger enabled by the orchestrator), the harness's import fix (`24a0d863e`: it now
+  follows private imports), the N2 pause (12:13). Figures in the README (Building).
+- **Final checks of the tree:** sync lint 0 (forbidden references, comment lines ≤ 100, byte code); the Lean blocks
+  of the README and `docs/STATEMENT.md` verbatim substrings of their sources, each followed by `:=`; every `.lean`
+  file but `lakefile.lean` a module; no `axiom`, `sorry`, `admit`, `set_option`, `native_decide`.
 
 ## The option-B release: BUILT (2026-11-02 11:15 UTC; branch `lg00-release-b`, worktree
 `/home/scott/KAM-dev-worktrees/lg00-release-b`)

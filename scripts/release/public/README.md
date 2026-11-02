@@ -92,7 +92,11 @@ lake build LG00Audit
 lake env lean scripts/AxiomsAudit.lean
 ```
 
-BUILD_FIGURES
+Measured in a fresh clone, one module at a time, with Mathlib from its cache: `lake build` compiles 1,220 modules
+(436 of KAM-dev, 784 of this package) in about 3.2 CPU-hours, and `lake build LG00Audit` 552 more in about 2.8
+CPU-hours. One Lean process needs at most 5.7 GB of memory (`LG00.JetBridge`) and at most 3.5 GB for every other
+module; 91 modules, most of them jet chains, need more than 2 GB, and those of `LG00Audit` at most 0.9 GB. Lake builds
+independent modules in parallel, so a parallel build can need several of these amounts at once.
 
 ## Repository layout
 

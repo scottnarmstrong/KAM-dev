@@ -1,0 +1,7 @@
+KAM-dev       436 modules  CPU     2497 s ( 0.69 h)  serial wall     2190 s  max peak 0.58 GB (KAM.Sharp2.L1.EntryStep)  >2GB: 0  >4GB: 0
+LG00         1147 modules  CPU    14099 s ( 3.92 h)  serial wall    14408 s  max peak 5.66 GB (LG00.JetBridge)  >2GB: 23  >4GB: 1
+LG00Chains    178 modules  CPU     4601 s ( 1.28 h)  serial wall     4589 s  max peak 3.46 GB (LG00Chains.TP.Jet.Low.G10)  >2GB: 68  >4GB: 0
+LG00Audit      11 modules  CPU       74 s ( 0.02 h)  serial wall      100 s  max peak 0.67 GB (LG00Audit.TPP.Statement)  >2GB: 0  >4GB: 0
+total        1772 modules  CPU    21272 s ( 5.91 h)  serial wall    21286 s (5.91 h)
+largest peaks: LG00.JetBridge 5.66 GB, LG00Chains.TP.Jet.Low.G10 3.46 GB, LG00Chains.TPP.Jet.Low.G10 3.45 GB, LG00.TPP.Balls.T38b 3.38 GB, LG00.TP.Balls.T38b 3.37 GB, LG00.Box.Balls.T38b 3.36 GB
+slowest: LG00Chains.TPP.Jet.Low.G7 63 s, LG00Chains.TP.Jet.Low.G7 62 s, LG00Chains.TP.Jet.Low.G6 58 s, LG00Chains.TPP.Jet.Low.G6 57 s, LG00Chains.TP.Jet.Low.G9 51 s
