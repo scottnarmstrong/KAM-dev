@@ -54,6 +54,48 @@ on either route.
 - `mag_pk_gen.py`: the data, stage, consumer and assembly modules, and the final theorem `mag_certifiedTorus`.
 - Measured so far: the Gram core mirror passes, with δ = 8.3·10⁻¹² and β = 2.47 (MAG's landed mirror: β = 2.47).
 
+## Steps 1–2: what the MAG route needed beyond LG00's (findings)
+
+**A. Constant wanted slots (new core: `JetLift.lean`, `JetConsLift.lean`, 608 lines).**
+- The landed packed consumers require every wanted jet slot to be a box node (`jetWantedOk`: `!u`).
+- MAG's Hamiltonian is linear in `J`. So `∂_J H = 1` is the program's constant `1`, and its structurally zero second
+  derivatives point at the constant `0`. The chain computes these on the one-slot layout, and the landed guard
+  rejects them; LG00's Hamiltonian had none.
+- `jetSlotsL` lifts a constant to the box by the unit at the box's zero slot (`jUp`'s soundness). `jetCheckL` and
+  `jetPackedL_sound` give the same contract as `jetPacked_sound`.
+- `JetConsLift` restates the four consumers, `jetBaseL` and `routeARefinedPackedJL` with the lifted slots. They are
+  copies of the landed ones with only the jet source changed, since the inner checks take any slots.
+- The end to end theorem is `checkV2With_jetBaseLPackedJL_sound`. Any certificate whose Hamiltonian is linear in an
+  action needs this, so it is not specific to MAG.
+
+**B. Frame claims.**
+- The packed frame tests bound each entry by its weighted ℓ¹ norm. The landed tests use the joint corner bound
+  (`rowCornerLeq`), which is 4–7 % sharper on MAG.
+- MAG's claims `bL`, `bN`, `bNt`, `bT` are the landed values rounded up, so the packed tests reject them.
+- The witness is untrusted input to the certifier, and `CertifiedTorus c ωstar` does not mention it. So the gate uses
+  `MagP.refinedWitP`, produced by `mag_witness_packed.py` with MAG's own functions (`okB_at`, `refinedCore`):
+  - its frame claims are the packed bounds rounded up (2.479, 1.738, 2.875, 3.912);
+  - its Hamiltonian claims are MAG's;
+  - `okB` and `refinedCore` pass, the certificate's `disp` stays admissible, and the route margin is 1.82 decades
+    (MAG's: 1.94).
+- The theorem is still about MAG's certificate `MagP.Data.base`. A packed corner bound in the core would let the
+  packed route accept MAG's own witness; that is future work.
+
+**C. Invariance is not tight on the packed route.** The packed rows are 1.2–1.5·10⁻²³ against err = 7.3·10⁻²², about
+50× below. MAG's landed 7.29·10⁻²² comes from the landed checker's per-product rounding, not from the torus.
+
+**D. The box.** The core's exact `DK` memo makes the Gram, torsion and Low-jet box hold the whole embedding support
+(223 × 131 keys; `jetLowOk` ties the Low jet's layout to the torsion's). So both chains run at 111 × 65, with
+windows of 116k slots and slot widths of 392 (Low) and 384 (Full) bits.
+
+**E. Python tooling at this size** (all new files; LG00's scripts are imported and patched in memory, unchanged on
+disk):
+- CPython's Karatsuba takes 27 s for a 46.5 Mbit product. `gmpmul.py` calls the system GMP through ctypes:
+  0.32 s, exact.
+- `periodic` by doubling, with a cache: 8× faster per call, and repeats are free.
+- The ledger literal is assembled from bytes (linear), and the `jSpread` mirror multiplies by `2^x − 1` as a shift.
+- The Low mirror peaks at 6.0 GB RSS under the 8 GB cap.
+
 ## Step 0: feasibility (2026-11-02, 11:16–11:45 UTC)
 
 **Verdict: CONDITIONAL.**
