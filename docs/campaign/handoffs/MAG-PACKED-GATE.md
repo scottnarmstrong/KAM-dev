@@ -54,6 +54,49 @@ on either route.
 - `mag_pk_gen.py`: the data, stage, consumer and assembly modules, and the final theorem `mag_certifiedTorus`.
 - Measured so far: the Gram core mirror passes, with δ = 8.3·10⁻¹² and β = 2.47 (MAG's landed mirror: β = 2.47).
 
+## Build status (2026-11-02, 14:50 UTC)
+
+Package `.lake/mag-packed/pkg` (opt-in, not on any branch's library): 753 modules. Ledgers and the cost by stage are
+in `docs/campaign/studies/MAG-PACKED-GATE/build/`.
+
+**Kernel-checked so far:**
+- **The whole Full chain:** 91 blocks, 51 ledger parts, `jetFull_check` and `jetFull_check_cert`, the latter at the
+  certificate's jet through the bridge.
+- **The jet bridge:** `magHamExpr.jet = magJet`.
+- **The Low chain except one block:** 145 of 146 blocks and all 82 ledger parts.
+- **The invariance guard and all four invariance rows** (`ivRowOk`, through `ivRowOkS`), and the energy parts.
+- **Gram:** the eight boundary entries, the guard and the four witness norms.
+- **Torsion and frames:** the 16 D²K entries, the layout, norm and packing guards, and frames L and N.
+- **MAG's landed checks (needed on either route):** `checkStatic`, `checkHamBounds`, `checkHamClaim`,
+  `refinedCore`, and `checkEmbedding` from its eight conjuncts (`checkEmbedding_of`; the whole check is killed at
+  4 GB).
+
+**Blocked by the 4 GB per-process cap.** These are window-scale matrix checks: each entry of a stage computes 4–8
+products on the 116k-slot window, two window norms, and decodes memo lists of 1–5k terms.
+- **The rounded torsion stages:** N, DL, DG, C and DGi as whole stages, and the XN entries. They are killed at
+  4.2–4.3 GB.
+- **The averages of T and Y.** The generator now emits them per entry (`trTCheckS_of`, `trYCheckJS_of`).
+- **`sup |T|`.** The generator now emits it from per-entry norm values (`trFrameTOkS_of`).
+- **The four Gram defect entries `pgDnS i j`**, already per entry. Each takes 10 products on Gram windows of up to
+  261k slots, and is killed at 4.0–4.2 GB.
+- **One Low Taylor-step block** (6 heavy steps). Regenerating at `--taylor=2` fixes it; the Full Taylor steps passed
+  at 4.0–4.23 GB.
+
+**Measured cost so far: 3.25 CPU-h in all.**
+- 1.76 CPU-h is MAG's certificate data, of which 1.73 CPU-h is the advice books, which the packed route never
+  evaluates.
+- 1.47 CPU-h is the packed route, including everything built above.
+- MAG's own projection for the landed route is 30–130 CPU-h (`docs/explorations/mag/FREEZE-PROPOSAL.md` on
+  mag-pilot).
+
+**Ways forward (for the orchestrator):**
+1. **A higher per-process cap for the window-scale consumer modules** (about 60 modules, serial, e.g. 8 GB). This
+   finishes the gate with no further core work.
+2. **A truncated `DK` memo in the core.** A memo check that allows box truncation with the dropped weight in the
+   radius would let Gram and torsion, and with them the Low jet, run on a small box (e.g. 55 × 33: the margins are
+   0.22 and 0.23). The windows would shrink about 10×, so everything fits in 4 GB and runs faster. The Full chain and
+   invariance keep the data box. Estimate: 400–800 lines of new core.
+
 ## Steps 1–2: what the MAG route needed beyond LG00's (findings)
 
 **A. Constant wanted slots (new core: `JetLift.lean`, `JetConsLift.lean`, 608 lines).**

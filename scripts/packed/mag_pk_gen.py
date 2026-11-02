@@ -434,43 +434,71 @@ def emit_j(E, S, jet, front, data, gram, landed):
                         thm("pkTrNorm", "trNormOk 2 %s %s %s pkRBook = true" % (W, box, sv)))
     st["Pack"] = E.write("TorsJ.Pack", imp, "the packing of the boundary", "`ptPackOk`.",
                          thm("pkTrPack", "ptPackOk 2 %s %s pkRBook.toT pkGMemo pkTMemo = true" % (Bi, cfg)))
-    stmts = dict(N=("trStN 2 %s %s %s pkRBook pkGMemo pkRMemo pkEps" % (Bi, W, cfg), "trStNS_eq"),
-                 DL=("trStDL (α := %s) 2 %s %s %s pkRBook pkTMemo pkRMemo" % (BACK, W, box, sv), "trStDLS_eq"),
-                 DG=("trStDG (α := %s) 2 %s pkRBook pkGMemo pkRMemo" % (BACK, W), "trStDGS_eq"),
-                 C=("trStC 2 %s %s %s pkRBook pkRMemo pkEps" % (Bi, W, cfg), "trStCS_eq"),
-                 DGi=("trStDGi 2 %s %s %s pkRBook pkRMemo pkEps" % (Bi, W, cfg), "trStDGiS_eq"))
-    for nm, (stt, eq) in stmts.items():
-        st[nm] = E.write("TorsJ.St%s" % nm, imp, "the node %s" % nm, "The node `%s` against the exact product of "
-                         "its memoized inputs on the window (`stageAll`, through its shift variant)." % nm,
-                         thmS("pkTrSt%s" % nm, stt + " = true", eq))
-    mats = dict(DN="trMDN 2 %s %s %s pkRBook pkGMemo pkRMemo pkEps" % (Bi, W, cfg),
-                XN="trMXNJ 2 %s %s pkRBook pkRMemo" % (J, jsL))
-    full_ = dict(DN="trStDN 2 %s %s %s pkRBook pkGMemo pkRMemo pkEps" % (Bi, W, cfg),
-                 XN="trStXNJ 2 %s %s %s pkRBook pkRMemo" % (J, jsL, W))
-    for nm in ("DN", "XN"):
+    rbS = ("pkRBook.q pkRBook.lW pkRBook.lR pkRBook.Lw pkRBook.Lb pkRBook.Lu pkRBook.bR (2 * pkRBook.P) "
+           "pkRBook.P")
+    rbL = ("pkRBook.q pkRBook.lL pkRBook.lR pkRBook.LL pkRBook.Lb pkRBook.LU0 pkRBook.bR (2 * pkRBook.P) "
+           "pkRBook.P")
+    # every stage entry by entry, at the shift matrices (whose norm bounds avoid window-sized `Nat.pow`)
+    stages = [
+        ("N", "trStN 2 %s %s %s pkRBook pkGMemo pkRMemo pkEps" % (Bi, W, cfg), "trStNS_eq", "trStNS",
+         "trMNS 2 %s %s %s pkRBook pkGMemo pkEps" % (Bi, W, cfg), rbS, 2 * n, []),
+        ("DL", "trStDL (α := %s) 2 %s %s %s pkRBook pkTMemo pkRMemo" % (BACK, W, box, sv), "trStDLS_eq", "trStDLS",
+         "trDL0S (α := %s) 2 %s %s %s pkRBook pkTMemo" % (BACK, W, box, sv), rbL, 2 * n, []),
+        ("DG", "trStDG (α := %s) 2 %s pkRBook pkGMemo pkRMemo" % (BACK, W), "trStDGS_eq", "trStDGS",
+         "trMDGS (α := %s) 2 %s pkRBook pkGMemo pkRMemo" % (BACK, W), rbS, n, []),
+        ("C", "trStC 2 %s %s %s pkRBook pkRMemo pkEps" % (Bi, W, cfg), "trStCS_eq", "trStCS",
+         "trMCS 2 %s %s %s pkRBook pkRMemo pkEps" % (Bi, W, cfg), rbS, n, []),
+        ("DGi", "trStDGi 2 %s %s %s pkRBook pkRMemo pkEps" % (Bi, W, cfg), "trStDGiS_eq", "trStDGiS",
+         "trMDGiS 2 %s %s %s pkRBook pkRMemo pkEps" % (Bi, W, cfg), rbS, n, []),
+        ("DN", "trStDN 2 %s %s %s pkRBook pkGMemo pkRMemo pkEps" % (Bi, W, cfg), "trStDNS_eq", "trStDNS",
+         "trMDNS 2 %s %s %s pkRBook pkGMemo pkRMemo pkEps" % (Bi, W, cfg), rbS, 2 * n, []),
+        ("XN", "trStXNJ 2 %s %s %s pkRBook pkRMemo" % (J, jsL, W), "trStXNJS_eq", "trStXNJS",
+         "trMXNJ 2 %s %s pkRBook pkRMemo" % (J, jsL), rbS, 2 * n, ["MagP.Jet.Low.Data"]),
+    ]
+    for nm, full_st, eq, sdef, M, args, R_, extra in stages:
         es = []
-        for i, j in itertools.product(range(2 * n), range(n)):
-            es.append(E.write("TorsJ.St%s_%d_%d" % (nm, i, j), imp + (["MagP.Jet.Low.Data"] if nm == "XN" else []),
-                              "the node %s, entry (%d, %d)" % (nm, i, j),
-                              "One entry of the node `%s` against the exact product of its inputs (`stageOk`, "
-                              "through its shift variant)." % nm,
-                              thmS("pkTrSt%s_%d_%d" % (nm, i, j),
-                                   "stageOk 2 %s pkRBook.q pkRBook.lW pkRBook.lR pkRBook.Lw pkRBook.Lb pkRBook.Lu "
-                                   "pkRBook.bR (2 * pkRBook.P) pkRBook.P ((%s).x %d %d) ((%s).r %d %d) "
-                                   "(nodeAt pkRMemo.%s %d %d) = true" % (W, mats[nm], i, j, mats[nm], i, j, nm, i, j),
-                                   "stageOkS_eq")))
-        body = ("theorem pkTrSt%s :\n%s\n  refine stageAll_of fun i hi j hj => ?_\n"
-                "  have hi' : i < 4 := hi\n  have hj' : j < 2 := hj\n"
+        for i, j in itertools.product(range(R_), range(n)):
+            es.append(E.write("TorsJ.St%s_%d_%d" % (nm, i, j), imp + extra, "the node %s, entry (%d, %d)" % (nm, i, j),
+                              "One entry of the node `%s` against the exact product of its inputs (`stageOkS`)." % nm,
+                              thm("pkTrSt%s_%d_%d" % (nm, i, j), "stageOkS 2 %s %s ((%s).x %d %d) ((%s).r %d %d) "
+                                  "(nodeAt pkRMemo.%s %d %d) = true" % (W, args, M, i, j, M, i, j, nm, i, j))))
+        unf = "trStageS " if sdef not in ("trStDLS",) else ""
+        body = ("theorem pkTrSt%s :\n%s\n  rw [← %s]\n  unfold %s %s\n  refine stageAllS_of fun i hi j hj => ?_\n"
+                "  have hi' : i < %d := hi\n  have hj' : j < 2 := hj\n"
                 "  interval_cases i <;> interval_cases j\n%s\n") % (
-            nm, swrap(full_[nm] + " = true := by"),
-            "\n".join("  · exact pkTrSt%s_%d_%d" % (nm, i, j) for i in range(4) for j in range(2)))
-        st[nm] = E.write("TorsJ.St%s" % nm, es + ["KAM.CertificateSharp.Packed.TorsRAsm",
-                                                  "Mathlib.Tactic.IntervalCases"],
-                         "the node %s" % nm, "`%s` from its eight entries." % full_[nm].split()[0], body)
-    st["T"] = E.write("TorsJ.T", imp, "the averages of T", "`trTCheck` (through `trTCheckS`).",
-                      thmS("pkTrT", "trTCheck (α := %s) 2 pkRBook pkRMemo = true" % BACK, "trTCheckS_eq"))
-    st["Y"] = E.write("TorsJ.Y", imp + ["MagP.Jet.Low.Data"], "the averages of Y", "`trYCheckJ` (`DH` from the jet).",
-                      thmS("pkTrY", "trYCheckJ 2 %s %s pkRBook pkRMemo = true" % (J, jsL), "trYCheckJS_eq"))
+            nm, swrap(full_st + " = true := by"), eq, sdef, unf, R_,
+            "\n".join("  · exact pkTrSt%s_%d_%d" % (nm, i, j) for i in range(R_) for j in range(n)))
+        st[nm] = E.write("TorsJ.St%s" % nm, es + ["Mathlib.Tactic.IntervalCases"] + extra,
+                         "the node %s" % nm, "`%s` from its %d entries (`stageAllS_of`)." % (sdef, R_ * n), body)
+    # the averages of T and Y, entry by entry
+    tT = "(trT (α := %s) 2 pkRBook pkRMemo)" % BACK
+    tes = []
+    for i, j in itertools.product(range(n), range(n)):
+        tes.append(E.write("TorsJ.T_%d_%d" % (i, j), imp, "the average of T, entry (%d, %d)" % (i, j),
+                           "Its centre and radius against the table.",
+                           thm("pkTrT_%d_%d" % (i, j), "(decide (ptDigitS 2 pkRBook.Lw (2 * pkRBook.P) (%s.x %d %d) = "
+                               "(pkRMemo.CT.getD %d []).getD %d (0, 0)) && ble (%s.r %d %d) (ofRatDown ((pkRMemo.RT.getD "
+                               "%d []).getD %d 0))) = true" % (tT, i, j, i, j, tT, i, j, i, j))))
+    st["T"] = E.write("TorsJ.T", tes + ["Mathlib.Tactic.IntervalCases"], "the averages of T",
+                      "`trTCheck` from its entries (`trTCheckS_of`).",
+                      "theorem pkTrT : trTCheck (α := %s) 2 pkRBook pkRMemo = true := by\n"
+                      "  rw [← trTCheckS_eq]\n  refine trTCheckS_of fun i hi j hj => ?_\n"
+                      "  have hi' : i < 2 := hi\n  have hj' : j < 2 := hj\n  interval_cases i <;> interval_cases j\n%s\n"
+                      % (BACK, "\n".join("  · exact pkTrT_%d_%d" % (i, j) for i in range(n) for j in range(n))))
+    tY = "(trYJ 2 %s %s pkRBook pkRMemo)" % (J, jsL)
+    yes = []
+    for j in range(n):
+        yes.append(E.write("TorsJ.Y_%d" % j, imp + ["MagP.Jet.Low.Data"], "the average of Y, entry %d" % j,
+                           "Its centre and radius against the table (`DH` from the jet).",
+                           thm("pkTrY_%d" % j, "(decide (ptDigitS 2 pkRBook.Lw (2 * pkRBook.P) (%s.x 0 %d) = "
+                               "pkRMemo.CY.getD %d (0, 0)) && ble (%s.r 0 %d) (ofRatDown (pkRMemo.RY.getD %d 0))) = true"
+                               % (tY, j, j, tY, j, j))))
+    st["Y"] = E.write("TorsJ.Y", yes + ["Mathlib.Tactic.IntervalCases", "MagP.Jet.Low.Data"], "the averages of Y",
+                      "`trYCheckJ` from its entries (`trYCheckJS_of`).",
+                      "theorem pkTrY : trYCheckJ 2 %s %s pkRBook pkRMemo = true := by\n"
+                      "  rw [← trYCheckJS_eq]\n  refine trYCheckJS_of fun j hj => ?_\n"
+                      "  have hj' : j < 2 := hj\n  interval_cases j\n%s\n"
+                      % (J, jsL, "\n".join("  · exact pkTrY_%d" % j for j in range(n))))
     sig = "(%s.params.σT - %s.params.μ)" % (c, c)
     st["F"] = E.write("TorsJ.Final", imp, "the averaged test", "The landed averaged test on the tables (`tabFinal`).",
                       thm("pkTrFinal", "tabFinal 2 %s pkRBook.P (trCentre 2 %s %s pkRMemo) (trRad 2 %s %s pkRMemo) "
@@ -494,9 +522,28 @@ def emit_j(E, S, jet, front, data, gram, landed):
                       "trFrameLOkS_eq"))
     fN = E.write("FramesJ.N", fimp, "`|N| ≤ bN`, `|Nᵀ| ≤ bNt`", "`trFrameNOk` at the claims.",
                  thm("pkFrameN", "trFrameNOk (α := %s) 2 pkRBook pkRMemo %sbN %sbNt = true" % (BACK, cl, cl)))
-    fT = E.write("FramesJ.T", fimp, "`sup |T| ≤ bT`", "`trFrameTOk` at the claim (`T` from the jet's `X_N`).",
-                 thmS("pkFrameT", "trFrameTOk (α := %s) 2 %s pkRBook pkRMemo %sbT = true" % (BACK, W, cl),
-                      "trFrameTOkS_eq"))
+    tT = "(trT (α := %s) 2 pkRBook pkRMemo)" % BACK
+    ctx = S["ctx"]
+    fts = []
+    for i, j in itertools.product(range(n), range(n)):
+        v = ctx.pnorm(S["Tm"][(i, j)][0], 2 * P)
+        fts.append(E.write("FramesJ.T_%d_%d" % (i, j), fimp, "the norm of T, entry (%d, %d)" % (i, j),
+                           "The packed weighted norm of the entry on the window, as a value.",
+                           valthm("pkFrameTv_%d_%d" % (i, j), "pnormS %s pkRBook.q pkRBook.lW pkRBook.Lw "
+                                  "(2 * pkRBook.P) (%s.x %d %d)" % (W, tT, i, j), v)))
+    vals = "".join("def pkTV_%d_%d : %s := ⟨%d⟩\n" % (i, j, BACK, ctx.pnorm(S["Tm"][(i, j)][0], 2 * P))
+                   for i in range(n) for j in range(n))
+    lstv = "[%s]" % ", ".join("[%s]" % ", ".join("pkTV_%d_%d" % (i, j) for j in range(n)) for i in range(n))
+    fbody = (vals + "\ndef pkTV (i j : ℕ) : %s := (%s.getD i []).getD j ⟨0⟩\n\n" % (BACK, lstv) +
+             "theorem pkFrameT :\n%s\n  rw [← trFrameTOkS_eq]\n"
+             "  refine trFrameTOkS_of (V := pkTV) (by decide +kernel) (fun i hi j hj => ?_) (fun i hi => ?_)\n"
+             "  · have hi' : i < 2 := hi\n    have hj' : j < 2 := hj\n    interval_cases i <;> interval_cases j\n%s\n"
+             "  · have hi' : i < 2 := hi\n    interval_cases i <;> decide +kernel\n"
+             % (swrap("trFrameTOk (α := %s) 2 %s pkRBook pkRMemo %sbT = true := by" % (BACK, W, cl)),
+                "\n".join("    · exact pkFrameTv_%d_%d" % (i, j) for i in range(n) for j in range(n))))
+    fT = E.write("FramesJ.T", fts + ["Mathlib.Tactic.IntervalCases"], "`sup |T| ≤ bT`",
+                 "`trFrameTOk` at the claim from the norms of its entries (`trFrameTOkS_of`; `T` from the jet's "
+                 "`X_N`).", fbody)
     om = "checkFrameOmega %s (%s.R.frame %s.freqBox).bOm = true" % (c, WIT, c)
     frames = E.write("FramesJ", [fL, fN, fT, tors, "MagP.WitnessP"], "the packed frames on the jet's torsion",
                      "`checkFrameMajorantsRJ` at the route witness's claims.",

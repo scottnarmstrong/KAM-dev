@@ -1,0 +1,518 @@
+MagP.Data.Angle000	0	0	0	0	0	0	reused	0	4G
+MagP.Data.Angle0	0	0	0	0	0	0	reused	0	4G
+MagP.Data.Action000	0	0	0	0	0	0	reused	0	4G
+MagP.Data.Action0	0	0	0	0	0	0	reused	0	4G
+MagP.Data.Action100	0	0	0	0	0	0	reused	0	4G
+MagP.Data.Action1	0	0	0	0	0	0	reused	0	4G
+MagP.Data.CharE200	0	0	0	0	0	0	reused	0	4G
+MagP.Data.CharE201	0	0	0	0	0	0	reused	0	4G
+MagP.Data.CharE2	0	0	0	0	0	0	reused	0	4G
+MagP.Data.CharE300	0	0	0	0	0	0	reused	0	4G
+MagP.Data.CharE301	0	0	0	0	0	0	reused	0	4G
+MagP.Data.CharE3	0	0	0	0	0	0	reused	0	4G
+MagP.Data.Gram0000	0	0	0	0	0	0	reused	0	4G
+MagP.Data.Gram00	0	0	0	0	0	0	reused	0	4G
+MagP.Data.Gram0100	0	0	0	0	0	0	reused	0	4G
+MagP.Data.Gram01	0	0	0	0	0	0	reused	0	4G
+MagP.Data.Gram1100	0	0	0	0	0	0	reused	0	4G
+MagP.Data.Gram11	0	0	0	0	0	0	reused	0	4G
+MagP.Data.SosLo00	0	0	0	0	0	0	reused	0	4G
+MagP.Data.SosLo	0	0	0	0	0	0	reused	0	4G
+MagP.Data.SosHi00	0	0	0	0	0	0	reused	0	4G
+MagP.Data.SosHi	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull000	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull001	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull002	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull003	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull004	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull005	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull006	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull007	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull008	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull009	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull010	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull011	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull012	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull013	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull014	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull015	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull016	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull017	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull018	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull019	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull020	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull021	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull022	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull023	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull024	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull025	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull026	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull027	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull028	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull029	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull030	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull031	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull032	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull033	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull034	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull035	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull036	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull037	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull038	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull039	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull040	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull041	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull042	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull043	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull044	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull045	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull046	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull047	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull048	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull049	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull050	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull051	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull052	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull053	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull054	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull055	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull056	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull057	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull058	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull059	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull060	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull061	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull062	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull063	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull064	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull065	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull066	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull067	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull068	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull069	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull070	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull071	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull072	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull073	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull074	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull075	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull076	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull077	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull078	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull079	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull080	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull081	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull082	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull083	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull084	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull085	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull086	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull087	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull088	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull089	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull090	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull091	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull092	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull093	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull094	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull095	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull096	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull097	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull098	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull099	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull100	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull101	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull102	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull103	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull104	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull105	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvFull	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow000	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow001	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow002	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow003	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow004	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow005	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow006	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow007	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow008	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow009	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow010	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow011	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow012	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow013	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow014	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow015	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow016	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow017	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow018	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow019	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow020	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow021	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow022	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow023	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow024	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow025	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow026	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow027	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow028	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow029	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow030	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow031	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow032	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow033	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow034	0	0	0	0	0	0	reused	0	4G
+MagP.Data.AdvLow	0	0	0	0	0	0	reused	0	4G
+MagP.Data.Pieces	0	0	0	0	0	0	reused	0	4G
+MagP.Data.Cert	0	0	0	0	0	0	reused	0	4G
+MagP.WitnessP	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Book	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led0	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led1	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led2	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led3	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led4	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led5	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led6	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led7	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led8	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led9	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led10	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led11	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led12	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led13	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led14	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led15	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led16	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led17	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led18	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led19	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led20	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led21	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led22	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led23	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led24	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led25	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led26	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led27	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led28	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led29	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led30	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led31	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led32	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led33	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led34	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led35	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led36	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led37	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led38	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led39	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led40	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led41	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led42	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led43	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led44	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led45	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led46	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led47	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led48	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led49	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Led50	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.Data	0	0	0	0	0	0	reused	0	4G
+MagP.Jet	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.B0	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.B2	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.B3	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.B11	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.B12	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.B34	0	0	0	0	0	0	reused	0	4G
+MagP.Jet.Full.B37	0	0	0	0	0	0	reused	0	4G
+MagP.PK.Format	2.02	1.01	0:02.95	1543676	454254592	0	built	0.00	4G	0	0.0
+MagP.PK.Data.GMemo0	3.20	1.04	0:03.81	1621840	566530048	0	built	0.00	4G	0	0.0
+MagP.PK.Data.GMemo1	3.40	1.18	0:04.06	1630372	587689984	0	built	0.00	4G	0	0.0
+MagP.PK.Data.GMemo2	2.86	1.07	0:03.71	1612576	561008640	0	built	0.00	4G	0	0.0
+MagP.PK.Data.GMemo3	3.16	1.13	0:04.04	1604440	558301184	0	built	0.00	4G	0	0.0
+MagP.PK.Data.GMemo4	3.01	1.04	0:03.92	1609888	556630016	0	built	0.00	4G	0	0.0
+MagP.PK.Data.Gram	2.00	1.14	0:03.00	1780380	465854464	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo0	3.02	1.02	0:03.80	1580748	526843904	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo1	4.35	1.16	0:05.13	1642096	603734016	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Book	2.00	1.00	0:02.91	1511008	444399616	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo2	3.55	1.09	0:04.31	1631424	586997760	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo3	2.61	1.03	0:03.38	1589720	532852736	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo4	2.53	1.03	0:03.32	1586796	532590592	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo5	2.71	1.01	0:03.49	1587632	533102592	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo6	2.56	0.96	0:03.26	1590764	539955200	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo7	2.59	0.98	0:03.31	1588268	531505152	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo8	2.59	0.96	0:03.37	1588916	530632704	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo9	2.60	0.97	0:03.36	1584036	526049280	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo10	2.55	0.94	0:03.24	1587964	533102592	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo11	2.88	1.03	0:03.67	1626288	575852544	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo12	2.83	1.03	0:03.55	1604312	547098624	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo13	2.67	1.00	0:03.45	1604452	554205184	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo14	2.78	0.95	0:03.48	1610840	557694976	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo15	2.75	0.97	0:03.47	1607492	554668032	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo16	2.68	0.99	0:03.45	1608356	556228608	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo17	3.27	1.08	0:03.87	1626748	580644864	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo18	3.30	1.05	0:03.97	1611660	555175936	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo19	3.13	1.05	0:03.77	1606648	553500672	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo20	3.13	0.97	0:03.68	1624144	569507840	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo21	3.11	1.08	0:03.76	1616464	568901632	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo22	3.05	1.09	0:03.76	1609472	563777536	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo23	2.71	0.95	0:03.46	1591900	534482944	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo24	3.00	0.96	0:03.55	1612640	557178880	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo25	2.62	1.02	0:03.36	1590092	531042304	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo26	2.86	1.08	0:03.59	1611004	552591360	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo27	2.67	0.96	0:03.36	1594292	518328320	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo28	2.81	1.03	0:03.47	1608420	551342080	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo29	2.68	0.96	0:03.38	1593444	536289280	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo30	2.87	0.94	0:03.48	1610524	550371328	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo31	2.72	0.96	0:03.45	1595432	539078656	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo32	2.67	0.92	0:03.36	1594360	535224320	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo33	2.55	0.98	0:03.28	1594856	532631552	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo34	2.60	0.96	0:03.35	1593888	534564864	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo35	2.55	0.96	0:03.26	1591368	528297984	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo36	2.57	1.01	0:03.38	1591460	533262336	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo37	2.64	0.92	0:03.35	1593976	533020672	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo38	2.56	1.05	0:03.39	1593444	527863808	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo39	2.63	0.97	0:03.37	1597144	535654400	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo40	3.52	1.04	0:04.03	1648692	580698112	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo41	2.64	1.03	0:03.46	1594732	537174016	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo42	2.68	0.97	0:03.37	1592032	524754944	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo43	2.66	1.07	0:03.47	1595620	535248896	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo44	2.64	1.04	0:03.48	1592612	530272256	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo45	2.75	0.99	0:03.48	1595312	535838720	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo46	2.65	0.97	0:03.44	1595620	533213184	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo47	2.59	1.00	0:03.35	1593028	529965056	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo48	2.62	1.01	0:03.36	1595004	530751488	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo49	3.38	1.03	0:04.05	1655324	607150080	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo50	2.69	0.90	0:03.34	1596716	534319104	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo51	2.62	0.94	0:03.38	1595864	529285120	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo52	2.97	0.90	0:03.55	1603648	537047040	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo53	2.72	1.01	0:03.50	1598684	532045824	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo54	2.84	1.02	0:03.59	1597700	535822336	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo55	2.67	0.92	0:03.38	1595104	534695936	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo56	2.70	0.94	0:03.34	1595472	535773184	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo57	2.74	0.97	0:03.46	1597588	534368256	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo58	2.48	1.10	0:03.39	1600296	534691840	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo59	2.59	0.98	0:03.28	1599548	538058752	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo60	2.80	0.95	0:03.47	1600744	535318528	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo61	2.59	1.08	0:03.47	1596636	531554304	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo62	2.66	1.04	0:03.47	1601120	540274688	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo63	2.63	0.99	0:03.39	1596660	533958656	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo64	2.57	1.04	0:03.35	1601348	533557248	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo65	2.64	0.97	0:03.36	1599588	533037056	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo66	2.54	1.02	0:03.35	1600000	536178688	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo67	2.57	1.13	0:03.50	1606532	541519872	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo68	2.64	0.98	0:03.34	1599196	532017152	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo69	2.72	0.94	0:03.36	1603000	525430784	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo70	2.70	1.02	0:03.45	1600896	533581824	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo71	2.70	1.01	0:03.51	1597720	533053440	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo72	2.56	1.05	0:03.39	1606104	539140096	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo73	2.58	1.06	0:03.38	1600244	533430272	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo74	2.65	1.09	0:03.49	1599664	533528576	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo75	2.59	1.05	0:03.36	1601244	532979712	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo76	2.55	0.99	0:03.34	1601340	532987904	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo77	2.52	1.07	0:03.42	1603596	536072192	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo78	2.67	1.02	0:03.44	1599964	535478272	0	built	0.00	4G	0	0.0
+MagP.PK.Data.RMemo79	2.96	1.02	0:03.77	1633784	578592768	0	built	0.00	4G	0	0.0
+MagP.PK.Data.Nodes	1.81	0.97	0:02.65	1557796	473661440	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led0	1.74	0.93	0:02.59	1499516	406503424	1	reused	0.00	4G	0	0.0
+MagP.Jet.Low.Led1	1.56	1.04	0:02.55	1500064	445661184	1	reused	0.00	4G	0	0.0
+MagP.Jet.Low.Led2	1.62	0.99	0:02.57	1500480	445681664	1	reused	0.00	4G	0	0.0
+MagP.Jet.Low.Led3	8.60	0.95	0:08.17	1674292	677982208	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led4	8.67	0.98	0:08.17	1673352	656310272	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led5	8.52	1.03	0:08.17	1674516	669990912	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led6	6.78	0.98	0:06.72	1633424	622039040	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led7	7.75	1.02	0:07.53	1671652	654209024	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led8	6.69	1.06	0:06.59	1660024	649658368	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led9	5.19	1.00	0:05.61	1618396	589959168	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led10	8.70	0.99	0:08.19	1685228	664473600	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led11	6.74	0.93	0:06.68	1643964	628252672	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led12	7.81	1.10	0:07.62	1655456	655609856	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led13	7.80	1.03	0:07.51	1694448	692211712	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led14	6.07	1.06	0:06.46	1641200	607059968	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led15	7.32	1.13	0:07.37	1648524	642187264	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led16	3.68	1.04	0:04.54	1577076	543191040	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led17	6.87	1.16	0:07.04	1650996	640888832	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led18	3.43	1.01	0:04.29	1585192	549912576	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led19	7.07	0.98	0:06.97	1647100	626368512	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led20	9.48	1.00	0:08.82	1676992	684404736	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led21	9.06	1.14	0:08.73	1679640	694726656	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led22	3.62	0.95	0:04.39	1584668	551432192	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led23	3.44	1.01	0:04.33	1587124	551415808	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led24	5.07	1.06	0:05.87	1644808	610308096	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led25	7.04	1.09	0:07.14	1649032	638697472	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led26	5.02	1.02	0:05.54	1619508	584118272	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led27	9.11	0.98	0:08.90	1694260	704704512	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led28	11.29	1.16	0:10.83	1735452	730857472	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led29	5.28	1.04	0:05.71	1603960	590573568	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led30	8.50	1.05	0:08.08	1678220	673255424	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led31	14.55	1.10	0:13.07	1780800	824946688	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led32	9.05	1.15	0:08.62	1676048	683028480	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led33	7.53	1.04	0:07.39	1649572	654278656	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led34	7.24	1.14	0:07.29	1656388	637411328	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led35	7.18	1.07	0:07.22	1652196	647503872	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led36	10.71	1.07	0:10.19	1728896	737366016	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led37	16.75	0.99	0:14.51	1833344	897609728	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led38	12.55	1.13	0:11.60	1747452	782872576	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led39	17.09	1.07	0:14.86	1819336	880365568	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led40	16.66	1.21	0:14.65	1826164	902217728	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led41	11.17	1.03	0:10.21	1703520	724733952	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led42	7.64	1.10	0:07.64	1654804	658509824	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led43	7.21	1.04	0:07.19	1657968	636248064	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led44	7.51	1.14	0:07.50	1651836	655138816	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led45	12.83	1.10	0:11.75	1771872	800731136	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led46	12.78	1.13	0:11.78	1762368	791207936	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led47	16.79	1.16	0:14.86	1816996	886484992	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led48	16.48	1.18	0:14.52	1833836	908337152	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led50	9.52	1.07	0:08.93	1681592	687341568	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led49	16.72	1.18	0:14.70	1838816	902930432	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led51	12.55	1.19	0:11.78	1784576	794509312	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led53	5.34	1.16	0:05.85	1615084	594374656	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led52	16.72	1.09	0:14.81	1811384	887513088	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led54	7.24	1.13	0:07.29	1654352	641261568	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led55	7.13	1.05	0:07.13	1651324	644071424	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led56	7.48	1.11	0:07.47	1650796	643854336	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led57	11.48	1.12	0:10.77	1732060	753242112	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led58	16.45	1.21	0:14.58	1833748	906506240	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led59	12.39	1.09	0:11.39	1753636	784293888	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led60	16.45	1.21	0:14.48	1819224	885329920	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led61	10.91	1.10	0:09.93	1703144	729411584	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led62	8.83	1.05	0:08.36	1680116	687333376	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led63	16.29	1.09	0:14.28	1820680	889548800	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led64	13.09	1.12	0:12.01	1770172	791031808	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led65	7.42	1.05	0:07.36	1651152	644812800	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led66	7.74	1.09	0:07.64	1652952	654376960	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led67	7.76	1.15	0:07.73	1658620	657944576	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led68	7.80	1.11	0:07.80	1656552	660004864	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led69	16.67	1.21	0:14.85	1832356	899223552	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led70	13.02	1.12	0:11.87	1761132	785629184	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led71	16.74	1.21	0:14.83	1821968	893276160	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led72	15.08	1.16	0:13.06	1782740	829280256	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led73	9.46	1.15	0:08.99	1679564	692887552	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led74	12.81	1.08	0:11.73	1762088	779517952	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led75	16.82	1.21	0:14.83	1843000	909783040	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led76	11.42	1.05	0:10.33	1712956	726917120	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led77	9.97	1.13	0:09.39	1695724	711016448	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led78	7.54	1.14	0:07.50	1650188	662683648	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led79	9.82	1.17	0:09.27	1697036	715649024	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led80	10.13	1.07	0:09.45	1709420	717795328	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led81	10.09	1.11	0:09.43	1690512	702140416	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led82	10.03	1.09	0:09.43	1687892	709525504	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led84	9.41	1.15	0:09.33	1696268	698470400	0	built	0.00	4G	0	0.0
+MagP.Jet.Low.Led83	16.91	1.19	0:15.07	1822676	887783424	0	built	0.00	4G	0	0.0
+MagP.PK.Gram.E0_1	9.97	1.37	0:11.26	2857576	1607286784	0	built	0.00	4G	0	0.0
+MagP.PK.Gram.E0_0	16.87	1.22	0:17.94	3045708	1810862080	0	built	0.00	4G	0	0.0
+MagP.PK.Gram.E1_0	2.22	1.17	0:03.24	1825820	550293504	0	built	0.00	4G	0	0.0
+MagP.PK.Gram.E1_1	2.02	1.12	0:03.01	1828584	545861632	0	built	0.00	4G	0	0.0
+MagP.PK.Gram.E2_0	27.11	1.35	0:28.37	3031460	1793908736	0	built	0.00	4G	0	0.0
+MagP.PK.Gram.E2_1	25.33	1.27	0:26.47	3033892	1800015872	0	built	0.00	4G	0	0.0
+MagP.PK.Gram.E3_0	24.56	1.19	0:25.60	3027552	1789693952	0	built	0.00	4G	0	0.0
+MagP.PK.Gram.E3_1	25.77	1.23	0:26.88	3027772	1796861952	0	built	0.00	4G	0	0.0
+MagP.PK.Data.TMemo0	2.88	1.20	0:03.85	1603948	545193984	0	built	0.00	4G	0	0.0
+MagP.PK.Data.TMemo1	2.96	1.07	0:03.76	1598212	543313920	0	built	0.00	4G	0	0.0
+MagP.PK.Data.TMemo2	3.12	1.18	0:03.96	1599648	540733440	0	built	0.00	4G	0	0.0
+MagP.PK.Gram.Core	21.46	1.79	0:23.16	5486120	4275687424	1	reused	0.00	4G	0	0.0
+MagP.PK.Data.TMemo3	3.08	1.19	0:04.00	1601084	544690176	0	built	0.00	4G	0	0.0
+MagP.PK.Data.TMemo4	2.98	1.13	0:03.83	1606968	552292352	0	built	0.00	4G	0	0.0
+MagP.PK.Data.TMemo5	2.93	1.21	0:03.84	1610360	556752896	0	built	0.00	4G	0	0.0
+MagP.PK.Data.TMemo6	3.73	1.12	0:04.48	1612492	555872256	0	built	0.00	4G	0	0.0
+MagP.PK.Data.TMemo7	3.34	1.12	0:04.17	1610396	544935936	0	built	0.00	4G	0	0.0
+MagP.PK.Data.TMemo8	3.08	1.22	0:04.05	1606844	556134400	0	built	0.00	4G	0	0.0
+MagP.PK.Data.TMemo9	3.21	1.14	0:04.10	1603844	554647552	0	built	0.00	4G	0	0.0
+MagP.PK.Data.TMemo10	3.09	1.18	0:04.05	1604348	553234432	0	built	0.00	4G	0	0.0
+MagP.PK.Data.TMemo11	3.02	1.18	0:03.97	1603724	554074112	0	built	0.00	4G	0	0.0
+MagP.PK.Data.Tors	1.90	1.10	0:02.93	1541920	460345344	0	built	0.00	4G	0	0.0
+MagP.JetBridge	4.10	1.10	0:05.11	2256516	1015083008	0	built	0.00	4G	0	0.0
+MagP.PK.Landed.RefinedCore	2.38	1.09	0:03.34	1821024	529960960	0	built	0.00	4G	0	0.0
+MagP.PK.Landed.HamClaim	9.90	1.29	0:11.04	3404416	2181033984	0	built	0.00	4G	0	0.0
+MagP.PK.Data.IBook	2.13	1.20	0:03.26	1778628	471781376	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B1	10.76	1.44	0:12.08	3296608	2068918272	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B4	11.54	2.29	0:13.72	5403800	4228431872	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B5	11.57	2.21	0:13.68	5252928	4076232704	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B6	11.46	2.19	0:13.51	5206392	4019580928	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B7	11.41	2.32	0:13.62	5197624	4001615872	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B8	11.22	2.35	0:13.43	5143820	3899432960	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B9	10.46	2.14	0:12.53	4937876	3759398912	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B10	7.84	1.97	0:09.69	3845920	2634960896	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B13	11.40	1.53	0:12.79	3642632	2372276224	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B14	10.61	2.13	0:12.63	4926224	3721691136	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B15	11.93	2.14	0:13.91	5388996	4220350464	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B16	11.70	2.31	0:13.90	5335056	4162080768	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B17	11.70	2.25	0:13.82	5257008	4082704384	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B18	11.22	2.32	0:13.49	5312364	4085542912	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B19	11.06	2.26	0:13.20	5226808	4054441984	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B20	10.43	2.20	0:12.49	4971928	3787173888	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B21	7.92	1.79	0:09.66	3871732	2662813696	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B22	5.37	1.45	0:06.68	2351160	1052655616	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B23	7.73	1.83	0:09.47	3487728	2265321472	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B24	3.93	1.40	0:05.18	2261840	936239104	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B25	7.68	1.91	0:09.49	4056976	2843394048	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B26	7.97	2.03	0:09.85	4120904	2902437888	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B27	5.85	1.45	0:07.23	2316480	1019514880	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B28	6.70	1.52	0:08.12	2891592	1612529664	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B29	3.70	1.40	0:04.96	2266720	1001431040	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B30	7.87	1.92	0:09.71	4062528	2860179456	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B31	7.98	2.02	0:09.89	4126244	2904457216	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B32	5.66	1.37	0:07.02	2319524	1016426496	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B33	6.64	1.56	0:08.09	2894800	1657696256	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B36	3.61	1.17	0:04.70	1888776	590053376	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B35	11.19	2.20	0:13.31	4874124	3686686720	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B38	8.67	1.67	0:10.20	3273032	1940295680	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B39	9.31	1.76	0:10.99	3782544	2556510208	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B40	10.40	2.14	0:12.41	4374548	3161952256	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B41	7.07	1.58	0:08.56	2866784	1524080640	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B42	7.69	1.50	0:09.06	2844584	1604976640	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B43	9.16	1.90	0:10.89	3782276	2558394368	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B44	10.16	2.06	0:12.10	4380492	3140366336	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B45	6.75	1.54	0:08.24	2872692	1631969280	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B46	9.01	1.80	0:10.69	3853656	2635190272	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B47	7.14	1.56	0:08.58	2872512	1633759232	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B48	7.96	1.56	0:09.46	2969456	1731448832	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B49	8.43	1.69	0:09.95	3082796	1788116992	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B50	8.66	1.60	0:10.16	3167420	1883074560	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B51	9.04	1.79	0:10.74	3525380	2286641152	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B52	9.88	1.81	0:11.54	3992084	2719776768	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B53	7.67	1.55	0:09.08	2864388	1586970624	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B54	7.95	1.50	0:09.36	2932180	1650503680	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B55	7.68	1.47	0:09.00	2831584	1587089408	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B56	8.44	1.59	0:09.86	3138104	1845587968	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B57	10.12	1.59	0:11.65	3873144	2652172288	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B58	9.76	1.60	0:11.25	3745568	2492698624	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B59	7.46	1.49	0:08.79	2883372	1618669568	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B60	7.75	1.54	0:09.19	2858108	1616367616	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B61	8.41	1.50	0:09.80	3047312	1811603456	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B62	8.36	1.68	0:09.89	3083712	1793585152	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B63	10.04	1.76	0:11.66	3867476	2583617536	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B64	9.06	1.72	0:10.67	3409068	2108346368	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B65	7.55	1.64	0:09.12	2848988	1577885696	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B66	10.35	1.77	0:11.97	3983240	2704515072	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B67	8.81	1.73	0:10.39	3259068	2011545600	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B68	7.89	1.54	0:09.32	2879916	1612906496	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B69	8.24	1.46	0:09.66	2911260	1671909376	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B70	9.10	1.64	0:10.61	3395212	2116132864	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B71	9.63	1.83	0:11.40	3802320	2578034688	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B72	7.69	1.47	0:09.07	2867816	1589174272	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B73	8.39	1.64	0:09.93	3265252	2030096384	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B74	10.01	1.83	0:11.70	3995944	2743865344	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B75	7.79	1.55	0:09.26	2908848	1665613824	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B76	7.69	1.58	0:09.15	2925076	1665802240	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B77	7.46	1.54	0:08.92	2835384	1544859648	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B78	10.04	1.78	0:11.77	3916832	2695450624	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B79	8.83	1.57	0:10.25	3364880	2122895360	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B80	7.42	1.46	0:08.82	2879140	1627770880	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B81	9.58	1.60	0:11.05	3778732	2519539712	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B82	8.90	1.59	0:10.34	3594932	2364706816	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B83	8.06	1.58	0:09.56	3351636	2113794048	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B84	9.50	1.75	0:11.15	3933332	2717040640	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B85	8.63	1.64	0:10.17	3424316	2198986752	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B86	9.40	1.79	0:11.11	3902988	2621046784	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B87	7.55	1.54	0:09.03	2831252	1571364864	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B88	7.80	1.53	0:09.17	3010736	1755078656	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B89	9.69	1.76	0:11.28	3825800	2604392448	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.B90	8.53	1.52	0:09.96	3265856	2016796672	0	built	0.00	4G	0	0.0
+MagP.PK.Landed.Static	2.85	1.24	0:03.95	1862404	575762432	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.Chain	4.15	1.24	0:05.30	1890172	623386624	0	built	0.00	4G	0	0.0
+MagP.Jet.Full.ChainCert	2.76	1.19	0:03.79	1759856	475234304	0	built	0.00	4G	0	0.0
+MagP.PK.Landed.HamBounds	9.91	1.33	0:11.11	3406456	2180325376	0	built	0.00	4G	0	0.0
+MagP.PK.Landed.Embedding	27.94	1.41	0:29.20	5484204	4266094592	1	reused	0.00	4G	0	0.0

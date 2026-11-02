@@ -346,6 +346,54 @@ theorem gramPackedCoreS_of_parts {D Bv : ℕ → ℕ → α} (σBμ : ℚ)
       (funext fun k => hB i.val i.isLt k.val k.isLt))
   simp only [gramPackedCoreS, hg, e1, e2, ↓reduceIte]
 
+/-- **A stage from its entries** (each entry's `stageOkS` in its own declaration). -/
+theorem stageAllS_of {q lr ln : ℕ} {Ls Ld Lu : PackLayout} {A' e s R C : ℕ} {M : PMat α}
+    {tab : List (List NodeEntry)}
+    (h : ∀ i < R, ∀ j < C,
+      stageOkS n W q lr ln Ls Ld Lu A' e s (M.x i j) (M.r i j) (nodeAt tab i j) = true) :
+    stageAllS n W q lr ln Ls Ld Lu A' e s R C M tab = true := by
+  simp only [stageAllS, List.all_eq_true, List.mem_range]
+  exact h
+
+/-- `sumUp` reads its terms only on the list. -/
+theorem sumUp_congr_mem {β : Type} {g g' : β → α} {L : List β} (h : ∀ x ∈ L, g x = g' x) :
+    sumUp g L = sumUp g' L := by
+  unfold sumUp
+  rw [List.map_congr_left h]
+
+/-- **The averages of `T` from their entries** (each entry in its own declaration). -/
+theorem trTCheckS_of {rb : PRBook} {rm : PRMemo}
+    (h : ∀ i < n, ∀ j < n, (decide (ptDigitS n rb.Lw (2 * rb.P) ((trT (α := α) n rb rm).x i j) =
+        (rm.CT.getD i []).getD j (0, 0)) &&
+      ble ((trT (α := α) n rb rm).r i j) (ofRatDown ((rm.RT.getD i []).getD j 0))) = true) :
+    trTCheckS (α := α) n rb rm = true := by
+  simp only [trTCheckS, List.all_eq_true, List.mem_range]
+  exact h
+
+/-- **The averages of `Y` (on the jet) from their entries.** -/
+theorem trYCheckJS_of {J : HamJet} {js : JSlots α} {rb : PRBook} {rm : PRMemo}
+    (h : ∀ j < n, (decide (ptDigitS n rb.Lw (2 * rb.P) ((trYJ n J js rb rm).x 0 j) =
+        rm.CY.getD j (0, 0)) &&
+      ble ((trYJ n J js rb rm).r 0 j) (ofRatDown (rm.RY.getD j 0))) = true) :
+    trYCheckJS n J js rb rm = true := by
+  simp only [trYCheckJS, List.all_eq_true, List.mem_range]
+  exact h
+
+/-- **The packed `sup |T|` test from the norms of its entries** (each norm a value, in its own
+declaration) and the row sums of those values. -/
+theorem trFrameTOkS_of {rb : PRBook} {rm : PRMemo} {bT : ℚ} {V : ℕ → ℕ → α}
+    (hA : rb.aT n ≤ rb.aW)
+    (hv : ∀ i < n, ∀ j < n,
+      pnormS W rb.q rb.lW rb.Lw (2 * rb.P) ((trT (α := α) n rb rm).x i j) = V i j)
+    (hrow : ∀ i < n, ble (sumUp (fun j => upAdd (V i j) ((trT (α := α) n rb rm).r i j))
+      (List.range n)) (ofRatDown bT) = true) :
+    trFrameTOkS (α := α) n W rb rm bT = true := by
+  simp only [trFrameTOkS, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true, List.mem_range]
+  refine ⟨hA, fun i hi => ?_⟩
+  rw [sumUp_congr_mem (g' := fun j => upAdd (V i j) ((trT (α := α) n rb rm).r i j))
+    (fun j hj => by rw [hv i hi j (List.mem_range.mp hj)])]
+  exact hrow i hi
+
 end Parts
 
 end KAM.CertificateSharp.Packed
