@@ -1,0 +1,26 @@
+e7_lake_M8s: wall_s 38.30 user_s 36.16 sys_s 2.23 maxrss_kb 4103996 exit 0 cgroup_sampled_peak_bytes 3054694400 oom_kill 0 
+e7_lake_M22s: wall_s 116.97 user_s 108.52 sys_s 7.75 maxrss_kb 4268784 exit 0 cgroup_sampled_peak_bytes 3415875584 oom_kill 0 
+e7_lean_M22s: wall_s 120.92 user_s 113.36 sys_s 6.60 maxrss_kb 4525296 exit 0 cgroup_sampled_peak_bytes 3199971328 oom_kill 0 
+e7_lake_S108: wall_s 16.35 user_s 10.85 sys_s 3.27 maxrss_kb 4257864 exit 0 cgroup_sampled_peak_bytes 3462733824 oom_kill 0 
+e7_lake_S109: wall_s 11.06 user_s 8.95 sys_s 2.26 maxrss_kb 3587256 exit 0 cgroup_sampled_peak_bytes 2569027584 oom_kill 0 
+e7_lake_S110: wall_s 12.48 user_s 9.53 sys_s 2.99 maxrss_kb 3732060 exit 0 cgroup_sampled_peak_bytes 2551033856 oom_kill 0 
+e7_lake_S111: wall_s 12.28 user_s 9.63 sys_s 2.62 maxrss_kb 3643084 exit 0 cgroup_sampled_peak_bytes 2630905856 oom_kill 0 
+e7_lake_S112: wall_s 11.59 user_s 9.24 sys_s 2.32 maxrss_kb 3321828 exit 0 cgroup_sampled_peak_bytes 2282311680 oom_kill 0 
+e7_lake_S113: wall_s 11.94 user_s 9.03 sys_s 2.93 maxrss_kb 3413236 exit 0 cgroup_sampled_peak_bytes 2393890816 oom_kill 0 
+e7_lake_S114: wall_s 12.40 user_s 9.71 sys_s 2.65 maxrss_kb 3502444 exit 0 cgroup_sampled_peak_bytes 2517245952 oom_kill 0 
+e7_lake_S115: wall_s 11.97 user_s 9.63 sys_s 2.45 maxrss_kb 4109676 exit 0 cgroup_sampled_peak_bytes 3129806848 oom_kill 0 
+e7_lake_S116: wall_s 11.40 user_s 9.05 sys_s 2.39 maxrss_kb 3465896 exit 0 cgroup_sampled_peak_bytes 2443051008 oom_kill 0 
+e7_lake_S117: wall_s 12.26 user_s 9.80 sys_s 2.52 maxrss_kb 4061512 exit 0 cgroup_sampled_peak_bytes 3000950784 oom_kill 0 
+e7_lake_S118: wall_s 11.21 user_s 8.82 sys_s 2.53 maxrss_kb 3521868 exit 0 cgroup_sampled_peak_bytes 2525028352 oom_kill 0 
+e7_lake_S119: wall_s 8.63 user_s 7.00 sys_s 1.80 maxrss_kb 2419804 exit 0 cgroup_sampled_peak_bytes 1379614720 oom_kill 0 
+e7_lake_S120: wall_s 9.64 user_s 7.55 sys_s 2.12 maxrss_kb 3463340 exit 0 cgroup_sampled_peak_bytes 2473193472 oom_kill 0 
+e7_lake_S121: wall_s 12.64 user_s 10.19 sys_s 2.52 maxrss_kb 3964212 exit 0 cgroup_sampled_peak_bytes 2943373312 oom_kill 0 
+e7_lake_S122: wall_s 10.87 user_s 8.59 sys_s 2.26 maxrss_kb 3141436 exit 0 cgroup_sampled_peak_bytes 2113941504 oom_kill 0 
+e7_lake_S123: wall_s 13.41 user_s 10.80 sys_s 2.73 maxrss_kb 4390200 exit 0 cgroup_sampled_peak_bytes 3411861504 oom_kill 0 
+e7_lake_S124: wall_s 9.01 user_s 7.06 sys_s 1.99 maxrss_kb 2448364 exit 0 cgroup_sampled_peak_bytes 1250189312 oom_kill 0 
+e7_lake_S125: wall_s 8.38 user_s 6.33 sys_s 2.08 maxrss_kb 3140172 exit 0 cgroup_sampled_peak_bytes 2141790208 oom_kill 0 
+e7_lake_S126: wall_s 7.89 user_s 5.94 sys_s 2.10 maxrss_kb 2824336 exit 0 cgroup_sampled_peak_bytes 1806450688 oom_kill 0 
+e7_lake_S127: wall_s 8.80 user_s 6.85 sys_s 2.09 maxrss_kb 2714980 exit 0 cgroup_sampled_peak_bytes 1681707008 oom_kill 0 
+e7_lake_S128: wall_s 9.33 user_s 6.78 sys_s 2.54 maxrss_kb 3164564 exit 0 cgroup_sampled_peak_bytes 2157432832 oom_kill 0 
+e7_lake_S129: wall_s 8.37 user_s 6.36 sys_s 2.14 maxrss_kb 2873580 exit 0 cgroup_sampled_peak_bytes 1865973760 oom_kill 0 
+FC-AB DONE 01:26:59

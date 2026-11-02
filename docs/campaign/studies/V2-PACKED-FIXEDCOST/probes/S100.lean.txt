@@ -1,0 +1,29 @@
+/-
+Copyright (c) 2026 Scott Armstrong, Zohar Komargodski. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong, Zohar Komargodski
+-/
+module
+
+public import LG00P.TPP.Jet.Full.Data
+public import LG00P.TPP.Data.Cert
+public import LG00P.Jet
+
+/-!
+# Fixed-cost probe (scratch, V2-PACKED-FIXEDCOST)
+
+Block 100 alone (a copy of `LG00P.TPP.Jet.Full.B100`).
+-/
+
+@[expose] public noncomputable section
+
+namespace LG00P.TPP
+
+open KAM KAM.Certificate KAM.CertificateSharp.Packed
+
+theorem blkFull_100 :
+    (kbFull_100.toT (jdFull.L.look (α := LGF))).ok 2 lg00Cert.weight lg00Cert.piEnc
+      lg00Cert.cfgFull jbFull lg00Cert.emb lg00Jet.prog = true := by
+  decide +kernel
+
+end LG00P.TPP

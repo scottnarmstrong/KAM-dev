@@ -1,0 +1,26 @@
+import took 957ms
+/tmp/claude-1004/-home-scott-KAM-dev-worktrees-v2-packed/20bb1b55-9fd7-4ad7-b14d-0f84259888d6/scratchpad/fc/L_b100.lean:22:2: error: Tactic `decide` proved that the proposition
+  List.map (fun i => Option.map (fun t => t.e) (List.lookup (canonKey (slotK i)) jdFull.L))
+      [1037, 1051, 1052, 1055, 1056, 1058, 1085, 1192, 1176, 1177, 1178, 1191, 1194] =
+    List.replicate 13 (some 128)
+is false
+type checking took 115ms
+cumulative profiling times:
+	attribute application 0.00871ms
+	declTypeLinter 1.31ms
+	elaboration 4.23ms
+	fix level params 0.0157ms
+	import 957ms
+	initialization 20.4ms
+	instantiate metavars 0.0306ms
+	interpretation 132ms
+	let-to-have transformation 0.0255ms
+	linting 0.844ms
+	module linting 0.0063ms
+	parsing 0.467ms
+	process pre-definitions 0.127ms
+	share common exprs 0.0837ms
+	tactic execution 0.277ms
+	tacticAnalysis 0.389ms
+	type checking 116ms
+	typeclass inference 3.55ms

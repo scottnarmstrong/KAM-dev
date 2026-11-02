@@ -1,0 +1,46 @@
+/-
+Copyright (c) 2026 Scott Armstrong, Zohar Komargodski. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong, Zohar Komargodski
+-/
+module
+
+public import LG00P.TPP.Jet.Low.Data
+public import LG00P.TPP.Data.Cert
+public import LG00P.Jet
+
+/-!
+# Fixed-cost probe (scratch, V2-PACKED-FIXEDCOST)
+
+The four T″ Low blocks with the largest charges (71, 64, 70, 57) in one module, elaborated one after another.
+-/
+
+set_option Elab.async false
+
+@[expose] public noncomputable section
+
+namespace LG00P.TPP
+
+open KAM KAM.Certificate KAM.CertificateSharp.Packed
+
+theorem blkLow_71 :
+    (kbLow_71.toT (jdLow.L.look (α := LGF))).ok 2 lg00Cert.weight lg00Cert.piEnc
+      lg00Cert.cfgLow jbLow lg00Cert.emb lg00Jet.prog = true := by
+  decide +kernel
+
+theorem blkLow_64 :
+    (kbLow_64.toT (jdLow.L.look (α := LGF))).ok 2 lg00Cert.weight lg00Cert.piEnc
+      lg00Cert.cfgLow jbLow lg00Cert.emb lg00Jet.prog = true := by
+  decide +kernel
+
+theorem blkLow_70 :
+    (kbLow_70.toT (jdLow.L.look (α := LGF))).ok 2 lg00Cert.weight lg00Cert.piEnc
+      lg00Cert.cfgLow jbLow lg00Cert.emb lg00Jet.prog = true := by
+  decide +kernel
+
+theorem blkLow_57 :
+    (kbLow_57.toT (jdLow.L.look (α := LGF))).ok 2 lg00Cert.weight lg00Cert.piEnc
+      lg00Cert.cfgLow jbLow lg00Cert.emb lg00Jet.prog = true := by
+  decide +kernel
+
+end LG00P.TPP

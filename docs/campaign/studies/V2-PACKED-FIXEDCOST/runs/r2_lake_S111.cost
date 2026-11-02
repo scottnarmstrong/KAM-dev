@@ -1,0 +1,7 @@
+wall_s 12.04
+user_s 9.59
+sys_s 2.49
+maxrss_kb 3643568
+exit 0
+cgroup_sampled_peak_bytes 2594623488
+oom_kill 0

@@ -1,0 +1,29 @@
+V2-PACKED-FIXEDCOST: the command of each run (from the packed package `.lake/v2-packed-prod/pkg`), all by
+`scripts/packed/fc_meas.sh 4G <pkg> <logdir> <name> <command>`. LEAN_PATH is `lake env printenv LEAN_PATH` and `lean`
+the toolchain's (v4.35.0). `FC/<X>` is a probe module of fc_probe_gen.py (sources in ../probes/ where kept);
+`scratch_<X>` is a first-pass probe written by hand (sources in ../probes/scratch_<X>.lean.txt).
+
+e1_lake_noop_B100      lake build LG00P.TPP.Jet.Full.B100                      (built: a no-op)
+e1_lake_env_true       lake env true
+e2_lean_B100           lean -Dprofiler=true -Dprofiler.threshold=10 LG00P/TPP/Jet/Full/B100.lean
+e2_lean_B49            lean -Dprofiler=true LG00P/TPP/Jet/Full/B49.lean
+e3_<I>                 lean -Dprofiler=true scratch_<I>          (first pass, under heavier load; superseded by e8_)
+e4_L_first/L_last      lean -Dprofiler=true scratch_L_first / scratch_L_last   (one ledger lookup, first/last key)
+e4_L_b100              lean -Dprofiler=true scratch_L_b100     (B100's 13 keys; the proposition is false: not every
+                       exponent is 128. The kernel evaluated it in 0.12 s and `decide` reported it false; the
+                       timing is the lookups'. The first attempt was a parse error, overwritten.)
+e4_I_all               lean -Dprofiler=true scratch_I_all      (quiet repeat of e3_I_all)
+e5_lake_S49, e5_lake_S100..S107, e5_lake_M8 (async control), e5_lake_*: lake build LG00P.FC.<X>
+e5_lean_S49            lean -Dprofiler=true FC/S49
+e5_lean_M8             lean -Dprofiler=true FC/M8                (async: killed at 4G)
+e5_lean_M8_sync        lean -DElab.async=false -Dprofiler=true FC/M8
+e5_lean_S100..S107     lean -DElab.async=false -Dprofiler=true FC/S<i>
+e6_noop_S49_<r>        lake build LG00P.FC.S49                 (built: a no-op)
+e6_leanout_S49_<r>     lean FC/S49 -o <scratch>.olean -i <scratch>.ilean -c <scratch>.c --json
+e6_lean_S49_<r>        lean FC/S49
+e7_*                   scripts/packed/fc_merge_ab.sh
+e8_*                   scripts/packed/fc_imports.sh
+r<k>_*                 scripts/packed/fc_repeat.sh
+e9_noop_<I>_<r>        lake build LG00P.FC.Imp.<I>             (each built once before, outside fc_meas.sh; then
+                       three no-ops)
+e10_lake_SL<i>, e10_lake_L4s   lake build LG00P.FC.SL<i> / LG00P.FC.L4s

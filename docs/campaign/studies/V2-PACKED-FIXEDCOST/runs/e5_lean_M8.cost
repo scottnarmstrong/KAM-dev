@@ -1,0 +1,8 @@
+Command terminated by signal 9
+wall_s 14.01
+user_s 12.19
+sys_s 1.84
+maxrss_kb 5740772
+exit 0
+cgroup_sampled_peak_bytes 4245262336
+oom_kill 1
