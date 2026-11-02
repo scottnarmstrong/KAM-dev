@@ -1,0 +1,515 @@
+{
+ "modules": 44,
+ "missing": [],
+ "all_pass": true,
+ "cpu_s": 2040.2,
+ "wall_s": 2051.3,
+ "max_charged_bytes": 3385688064,
+ "by_class": {
+  "book": {
+   "modules": 1,
+   "cpu_s": 6.7,
+   "wall_s": 8.3,
+   "max_charged_bytes": 645517312
+  },
+  "ledger": {
+   "modules": 18,
+   "cpu_s": 912.9,
+   "wall_s": 916.9,
+   "max_charged_bytes": 1457500160
+  },
+  "data": {
+   "modules": 1,
+   "cpu_s": 10.0,
+   "wall_s": 10.0,
+   "max_charged_bytes": 923422720
+  },
+  "blocks": {
+   "modules": 22,
+   "cpu_s": 1096.1,
+   "wall_s": 1101.5,
+   "max_charged_bytes": 3385688064
+  },
+  "chain": {
+   "modules": 1,
+   "cpu_s": 9.1,
+   "wall_s": 9.1,
+   "max_charged_bytes": 982249472
+  },
+  "chain_cert": {
+   "modules": 1,
+   "cpu_s": 5.5,
+   "wall_s": 5.5,
+   "max_charged_bytes": 471015424
+  }
+ },
+ "largest": [
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G21",
+   "peak": 3385688064,
+   "cpu": 57.16
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G15",
+   "peak": 3380072448,
+   "cpu": 46.59
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G13",
+   "peak": 3361693696,
+   "cpu": 56.779999999999994
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G10",
+   "peak": 3328733184,
+   "cpu": 59.66
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G20",
+   "peak": 3206791168,
+   "cpu": 60.580000000000005
+  }
+ ],
+ "rows": [
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Book",
+   "klass": "book",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 6.67,
+   "user": 2.71,
+   "wall": 8.3,
+   "peak": 645517312
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led0",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 48.28,
+   "user": 42.72,
+   "wall": 48.64,
+   "peak": 1223372800
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led1",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 49.5,
+   "user": 43.88,
+   "wall": 49.72,
+   "peak": 1370750976
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led2",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 53.010000000000005,
+   "user": 48.2,
+   "wall": 53.18,
+   "peak": 1457500160
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led3",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 53.07,
+   "user": 47.36,
+   "wall": 54.11,
+   "peak": 1364779008
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led4",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 49.57,
+   "user": 44.89,
+   "wall": 49.53,
+   "peak": 1307115520
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led5",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 49.48,
+   "user": 43.94,
+   "wall": 50.24,
+   "peak": 1399271424
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led6",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 50.22,
+   "user": 46.72,
+   "wall": 51.11,
+   "peak": 1268584448
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led7",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 45.24,
+   "user": 41.03,
+   "wall": 45.1,
+   "peak": 1179488256
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led8",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 48.93,
+   "user": 45.19,
+   "wall": 48.91,
+   "peak": 1257295872
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led9",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 50.07,
+   "user": 45.86,
+   "wall": 50.23,
+   "peak": 1276641280
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led10",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 49.160000000000004,
+   "user": 45.56,
+   "wall": 49.38,
+   "peak": 1189330944
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led11",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 49.07,
+   "user": 45.43,
+   "wall": 49.26,
+   "peak": 1278300160
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led12",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 51.14,
+   "user": 47.47,
+   "wall": 51.17,
+   "peak": 1348108288
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led13",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 56.67,
+   "user": 53.45,
+   "wall": 56.63,
+   "peak": 1290735616
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led14",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 58.43,
+   "user": 54.67,
+   "wall": 58.41,
+   "peak": 1361313792
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led15",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 54.290000000000006,
+   "user": 51.38,
+   "wall": 54.54,
+   "peak": 1254612992
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led16",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 54.24,
+   "user": 51.22,
+   "wall": 54.16,
+   "peak": 1298083840
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Led17",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 42.5,
+   "user": 39.99,
+   "wall": 42.55,
+   "peak": 1196806144
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Data",
+   "klass": "data",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 9.97,
+   "user": 7.98,
+   "wall": 10.0,
+   "peak": 923422720
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G0",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 62.019999999999996,
+   "user": 58.9,
+   "wall": 62.25,
+   "peak": 2295324672
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G1",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 25.83,
+   "user": 23.13,
+   "wall": 25.95,
+   "peak": 2266853376
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G2",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 33.33,
+   "user": 30.5,
+   "wall": 33.37,
+   "peak": 2296348672
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G3",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 32.48,
+   "user": 29.59,
+   "wall": 32.78,
+   "peak": 2333061120
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G4",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 26.33,
+   "user": 23.45,
+   "wall": 26.49,
+   "peak": 2302627840
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G5",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 38.16,
+   "user": 35.36,
+   "wall": 38.24,
+   "peak": 2321567744
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G6",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 30.29,
+   "user": 27.34,
+   "wall": 30.31,
+   "peak": 2238574592
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G7",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 49.98,
+   "user": 45.94,
+   "wall": 50.2,
+   "peak": 2754772992
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G8",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 49.370000000000005,
+   "user": 45.74,
+   "wall": 49.64,
+   "peak": 2800672768
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G9",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 49.7,
+   "user": 46.35,
+   "wall": 50.12,
+   "peak": 3023302656
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G10",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 59.66,
+   "user": 55.14,
+   "wall": 60.05,
+   "peak": 3328733184
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G11",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 53.93,
+   "user": 49.48,
+   "wall": 54.28,
+   "peak": 3048558592
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G12",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 60.27,
+   "user": 55.89,
+   "wall": 60.76,
+   "peak": 2903162880
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G13",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 56.779999999999994,
+   "user": 52.91,
+   "wall": 57.26,
+   "peak": 3361693696
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G14",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 58.21,
+   "user": 54.61,
+   "wall": 58.5,
+   "peak": 3104755712
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G15",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 46.59,
+   "user": 43.07,
+   "wall": 46.93,
+   "peak": 3380072448
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G16",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 55.519999999999996,
+   "user": 51.97,
+   "wall": 55.86,
+   "peak": 3158675456
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G17",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 61.24,
+   "user": 57.71,
+   "wall": 61.53,
+   "peak": 3157622784
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G18",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 65.00999999999999,
+   "user": 60.87,
+   "wall": 65.2,
+   "peak": 3022901248
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G19",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 63.620000000000005,
+   "user": 59.77,
+   "wall": 63.73,
+   "peak": 3162607616
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G20",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 60.580000000000005,
+   "user": 57.13,
+   "wall": 60.87,
+   "peak": 3206791168
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.G21",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 57.16,
+   "user": 52.97,
+   "wall": 57.23,
+   "peak": 3385688064
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.Chain",
+   "klass": "chain",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 9.11,
+   "user": 7.39,
+   "wall": 9.12,
+   "peak": 982249472
+  },
+  {
+   "module": "LG00PG.TPP.Jet.FullG.ChainCert",
+   "klass": "chain_cert",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 5.48,
+   "user": 3.79,
+   "wall": 5.45,
+   "peak": 471015424
+  }
+ ]
+}

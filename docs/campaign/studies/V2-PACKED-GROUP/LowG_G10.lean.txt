@@ -1,0 +1,32 @@
+/-
+Copyright (c) 2026 Scott Armstrong, Zohar Komargodski. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong, Zohar Komargodski
+-/
+module
+
+public import LG00PG.TPP.Jet.LowG.Data
+public import LG00P.TPP.Data.Cert
+public import LG00P.Jet
+
+/-!
+# Block 71 of the LowG chain (generated)
+
+A `seg` block, 31 heavy steps, 27 imports, 13 exports, alone (`--group-alone`).
+
+LG00's cfgLow jet chain on the packed box of half-width 25 (`scripts/packed/jet_prod_gen.py`, V2-PACKED-PROD; data of
+`lg00-app 769510ff`).
+-/
+
+@[expose] public noncomputable section
+
+namespace LG00P.TPP
+
+open KAM KAM.Certificate KAM.CertificateSharp.Packed
+
+theorem blkLowG_71 :
+    (kbLowG_71.toT (jdLowG.L.look (α := LGF))).ok 2 lg00Cert.weight lg00Cert.piEnc
+      lg00Cert.cfgLow jbLowG lg00Cert.emb lg00Jet.prog = true := by
+  decide +kernel
+
+end LG00P.TPP

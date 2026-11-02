@@ -871,6 +871,42 @@ the jet bridge was reused:
 run18 has 1,177 of T″'s Full modules, at 26,940.1 CPU-s, and no Low row. A complete landed T″ Full stage is
 estimated at about 44,960 CPU-s, about 20.9× the packed chain.
 
+### 12.14 Grouped block modules (V2-PACKED-FIXEDCOST, V2-PACKED-GROUP; `docs/campaign/handoffs/V2-PACKED-GROUP.md`)
+
+**The fixed cost.** A block module pays 4.0–5.3 CPU-s per process before its kernel check:
+- Lake's own work is 2.4–3.5 CPU-s, of which about 1.0 is the ledger's sources in the closure;
+- Lean's import is 1.3–2.0 CPU-s.
+
+This is 46–61% of T″ Full's block class (V2-PACKED-FIXEDCOST).
+
+**Grouping.** `jet_prod_gen.py --group=N` puts up to N consecutive block theorems in one module `G<g>`; every
+block of `--group-alone=i,j,…` gets a module of its own.
+- The theorems, the ledger, `Data` and the chain theorem are unchanged; `Chain` imports the `G<g>`.
+- Full is grouped by count (`--group=8`).
+- Low is grouped by memory: `--group=8 --group-alone=64,71` leaves out the two blocks whose single charge is above
+  3.5 GB (3.62 and 3.72 GB). A merged module's charge stays within about 0.13 GB of its largest single block's.
+
+**Ruling (orchestrator, 2 Nov): `Elab.async false` is a per-library option.**
+- It is the chain library's `leanOptions` in the generated package's Lake configuration
+  (`scripts/packed/prod_pkg_gen.py`: the library `LG00PG` beside `LG00P`).
+- It is never a `set_option` line in a module, and never in KAM-dev's core library.
+- **Why it is needed:** with Lean's default asynchronous elaboration, a module of several `decide +kernel` block
+  theorems runs two kernel checks at once and exceeds the 4 GiB cap. With the option, the checks run one after
+  another, and the charge is about that of the largest single block.
+- The grouped chains live under the chain library's own module root (`--modroot=LG00PG`), so a module belongs to
+  exactly one library. The existing `LG00P` library's text and options are unchanged, so its modules keep their
+  builds (`lake build --no-build` of the four `ChainCert` targets: up to date).
+
+**Measured (V2-PACKED-GROUP): T″'s Full chain rebuilt grouped.**
+- `LG00P.TPP.jetFullG_check` and its `_cert` version: 44 modules instead of 197, all passing, largest charge
+  3.39 GB, standard axioms. After renaming, its text is PROD-TPP's chain's.
+- **Raw total: 2,040.2 CPU-s against 2,149.4.** The machine was 1.39–1.50× slower than during PROD-TPP's build: the
+  identical-source modules and rebuilt single blocks cost that much more.
+- **Same-period A/B** (three groups of eight, interleaved, two rounds): the grouped modules cost 0.53× their
+  singles, 6.4–6.5 CPU-s saved per module removed, at the same charge.
+- **At equal speed the Full chain costs about 33% less:** about 1,435 CPU-s against 2,149.4. The block wave took
+  6.5 min against 9.6.
+
 ## 13. Packed frames and the packed route-A-refined engine (branch `v2-packed-frames`; `docs/campaign/handoffs/V2-PACKED-FRAMES.md`)
 
 Route A refined tests `checkHamClaim && checkFrameMajorants && refinedCore`. The landed `checkFrameMajorants`

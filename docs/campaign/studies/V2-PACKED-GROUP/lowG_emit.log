@@ -1,0 +1,5 @@
+{"blocks": 77, "kinds": {"actions": 1, "expo": 4, "powsX": 4, "chars": 6, "seg": 58, "sqrt": 2, "inv": 2}, "ledger_nodes": 1129, "parts": 29, "max_seg_io": 40, "b": 141}
+
+real	3m19.335s
+user	3m18.668s
+sys	0m0.648s

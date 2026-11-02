@@ -1,0 +1,11 @@
+{
+ "built": ".lake/v2-packed-prod/pkg/LG00P/TPP/Jet/Low",
+ "emitted": "/tmp/claude-1004/-home-scott-KAM-dev-worktrees-v2-packed/20bb1b55-9fd7-4ad7-b14d-0f84259888d6/scratchpad/low0/LG00P/TPP/Jet/Low",
+ "plan_blocks_identical": true,
+ "files": 110,
+ "identical": 110,
+ "emitted_files": 110,
+ "module_list_identical": true,
+ "plan_identical": true,
+ "ok": true
+}

@@ -1,0 +1,25 @@
+import Lake
+
+open Lake DSL
+
+/-- V2-PACKED-PROD (scratch, opt-in): the packed route's LG00 modules, on top of the core `kam`
+(path dependency; the core's builds and its Mathlib are reused, as LG00's application package). -/
+package «kam-lg00p» where
+
+require kam from "../../.."
+
+/-- The core's Lean options (`lakefile.lean` of `kam`). -/
+def lg00pLeanOptions : Array LeanOption := #[
+  ⟨`autoImplicit, false⟩,
+  ⟨`relaxedAutoImplicit, false⟩
+]
+
+/-- The packed route's modules (`LG00P.*`). -/
+lean_lib «LG00P» where
+  leanOptions := lg00pLeanOptions
+
+/-- The grouped chains (`LG00PG.*`, `jet_prod_gen.py --modroot=LG00PG --group=N`): several block theorems per module,
+checked one after another. `Elab.async false` is this library's option (owner ruling, 2 Nov: per library, never a
+`set_option` line in a module, never in the core library). -/
+lean_lib «LG00PG» where
+  leanOptions := lg00pLeanOptions.push ⟨`Elab.async, false⟩

@@ -20,7 +20,7 @@ def cost(path):
 
 
 def klass(m):
-    for pat, k in ((r"\.Jet\.\w+\.Led\d+$", "ledger"), (r"\.Jet\.\w+\.B\d+$", "blocks"), (r"\.Jet\.\w+\.Book$", "book"),
+    for pat, k in ((r"\.Jet\.\w+\.Led\d+$", "ledger"), (r"\.Jet\.\w+\.[BG]\d+$", "blocks"), (r"\.Jet\.\w+\.Book$", "book"),
                    (r"\.Jet\.\w+\.Data$", "data"), (r"\.Jet\.\w+\.Chain$", "chain"),
                    (r"\.Jet\.\w+\.ChainCert$", "chain_cert"), (r"\.JetBridge$", "bridge")):
         if re.search(pat, m):
