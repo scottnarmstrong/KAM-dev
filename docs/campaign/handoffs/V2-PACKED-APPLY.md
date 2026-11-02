@@ -78,3 +78,15 @@ Branch `v2-packed-apply`, from `origin/main` `cd23fc09e` (local, not pushed).
 - Everything is committed on `v2-packed-apply` (worktree `/home/scott/KAM-dev-worktrees/v2-packed-apply`, under
   `/home`). The outputs are in `~/kam-data/v2-packed-apply/` and are regenerable. Nothing runs.
 - To rerun the test: the commands at the end of the receipts README (Python only, about 80 s per torus and layout).
+  Write to new output directories, for example `~/kam-data/v2-packed-apply/rerun/{copy,own}`. The driver refuses a
+  non-empty `--out` that it did not create. Example:
+  ```
+  cd /home/scott/KAM-dev-worktrees/v2-packed-apply
+  python3 -I scripts/packed/apply_packed.py scripts/packed/apply/lg00_tp_own.json \
+    --out=/home/scott/kam-data/v2-packed-apply/rerun/own \
+    --check=/home/scott/KAM-dev-worktrees/lg00-release/applications/lg00
+  ```
+- **Next step (not started; for the orchestrator to assign):** a parameterized `gen_packed` for the magnetic pilot
+  (design §6), gated by the same byte-identity test on LG00.
+- **Reboot checkpoint (2026-11-02 04:05 UTC):** clean tree. No process runs, and no build will start before the
+  reboot.
