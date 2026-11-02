@@ -134,10 +134,15 @@ def nodes_of(cache, box, slots):
     bk, S = ck["bk"], ck["S"]
     L = lay(box[0], box[1], bk.w)
     out = {}
+    LU0 = JG.Lay((0, 0), (1, 1), 4 * box[1] + 1, bk.w)
     for j in slots:
         nd = S[j]
-        assert not nd.u and nd.e == P, (j, nd.u, nd.e)
-        out[j] = (R.join(JG.unpack(L, nd.x[0]), JG.unpack(L, nd.x[1])), nd.r, nd.nb, nd.A)
+        assert nd.e == P, (j, nd.u, nd.e)
+        if nd.u:                       # a constant, lifted to the box (`jetSlotsL`, JetLift.lean)
+            out[j] = (R.join(JG.unpack(LU0, nd.x[0]), JG.unpack(LU0, nd.x[1])), nd.r, nd.nb,
+                      JG.mul_load(LU0, L, nd.A, 1))
+        else:
+            out[j] = (R.join(JG.unpack(L, nd.x[0]), JG.unpack(L, nd.x[1])), nd.r, nd.nb, nd.A)
     return out, bk.w
 
 

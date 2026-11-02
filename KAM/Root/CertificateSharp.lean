@@ -68,6 +68,7 @@ public import KAM.CertificateSharp.Packed.JetCheck
 public import KAM.CertificateSharp.Packed.JetConsEnergy
 public import KAM.CertificateSharp.Packed.JetConsFrames
 public import KAM.CertificateSharp.Packed.JetConsInv
+public import KAM.CertificateSharp.Packed.JetConsLift
 public import KAM.CertificateSharp.Packed.JetConsLoad
 public import KAM.CertificateSharp.Packed.JetConsTests
 public import KAM.CertificateSharp.Packed.JetConsTors
@@ -77,6 +78,7 @@ public import KAM.CertificateSharp.Packed.JetIngest
 public import KAM.CertificateSharp.Packed.JetKeyed
 public import KAM.CertificateSharp.Packed.JetKeyedTests
 public import KAM.CertificateSharp.Packed.JetLeaf
+public import KAM.CertificateSharp.Packed.JetLift
 public import KAM.CertificateSharp.Packed.JetNode
 public import KAM.CertificateSharp.Packed.JetSeg
 public import KAM.CertificateSharp.Packed.JetStage

@@ -155,7 +155,8 @@ def emit_chain():
     base = "%s.Jet.%s" % (NS, C_)
     mods = []
     wanted = sorted(D["wanted"])
-    bmax = max(node_of[("slot", j)].A for j in wanted)
+    lift = lambda nd: JG.mul_load(C.LU0, C.Lb, nd.A, 1) if nd.u else nd.A   # `jetLoadL` (JetLift.lean)
+    bmax = max(lift(node_of[("slot", j)]) for j in wanted)
     book = ("def jb%s : JBook where\n  Lb := %s\n  LU0 := %s\n  Lw := %s\n  q := %d\n  lb := %d\n  lr := %d\n"
             "  lrb := %d\n  ln := %d\n  aW := %d\n  aB := %d\n  smax := %d\n  ls := %d\n  lsb := %d\n  off := %d\n"
             "  P := %d\n  aC := %d\n  lc := %d\n  lrc := %d\n  lnc := %d\n\n"
@@ -220,23 +221,24 @@ def emit_chain():
                           % (c, C_, c, C_, c, P_, C_, c, ",\n    ".join("blk%s_%d" % (C_, i) for i in ids)))
     chain = ("/-- The wanted slots of the %s chain. -/\ndef wanted%s : List ℕ := %s\n\n%s\n"
              "/-- **The %s chain, one theorem**: the keyed chain at MAG's program and embedding. -/\n"
-             "theorem jet%s_check :\n    jetCheck 2 %s.weight %s.piEnc %s.%s %s.emb %s.prog\n"
+             "theorem jet%s_check :\n    jetCheckL 2 %s.weight %s.piEnc %s.%s %s.emb %s.prog\n"
              "      jd%s b%s wanted%s = true := by\n"
-             "  refine jetCheck_of (by decide +kernel) ?_ (by decide +kernel) (by decide +kernel)\n"
+             "  refine jetCheckL_of (by decide +kernel) ?_ (by decide +kernel) (by decide +kernel)\n"
              "    (by decide +kernel)\n"
              "  show ∀ kb ∈ blocks%s, %s\n"
              "  simp only [blocks%s, List.forall_mem_append, and_assoc]\n"
              "  exact ⟨%s⟩\n"
              % (C_, C_, wl, "\n".join(chunks_txt), C_, C_, CERT, CERT, CERT, CFG, CERT, JET, C_, C_, C_, C_, P_,
                 C_, ", ".join("chunk%s_%d" % (C_, c) for c in range(nch))))
-    write(pkg, base + ".Chain", ["%s.B%d" % (base, i) for i in range(len(blocks))],
+    write(pkg, base + ".Chain", ["%s.B%d" % (base, i) for i in range(len(blocks))] +
+          ["KAM.CertificateSharp.Packed.JetLift"],
           "The %s chain as one theorem" % C_, "`jetCheck_of` over the %d block theorems, the order certificate "
           "(decided on keys) and the wanted slots." % len(blocks), chain, src)
     mods.append(base + ".Chain")
     wlc = "torsionSlots 2 %s.ham.jet" % CERT if STAGE == "Low" else \
         "%s.ham.jet.v0 :: d1Slots 2 %s.ham.jet" % (CERT, CERT)
     cert_chain = ("/-- The %s chain at the certificate's own jet (the jet bridge `magBase_jet`). -/\n"
-                  "theorem jet%s_check_cert :\n    jetCheck 2 %s.weight %s.piEnc %s.%s %s.emb\n"
+                  "theorem jet%s_check_cert :\n    jetCheckL 2 %s.weight %s.piEnc %s.%s %s.emb\n"
                   "      %s.ham.jet.prog jd%s b%s (%s) = true := by\n"
                   "  rw [magBase_jet]\n  exact jet%s_check\n"
                   % (C_, C_, CERT, CERT, CERT, CFG, CERT, CERT, C_, C_, wlc, C_))
