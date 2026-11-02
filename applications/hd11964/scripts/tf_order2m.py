@@ -21,6 +21,8 @@ known finite support) and a scalar `tail` (modes beyond the window). The rules (
 Leaves: their per-mode Taylor tail (`geo_tail`: the degree-4 part times max(2, 1/(1 - q_k)), q_k = the per-mode
 degree-4/degree-3 ratio capped at 0.9; modes above 0.9 are counted) and the producer's Fourier-tail radius.
 Usage: python3 -I tf_order2m.py CELL.json GEN.json.gz OUT.json [--P=64] [--s=7/8] [--Kc=80] [--Kb=20]
+       [--fwd-slow] (diagnostic: slow derivatives' remainders emulate forward mode, per mode)
+       [--zero-Prem] (diagnostic: P's remainder 0)
        (CELL.json from `tf_cell.py --plan --cell --R0=1/s^2`). Run under the 8 GB cap, OMP_NUM_THREADS=1. Apache-2.0.
 """
 import gzip
@@ -41,6 +43,8 @@ TS, TM, JG = O2.TS, O2.TM, O2.JG
 M, MONS, IDX, DEG = TS.M, TS.MONS, TS.IDX, TS.DEG
 opt = TS.opt
 TF = TS.TF
+FWD_SLOW = "--fwd-slow" in sys.argv          # diagnostic: emulated forward-mode slow derivatives
+ZERO_PREM = "--zero-Prem" in sys.argv        # diagnostic: P's remainder set to 0
 
 
 # -------------------------------------------------------------------------------------------------- arrays
@@ -200,6 +204,15 @@ class RunM(O2.Run2):
     def dU(self, A_, j, s, name):
         out = super().dU(A_, j, s, name)
         f = 1.0 / (1.0 - float(s))
+        if FWD_SLOW:
+            # diagnostic: forward-mode slow derivatives, emulated per mode: the derivative's remainder is the
+            # input's per-mode relative remainder times the derivative's own per-mode size, times (D + 2)
+            absA, absD = self.absall(A_), self.absall(out)
+            with np.errstate(divide="ignore", invalid="ignore"):
+                rel = np.where(absA > 0, A_.maj / np.where(absA > 0, absA, 1.0), 0.0)
+            mj = (TS.D + 2) * rel * absD
+            mj = np.where(absA > 0, mj, A_.maj * f)          # modes with no polynomial part: Cauchy
+            return self.setm(out, mj, A_.mass * f + self.radii(out), A_.tail * f)
         return self.setm(out, A_.maj * f, A_.mass * f + self.radii(out), A_.tail * f)
 
     def rescale(self, A_, s, name):
@@ -450,6 +463,8 @@ def main():
     O2.KMAX[0], O2.KMAX[1] = K0, K1                    # generator modes beyond the box are dropped (debug sizes only)
     R.tag(f, 0, 0)
     Pm = R.tag(R.scaleq(f, mu, "Pmu"), 0, 0)
+    if ZERO_PREM:
+        Pm.maj, Pm.mass, Pm.tail = np.zeros(G.shape), 0.0, 0.0
     g1, _, res = O2.load_gen(gen_path, "chi1", P, R0, TS.D)
     g2, _, _ = O2.load_gen(gen_path, "chi2", P, R0, TS.D)
     t1m, t2m, gfl = gen_majorants(G, gen_path, R0, Kc, Kb)
