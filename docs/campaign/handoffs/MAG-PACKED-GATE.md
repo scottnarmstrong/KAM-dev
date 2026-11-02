@@ -129,7 +129,7 @@ definitions take `2 ^ e` with e proportional to the window's bits:
   is about 4–6 segments.
 
 **The probe that settles memory**
-- `scratchpad/normprobe/`: the landed `weightRev` and `packNorm` at windows of 37k (LG00 control), 116k and 161k
+- `~/kam-data/mag-packed/normprobe/` (runner `run.sh`): the landed `weightRev` and `packNorm` at windows of 37k (LG00 control), 116k and 161k
   slots. `LEAN_NAT_MAX_SIZE` is raised for the probe only.
 - It is written but not run.
 
