@@ -963,8 +963,10 @@ def main():
         assert all(fr["ok"].values()), fr["ok"]
         v0, d1, _ = GC.ham_jet(cert)
         fn, wf = GC.jet_nodes(fullc, [v0] + d1, 48)
-        jet = dict(low=E.lg("Jet.Low.ChainCert"), full=E.lg("Jet.Full.ChainCert"), low_data=E.lg("Jet.Low.Data"),
-                   full_data=E.lg("Jet.Full.Data"), wfull=wf, ham_ported=ham_ported, suffix=suffix,
+        jr = opt("--jet-modroot", None)        # the chains' module root (the release's grouped chain library)
+        jm = (lambda r: "%s.%s.%s" % (jr, tree, r)) if jr else E.lg
+        jet = dict(low=jm("Jet.Low.ChainCert"), full=jm("Jet.Full.ChainCert"), low_data=jm("Jet.Low.Data"),
+                   full_data=jm("Jet.Full.Data"), wfull=wf, ham_ported=ham_ported, suffix=suffix,
                    bfull=max(v[3] for v in fn.values()))
         ie = GC.inv_energy(SJ, fullc)
         assert all(r["ok"] for r in ie["rows"]) and ie["energy"]["ok"], ie
