@@ -7,9 +7,74 @@ worktrees (`v2-packed-gen-int/.lake/lg00p`, `v2-packed-gen/.lake/lg00-packed`, `
 manifest. Worker kamx-pk-gen (with kamx-conf). Branch `lg00-release` (local, never pushed), worktree
 `/home/scott/KAM-dev-worktrees/lg00-release`; `lg00-app` itself is not written.
 
-Status (2026-11-02 08:35 UTC): **the B′ release BUILT** (the baseline; below). Next, by the owner's decisions of
-2 Nov (below): option B (advice-free certificates), the v2 confinement statement and the grouped chains, on branch
-`lg00-release-b`; then the public repository.
+Status (2026-11-02 11:20 UTC): **the option-B release BUILT** on branch `lg00-release-b` (below); the B′ release
+(baseline) BUILT on `lg00-release`. Next: the public repository (prepared in `/home/scott/LG00-confinement`, no
+commit; its from-scratch build check in a fresh clone).
+
+## The option-B release: BUILT (2026-11-02 11:15 UTC; branch `lg00-release-b`, worktree
+`/home/scott/KAM-dev-worktrees/lg00-release-b`)
+
+The owner's decisions 1–3 applied to the B′ release (`scripts/release/gen_lg00_release.py`, steps `advicefree`,
+`chains` (grouped), `conf` (v2), `emit`, `audit`, `closure`, `manifest`):
+- **advice-free certificates:** `LG00.<T>.Data.Cert` = `prod_cert_gen.cert_text` of LG00's audited certificate at the
+  prefix `LG00` (byte-identical to kamx-packed's copy up to the prefix, checked); it imports only `DCoeffs`, `Ham`,
+  `W8`, `E0`; witnesses empty, the advice of `cfgLow`/`cfgFull` `[]`. The audited certificate is kept, opt-in, as
+  `LG00Audit.<T>.CertAudited` (namespace `LG00.<T>.Audited`);
+- **the v2 statement:** kamx-conf's `Theorem1` (`lg00-conf2` `05fb31f4` with the release's three edits; the
+  generator asserts sha256 `5a082358…`, kamx-conf's release file);
+- **grouped chains:** kamx-packed's `jet_prod_gen.py` (`v2-packed-group` `97c5f236`, merged) with `--prefix=LG00
+  --modroot=LG00Chains`, Full `--seg-io=13 --led-nodes=40 --group=8`, Low `--seg-io=40 --led-nodes=40 --group=8
+  --group-alone=64,71`; the library `LG00Chains` has `leanOptions := lg00LeanOptions.push ⟨`Elab.async, false⟩` in the
+  package's lakefile (no `set_option`, nothing in the core). Text check against B′'s ungrouped chains (receipt
+  `group_check.json`): all 77 + 175 block theorems of both tori identical; T″'s book, ledgers, `Data`, `ChainCert`
+  byte-identical and its chain body identical; T′'s ledgers put the wanted nodes first and its chain cuts the block
+  list into chunks (the current emitter, as T″'s; T′'s ungrouped chain predates both changes).
+
+**Build** (`lake build` per module through `run_packed.py`, one Lean process at a time, 4 GB; ledger
+`docs/campaign/studies/LG00-RELEASE-B/build_ledger.tsv`): incremental on B′'s builds (seeded by hardlinks, traces
+privatized), pass A 08:40–09:12 (the modules not waiting on the chains), pass B 09:12–11:11 (the chains and the
+rest), the audit 11:12–11:13. **784 of 784 modules pass (the default target `LG00`), and 1,332 of 1,332 with
+`LG00Audit`; 0 failed; 515 built (7,141 CPU-s), 818 found up to date by Lake; largest charge 3.71 GB
+(`LG00Chains.TP.Jet.Low.G10`, block 71 alone); `LG00.JetBridge` not rebuilt (unchanged).** No module built inside
+another's build. Every confinement module kamx-conf flagged rebuilt on the advice-free certificates
+(`Final.BoxCheck` 3.1 s, `Final.Common` 1.7 s, `TP`/`TPP` `Final.Conf` 10.1/10.2 s, `Final.Static` 2.2/2.3 s).
+
+From scratch (each module at the cost of the run that built it last): **the release 784 modules, 8,934 CPU-s (2.48
+CPU-h)** against B′'s 1,761 modules, 19,356 CPU-s (5.38 CPU-h): ×0.46; with the audit 1,332 modules, 18,036 CPU-s.
+`lake build --no-build LG00 LG00Audit`: `All targets up-to-date (5031 jobs)`. The manifest regenerated after the
+build: every row unchanged.
+
+`#print axioms` (receipt `AxRB.out`): `LG00.Confinement.lg00_confinement` (v2), `LG00.TP.lg00_kamTorus`,
+`LG00.TPP.lg00_kamTorus`, `LG00.<T>.lg00_kamTorusStatement_packed`, `LG00.TPP.lg00_hamBounds_packed`,
+`LG00.Confinement.lg00_confinement_audited`, `LG00.<T>.lg00_kamTorus_audited`, `LG00Audit.TP.cfgLow_eq`,
+`LG00Audit.TPP.wit_eq`: each `[propext, Classical.choice, Quot.sound]`.
+
+**Statements unchanged in meaning** (the owner's condition): (1) `LG00Audit.<T>.Fields`: `rfl` on every field of the
+release's `lg00Cert` against LG00's audited one (`params`, `ham`, `weightH`, `centre`, `radius`, `freqBox`, `emb`,
+`weight`, `gramInv`, `torsInv`, `piEnc`, `expHalvings`, `expOrder`; `cfgFull`, `cfgLow` with their advice emptied;
+`wit = ⟨[], [], [], []⟩`); (2) `LG00Audit.<T>.Statement`, `LG00Audit.Confinement`: `lg00_kamTorus`,
+`lg00_kamTorusStatement` and `lg00_confinement` about LG00's audited certificates, from the release's theorems by
+definitional unfolding; (3) the text of every statement is unchanged (`Main.lean` as committed; `Theorem1` is
+kamx-conf's); (4) kamx-pk-cons' elaborated-type comparison: offered; kamx-pk-cons was not running after the reboot
+(to be run, read only, when it is).
+
+**Grouping, before/after per torus** (owner decision 3; B′'s ungrouped chains 1–2 Nov night against B's grouped
+chains 2 Nov morning, same serial harness, different machine load):
+
+| torus, chain | ungrouped (B′): modules | CPU-s | peak | grouped (B): modules | CPU-s | peak | raw ratio | blocks: CPU-s B′ → B | rest (same text class): B′ → B | blocks at equal load |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---|---:|
+| T′ Low | 110 | 1373 | 3.72 GB | 45 | 842 | 3.71 GB | 0.61× | 670 → 443 | 702 → 399 (×0.57) | 1.16× |
+| T′ Full | 197 | 2159 | 3.38 GB | 44 | 1560 | 3.42 GB | 0.72× | 1289 → 1015 | 870 → 545 (×0.63) | 1.26× |
+| T″ Low | 110 | 1030 | 3.74 GB | 45 | 1156 | 3.70 GB | 1.12× | 645 → 551 | 385 → 605 (×1.57) | 0.54× |
+| T″ Full | 197 | 1786 | 4.13 GB | 44 | 1575 | 3.38 GB | 0.88× | 1270 → 740 | 516 → 835 (×1.62) | 0.36× |
+| **all four** | 614 | 6348 | | 178 | 5133 | | 0.81× | | | |
+
+The raw ratios are confounded by the load: T″'s non-block modules are byte-identical in both builds and cost
+×1.57–1.62 more in B's run; T′'s are not identical (reordered ledgers) and cost ×0.57–0.63 as much. Corrected by
+those controls, T″'s grouped blocks run at 0.36–0.54× their singles, T′'s at 1.16–1.26× (the controls disagree in
+direction, so single runs do not measure the grouping); the clean measure is kamx-packed's same-period A/B
+(V2-PACKED-GROUP: blocks 0.53× for Full, 0.66× for Low). What the release gains for certain: 614 → 178 chain
+modules, peaks ≤ 3.71 GB.
 
 ## The B′ release: BUILT (2026-11-02 08:33 UTC)
 
