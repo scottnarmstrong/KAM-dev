@@ -390,6 +390,15 @@ kamx-pk-gen's T′ table books Data at 326 modules and 3,673 CPU-s, 36 % of the 
   - Two landed segment checks decide on it at +6–12 % kernel time, so packing is about break-even for the landed
     route and a plain saving for the packed route and the release.
 
+- **PREVIEW-PACKEDTF-1** (2026-11-02, read only, for the orchestrator): a pre-audit review of kamx-hd-layer's
+  packed Taylor × Fourier layer (`hd-layer` `fad3bdf31`, `KAM/CertificateSharp/PackedTF/**`). The findings are in
+  `/home/scott/kam-tools/audits/PREVIEW-PACKEDTF-1.md`.
+  - No unsound radius or remainder handling, and no conclusion-shaped hypotheses; the blocks compose the landed
+    packed lemmas correctly; the layer is additive.
+  - Kernel-cost traps: candidate norms recomputed per probe (K1), no `_of` assembly (K2), statement form (K3, the
+    `X_N` lesson), the ramp's list walk (K4).
+  - Provenance: the receipts are not committed (P1); there are no kernel tests of the node blocks (P2).
+
 ## Resume after reboot (lemma.farm reboots 2026-11-02 05:00 UTC; `/tmp` is wiped)
 
 - **State:** everything is committed on `v2-packed-cons`. Nothing of this task lives only in `/tmp`:
