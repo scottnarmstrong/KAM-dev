@@ -1,0 +1,7 @@
+import MagP.Jet
+import KAM.Magnetic.HamExpr
+import KAM.Certificate.Expr.Diff
+import KAM.CertificateSharp.Kernel.SegDefs
+open KAM KAM.Certificate
+theorem magHam_jet_test : KAM.Magnetic.magHamExpr.jet = MagP.magJet :=
+  HamJet.eq_of_segBeq (by decide +kernel)

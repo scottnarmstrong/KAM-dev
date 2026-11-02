@@ -1,0 +1,1 @@
+magHamExpr.jet = MagP.magJet (HamJet.eq_of_segBeq, decide +kernel): exit 0, 6.33 s wall, 4.94 s user, 3.80 GB maxrss (incl. imports), 4G scope, 2026-11-02 12:23 UTC. The literal: MagP/Jet.lean (810 operations), from adv_jet.jet(2, sofx_mag.mag_ham_expr()) (mag-pilot 0098a0310).
