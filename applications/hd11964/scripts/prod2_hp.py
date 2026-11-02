@@ -37,9 +37,25 @@ determinant 1, so the bracket keeps its form in (u_r, u_t). The grid is `cover2_
 --N1/--N2 are given. --box keeps the centre and h but drops the rotation (the comparison run); --compare=ROT,BOX
 checks the two, coefficient by coefficient, through the exact substitution.
 
+The reduced-mass observable (HD11964-PROD-G, --obs): the observable bridge
+(`KAM.Application.LambdaDrift.stoppedDrift_of_approxIntegrals_obs`, `HD11964.noCrossing_of_regionBounds_obs_analytic`)
+drives the first exit by G_i = keplerAction (redMass nu mu) (Psi w) i, redMass nu mu i = nu_i / sqrt(1 + mu nu_i), and
+needs lo_i <= F_i - G_i <= hi_i on the region R(d + eps).  With --obs the producer also computes, per planet:
+  7. G_i - Lam_i on planet i's angle grid from the chart jets (mpmath, PREC bits) with the frozen definitions at
+     nu' (E' = |p|^2/(2 nu') - nu'/|q|, a' = -nu'/(2 E'), G = nu' sqrt(a')), its exact 1-D DFT (degree DJ);
+     checks: keplerAction(nu)(chart) = Lam and the closed form at u = 0;
+  8. F_i - Lam_i = D_i chi1 + D_i chi2 - 1/2 {D_i chi1, chi1} (`prod2.Prod2.run2`) on the grid to degree DJ - 1
+     (second angle derivatives of chi1 by exact inverse DFTs, the bracket on the jets) and its exact DFT;
+  9. F_i - G_i coefficient-wise, and the l1 range bounds of F - Lam, G - Lam, F - G in the form of
+     `cover2_obs`/`cover2.summary`: [c0 - s, c0 + s], s = l1(degree <= 3) - |c0| + rem, at 2^-FB rounded outward
+     (lo, hi at 2^-OUTB). The remainder is estimated: 2 x degree-4 l1 for G - Lam (degree DJ = 4), the geometric
+     continuation beyond degree 3 for F - Lam and F - G (degree DJ - 1 = 3; the float run carries degree 4 there).
+  Output: the block `obs` (ranges per planet, the coefficients of G_i - Lam_i for the layer, the checks).
+  `prodg_summary.py` compares with `cover2_obs.py`'s float records.
+
 Usage: python3 -I prod2_hp.py --out=FILE.json.gz [--N1=448] [--N2=72] [--Kc=80] [--Kb=20] [--DJ=4] [--FB=184]
        [--OUTB=160] [--check]          (--check: the float64 cross-check)
-       python3 -I prod2_hp.py --out=FILE.json.gz --plan=PLAN.json --cell=K [--box] [--check] [...]
+       python3 -I prod2_hp.py --out=FILE.json.gz --plan=PLAN.json --cell=K [--box] [--check] [--obs] [...]
        python3 -I prod2_hp.py --plan=PLAN.json --list-cells
        python3 -I prod2_hp.py --compare=ROT.json.gz,BOX.json.gz --out=SUMMARY.json
 Reading: `load_box(path, "chi1", P=128)` expands a generator to the full box at 2^P, keyed as `tf_slice.py`'s nodes.
@@ -513,6 +529,183 @@ def solve_hom(S6, Rre, Rim, inv, kcs, kbs, DJ_out):
     return np.array(out_re), np.array(out_im)
 
 
+# ------------------------------------------------------------------------- the reduced-mass observable G (PROD-G)
+def reduced_action_grid(S3, jets, nu_i, nur_i, L0, hL):
+    """G_i - Lam_i on planet i's angle grid from its chart jets (mpmath, PREC bits), with the frozen definitions at
+    nu' = redMass nu mu = nu / sqrt(1 + mu nu):  E' = |p|^2/(2 nu') - nu'/|q|,  a' = -nu'/(2 E'),  G = nu' sqrt(a')
+    (`keplerEnergy`, `keplerAxis`, `keplerAction` at `redMass nu mu`).  Returns the (M3, N) fixed-point array, the
+    largest coefficient of keplerAction(nu)(chart) - Lam (LP's chart has the heliocentric action Lam: ~0), and the
+    largest deviation of the constant term from the closed form Lam (1/sqrt((1 + k)(1 - k (2a/r - 1))) - 1),
+    k = mu nu, a = Lam^2/nu^2, at u = 0 (`keplerAction_redMass_eq_div_sqrt`)."""
+    Lam = MJ.var(S3, 0, L0, hL)
+    rows, chart_err, closed_err = [], mp.mpf(0), mp.mpf(0)
+    kk = (nu_i / nur_i) ** 2 - 1                     # = mu nu
+    a = L0 ** 2 / nu_i ** 2
+    for J in jets:
+        q0, q1, p0, p1 = J
+        P2 = p0 * p0 + p1 * p1
+        rinv = (q0 * q0 + q1 * q1).sqrt().recip()
+
+        def action(m):
+            E = P2 * (1 / (2 * m)) - rinv * m
+            return (E.recip() * (-m / 2)).sqrt() * m
+
+        g = action(nur_i) - Lam
+        chart_err = max(chart_err, max(abs(x) for x in (action(nu_i) - Lam).c))
+        r = 1 / rinv.c[0]
+        closed = L0 * (1 / mp.sqrt((1 + kk) * (1 - kk * (2 * a / r - 1))) - 1)
+        closed_err = max(closed_err, abs(g.c[0] - closed))
+        rows.append([fx(x) for x in g.c])
+    return np.array(rows, dtype=object).T.copy(), chart_err, closed_err
+
+
+def dft1(X, N, guard=32):
+    """Exact 1-D DFT of real data X (M, N) at 2^FB: (re, im) (M, N//2 + 1) at 2^FB, c_k = (1/N) sum_g x_g
+    e^{-2 pi i k g / N} (integer twiddles at 2^(FB + guard), one rounding)."""
+    TB = FB + guard
+    sc = mp.mpf(2) ** TB
+    cr = [int(mp.nint(mp.cos(2 * mp.pi * r / N) * sc)) for r in range(N)]
+    sr = [int(mp.nint(mp.sin(2 * mp.pi * r / N) * sc)) for r in range(N)]
+    K = N // 2 + 1
+    C, S = oarr((N, K)), oarr((N, K))
+    for g in range(N):
+        for k in range(K):
+            C[g, k], S[g, k] = cr[(k * g) % N], sr[(k * g) % N]
+    den = N << TB
+    re = (X.dot(C) + den // 2) // den
+    im = (-X.dot(S) + den // 2) // den
+    return re, im
+
+
+def isqrt_up(x):
+    r = math.isqrt(x)
+    return r if r * r == x else r + 1
+
+
+def range_from(deg_l1, c0, deg):
+    l1 = sum(deg_l1[: 4])
+    if deg >= 4:
+        rem, kind = 2 * deg_l1[4], "2 x degree-4 l1"
+    else:
+        d2, d3 = deg_l1[2], deg_l1[3]
+        if d3 >= d2:
+            rem, kind = None, "geometric continuation: q >= 1"
+        else:
+            num, den = 2 * d3 * d3, d2 - d3            # 2 d3 q/(1 - q), q = d3/d2
+            rem, kind = -(-num // den), "geometric continuation beyond degree 3 (x2)"
+    if rem is None:
+        return dict(lo=None, hi=None, l1=l1, rem=None, rem_kind=kind, c0=c0, deg_l1=deg_l1)
+    spread = l1 - abs(c0) + rem
+    return dict(lo=c0 - spread, hi=c0 + spread, l1=l1, rem=rem, rem_kind=kind, c0=c0, deg_l1=deg_l1)
+
+
+
+def grid_array(J, N1, N2):
+    return np.array([np.broadcast_to(np.asarray(a, dtype=object), (N1, N2)).copy() if isinstance(a, np.ndarray)
+                     else np.full((N1, N2), a, dtype=object) for a in J.c])
+
+
+def l1_by_degree(Cre, Cim, degs, mult):
+    """sum over the entries of mult x |c| (|c| rounded up at 2^FB), grouped by the monomial degree (first axis)."""
+    mod = np.vectorize(isqrt_up, otypes=[object])(Cre * Cre + Cim * Cim)
+    per_mon = (mod * mult).reshape(mod.shape[0], -1).sum(axis=1)
+    out = [0] * (max(degs) + 1)
+    for t, d in enumerate(degs):
+        out[d] += int(per_mon[t])
+    return out
+
+
+def observable_ranges(S6, S3, FL, GmL3, chi2re, chi2im, kcS, kbS, kfull, dft, inv_grid, ramp, fj, N1, N2, DJ, OUTB,
+                      nur, obs_chk):
+    """Per planet: F_i - Lam_i (degree DJ - 1, the exact DFT of its grid values: D_i chi1 - 1/2 {D_i chi1, chi1}
+    from the main pass plus D_i chi2), G_i - Lam_i (degree DJ, planet i's 1-D coefficients) and F_i - G_i (degree
+    DJ - 1, coefficient-wise difference); the l1 range bounds of each (`range_from`), and G_i - Lam_i's coefficients
+    for the layer."""
+    M3 = S6.M(DJ - 1)
+    K2h = dft.K2h
+    multb = np.array([1 if (b == 0 or (N2 % 2 == 0 and b == N2 // 2)) else 2 for b in range(K2h)], dtype=object)
+    mult2 = multb.reshape(1, 1, -1)
+    degs6 = S6.deg[:M3]
+    sh = FB - OUTB
+    a0 = kfull.index(0)
+
+    def out_range(r):
+        if r["lo"] is None:
+            return dict(r, lo=None, hi=None)
+        return dict(lo=r["lo"] >> sh, hi=-((-r["hi"]) >> sh), scale="2^-%d" % OUTB,
+                    lo_float=r["lo"] / 2.0 ** FB, hi_float=r["hi"] / 2.0 ** FB, c0=r["c0"] / 2.0 ** FB,
+                    l1=r["l1"] / 2.0 ** FB, rem=r["rem"] / 2.0 ** FB, rem_kind=r["rem_kind"],
+                    deg_l1=[x / 2.0 ** FB for x in r["deg_l1"]])
+
+    res = dict(nu_red=[mp.nstr(x, 50) for x in nur], nu_red_def="redMass nu mu i = nu_i / sqrt(1 + mu nu_i)",
+               G="keplerAction (redMass nu mu) (Psi w) i = nu' sqrt(-nu'/(2 E')), E' = |p|^2/(2 nu') - nu'/|q|",
+               F="Lam_i + D_i chi1 + D_i chi2 - 1/2 {D_i chi1, chi1} (approxIntegral2 (castAdd i) chi1 chi2)",
+               range="[c0 - s, c0 + s], s = l1(deg <= 3) - |c0| + rem (cover2.summary); rem estimated", planets={})
+    for i, name in enumerate(("c", "b")):
+        D2 = fj(inv_grid(*ramp(chi2re[:M3], chi2im[:M3], kcS if i == 0 else kbS, i), DJ - 1), DJ - 1)
+        Fg = grid_array(FL[i] + D2, N1, N2)
+        del D2
+        Fre, Fim = dft.forward(Fg, kfull)                     # (M3, N1 (kfull), K2h), 2^FB
+        del Fg
+        rF = range_from(l1_by_degree(Fre, Fim, degs6, mult2), int(Fre[0, a0, 0]), DJ - 1)
+        # G - Lam (1-D, planet i's angle), S3 monomials of degree <= DJ
+        gre, gim = GmL3[i]
+        N = N1 if i == 0 else N2
+        K = N // 2 + 1
+        m1 = np.array([1 if (k == 0 or (N % 2 == 0 and k == N // 2)) else 2 for k in range(K)],
+                      dtype=object).reshape(1, -1)
+        rG = range_from(l1_by_degree(gre, gim, S3.deg, m1), int(gre[0, 0]), DJ)
+        # F - G = (F - Lam) - (G - Lam): G - Lam at (k_c, 0) (c) or (0, k_b) (b), monomials of degree <= DJ - 1
+        vmap = CMAP if i == 0 else BMAP
+        Hre, Him = Fre.copy(), Fim.copy()
+        del Fre, Fim
+        for t3, mon3 in enumerate(S3.mons):
+            if sum(mon3) > DJ - 1:
+                continue
+            e = [0] * 6
+            for v, ex in zip(vmap, mon3):
+                e[v] = ex
+            t = S6.idx[tuple(e)]
+            for k in range(K):
+                re, im = gre[t3, k], gim[t3, k]
+                if i == 1:
+                    Hre[t, a0, k] -= re
+                    Him[t, a0, k] -= im
+                    continue
+                if k == N // 2 and N % 2 == 0:
+                    a = kfull.index(-k)
+                    Hre[t, a, 0] -= re
+                    Him[t, a, 0] -= im
+                    continue
+                a = kfull.index(k)
+                Hre[t, a, 0] -= re
+                Him[t, a, 0] -= im
+                if k > 0:
+                    a = kfull.index(-k)
+                    Hre[t, a, 0] -= re
+                    Him[t, a, 0] += im
+        rFG = range_from(l1_by_degree(Hre, Him, degs6, mult2), int(Hre[0, a0, 0]), DJ - 1)
+        del Hre, Him
+        coef = {}
+        for t3, mon3 in enumerate(S3.mons):
+            ent = {}
+            for k in range(K):
+                re = (int(gre[t3, k]) + (1 << (sh - 1))) >> sh
+                im = (int(gim[t3, k]) + (1 << (sh - 1))) >> sh
+                if re or im:
+                    ent[str(k)] = [re, im]
+            coef[",".join(map(str, mon3))] = ent
+        res["planets"][name] = dict(
+            FmL=out_range(rF), GmL=out_range(rG), FmG=out_range(rFG), checks=obs_chk[i],
+            GmL_coef=dict(vars=["u_Lam_%s" % name] + (["u_xi_c", "u_eta_c"] if i == 0 else ["u_r", "u_t"]),
+                          convention="G_i - Lam_i = sum_m u^m sum_{k >= 0} c[m][k] e^{i k lam_i} + conj (k > 0), "
+                                     "fixed point 2^-%d" % OUTB, degree=DJ, grid=N, coef=coef))
+        print("planet %s: F-L %s  G-L %s  F-G %s" % (name, ["%.4g" % x for x in (rF["lo"] / 2.0 ** FB,
+              rF["hi"] / 2.0 ** FB)], ["%.4g" % x for x in (rG["lo"] / 2.0 ** FB, rG["hi"] / 2.0 ** FB)],
+              ["%.4g" % x for x in (rFG["lo"] / 2.0 ** FB, rFG["hi"] / 2.0 ** FB)]), flush=True)
+    return res
+
+
 def main():
     if opt("compare", ""):
         rot_path, box_path = opt("compare", "").split(",")
@@ -561,6 +754,15 @@ def main():
     S6 = Space(6, DJ)
     jc = [chart(S3, nu[0], 2 * mp.pi * g / N1, Lc[0], xi_c, eta_c, (h[0], h[2], h[3])) for g in range(N1)]
     jb = [chart(S3, nu[1], 2 * mp.pi * g / N2, Lc[1], cb[0], cb[1], (h[1], h[4], h[5]), rot) for g in range(N2)]
+    obs = "--obs" in sys.argv
+    if obs:
+        nur = [nu[i] / mp.sqrt(1 + mu * nu[i]) for i in range(2)]
+        GmL3, obs_chk = [], []
+        for i, (jj, N, hL) in enumerate(((jc, N1, h[0]), (jb, N2, h[1]))):
+            X3, ce, cl = reduced_action_grid(S3, jj, nu[i], nur[i], Lc[i], hL)
+            GmL3.append(dft1(X3, N))
+            obs_chk.append(dict(chart_action_err=float(ce), closed_form_err=float(cl)))
+        print("G - Lam (charts at nu', 1-D DFT) %.1fs" % (time.time() - t0), obs_chk, flush=True)
     t1 = time.time()
     print("charts %.1fs" % (t1 - t0), flush=True)
     Q = [[embed([J[k] for J in jc], S6, CMAP, 0, N1, N2) for k in range(4)],
@@ -663,7 +865,31 @@ def main():
         t = t + A.du(xv).smul(hinv[xv]).mul(X.du(ev).smul(hinv[ev])) - A.du(ev).smul(hinv[ev]).mul(
             X.du(xv).smul(hinv[xv]))
         G2 = t if G2 is None else G2 + t
-    del A, X, AL, XL, Al, chil, chig, Ag
+    del A, AL, Al, Ag                                       # (memory: the A side is not needed below)
+    if obs:
+        # F_i - Lam_i = D_i chi1 + D_i chi2 - 1/2 {D_i chi1, chi1} (`prod2.Prod2.run2`, the Lean approxIntegral2):
+        # here the part D_i chi1 - 1/2 {D_i chi1, chi1} on the grid, degree DJ - 1 (as the float FmL)
+        M3 = S6.M(DJ - 1)
+        d2g = {}
+        for a_, b_ in ((0, 0), (0, 1), (1, 1)):
+            r1 = ramp(chi1re[:M3], chi1im[:M3], kcS if a_ == 0 else kbS, a_)
+            d2g[(a_, b_)] = fj(inv_grid(*ramp(*r1, kcS if b_ == 0 else kbS, b_), DJ - 1), DJ - 1)
+        FL = []
+        for i in range(2):
+            Di = XL[i]
+            B1 = None
+            for j in range(2):
+                t = d2g[(min(i, j), max(i, j))].mul(X.du(j).smul(hinv[j]), DJ - 1) - \
+                    Di.du(j).smul(hinv[j]).mul(XL[j], DJ - 1)
+                xv, ev = 2 + 2 * j, 3 + 2 * j
+                t = t + Di.du(xv).smul(hinv[xv]).mul(X.du(ev).smul(hinv[ev])) - Di.du(ev).smul(hinv[ev]).mul(
+                    X.du(xv).smul(hinv[xv]))
+                B1 = t if B1 is None else B1 + t
+            FL.append(Di.trunc(DJ - 1) - B1.smul(1, 1))
+            del B1
+        del d2g
+        print("{D_i chi1, chi1} %.1fs" % (time.time() - t5), flush=True)
+    del X, XL, chil, chig
     Gg = np.array([np.broadcast_to(np.asarray(a, dtype=object), (N1, N2)).copy() if isinstance(a, np.ndarray)
                    else np.full((N1, N2), a, dtype=object) for a in G2.c])
     del G2
@@ -676,6 +902,12 @@ def main():
         GSre[t, : zc + 1, 0] = 0
         GSim[t, : zc + 1, 0] = 0
     chi2re, chi2im = solve_hom(S6, GSre, GSim, inv, kcS, kbS, DJ - 1)
+    obs_res = None
+    if obs:
+        obs_res = observable_ranges(S6, S3, FL, GmL3, chi2re, chi2im, kcS, kbS, kfull, dft, inv_grid, ramp, fj,
+                                    N1, N2, DJ, OUTB, nur, obs_chk)
+        del FL
+        print("F - G ranges %.1fs" % (time.time() - t6), flush=True)
     t7 = time.time()
     print("DFT(G2), chi2 %.1fs" % (t7 - t6), flush=True)
 
@@ -743,7 +975,7 @@ def main():
         convention="chi(lam, u) = sum_m u^m sum_k c[m][k] e^{i (k_c lam_c + k_b lam_b)}, c[-k] = conj c[k]",
         OUTB=OUTB, FB=FB, grid=[N1, N2], DJ=DJ,
         chi1=pack(chi1re, chi1im, DJ), chi2=pack(chi2re, chi2im, DJ - 1),
-        T1_l1=T1, T2_l1=T2,
+        T1_l1=T1, T2_l1=T2, obs=obs_res,
         seconds=dict(charts=t1 - t0, P=t2 - t1, dftP=t3 - t2, chi1=t4 - t3, inv=t5 - t4, G2=t6 - t5, chi2=t7 - t6,
                      tails=t8 - t7))
     del Pre, Pim, Gre, Gim, Gg, chi1re, chi1im, chi2re, chi2im
