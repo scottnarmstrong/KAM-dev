@@ -56,20 +56,46 @@ Worker kamx-hd-layer, branch `hd-layer`, 2 November 2026.
 3. **The `χ*` witness amplifies too.** `ρ_P,k/|k·ω|` on `S` puts about 1% of `χ₁` (more at the small divisors
    `|k·ω| ≈ 0.18`) into its remainder. That remainder is then slow-differentiated twice inside `T₅`.
 
-## The diagnostic (running)
+## The diagnostic: design A plus forward-mode slow derivatives (emulated)
 
 `--fwd-slow` emulates forward-mode slow derivatives. Each derivative model gets a per-mode remainder equal to the
-input's per-mode *relative* remainder times the derivative's own per-mode size, times `D + 2`. Those are the
-remainders a slow-direction forward mode (product and chain rules through the program) would carry.
-- If `η` then falls under the budget, the way forward is design A plus forward-mode slow derivatives. That is close
-  to row C of the scope (5–10× the products).
-- If it does not, the input remainders themselves (a P and `χ` relative remainder of about 1%) are too large. The
-  fix is then a higher Taylor degree for the pair function and the witnesses.
+input's per-mode *relative* remainder times the derivative's own per-mode size, times `D + 2`. Everything else is as
+in design A. The rule is a heuristic emulation: a real forward mode carries its own product-rule remainders.
 
-The figures will be appended here.
+| cell, planet | `a₁` | `a₂` | `a₃` | `a₄` | `a₅` | **`η`** | against the 2.7e-7 budget |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| #49 c | 4.5e-9 | **5.0e-7** | 2.0e-9 | 7.0e-8 | 1.9e-7 | **6.8e-7** | 2.5× over |
+| #49 b | 2.0e-11 | 5.8e-8 | 7.3e-11 | 7.0e-8 | 2.0e-7 | **2.3e-7** | 0.86× |
+| #28 c | 1.2e-12 | 6.0e-8 | 1.4e-12 | 1.4e-8 | 4.1e-8 | **9.4e-8** | 0.35× |
+| #28 b | 4.1e-13 | 1.8e-8 | 4.9e-13 | 1.2e-7 | 2.7e-7 | **2.8e-7** | 1.03× |
+
+**Reading.**
+- Forward-mode slow derivatives remove most of the loss: `η` falls 10³–10⁴× from design A as scoped.
+- That leaves `η` *at* the budget, not well under it.
+- What remains is the input remainders, propagated without any amplification step:
+  - the pair function's per-mode relative remainder: 0.4% overall on #49 and 1.2% on #28, but 0.4–1.5 in the modes
+    beyond 80 on #49 (e_c 0.66);
+  - the `χ*` witness through the small divisors;
+  - the bracket truncations.
+- `a₂` on #49 c, the tail of `G₂`'s remainder beyond `S`, is that high-mode remainder.
+
+## Options (for Scott; nothing built)
+
+| option | `η` (from the mirror) | per-cell cost (est.) | Lean (est.) | verdict |
+|---|---|---:|---:|---|
+| A as scoped (angle majorants, slow Cauchy) | 1e-4 – 3e-3 | 11 / 18 CPU-h | ≈ 1800 | fails by 10³–10⁴× |
+| A + forward-mode slow derivatives (`P` to order 2, `χ₁` to order 3) | 9e-8 – 7e-7 | 50–150 CPU-h | ≈ 2500–3000 | at the budget, no margin (#49 c 2.5× over) |
+| … + Taylor degree 4 for the pair function and the leaves (M = 210) | ~ /10–/30 on the remainder parts (estimated) | ≈ 300–900 CPU-h | + producer | margin ×5–10; cover ≈ 15k–45k CPU-h |
+| … + halved cells in `(ξ_c, η_c)` instead of degree 4 (×4 cells) | ~ /10 (estimated) | ×4 cells | + producer | cover ≈ 10k–30k CPU-h |
+| relax the target: a larger `d` or a shorter `T` (the budget is `d/(margin·T)`) | unchanged | as row 2 | as row 2 | the owner's / orchestrator's call (kamx-hd11964's numbers) |
+
+**My recommendation:** do not build design A as scoped. A certified order-2 cell check at degree 3 meets the
+2.7·10⁻⁷ budget only with forward-mode slow derivatives, and then without margin on the worst cell. Getting margin
+costs one to two orders of magnitude more CPU for the full cover. The decision is Scott's.
 
 ## Files
 
 - `applications/hd11964/scripts/tf_order2m.py`: the majorant mirror, with the `--fwd-slow` and `--zero-Prem`
   diagnostics.
-- Results: `~/kam-data/hd11964/hd-layer/order2m-c{49,28}.json` and `.log`, plus the diagnostics `order2mf-*`.
+- Results: `~/kam-data/hd11964/hd-layer/order2m-c{49,28}.json`, `order2mf-c{49,28}.json` and `.log`. Copies are in
+  `docs/campaign/studies/HD-LAYER-PIECES/order2m*-c*.json`.
