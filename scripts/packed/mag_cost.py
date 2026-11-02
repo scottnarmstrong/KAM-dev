@@ -35,7 +35,9 @@ STAGES = [
 
 
 def main():
-    paths = [a for a in sys.argv[1:] if not a.startswith("--")]
+    argv = sys.argv[1:]
+    out_json = argv[argv.index("--json") + 1] if "--json" in argv else None
+    paths = [a for a in argv if not a.startswith("--") and a != out_json]
     rows = {}
     for p in paths:
         for line in open(p):
@@ -68,9 +70,8 @@ def main():
                                                         r["failed"], r["slowest"], r["slowest_cpu_s"]))
     print("total %.1f CPU-s (%.2f CPU-h); the packed route without MAG's data and the landed checks: %.1f CPU-s "
           "(%.2f CPU-h)" % (tot, tot / 3600, route, route / 3600))
-    if "--json" in sys.argv:
-        json.dump(dict(stages=out, total_cpu_s=tot, route_cpu_s=route),
-                  open(sys.argv[sys.argv.index("--json") + 1], "w"), indent=1)
+    if out_json:
+        json.dump(dict(stages=out, total_cpu_s=tot, route_cpu_s=route), open(out_json, "w"), indent=1)
 
 
 if __name__ == "__main__":
