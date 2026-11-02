@@ -139,4 +139,46 @@ theorem pairCellOk_of {D : PairData α} (hbook : jBookOk n W jb = true) (hM : 0 
 
 end Assemble
 
+/-! ### Cells given by an affine map (the region-fitted cover, HD11964-CELLS) -/
+
+section CellMap
+
+variable {α : Type} [CertArith α] [LawfulCertArith α] {n : ℕ} {W : CertWeight} {jb : JBook}
+  {d M : ℕ} {mons : ℕ → List ℕ}
+
+/-- The rational affine cell map `u ↦ c + M u` of a cover cell (`M` diagonal except an exact
+rational `2 × 2` rotation block). The layer's models live in the cell variables `u`; the map enters
+only the producer, which expands in `u`, and the cover lemma, which locates a point in a cell. -/
+def cellMap (c : Fin d → ℚ) (Mx : Fin d → Fin d → ℚ) (u : Fin d → ℂ) : Fin d → ℂ :=
+  fun i => (c i : ℂ) + ∑ j, (Mx i j : ℂ) * u j
+
+/-- A real point of the cube `|u_j| ≤ s` lies in the polydisc `D(s)`. -/
+theorem ofReal_mem_polyDisc {s : ℝ} {u : Fin d → ℝ} (hu : ∀ j, |u j| ≤ s) :
+    (fun j => (u j : ℂ)) ∈ polyDisc d s :=
+  fun j => by simpa [Complex.norm_real] using hu j
+
+/-- **The per-cell bound through a cell map**: a model, in the cell variables, of `F` composed
+with the cell map bounds `F` on the image of `D(s)`. -/
+theorem TFModel.bound_of_cellMap {sw Nw : ℕ} (hW : checkWeight W sw Nw = true) {d' : ℕ}
+    {cell : (Fin d → ℂ) → (Fin d' → ℂ)} {N : ℕ → JNode α} {r : α}
+    {F : (Fin n → ℂ) → (Fin d' → ℂ) → ℂ}
+    (hf : TFModel n W jb d M mons N r (fun θ u => F θ (cell u))) {s η : ℚ}
+    (h : tfBoundOk d M mons ((List.range M).map N) r s η = true) {θ : Fin n → ℂ}
+    (hθ : θ ∈ complexStrip n W.rho) {x : Fin d' → ℂ} (hx : ∃ u ∈ polyDisc d s, cell u = x) :
+    ‖F θ x‖ ≤ η := by
+  obtain ⟨u, hu, rfl⟩ := hx
+  exact TFModel.bound hW hf h hθ hu
+
+/-- The same at real points of a rational affine cell: `x = c + M u` with `|u_j| ≤ s`. -/
+theorem TFModel.bound_of_cell {sw Nw : ℕ} (hW : checkWeight W sw Nw = true)
+    {c : Fin d → ℚ} {Mx : Fin d → Fin d → ℚ} {N : ℕ → JNode α} {r : α}
+    {F : (Fin n → ℂ) → (Fin d → ℂ) → ℂ}
+    (hf : TFModel n W jb d M mons N r (fun θ u => F θ (cellMap c Mx u))) {s η : ℚ}
+    (h : tfBoundOk d M mons ((List.range M).map N) r s η = true) {θ : Fin n → ℂ}
+    (hθ : θ ∈ complexStrip n W.rho) {u : Fin d → ℝ} (hu : ∀ j, |u j| ≤ s) :
+    ‖F θ (cellMap c Mx (fun j => (u j : ℂ)))‖ ≤ η :=
+  TFModel.bound_of_cellMap hW hf h hθ ⟨_, ofReal_mem_polyDisc hu, rfl⟩
+
+end CellMap
+
 end KAM.CertificateSharp.PackedTF

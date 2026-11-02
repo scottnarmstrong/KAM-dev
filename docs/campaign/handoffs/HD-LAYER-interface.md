@@ -87,3 +87,13 @@ order 2 are the census's 98 products and 10.4k pair products per cell.
   for degree-3 models of the order-2 terms, and partly outside `R(d)`. Their interior worst cell is `ξ_c ≈ 0.149`,
   radius `≤ 0.006`, with `K_c ≈ 80`. The layer measures that cell too (`tf_cell.py --ec=0.5915 --Kc=80
   --h_xc=3/500 --h_ec=3/500`); see `HD-LAYER.md`.
+
+## 5. Update (02:50 UTC): the region-fitted cells (HD11964-CELLS)
+
+The cell format, as kamx-hd11964 should state the cover lemma: see `HD-LAYER.md`, "The cell format".
+- Data in the cell variables `u` (`x = c_k + M_k u`, `|u_j| ≤ 1`). `M_k` is diagonal except an exact rational
+  rotation `R(cos, sin) diag(h_ξb, h_ηb)` in `(ξ_b, η_b)`.
+- The `u` order is `(Λ_c, Λ_b, ξ_c, η_c, ξ_b, η_b)`.
+- Lean: `cellMap`, `TFModel.bound_of_cellMap` and `TFModel.bound_of_cell` in `PackedTF/Assembly.lean`.
+- `tf_cell.py --rot_b=cos,sin` produces the chart data in such a cell. The generators must be expanded through the
+  same `c_k`, `M_k`.

@@ -39,7 +39,7 @@ The data-format note for kamx-hd11964 is `docs/campaign/handoffs/HD-LAYER-interf
 | `KAM/CertificateSharp/PackedTF/Pair.lean` | 279 | **`pairCellOk`**: the cell check of the measured program, the pair function `f̃ = ½(Px² + Py²) − ν̃/√(dx² + dy²)`. **`pairCellOk_sound`**: given models of the four leaves, `sup ‖f̃‖ ≤ η` on `T_ρ × D(s)`. |
 | `KAM/CertificateSharp/PackedTF/Ramp.lean` | 146 | The axis ramp, list-walk form: `pcRamp`, `packBal`, `rampKeyOk`; `SRep_ramp`, `PCRep.ramp`, `slotSum_rampSlots`. |
 | `KAM/CertificateSharp/PackedTF/Fast.lean` | 235 | The packed norm on a balanced weight table: `natPackB`, **`rowsPack_eq_mul`** (`rowsPack w s₀ C rs = natPack (w s₀) rs · C`), `weightRevB = weightRev`, `packNormB`, `pnormB`. The B-variants `jRedWB`, `jRedB`, `jRenormB`, `jCandB`, `tfCoefOkB`, `tfAddOkB`, `tfAffZOkB`, `tfScaleZOkB`, each **proved equal** to its twin (`…_eq`). |
-| `KAM/CertificateSharp/PackedTF/Assembly.lean` | 142 | Pinned candidates (`candNode`, `candPinOk`, `candPinOk_sound`, `TFModel.candPin`). The assembly lemmas `tfMulOk_of` and **`pairCellOk_of`** (PREVIEW-PACKEDTF-1, K1 and K2). |
+| `KAM/CertificateSharp/PackedTF/Assembly.lean` | 184 | Pinned candidates (`candNode`, `candPinOk`, `candPinOk_sound`, `TFModel.candPin`). The assembly lemmas `tfMulOk_of` and **`pairCellOk_of`** (PREVIEW-PACKEDTF-1, K1 and K2). The cell map: `cellMap`, **`TFModel.bound_of_cellMap`**, `TFModel.bound_of_cell` (HD11964-CELLS). |
 | `KAM/CertificateSharp/PackedTF/BlockTests.lean` | 487 | Generated toy kernel tests: a positive case and a one-ulp negative case for every block (21 theorems, default build, 2.3 s). |
 | `KAM/CertificateSharp/PackedTF/Kepler.lean` | 156 | The Kepler witness at function level: `fixed_point_ball` (Banach on a ball), **`TFRep.fixedPoint`**, `kepler_lipschitz`. |
 | `KAM/CertificateSharp/PackedTF/Tests.lean` | 46 | Cheap default kernel tests of the pair tables (`partOk`/`pgOk`; repeated, missing and wrong pairs are refused). |
@@ -337,6 +337,50 @@ kernel-cost and provenance items:
 
   All five decide `false`. On toy nodes, the ten `…_bad` theorems of `BlockTests.lean` (one per block) decide
   `false` too.
+
+## The cell format (for the cover lemma, HD11964-CELLS)
+
+**Choice: the producer's polynomial data in the cell variables.** The layer never sees physical coordinates: every
+model is a function of `(θ, u)` on `T_ρ × D(1)`. A non-diagonal cell map therefore changes nothing in the kernel
+check.
+
+**A cell `k`** (exact rationals):
+- the centre `c_k ∈ ℚ⁶`;
+- the matrix `M_k ∈ ℚ^{6×6}`, diagonal except an exact rotation block in `(ξ_b, η_b)`:
+  `M_k|(ξ_b, η_b) = R(cos, sin) · diag(h_ξb, h_ηb)` with `cos² + sin² = 1` exactly;
+- the variable order `u = (u_Λc, u_Λb, u_ξc, u_ηc, u_ξb, u_ηb)`, and the cell `x = c_k + M_k u`, `|u_j| ≤ 1`;
+- the angles `θ = λ/2π`, characters `e^{2πi k·θ}`; the slow variables are those of the LP chart
+  `w = ((λ, ξ), (Λ, η))`.
+
+**The producer** expands every function in `u` through that map.
+- `tf_cell.py --rot_b=cos,sin` puts the rotation into the jets (`ξ_b, η_b = c + R diag(h) u`), so every Taylor
+  coefficient handed to the kernel is a coefficient of `u^m`.
+- `prod2_hp.py`'s generators must be expanded the same way: the same `c_k`, `M_k`, and `u` order.
+
+**Lean** (`Assembly.lean`):
+- `cellMap c Mx u = fun i => c i + Σ_j Mx i j · u j` (rational entries);
+- `TFModel.bound_of_cellMap`: a model, in the cell variables, of `θ, u ↦ F θ (cell u)` and its passing
+  `tfBoundOk` give `‖F θ x‖ ≤ η` for every `x = cell u`, `u ∈ D(s)`;
+- `TFModel.bound_of_cell`: the same at real points, `x = cellMap c Mx u` with `|u_j| ≤ s`.
+
+**The cover lemma (kamx-hd11964).** For every point of the region, or of its rotation representatives, there is a
+cell `k` and a real `u` with `|u_j| ≤ 1` and `x = cellMap c_k M_k u`, so `u = M_k⁻¹(x − c_k)`; then
+`bound_of_cell` applies. The leaves' models are hypotheses about `θ, u ↦ chart(c_k + M_k u)`, i.e. the composed
+functions, whatever `M_k` is.
+
+## Owner rulings (orchestrator, 2 November 2026)
+
+- **`P = 64` is adopted for the HD 11964 cover.**
+  - `P = 128` cannot run at the worst cell: its window exceeds the kernel's `2^24`-bit `Nat.pow` cap.
+  - The evidence that `P = 64` loses nothing: `plan-summary-p64.json` against `plan-summary-full.json`.
+    Same cell, same box: every model's remainder agrees to 5·10⁻¹³ relative, identical at the printed digits (`dx 5.02e-3`, `dx² 5.83e-2`,
+    `r₂ 0.113`, `s 0.318`, `y 0.142`, `f 0.394`), and `f`'s bound `η = 1.526` in both. The remainders are
+    Taylor-truncation dominated.
+  - `P = 64` also costs ×0.47 (CPU and kernel) and ×0.55 memory (the like-for-like table).
+- **The balanced weight table stays in the new additive module `PackedTF/Fast.lean`**, with its equality proof
+  (`weightRevB_eq`), used by this layer only. No edit to the landed `Norm.lean`.
+- **The go/no-go on the full 10³-yr run is Scott's.** The orchestrator's estimate for the fitted 50-cell cover,
+  optimized, is ≈ 400–620 CPU-h.
 
 ## What is not done, and what is only estimated
 

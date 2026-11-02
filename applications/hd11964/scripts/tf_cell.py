@@ -11,7 +11,7 @@ are computed on a grid of N_j values of lam_j with mpmath at PREC bits (Kepler b
 Fourier coefficients by an exact integer DFT at scale 2^FB. Output (JSON): per planet and function the
 coefficients c_k (|k| <= K_j) of each monomial, as integers at scale 2^FB, and the alias and tail estimates.
 
-Usage: python3 -I tf_cell.py OUT.json [--Kc=140] [--Kb=20] [--Nc=512] [--Nb=64] [--ec=0.6] [--h_xc=3/100 ...]
+Usage: python3 -I tf_cell.py OUT.json [--Kc=140] [--Kb=20] [--Nc=512] [--Nb=64] [--ec=0.6] [--h_xc=3/100 ...] [--rot_b=3/5,4/5]
 Run under the 8 GB cap (systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0 nice -n 10 ...).
 Apache-2.0.
 """
@@ -161,11 +161,17 @@ def kepler_scalar(v0, v1, lam):
     return F
 
 
-def chart_jets(S, nu, lam, Lam0, xi0, eta0, h):
-    """Jets of (qx, qy, px, py) at the angle lam; variables (Lam, xi, eta) = centre + h u."""
+def chart_jets(S, nu, lam, Lam0, xi0, eta0, h, rot=None):
+    """Jets of (qx, qy, px, py) at the angle lam; variables (Lam, xi, eta) = centre + M u with
+    M = diag(h), or, with rot = (cs, sn) (an exact rotation), the (xi, eta) block R(cs, sn) diag(h1, h2)."""
     Lam = Jet.var(S, 0, Lam0, h[0])
-    xi = Jet.var(S, 1, xi0, h[1])
-    eta = Jet.var(S, 2, eta0, h[2])
+    if rot is None:
+        xi = Jet.var(S, 1, xi0, h[1])
+        eta = Jet.var(S, 2, eta0, h[2])
+    else:
+        cs, sn = rot
+        xi = Jet.var(S, 1, xi0, h[1] * cs) + Jet.var(S, 2, 0, -h[2] * sn)
+        eta = Jet.var(S, 1, eta0, h[1] * sn) + Jet.var(S, 2, 0, h[2] * cs)
     G = (xi * xi + eta * eta) * mp.mpf(0.5)
     K = 1 - G / Lam
     be = ((1 - G / (Lam * 2)) / Lam).sqrt()
@@ -208,14 +214,14 @@ def dft_int(vals, N, K):
     return out
 
 
-def planet(m, j, centre, h, N, K):
+def planet(m, j, centre, h, N, K, rot=None):
     nu = HM.R(m.nu[j])
     S = Space(3, DJ)
     grid = []
     t0 = time.time()
     for k in range(N):
         lam = 2 * mp.pi * k / N
-        grid.append(chart_jets(S, nu, lam, centre[0], centre[1], centre[2], h))
+        grid.append(chart_jets(S, nu, lam, centre[0], centre[1], centre[2], h, rot))
     t1 = time.time()
     funcs = {}
     scale = mp.mpf(2) ** FB
@@ -249,10 +255,15 @@ def main():
     cen_c = (Lc[0], xi_c, mp.mpf(0))
     cen_b = (Lc[1], mp.mpf(0), mp.mpf(0))
     pc = planet(m, 0, cen_c, [HM.R(h["Lc"]), HM.R(h["xc"]), HM.R(h["ec"])], Nc, Kc)
-    pb = planet(m, 1, cen_b, [HM.R(h["Lb"]), HM.R(h["xb"]), HM.R(h["eb"])], Nb, Kb)
+    rot = None
+    if opt("rot_b", ""):                                # --rot_b=cs,sn: an exact rational rotation of (xi_b, eta_b)
+        cs, sn = (Fr(x) for x in opt("rot_b", "").split(","))
+        assert cs * cs + sn * sn == 1, "rot_b must be an exact rotation"
+        rot = (HM.R(cs), HM.R(sn))
+    pb = planet(m, 1, cen_b, [HM.R(h["Lb"]), HM.R(h["xb"]), HM.R(h["eb"])], Nb, Kb, rot)
     res = dict(FB=FB, DJ=DJ, prec=PREC, ec=str(ec), nu=[str(x) for x in m.nu], mu=str(m.mu),
                centre=dict(Lam=[mp.nstr(x, 30) for x in Lc], xi_c=mp.nstr(xi_c, 30), Gam_c=mp.nstr(Gc, 30)),
-               h={k: str(v) for k, v in h.items()}, c=pc, b=pb,
+               h={k: str(v) for k, v in h.items()}, rot_b=opt("rot_b", ""), c=pc, b=pb,
                vars=["dLam_c", "dLam_b", "dxi_c", "deta_c", "dxi_b", "deta_b"])
     with open(out, "w") as fh:
         json.dump(res, fh)
