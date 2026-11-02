@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """V2-PACKED-GROUP (untrusted tooling, read-only): the same-period grouping A/B (`group_ab.sh`) by round.
 
-Usage: group_ab_sum.py LOGDIR_ROUND1 [LOGDIR_ROUND2 ...] > OUT.json
-For each round: the three grouped modules `LG00PG.FC.G<k>` and their 24 singles `LG00P.FC.T<i>` (CPU = user + sys,
-wall, the largest sampled charge, all exit 0 without a memory kill), the CPU saved and the saving per module
-removed (21 per round). Rounds once, at the end.
+Usage: group_ab_sum.py [--stage=Full|Low] LOGDIR_ROUND1 [LOGDIR_ROUND2 ...] > OUT.json
+For each round: the three grouped modules `LG00PG.FC.G<k>` (Low: `GL<k>`) and their singles `LG00P.FC.T<i>` (Low:
+`TL<i>`) (CPU = user + sys, wall, the largest sampled charge, all exit 0 without a memory kill), the CPU saved and
+the saving per module removed (singles minus 3 per round). Rounds once, at the end.
 """
 import json
 import statistics as st
 import sys
 
-GROUPS = {2: range(16, 24), 10: range(80, 88), 18: range(144, 152)}
+GROUPS = {"Full": {2: range(16, 24), 10: range(80, 88), 18: range(144, 152)},
+          "Low": {1: range(8, 16), 5: range(40, 48), 9: range(65, 71)}}
+STAGE = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--stage=")), "Full")
+SFX = "" if STAGE == "Full" else "L"
 
 
 def cost(d, m):
@@ -25,16 +28,17 @@ def cost(d, m):
 
 def main():
     rounds = []
-    for d in sys.argv[1:]:
-        g = {k: cost(d, "LG00PG.FC.G%d" % k) for k in GROUPS}
-        s = {i: cost(d, "LG00P.FC.T%d" % i) for ids in GROUPS.values() for i in ids}
+    G = GROUPS[STAGE]
+    removed = sum(len(ids) for ids in G.values()) - len(G)
+    for d in [a for a in sys.argv[1:] if not a.startswith("--")]:
+        g = {k: cost(d, "LG00PG.FC.G%s%d" % (SFX, k)) for k in G}
+        s = {i: cost(d, "LG00P.FC.T%s%d" % (SFX, i)) for ids in G.values() for i in ids}
         r = dict(grouped_cpu=sum(x["cpu"] for x in g.values()), singles_cpu=sum(x["cpu"] for x in s.values()),
                  grouped_peak=max(x["peak"] for x in g.values()), singles_peak=max(x["peak"] for x in s.values()),
                  all_ok=all(x["ok"] for x in list(g.values()) + list(s.values())),
-                 per_group={k: dict(grouped=g[k]["cpu"], singles=sum(s[i]["cpu"] for i in GROUPS[k]))
-                            for k in GROUPS})
+                 per_group={k: dict(grouped=g[k]["cpu"], singles=sum(s[i]["cpu"] for i in G[k])) for k in G})
         r["saved_cpu"] = r["singles_cpu"] - r["grouped_cpu"]
-        r["saved_per_module_removed"] = r["saved_cpu"] / 21
+        r["saved_per_module_removed"] = r["saved_cpu"] / removed
         r["ratio"] = r["grouped_cpu"] / r["singles_cpu"]
         rounds.append(r)
     out = dict(rounds=rounds, median_ratio=st.median(r["ratio"] for r in rounds),

@@ -1,9 +1,13 @@
-# V2-PACKED-GROUP handoff (kamx-packed): grouped block modules, and T″'s Full chain rebuilt grouped
+# V2-PACKED-GROUP handoff (kamx-packed): grouped block modules, and T″'s two chains rebuilt grouped
 
 Task (orchestrator, 2 Nov, after V2-PACKED-FIXEDCOST):
 - implement `--group=8`, Full by count and Low by memory with B71/B64 alone;
 - rebuild T″ Full grouped, under 4 GB, as the A/B check against PROD-TPP's 2,149.4 CPU-s, and report;
 - record the ruling in the design.
+
+Follow-up (orchestrator): build T″ Low grouped too (12 modules, B64/B71 alone) as the matching check, if it fits
+before 04:30. Start each process only while anon memory is below 18 GB, for the headroom of kamx-pk-gen's release
+build. The grouping goes into the release package later, by owner decision.
 
 **Ruling:** `Elab.async false` is a per-library option in the generated packages' Lake configuration (the
 `leanOptions` of the chain library). It is never a `set_option` line in a module, and never in KAM-dev's core
@@ -43,9 +47,27 @@ package `.lake/v2-packed-prod/pkg` of this worktree only.
     714 CPU-s saved, 4.7 per module removed at PROD-TPP's speed, and 6.4 under today's load.
 - **Wall time at three processes.** The block wave took 6.5 min (Data 02:19:28 → Chain 02:26:00) against PROD-TPP's
   9.6 min (22:11:04 → 22:20:43), on a slower machine.
-- **Low (emission only, not built):** `--group=8 --group-alone=64,71` gives 12 block modules: 10 groups of up to
-  8, plus B64 and B71 alone. Its text is the built Low chain's, and the default options reproduce the built Low
-  chain byte for byte (Checks).
+- **T″'s Low chain, grouped, is one theorem too:** `LG00P.TPP.jetLowG_check` and `jetLowG_check_cert`.
+  - It has 45 modules instead of 110. `--group=8 --group-alone=64,71` gives 12 block modules: 10 groups of up to 8,
+    plus B64 and B71 alone.
+  - All pass, with no memory kill. The largest charge is 3.83 GB, B71 alone (G10); PROD-TPP sampled that block at
+    3.72 GB. The axioms are standard.
+  - Its text is the built Low chain's after renaming, and the default options reproduce the built Low chain byte
+    for byte (Checks).
+- **Low, raw: 879.9 CPU-s against PROD-TPP's 1,789.3 (−51%).** This time the machine was faster:
+  - the 33 modules besides the blocks cost 415.7 CPU-s against 677.5 (×0.61);
+  - the 22 singles of the A/B cost 197.2 against PROD-TPP's 311.0 (×0.63).
+- **Low, same-period A/B: 0.66×.**
+  - Three groups (8–15, 40–47, 65–70; 22 blocks), interleaved, two rounds: grouped 129.8 / 131.5 CPU-s against
+    singles 197.2 / 197.2. That is 3.5 CPU-s saved per module removed, on a quiet machine.
+  - Charges: 3.35 GB grouped against 3.29 GB singles.
+  - Low's blocks carry more kernel work each (14.4 CPU-s on average at PROD-TPP against Full's 8.7), so the fixed
+    part is a smaller share.
+- **The Low chain at equal speed: about −21%.** At PROD-TPP's speed, 1,789.3 → about 1,415 CPU-s, with the blocks
+  at 1,111.9 → about 737. Today, ungrouped about 1,116 against grouped 879.9. The block wave took 3.0 min
+  (Data 03:02:32 → Chain 03:05:34) against PROD-TPP's 7.5 min (21:48:31 → 21:56:04).
+- **The whole torus (T″, Low + Full) at PROD-TPP's speed:** 3,938.7 → about 2,850 CPU-s (−28%, about 1,090 saved).
+  FIXEDCOST projected 870–1,160 (22–29%).
 
 ## What was done
 
@@ -69,9 +91,12 @@ package `.lake/v2-packed-prod/pkg` of this worktree only.
     `LG00PG.…FullG.G0` and `…Led0`; only the core options for `LG00P.…Full.B0`.
 - **`scripts/packed/run_par.sh`:** the block wave matches `B<i>` or `G<g>`.
 - **`scripts/packed/prod_sum.py`:** the block class matches `B<i>` or `G<g>`.
-- **`scripts/packed/group_pipe.sh`:** the T″ Full grouped run (emit, build; resumable, DEADLINE 04:30).
-- **`scripts/packed/group_ab_gen.py`, `group_ab.sh`, `group_ab_sum.py`:** the same-period A/B. The probes are
-  copies under `LG00P.FC.*` / `LG00PG.FC.*`, removed afterwards; `group_ab_gen.py` rewrites them.
+- **`scripts/packed/group_pipe.sh [Full|Low]`:** T″'s grouped run of one chain (emit, build; resumable,
+  DEADLINE 04:30).
+- **`scripts/packed/group_ab_gen.py`, `group_ab.sh`, `group_ab_sum.py`** (`--stage=Low` / `STAGE=Low` for Low):
+  the same-period A/B.
+  - The probes are copies under `LG00P.FC.*` / `LG00PG.FC.*`, removed afterwards; `group_ab_gen.py` rewrites them.
+- **`scripts/packed/group_emit_check.py`:** compares an emission with the built chain, text for text.
 - **Design:** `docs/campaign/design/V2-PACKED.md` §12.14 records the fixed cost, the grouping and the ruling.
 
 ## Measured (receipts `docs/campaign/studies/V2-PACKED-GROUP/`)
@@ -101,15 +126,41 @@ Each cell is grouped / the eight singles. The grouped probes cost what the same 
 
 The emission (Python, under the 8G cap) took 11 min 42 s for Full.
 
+T″ Low, by class. PROD-TPP's Low ran 1 Nov, 21:43–21:56 UTC; the grouped Low ran 2 Nov, 03:00–03:06 UTC. Both
+used three processes, each under 4G. The certificate copy (4 modules, 17.5 CPU-s) is shared and was not rebuilt.
+
+| class | PROD-TPP modules | CPU-s | GROUP modules | CPU-s | largest charge (GROUP) |
+|---|---:|---:|---:|---:|---:|
+| book | 1 | 4.7 | 1 | 2.8 | 0.45 GB |
+| ledger parts | 29 | 647.1 | 29 | 393.1 | 1.01 GB |
+| data | 1 | 12.2 | 1 | 8.6 | 0.82 GB |
+| block theorems | 77 | 1,111.9 | 12 | 464.3 | 3.83 GB |
+| chain | 1 | 9.8 | 1 | 8.0 | 1.18 GB |
+| `_cert` | 1 | 3.7 | 1 | 3.2 | 0.45 GB |
+| **total** | 110 | **1,789.3** | 45 | **879.9** | 3.83 GB |
+
+The Low same-period A/B (`group_ab_low_summary.json`), CPU-s, grouped / singles:
+
+| round (order) | group 1 (8–15) | group 5 (40–47) | group 9 (65–70) | grouped | singles | ratio |
+|---|---|---|---|---:|---:|---:|
+| 1 (groups first) | 35.5 / 60.9 | 46.0 / 70.3 | 48.3 / 66.0 | 129.8 | 197.2 | 0.658 |
+| 2 (reversed) | 35.8 / 60.1 | 46.4 / 71.6 | 49.3 / 65.6 | 131.5 | 197.2 | 0.667 |
+
+The grouped probes cost about what the same groups cost in the chain build: G1 39.8, G5 47.0, G9 49.4 CPU-s.
+
 ## Checks
 
 - **Grouped Full build.** 44 modules, all `exit 0`, no OOM kill; the largest charge was 3.39 GB.
+- **Grouped Low build.** 45 modules, all `exit 0`, no OOM kill; the largest charge was 3.83 GB (B71 alone).
+  - Before it was built, the emitted `LG00PG.TPP.Jet.LowG` matched the built Low chain text for text, in the
+    package itself (`emit_check_lowG_pkg.json`).
 - **Text identity with PROD-TPP's chain** (Result). Checked with Python on the package, after renaming
   `LG00PG.TPP.Jet.FullG` → `LG00P.TPP.Jet.Full` and `FullG` → `Full`.
 - **Axioms** (`audit/axiomsG.out`):
   - `jetFullG_check`, `jetFullG_check_cert`, `blkFullG_0` and `blkFullG_174` depend on `[propext, Classical.choice,
     Quot.sound]`;
   - `#print axioms` was run by `lean` on a scratch file (`audit/AxiomsG.lean.txt`).
+  - Likewise `jetLowG_check`, `jetLowG_check_cert`, `blkLowG_0` and `blkLowG_76` (`audit/axiomsLowG.out`).
 - **The existing builds are intact:** `lake build --no-build` of the four `ChainCert` targets after the lakefile
   change: up to date.
 - **Low, by emission into a scratch directory** (not built; `emit_check_low_default.json`, `emit_check_lowG.json`,
@@ -135,10 +186,12 @@ The emission (Python, under the 8G cap) took 11 min 42 s for Full.
 
 ## Uncertainties
 
-- **Load.** The comparison with PROD-TPP's 2,149.4 is confounded by the machine's load (×1.39–1.50). The
-  same-period A/B is the clean measure; the −33% applies its ratio to the whole chain.
-- **Low's grouped chain** is emitted but not built. Its groups' charges are projected from the singles' receipts:
-  at most 3.37 GB, plus the 0.13 GB growth seen on Low's four heaviest blocks merged.
+- **Load.** The comparisons with PROD-TPP's figures are confounded by the machine's load: ×1.39–1.50 slower for
+  Full, ×0.61–0.63 for Low. The same-period A/Bs are the clean measure, and −33% and −21% apply their ratios to the
+  whole chains.
+- **The saving per module removed depends on the load:** 6.4 CPU-s (busy, Full's A/B), 3.5 (quiet, Low's A/B) and
+  4.0–5.3 in FIXEDCOST.
+- **B71 alone** reached 3.83 GB, 0.46 GB below the 4 GiB cap. It was 3.72 GB at PROD-TPP, sampled every 0.2 s.
 
 ## Errata and deviations
 
@@ -147,21 +200,20 @@ The emission (Python, under the 8G cap) took 11 min 42 s for Full.
 
 ## Next
 
-- **Adopt the grouping in the landing package:**
+- **The release package adopts the grouping later, by owner decision** (it re-emits the chains):
   - the chain library with `Elab.async false` (`prod_pkg_gen.py --chain-lib=…`);
   - `--group=8` for Full and `--group=8 --group-alone=64,71` for Low.
-  - The chain modules then live under the chain library's root. Moving the existing chains there means re-emitting
-    them, a rebuild of about 1,400–1,450 CPU-s per Full chain at PROD-TPP's speed.
-- **Low** (T′ and T″): build a grouped chain when it is wanted. T″'s groups are in `TPPLowGPlan.json`.
-  - T′'s PROD receipts have one Low block above 3.5 GB: B71 at 3.76 GB, with B64 next at 3.46 GB.
-  - `--group-alone=64,71` covers T′ as well.
+  - At PROD-TPP's speed, a grouped Full chain costs about 1,435 CPU-s and a grouped Low chain about 1,415.
+- **T′'s Low.** Its PROD receipts have one block above 3.5 GB: B71 at 3.76 GB, with B64 next at 3.46 GB.
+  `--group-alone=64,71` covers T′ as well.
 - The consumers' theorems (`jetFull_check_cert` …) keep their statements under the new names (`jetFullG_…`). A
   consumer switching to the grouped chain changes only the imported module and the name.
 
 ## Resume after reboot (lemma.farm reboots at 05:00 UTC Mon 2 Nov; /tmp is wiped)
 
-**State at 02:55 UTC (2 Nov).**
-- Done and committed on `v2-packed-group`: the grouped T″ Full chain built, the A/B, and the Low emission check.
+**State at 03:11 UTC (2 Nov).**
+- Done and committed on `v2-packed-group`: T″'s grouped Full and Low chains built, both same-period A/Bs, and the
+  emission checks.
 - No process of mine is running, and nothing needs rerunning.
 - The built grouped chain is in the package (`.lake/v2-packed-prod/pkg/LG00PG/…` and its `.lake/build`), under
   `/home`, so it survives the reboot. The package's `lakefile.lean` now has the `LG00PG` library
@@ -169,13 +221,20 @@ The emission (Python, under the 8G cap) took 11 min 42 s for Full.
 
 Commands (from the worktree root, branch `v2-packed-group`):
 ```
-# the grouped T'' Full chain: emit (if modules_TPP_FullG.txt is missing, about 12 min) and build; resumable
-DEADLINE= nohup bash scripts/packed/group_pipe.sh > .lake/v2-packed-prod/tpp/group_pipe.log 2>&1 &
-# the same-period A/B (about 6 min at J = 3), its summary, and the removal of its probes
+# the grouped T'' chains: emit (if the module list is missing; Full about 12 min, Low about 3.5) and build;
+# resumable
+DEADLINE= nohup bash scripts/packed/group_pipe.sh Full > .lake/v2-packed-prod/tpp/group_pipe.log 2>&1 &
+DEADLINE= nohup bash scripts/packed/group_pipe.sh Low > .lake/v2-packed-prod/tpp/group_pipe_low.log 2>&1 &
+# the same-period A/Bs (about 6 min each at J = 3), their summaries, and the removal of their probes
 DEADLINE= bash scripts/packed/group_ab.sh
+DEADLINE= STAGE=Low bash scripts/packed/group_ab.sh
 python3 -I scripts/packed/group_ab_sum.py .lake/v2-packed-prod/logs/group_ab_r1 .lake/v2-packed-prod/logs/group_ab_r2
+python3 -I scripts/packed/group_ab_sum.py --stage=Low .lake/v2-packed-prod/logs/group_ab_low_r1 \
+  .lake/v2-packed-prod/logs/group_ab_low_r2
 python3 -I scripts/packed/group_ab_gen.py .lake/v2-packed-prod/pkg --remove
 # the receipts by class
 python3 -I scripts/packed/prod_sum.py docs/campaign/studies/V2-PACKED-GROUP/modules_TPP_FullG.txt \
   .lake/v2-packed-prod/logs/group_full
+python3 -I scripts/packed/prod_sum.py docs/campaign/studies/V2-PACKED-GROUP/modules_TPP_LowG.txt \
+  .lake/v2-packed-prod/logs/group_low
 ```

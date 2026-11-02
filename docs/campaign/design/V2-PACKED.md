@@ -906,6 +906,12 @@ block of `--group-alone=i,j,…` gets a module of its own.
   singles, 6.4–6.5 CPU-s saved per module removed, at the same charge.
 - **At equal speed the Full chain costs about 33% less:** about 1,435 CPU-s against 2,149.4. The block wave took
   6.5 min against 9.6.
+- **T″'s Low chain, grouped** (`jetLowG_check`, with B64 and B71 alone): 45 modules instead of 110, all passing,
+  largest charge 3.83 GB (B71 alone), standard axioms.
+  - Same-period A/B: 0.66×, 3.5 CPU-s per module removed on a quiet machine.
+  - At equal speed: about 1,415 CPU-s against 1,789.3 (−21%).
+- **The torus (T″, Low + Full) at PROD-TPP's speed:** about 2,850 CPU-s against 3,938.7 (−28%).
+- **Adoption:** the release package takes the grouping later, by owner decision (it re-emits the chains).
 
 ## 13. Packed frames and the packed route-A-refined engine (branch `v2-packed-frames`; `docs/campaign/handoffs/V2-PACKED-FRAMES.md`)
 

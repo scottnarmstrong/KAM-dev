@@ -1,3 +1,4 @@
 LG00PG/TPP/Jet/FullG/G0 {'relaxedAutoImplicit': False, 'autoImplicit': False, 'Elab.async': False}
 LG00PG/TPP/Jet/FullG/Led0 {'relaxedAutoImplicit': False, 'autoImplicit': False, 'Elab.async': False}
 LG00P/TPP/Jet/Full/B0 {'relaxedAutoImplicit': False, 'autoImplicit': False}
+LG00PG/TPP/Jet/LowG/G0 {'relaxedAutoImplicit': False, 'autoImplicit': False, 'Elab.async': False}

@@ -1,0 +1,525 @@
+{
+ "modules": 45,
+ "missing": [],
+ "all_pass": true,
+ "cpu_s": 879.9,
+ "wall_s": 879.3,
+ "max_charged_bytes": 3831709696,
+ "by_class": {
+  "book": {
+   "modules": 1,
+   "cpu_s": 2.8,
+   "wall_s": 2.7,
+   "max_charged_bytes": 449011712
+  },
+  "ledger": {
+   "modules": 29,
+   "cpu_s": 393.1,
+   "wall_s": 392.0,
+   "max_charged_bytes": 1009164288
+  },
+  "data": {
+   "modules": 1,
+   "cpu_s": 8.6,
+   "wall_s": 8.5,
+   "max_charged_bytes": 818122752
+  },
+  "blocks": {
+   "modules": 12,
+   "cpu_s": 464.3,
+   "wall_s": 465.2,
+   "max_charged_bytes": 3831709696
+  },
+  "chain": {
+   "modules": 1,
+   "cpu_s": 8.0,
+   "wall_s": 7.9,
+   "max_charged_bytes": 1184210944
+  },
+  "chain_cert": {
+   "modules": 1,
+   "cpu_s": 3.2,
+   "wall_s": 3.1,
+   "max_charged_bytes": 446611456
+  }
+ },
+ "largest": [
+  {
+   "module": "LG00PG.TPP.Jet.LowG.G10",
+   "peak": 3831709696,
+   "cpu": 12.479999999999999
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.G8",
+   "peak": 3490832384,
+   "cpu": 11.790000000000001
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.G7",
+   "peak": 3370598400,
+   "cpu": 62.33
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.G9",
+   "peak": 3352084480,
+   "cpu": 49.36
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.G6",
+   "peak": 3342729216,
+   "cpu": 57.5
+  }
+ ],
+ "rows": [
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Book",
+   "klass": "book",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 2.81,
+   "user": 1.82,
+   "wall": 2.68,
+   "peak": 449011712
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led0",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 10.61,
+   "user": 9.53,
+   "wall": 10.51,
+   "peak": 743129088
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led1",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 12.44,
+   "user": 11.45,
+   "wall": 12.38,
+   "peak": 923803648
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led2",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 11.280000000000001,
+   "user": 10.24,
+   "wall": 11.19,
+   "peak": 772075520
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led3",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 10.93,
+   "user": 9.87,
+   "wall": 10.81,
+   "peak": 748302336
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led4",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 12.57,
+   "user": 11.44,
+   "wall": 12.48,
+   "peak": 859176960
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led5",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 13.89,
+   "user": 12.72,
+   "wall": 13.86,
+   "peak": 933310464
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led6",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 13.32,
+   "user": 12.34,
+   "wall": 13.19,
+   "peak": 861728768
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led7",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 12.7,
+   "user": 11.52,
+   "wall": 12.67,
+   "peak": 871550976
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led8",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 14.64,
+   "user": 13.48,
+   "wall": 14.5,
+   "peak": 971972608
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led9",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 11.870000000000001,
+   "user": 10.75,
+   "wall": 11.74,
+   "peak": 817422336
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led10",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 16.86,
+   "user": 15.63,
+   "wall": 16.73,
+   "peak": 1001443328
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led11",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 13.81,
+   "user": 12.71,
+   "wall": 13.71,
+   "peak": 916754432
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led12",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 12.149999999999999,
+   "user": 11.03,
+   "wall": 12.2,
+   "peak": 861614080
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led13",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 14.02,
+   "user": 12.81,
+   "wall": 14.03,
+   "peak": 923131904
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led14",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 15.61,
+   "user": 14.35,
+   "wall": 15.61,
+   "peak": 982302720
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led15",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 15.379999999999999,
+   "user": 14.19,
+   "wall": 15.34,
+   "peak": 983371776
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led16",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 14.73,
+   "user": 13.55,
+   "wall": 14.6,
+   "peak": 944545792
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led17",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 15.83,
+   "user": 14.69,
+   "wall": 15.8,
+   "peak": 994058240
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led18",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 13.72,
+   "user": 12.5,
+   "wall": 13.63,
+   "peak": 883359744
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led19",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 15.42,
+   "user": 14.26,
+   "wall": 15.39,
+   "peak": 966377472
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led20",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 15.93,
+   "user": 14.8,
+   "wall": 15.86,
+   "peak": 1009164288
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led21",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 14.850000000000001,
+   "user": 13.64,
+   "wall": 14.8,
+   "peak": 938176512
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led22",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 15.04,
+   "user": 13.94,
+   "wall": 15.01,
+   "peak": 979095552
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led23",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 13.08,
+   "user": 11.83,
+   "wall": 13.04,
+   "peak": 879509504
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led24",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 15.18,
+   "user": 13.95,
+   "wall": 15.74,
+   "peak": 970465280
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led25",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 16.0,
+   "user": 14.81,
+   "wall": 16.11,
+   "peak": 965496832
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led26",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 14.36,
+   "user": 13.07,
+   "wall": 14.31,
+   "peak": 913928192
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led27",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 11.25,
+   "user": 9.88,
+   "wall": 11.23,
+   "peak": 816418816
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Led28",
+   "klass": "ledger",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 5.58,
+   "user": 4.49,
+   "wall": 5.54,
+   "peak": 569712640
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Data",
+   "klass": "data",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 8.6,
+   "user": 7.45,
+   "wall": 8.5,
+   "peak": 818122752
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.G0",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 32.03,
+   "user": 29.81,
+   "wall": 32.0,
+   "peak": 2766921728
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.G1",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 39.79,
+   "user": 35.48,
+   "wall": 39.77,
+   "peak": 2706604032
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.G2",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 41.7,
+   "user": 38.77,
+   "wall": 42.05,
+   "peak": 2828873728
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.G3",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 43.93,
+   "user": 41.65,
+   "wall": 44.03,
+   "peak": 2908585984
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.G4",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 32.019999999999996,
+   "user": 29.4,
+   "wall": 31.95,
+   "peak": 2926288896
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.G5",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 47.03,
+   "user": 44.75,
+   "wall": 46.95,
+   "peak": 3088424960
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.G6",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 57.5,
+   "user": 54.61,
+   "wall": 57.55,
+   "peak": 3342729216
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.G7",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 62.33,
+   "user": 59.57,
+   "wall": 62.29,
+   "peak": 3370598400
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.G8",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 11.790000000000001,
+   "user": 10.15,
+   "wall": 11.92,
+   "peak": 3490832384
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.G9",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 49.36,
+   "user": 47.1,
+   "wall": 49.33,
+   "peak": 3352084480
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.G10",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 12.479999999999999,
+   "user": 10.53,
+   "wall": 13.12,
+   "peak": 3831709696
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.G11",
+   "klass": "blocks",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 34.29,
+   "user": 32.38,
+   "wall": 34.22,
+   "peak": 3209777152
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.Chain",
+   "klass": "chain",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 7.970000000000001,
+   "user": 6.9,
+   "wall": 7.86,
+   "peak": 1184210944
+  },
+  {
+   "module": "LG00PG.TPP.Jet.LowG.ChainCert",
+   "klass": "chain_cert",
+   "exit": 0,
+   "oom": 0,
+   "cpu": 3.1799999999999997,
+   "user": 2.11,
+   "wall": 3.09,
+   "peak": 446611456
+  }
+ ]
+}
