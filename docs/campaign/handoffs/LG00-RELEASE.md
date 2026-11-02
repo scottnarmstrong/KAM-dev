@@ -11,6 +11,38 @@ Status (2026-11-02 11:20 UTC): **the option-B release BUILT** on branch `lg00-re
 (baseline) BUILT on `lg00-release`. Next: the public repository (prepared in `/home/scott/LG00-confinement`, no
 commit; its from-scratch build check in a fresh clone).
 
+## The public repository (owner decision 6): prepared, `/home/scott/LG00-confinement` (no commit)
+
+- **Sync** (`scripts/release/sync_public.py DEST`): an allowlist (the release's and the audit's closures, the two
+  roots, and the furniture in `scripts/release/public/`: `README.md`, `LICENSE` (Apache 2.0, as `KAM-dev`),
+  `CITATION.cff`, `docs/STATEMENT.md`, `docs/ERRATA-AND-DEVIATIONS.md`, `scripts/Axioms.lean`,
+  `scripts/AxiomsAudit.lean`), a public `lakefile.lean` (`package «lg00-confinement»`, `require kam from git
+  "https://github.com/scottnarmstrong/KAM-dev.git" @ "617c5ddb0b3a…"`, libraries `LG00` (default), `LG00Chains`
+  (`Elab.async false`), `LG00Audit`), a `lake-manifest.json` with `kam` pinned and the inherited Mathlib stack, the
+  `lean-toolchain`. `git init` only: the release commit waits for the author's sign-off.
+- **The pin.** `KAM-dev` is public (`gh repo view`: `isPrivate: false`). Its commit `617c5ddb0` (the landing of
+  `v2-packed-land`, on `main`) carries, byte for byte, the 432 core modules the package imports, the toolchain and the
+  manifest of this release (checked against `main` `a3ca3c887` too: identical).
+- **Scrub and lint.** Comments and docstrings only (the text outside comments is asserted unchanged, file by file):
+  internal task names, workers, private paths, internal documents and audit identifiers are rewritten or removed
+  (rules in the script), over-long comment lines reflowed. The lint (forbidden references anywhere in the tree;
+  comment lines ≤ 100) reports 0. Every `.lean` file is a module; no `sorry`, `admit`, `axiom`, `native_decide`,
+  `set_option`. The README's and `docs/STATEMENT.md`'s Lean blocks are verbatim substrings of their sources, each
+  followed by `:=`.
+- **Size.** 1,335 Lean files, 740 MB (the chains' ledgers ≈ 664 MB of hex literals).
+- **Defaults taken, for the orchestrator's ruling:** the generated sources are committed as Lean files (not an
+  archive); the generator scripts are not shipped yet (they reference the campaign's tooling and inputs: a scrubbed
+  `generator/` with the small JSON inputs is the proposal); `LG00Audit` ships, opt-in; the package is
+  `lg00-confinement`.
+- **Fresh-clone build check: RUNNING** (`~/kam-data/lg00-repo-check/`): the synced tree in a scratch repository with
+  a provisional commit (`src/`, "scratch: fresh-clone build check (not the release commit)"), cloned (`clone/`);
+  `lake exe cache get` (Mathlib from its cache; `KAM-dev` cloned from GitHub at `617c5ddb`); then every module built
+  from source, the needed `KAM-dev` modules included, one Lean process at a time (`clone_build.sh`:
+  `run_packed.py --fresh --src-root …/kam --local KAM`; `LG00.JetBridge` alone at 7152M), started 11:18 UTC; ledger
+  `~/kam-data/lg00-repo-check/build/`. Then `lake env lean scripts/Axioms.lean` in the clone and the build figures
+  into the README (`BUILD_FIGURES`). Resume: rerun `bash ~/kam-data/lg00-repo-check/clone_build.sh` (export
+  `XDG_RUNTIME_DIR=/run/user/1004` and `DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1004/bus` after a reboot).
+
 ## The option-B release: BUILT (2026-11-02 11:15 UTC; branch `lg00-release-b`, worktree
 `/home/scott/KAM-dev-worktrees/lg00-release-b`)
 
