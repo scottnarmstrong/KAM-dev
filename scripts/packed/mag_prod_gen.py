@@ -24,6 +24,10 @@ CERT = "MagP.Data.base"
 BACK = "KAM.Magnetic.MagBackend"
 JET = "magJet"
 NS = "MagP"
+# option 2 (a second scratch package): the module root and a tag appended to the chain's names; the namespace stays
+# `MagP` (defaults: the gate's names, unchanged)
+ROOT = os.environ.get("MAG_ROOT", NS)
+TAG = os.environ.get("MAG_TAG", "")
 
 HEAD = """/-
 Copyright (c) 2026 Scott Armstrong, Zohar Komargodski. All rights reserved.
@@ -176,8 +180,8 @@ def emit_chain():
     blocks, node_of, cands = JP.plan_blocks(C, D, S, steps, CH, wits)
     assert not cands
     cert = JP.order_cert(blocks)
-    C_, CFG = STAGE, "cfg" + STAGE
-    base = "%s.Jet.%s" % (NS, C_)
+    C_, CFG = STAGE + TAG, "cfg" + STAGE
+    base = "%s.Jet.%s" % (ROOT, C_)
     mods = []
     wanted = sorted(set(D["wanted"]))      # Low: d2 repeats the constant slot 0
     lift = lambda nd: JG.mul_load(C.LU0, C.Lb, nd.A, 1) if nd.u else nd.A   # `jetLoadL` (JetLift.lean)

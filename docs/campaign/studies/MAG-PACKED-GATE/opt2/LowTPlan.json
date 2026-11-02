@@ -1,0 +1,378 @@
+{
+ "stage": "Low",
+ "source": "mag-pilot 0098a0310, box 43x25",
+ "blocks": [
+  {
+   "i": 0,
+   "kind": "actions",
+   "heavy": 0,
+   "imports": 0,
+   "exports": 3
+  },
+  {
+   "i": 1,
+   "kind": "tstart",
+   "heavy": 1,
+   "imports": 0,
+   "exports": 3
+  },
+  {
+   "i": 2,
+   "kind": "tstep",
+   "heavy": 12,
+   "imports": 3,
+   "exports": 2
+  },
+  {
+   "i": 3,
+   "kind": "tstep",
+   "heavy": 12,
+   "imports": 3,
+   "exports": 2
+  },
+  {
+   "i": 4,
+   "kind": "tstep",
+   "heavy": 12,
+   "imports": 3,
+   "exports": 2
+  },
+  {
+   "i": 5,
+   "kind": "tstep",
+   "heavy": 10,
+   "imports": 3,
+   "exports": 2
+  },
+  {
+   "i": 6,
+   "kind": "texp",
+   "heavy": 0,
+   "imports": 2,
+   "exports": 1
+  },
+  {
+   "i": 7,
+   "kind": "pows",
+   "heavy": 2,
+   "imports": 2,
+   "exports": 2
+  },
+  {
+   "i": 8,
+   "kind": "tstart",
+   "heavy": 1,
+   "imports": 0,
+   "exports": 3
+  },
+  {
+   "i": 9,
+   "kind": "tstep",
+   "heavy": 12,
+   "imports": 3,
+   "exports": 2
+  },
+  {
+   "i": 10,
+   "kind": "tstep",
+   "heavy": 12,
+   "imports": 3,
+   "exports": 2
+  },
+  {
+   "i": 11,
+   "kind": "tstep",
+   "heavy": 12,
+   "imports": 3,
+   "exports": 2
+  },
+  {
+   "i": 12,
+   "kind": "tstep",
+   "heavy": 10,
+   "imports": 3,
+   "exports": 2
+  },
+  {
+   "i": 13,
+   "kind": "texp",
+   "heavy": 0,
+   "imports": 2,
+   "exports": 1
+  },
+  {
+   "i": 14,
+   "kind": "pows",
+   "heavy": 2,
+   "imports": 2,
+   "exports": 2
+  },
+  {
+   "i": 15,
+   "kind": "tstart",
+   "heavy": 1,
+   "imports": 0,
+   "exports": 3
+  },
+  {
+   "i": 16,
+   "kind": "tstep",
+   "heavy": 12,
+   "imports": 3,
+   "exports": 2
+  },
+  {
+   "i": 17,
+   "kind": "texp",
+   "heavy": 0,
+   "imports": 2,
+   "exports": 1
+  },
+  {
+   "i": 18,
+   "kind": "pows",
+   "heavy": 1,
+   "imports": 2,
+   "exports": 1
+  },
+  {
+   "i": 19,
+   "kind": "tstart",
+   "heavy": 1,
+   "imports": 0,
+   "exports": 3
+  },
+  {
+   "i": 20,
+   "kind": "tstep",
+   "heavy": 12,
+   "imports": 3,
+   "exports": 2
+  },
+  {
+   "i": 21,
+   "kind": "texp",
+   "heavy": 0,
+   "imports": 2,
+   "exports": 1
+  },
+  {
+   "i": 22,
+   "kind": "pows",
+   "heavy": 1,
+   "imports": 2,
+   "exports": 1
+  },
+  {
+   "i": 23,
+   "kind": "chars",
+   "heavy": 8,
+   "imports": 8,
+   "exports": 8
+  },
+  {
+   "i": 24,
+   "kind": "seg",
+   "heavy": 10,
+   "imports": 2,
+   "exports": 11
+  },
+  {
+   "i": 25,
+   "kind": "seg",
+   "heavy": 10,
+   "imports": 8,
+   "exports": 8
+  },
+  {
+   "i": 26,
+   "kind": "seg",
+   "heavy": 10,
+   "imports": 13,
+   "exports": 7
+  },
+  {
+   "i": 27,
+   "kind": "seg",
+   "heavy": 10,
+   "imports": 7,
+   "exports": 8
+  },
+  {
+   "i": 28,
+   "kind": "seg",
+   "heavy": 10,
+   "imports": 3,
+   "exports": 11
+  },
+  {
+   "i": 29,
+   "kind": "seg",
+   "heavy": 1,
+   "imports": 10,
+   "exports": 10
+  },
+  {
+   "i": 30,
+   "kind": "seg",
+   "heavy": 1,
+   "imports": 14,
+   "exports": 6
+  },
+  {
+   "i": 31,
+   "kind": "seg",
+   "heavy": 5,
+   "imports": 12,
+   "exports": 8
+  },
+  {
+   "i": 32,
+   "kind": "seg",
+   "heavy": 10,
+   "imports": 2,
+   "exports": 11
+  },
+  {
+   "i": 33,
+   "kind": "seg",
+   "heavy": 2,
+   "imports": 9,
+   "exports": 11
+  },
+  {
+   "i": 34,
+   "kind": "seg",
+   "heavy": 5,
+   "imports": 13,
+   "exports": 7
+  },
+  {
+   "i": 35,
+   "kind": "seg",
+   "heavy": 3,
+   "imports": 11,
+   "exports": 9
+  },
+  {
+   "i": 36,
+   "kind": "seg",
+   "heavy": 10,
+   "imports": 2,
+   "exports": 11
+  },
+  {
+   "i": 37,
+   "kind": "seg",
+   "heavy": 1,
+   "imports": 9,
+   "exports": 10
+  },
+  {
+   "i": 38,
+   "kind": "seg",
+   "heavy": 5,
+   "imports": 13,
+   "exports": 7
+  },
+  {
+   "i": 39,
+   "kind": "seg",
+   "heavy": 5,
+   "imports": 13,
+   "exports": 7
+  },
+  {
+   "i": 40,
+   "kind": "seg",
+   "heavy": 8,
+   "imports": 11,
+   "exports": 9
+  },
+  {
+   "i": 41,
+   "kind": "seg",
+   "heavy": 10,
+   "imports": 11,
+   "exports": 7
+  },
+  {
+   "i": 42,
+   "kind": "seg",
+   "heavy": 10,
+   "imports": 14,
+   "exports": 4
+  },
+  {
+   "i": 43,
+   "kind": "seg",
+   "heavy": 6,
+   "imports": 14,
+   "exports": 6
+  },
+  {
+   "i": 44,
+   "kind": "seg",
+   "heavy": 3,
+   "imports": 6,
+   "exports": 3
+  }
+ ],
+ "ledger_nodes": 220,
+ "ledger_parts": 19,
+ "wanted": [
+  0,
+  2,
+  105,
+  107,
+  794,
+  795,
+  796,
+  797,
+  798,
+  799
+ ],
+ "b": 22300745198530623141535718272648361505980416,
+ "wanted_radii": {
+  "0": [
+   0.0,
+   0.0
+  ],
+  "2": [
+   0.0,
+   1.0
+  ],
+  "105": [
+   1.0972754068146873e-11,
+   0.9355957057480859
+  ],
+  "107": [
+   1.0696521430034057e-11,
+   0.6131633097845796
+  ],
+  "794": [
+   2.960817130233e-11,
+   0.05390946538329187
+  ],
+  "795": [
+   1.9636890647209664e-11,
+   0.033201017052074976
+  ],
+  "796": [
+   9.591063017393305e-10,
+   1.0795733844147306
+  ],
+  "797": [
+   6.407391452920147e-10,
+   0.6681318418203865
+  ],
+  "798": [
+   6.407391452920147e-10,
+   0.6681318418203865
+  ],
+  "799": [
+   4.2842832379011515e-10,
+   0.419519264867424
+  ]
+ }
+}

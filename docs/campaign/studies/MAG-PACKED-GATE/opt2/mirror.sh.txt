@@ -1,0 +1,15 @@
+#!/bin/bash
+# option 2: the Low mirror at the small box, then the truncated torsion/frames/invariance mirrors
+export XDG_RUNTIME_DIR=/run/user/1004 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1004/bus OMP_NUM_THREADS=1
+cd /home/scott/KAM-dev-worktrees/mag-packed
+J=/home/scott/kam-data/mag-packed/jet; O=/home/scott/kam-data/mag-packed/opt2; HK=$1; HL=$2
+wait_anon() { while :; do a=$(awk '/^anon /{print int($2/1e9)}' /sys/fs/cgroup/user.slice/user-1004.slice/memory.stat); [ "$a" -lt 16 ] && break; sleep 30; done; }
+if [ ! -f $J/Low_${HK}x${HL}.json ] || [ "$3" = "extract" ]; then
+  wait_anon; bash scripts/packed/py_capped.sh scripts/packed/mag_jet_extract.py /home/scott/kam-data/mag-packed/data $J/Low_${HK}x${HL}.json --stage=Low --box=$HK,$HL > $O/extract_${HK}x${HL}.log 2>&1 || { echo EXTRACT-FAIL; exit 1; }
+fi
+[ -f $J/low_${HK}x${HL}_mirror.pkl ] && mv $J/low_${HK}x${HL}_mirror.pkl $O/old_low_${HK}x${HL}_mirror.pkl
+wait_anon
+/usr/bin/time -f "%e s wall %U user %M KB exit %x" bash scripts/packed/py_capped.sh scripts/packed/mag_jet.py $J/Low_${HK}x${HL}.json --stage=Low --mirror-only --cache=$J/low_${HK}x${HL}_mirror.pkl ${WMIN:+--wmin=$WMIN} > $O/low_${HK}x${HL}_mirror.log 2>&1 || { echo MIRROR-FAIL; tail -5 $O/low_${HK}x${HL}_mirror.log; exit 1; }
+wait_anon
+/usr/bin/time -f "%e s wall %U user %M KB exit %x" bash scripts/packed/py_capped.sh scripts/packed/mag_tors_t.py /home/scott/kam-data/mag-packed/data $J/Low_${HK}x${HL}.json $J/low_${HK}x${HL}_mirror.pkl $J/Full_111x65.json $J/full_111x65_mirror.pkl $O/tors_${HK}x${HL} --box=$HK,$HL > $O/tors_${HK}x${HL}.log 2>&1 || { echo TORS-FAIL; tail -8 $O/tors_${HK}x${HL}.log; exit 1; }
+echo DONE; grep -E "gram core|torsion final|frames|invariance" $O/tors_${HK}x${HL}.log | cut -c1-400

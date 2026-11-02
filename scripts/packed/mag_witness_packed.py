@@ -12,6 +12,7 @@ digits, the Hamiltonian claims `dh`, `dx`, `d2x`, `d2h` kept from MAG's witness,
 Writes OUT.json and, with a package directory, PKG/MagP/WitnessP.lean (`refClaimP`, `refinedWitP`: MAG's own
 witness emitter `mag_sofx_lean.emit_witness`, the definitions renamed into the namespace `MagP`).
 Usage: python3 -I scripts/packed/mag_witness_packed.py DATA TORS_PKL OUT.json [PKG]
+       python3 -I scripts/packed/mag_witness_packed.py --clean-only IN.json OUT.json
 """
 import json
 import os
@@ -26,7 +27,32 @@ CORE = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.set_int_max_str_digits(0)
 
 
+# fields of MAG's `mag_witness.json` entry that describe MAG's own claims (landed corner-bound frame checks), not
+# this witness: moved under `inherited_from_mag` in the JSON (AUDIT-MAG-PACKED-GATE-1 C3)
+STALE = ("frameMajorants", "frame_parts", "disp_min")
+
+
+def clean(res):
+    """The JSON record: the stale fields moved under `inherited_from_mag`, and where each claim is checked."""
+    r = {k: v for k, v in res.items() if k not in STALE}
+    inh = {k: res[k] for k in STALE if k in res}
+    ex = dict(res.get("exact", {}))
+    if "frame" in ex:
+        inh["exact_frame"] = ex.pop("frame")
+        r["exact"] = ex
+    r["inherited_from_mag"] = dict(note="MAG's mag_witness.json values for MAG's own claims (landed corner-bound "
+                                        "frame tests); not about this witness", **inh)
+    r["checked"] = dict(frames="kernel: MagP.pkFramesJ (packed frame tests at these claims)",
+                        hamClaim="kernel: MagP.magHamClaim (the Hamiltonian claims are MAG's)",
+                        refinedCore="kernel: MagP.magRefinedCore", okB="this script (Python mirror)")
+    return r
+
+
 def main():
+    if sys.argv[1] == "--clean-only":          # re-record an existing JSON (no recomputation)
+        src, dst = sys.argv[2:4]
+        json.dump([clean(json.load(open(src))[0])], open(dst, "w"), indent=1, default=str)
+        return
     data, torsp, out = sys.argv[1:4]
     tmp = tempfile.mkdtemp(prefix="magwit-")
     blob = subprocess.run(["git", "-C", CORE, "show", "0098a0310:scripts/magnetic/sofx_mag.py"],
@@ -75,7 +101,7 @@ def main():
                             cbar=[str(w["cbar"][s]) for s in range(KP)], ctail=str(w["ctail"]), sB=str(w["sB"]),
                             sT=str(w["sT"]), sLt=str(w["sLt"]), sN=str(w["sN"]), sNt=str(w["sNt"]), t=str(w["t"]),
                             R={k: str(v) for k, v in newR.items()}))
-    json.dump([res], open(out, "w"), indent=1, default=str)
+    json.dump([clean(res)], open(out, "w"), indent=1, default=str)
     print("new R", {k: str(v) for k, v in newR.items()})
     assert ok and disp_ok and (fin is True or (isinstance(fin, (list, tuple)) and fin[0])), "the witness fails"
     if len(sys.argv) > 4:

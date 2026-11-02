@@ -17,20 +17,30 @@ Brief: `/home/scott/kam-tools/briefs/MAG-PACKED-GATE.md` (2026-11-02). Worker ka
 - `#print axioms MagP.mag_certifiedTorus`: `[propext, Classical.choice, Quot.sound]`
   (`docs/campaign/studies/MAG-PACKED-GATE/build/axioms.txt`).
 - `MagP.Data.base` is MAG's certificate as MAG's own emitter writes it (`mag_sofx_lean.py` from mag-pilot
-  `0098a031`, on the JSON whose SHA256SUMS pass). The only changes are the namespace and one import path (§3 below).
-  Its identity with mag-pilot's `KAM.Magnetic.Data.Mag.base` holds by construction. It is not kernel-compared,
-  because mag-pilot's data modules are not on main.
+  `0098a031`, on the JSON whose SHA256SUMS pass). There are three changes, all mechanical (§3 below):
+  - the names: `KAM.Magnetic.Data.Mag.` becomes `MagP.Data.`, in module names and the namespace;
+  - one import path: mag-pilot's `KAM.Magnetic.Support.Format` becomes main's `KAM.Magnetic.Data.Format`, which is
+    the same text;
+  - **an added `open KAM.Magnetic KAM.Magnetic.Data` line** (`open KAM.Magnetic` in `Witness.lean`). It restores
+    the names that MAG's nested namespace `KAM.Magnetic.Data.Mag` resolves on its own.
+- AUDIT-MAG-PACKED-GATE-1 reran MAG's emitter and found exactly these changes. It also checked in the kernel, against
+  `mag_cert.json`, every field the statement reads, so the added `open` line changes no meaning there.
+- The theorem at MAG's own constant `KAM.Magnetic.Data.Mag.base` is the bridge of the section "For MAG", item 3.
 - The witness is `MagP.refinedWitP`: MAG's Hamiltonian claims and packed-bound frame claims (finding B). It is
   untrusted input, and `CertifiedTorus` does not mention it.
 
 **The build.**
 - The package has 807 modules (`.lake/mag-packed/pkg`, opt-in, on no branch's library). The last harness pass
   (`run-main6`) gives "806 passed, 0 failed": every module in `MagP.PK.Main`'s closure.
-- 26 modules ran under the owner's 8 GB exception (below). All others ran at the 4 GB cap, at most 2 at a time,
-  and only while user anon memory was below 18 GB.
+- The 807th is `MagP.Data.Witness`, MAG's own witness module. MAG's emitter writes it and it is counted in the
+  package and the cost, but it is outside the theorem's closure.
+- 26 modules ran under the 8 GB exception, by the orchestrator's ruling of 2 Nov, about 15:05 UTC (below). All
+  others ran at the 4 GB cap, at most 2 at a time, and only while user anon memory was below 18 GB.
 
-**The 8 GB exceptions.** Each ran alone (`--jobs 1`), was started only while user anon memory was below 12 GB, and
-had no other Lean process of mine beside it. The receipts are in `build/exceptions_8G.tsv`, with ledgers
+**The 8 GB exceptions** follow the orchestrator's ruling of 2 Nov, about 15:05 UTC: "the oversized modules may run
+with an 8 GB cap (MemoryMax=8G, MemorySwapMax=0), strictly ONE such process at a time, started only while user anon
+memory < 12 GB, with no other Lean process of yours running alongside it". Each ran alone (`--jobs 1`), was started
+only while user anon memory was below 12 GB, and had no other Lean process of mine beside it. The receipts are in `build/exceptions_8G.tsv`, with ledgers
 `ledger_exc.tsv` and `ledger_exc2.tsv`. CPU is user + sys; the peak is the cgroup's charged peak.
 
 | modules | count | charged peak (GB) | CPU-s each |
@@ -45,9 +55,18 @@ had no other Lean process of mine beside it. The receipts are in `build/exceptio
 
 No exception module was OOM-killed (`oom_kill 0` in every receipt).
 
-**Cost against MAG's projection (30–130 CPU-h for the landed route, mag-pilot `FREEZE-PROPOSAL.md`).**
-Measured over all ten run ledgers (last passing row per module, current modules only; `build/cost.txt`,
-`build/cost.json`, `scripts/packed/mag_cost.py`):
+**Cost against MAG's projection.**
+- **MAG's 30–130 CPU-h is a pre-freeze PROJECTION, not a measurement.** It is from mag-pilot
+  `docs/explorations/mag/FREEZE-PROPOSAL.md`: "certificate emission and kernel check" on the landed route, at
+  CertFixed 160–192 with about 1.7–2.3k keys. MAG has built no Lean data. The certificate actually issued is
+  CertFixed 128 with 2,407 keys.
+- **The packed figures below are measured Lean CPU only.** They exclude:
+  - the Python generation (mirrors and emitters). The timed runs total about 0.3 h wall (Low mirror 489 s, Full
+    mirror 267 s, torsion mirror 114 s, Full chain emitter 76 s), and the data emitter, the Low chain emitter, the
+    witness and `mag_pk_gen` were not timed;
+  - the 0.30 CPU-h of failed attempts (below).
+- They are measured over all ten run ledgers: the last passing row per module, current modules only
+  (`build/cost.txt`, `build/cost.json`, `scripts/packed/mag_cost.py`).
 
 | stage | modules | CPU-s | CPU-h | peak GB |
 |---|---:|---:|---:|---:|
@@ -65,11 +84,12 @@ Measured over all ten run ledgers (last passing row per module, current modules 
 | **all, one torus** | **807** | **≈ 14,750** | **≈ 4.1** | **6.48** |
 | **the packed route proper** (without MAG's data and landed checks) | 624 | 7,829 | **2.17** | 6.48 |
 
-- **About 7–32× below MAG's projection all-in, and 14–60× for the packed route proper.** MAG's data, 1.9 CPU-h,
-  is paid by either route.
+- **About 7–32× below MAG's projection all-in, and 14–60× for the packed route proper.** This compares a
+  measurement with an estimate made under other parameters (above). MAG's data, 1.9 CPU-h, is paid by either
+  route.
 - **Estimates.** 12 modules have no passing ledger row, because their receipts were overwritten by a later reuse
   check: 9 advice books, `MagP.Data.Witness`, `MagP.Jet` and `MagP.WitnessP`. The last three were built by hand
-  for the bridge and the witness. They are estimated at the measured mean of the advice books (46.4 s) and at
+  for the bridge and the witness. `MagP.Data.Witness` is outside the theorem's closure but counted here. They are estimated at the measured mean of the advice books (46.4 s) and at
   about 5 s for each small module.
 - **Fixed cost.** About 4–6 CPU-s of each module is the process's import load (e.g. `PK.Main`: 8.2 s in all). So
   roughly 1 CPU-h of the 4.1 is per-process fixed cost, which grouping (`Elab.async false` chain libraries, as
@@ -161,8 +181,9 @@ less.
 **2. What MAG imports.**
 - **The theorem:** `MagP.PK.Main` (`MagP.mag_certifiedTorus`); optionally `MagP.PK.Landed.Static`
   (`MagP.magStatic`).
-- **Its closure, 807 modules:**
-  - MAG's data `MagP.Data.*`: 168 modules, MAG's emitter output renamed;
+- **The package, 807 modules (806 in the theorem's closure):**
+  - MAG's data `MagP.Data.*`: 168 modules, MAG's emitter output renamed (167 of them in the closure: MAG's own
+    witness module `MagP.Data.Witness` is not imported);
   - the jet `MagP.Jet` and its bridge `MagP.JetBridge` (`magHamExpr.jet = magJet`);
   - the witness `MagP.WitnessP`;
   - the chains `MagP.Jet.{Low,Full}.*`: 393 modules;
@@ -259,7 +280,8 @@ route runs at the data box: windows of 116k slots, about 45 Mbit. The shift vari
 - at LG00's size the two tables are equal (checked in the kernel).
 - So the balanced table is needed, and it is enough.
 
-**2. The shift layer: new core files, standard axioms** (`KAM/CertificateSharp/Packed/Shift/`, 1,165 lines):
+**2. The shift layer: new core files, standard axioms** (`KAM/CertificateSharp/Packed/Shift/`, 1,253 lines at the
+gate):
 - `Base`: the window-sized leaves as shifts (`periodicS`, `boxPatS`, `boxOkS`, `digitShiftS`, `packAbsS`, the
   halved weight table `weightRevS`, `packNormS`, `pnormS`, `pcUnitS`, `pcUnitSubS`, `zPartS`, `zResS`, `slotAtS`,
   `jSpreadS`), each with an equality lemma `…S_eq` to the landed definition;
@@ -328,8 +350,8 @@ products on the 116k-slot window, two window norms, and decodes memo lists of 1�
 - 1.76 CPU-h is MAG's certificate data, of which 1.73 CPU-h is the advice books, which the packed route never
   evaluates.
 - 1.47 CPU-h is the packed route, including everything built above.
-- MAG's own projection for the landed route is 30–130 CPU-h (`docs/explorations/mag/FREEZE-PROPOSAL.md` on
-  mag-pilot).
+- MAG's own pre-freeze projection for the landed route (an estimate, not a measurement) is 30–130 CPU-h
+  (`docs/explorations/mag/FREEZE-PROPOSAL.md` on mag-pilot).
 
 **Ways forward (for the orchestrator):**
 1. **A higher per-process cap for the window-scale consumer modules** (about 60 modules, serial, e.g. 8 GB). This

@@ -13,7 +13,12 @@ later `KAM.Magnetic.Data.Mag` tree generated from the same JSON is the same data
 
 Writes PKG/MagP/Data/*.lean and PKG/MagP/Data/EMIT.json (the pins: mag-pilot commit, emitter blob, the JSON
 checksums, the SHA-256 of every emitted file).
-Usage: python3 -I scripts/packed/mag_data_emit.py DATA PKG [--rev=0098a0310]
+With `--keep-ns --root=R` (the bridge to MAG's own constants, AUDIT-MAG-PACKED-GATE-1 C1): the declarations keep
+MAG's namespace `KAM.Magnetic.Data.Mag` (so every constant has the name it will have in MAG's own data modules, e.g.
+`KAM.Magnetic.Data.Mag.base`), no `open` line is added, and only the module paths change, to `R.Data.X` (a scratch
+package cannot host modules under `KAM.`: the core library claims that prefix), with the same Format import path.
+Writes PKG/R/Data/*.lean and EMIT.json.
+Usage: python3 -I scripts/packed/mag_data_emit.py DATA PKG [--rev=0098a0310] [--keep-ns --root=R]
 """
 import hashlib
 import json
@@ -38,7 +43,10 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     rev = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--rev=")), REV)
     data, pkg = os.path.abspath(args[0]), os.path.abspath(args[1])
-    out = os.path.join(pkg, "MagP", "Data")
+    keep = "--keep-ns" in sys.argv[1:]
+    root = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--root=")), "MagP")
+    assert keep or root == "MagP", "--root needs --keep-ns"
+    out = os.path.join(pkg, root, "Data")
     if os.path.exists(out) and os.listdir(out):
         sys.exit("refusing to write into a non-empty %s" % out)
     sums = subprocess.run(["sha256sum", "-c", "SHA256SUMS"], cwd=data, capture_output=True, text=True)
@@ -61,6 +69,17 @@ def main():
         files = {}
         for f in sorted(os.listdir(src)):
             t = open(os.path.join(src, f), encoding="utf-8").read()
+            if keep:                  # module paths only; the declarations keep MAG's namespace and names
+                t0 = t
+                t = re.sub(r"^((?:public )?import )KAM\.Magnetic\.Data\.Mag\.", r"\g<1>%s.Data." % root, t,
+                           flags=re.M)
+                t = t.replace("public import KAM.Magnetic.Support.Format\n",
+                              "public import KAM.Magnetic.Data.Format\n")
+                assert t0.count("namespace KAM.Magnetic.Data.Mag\n") == 1, f
+                assert not re.search(r"^(?:public )?import KAM\.Magnetic\.(?:Data\.Mag|Support)\.", t, re.M), f
+                open(os.path.join(out, f), "w", encoding="utf-8").write(t)
+                files[f] = hashlib.sha256(t.encode()).hexdigest()
+                continue
             t = re.sub(r"\bKAM\.Magnetic\.Data\.Mag\.", "MagP.Data.", t)
             # mag-pilot moved `KAM/Magnetic/Data/Format.lean` to `KAM/Magnetic/Support/` (same text, same namespace)
             t = t.replace("public import KAM.Magnetic.Support.Format\n", "public import KAM.Magnetic.Data.Format\n")
