@@ -92,6 +92,7 @@ public import KAM.CertificateSharp.Packed.Shift.Base
 public import KAM.CertificateSharp.Packed.Shift.Chain
 public import KAM.CertificateSharp.Packed.Shift.Cons
 public import KAM.CertificateSharp.Packed.Shift.Node
+public import KAM.CertificateSharp.Packed.Shift.Tors
 public import KAM.CertificateSharp.Packed.Slots
 public import KAM.CertificateSharp.Packed.Stage
 public import KAM.CertificateSharp.Packed.StageZ

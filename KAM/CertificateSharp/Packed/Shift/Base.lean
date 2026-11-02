@@ -23,7 +23,8 @@ landed definitions apply unchanged:
   list, `rowsPackB`, so that the kernel keeps `O(log rows)` intermediates, not one per row: the
   landed `rowsPack` exceeds 4 GB at windows of 116k slots), the packed norm `packNormS`, `pcNormS`,
   `pnormS`;
-* the unit `pcUnitS`, the reduce `zPartS`, `zPCS`, `zResS`, the digit `slotAtS`, `ptDigitS`;
+* the units `pcUnitS`, `pcUnitSubS`, the reduce `zPartS`, `zPCS`, `zResS`, the digit `slotAtS`,
+  `ptDigitS`;
 * the ingestion `spreadStepS`, `spreadAuxS`, `jSpreadS`.
 -/
 
@@ -157,6 +158,13 @@ def pcUnitS (w p : ℕ) (c : ℤ) : PC := ⟨c * ((1 <<< (w * p) : ℕ) : ℤ), 
 theorem pcUnitS_eq : pcUnitS = pcUnit := by
   funext w p c
   simp only [pcUnitS, pcUnit, Nat.one_shiftLeft, Nat.cast_pow, Nat.cast_ofNat]
+
+/-- `pcUnitSub` with a shift. -/
+def pcUnitSubS (w p : ℕ) (c : ℤ) (x : PC) : PC := ⟨c * ((1 <<< (w * p) : ℕ) : ℤ) - x.re, -x.im⟩
+
+theorem pcUnitSubS_eq : pcUnitSubS = pcUnitSub := by
+  funext w p c x
+  simp only [pcUnitSubS, pcUnitSub, Nat.one_shiftLeft, Nat.cast_pow, Nat.cast_ofNat]
 
 /-- `zPart` with shifts. -/
 def zPartS (w Ns ls s S D0 D1 off : ℕ) (Z : ℤ) : ℤ :=
