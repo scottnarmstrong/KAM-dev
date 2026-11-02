@@ -129,6 +129,123 @@ Measured over all ten run ledgers (last passing row per module, current modules 
 torsion and Low. The windows would shrink about 10×, so no 8 GB exceptions would be needed, and Low would cost
 less.
 
+## For MAG: taking the packed torus to the frozen `KAM.Magnetic.magnetic_barrier`
+
+**What the gate supplies, and where it plugs in.**
+- `MagP.mag_certifiedTorus` gives `CertifiedTorus base ωstar` for every `ωstar` of the certificate's box that is
+  Diophantine, for `base = MagP.Data.base`. This is the black box's output: the `hT` of the SO graph glue
+  (`KAM.SpinOrbit.soGraph_exactTorus_of_certified`, `soRotBarrier_of_certified`; "from either certifier"). On the
+  landed route, MAG would get it from `checkV2With_sound` and a kernel run of `checkV2With`. Only that run is
+  replaced.
+- The glue's other inputs do not change, and the packed route does not supply all of them:
+  - `checkStatic base = true`: the package proves it (`MagP.magStatic`, 4 CPU-s), or MAG re-runs it on its own
+    certificate;
+  - `checkSoGraph cert = true`: the graph check with its SOS residuals. It is not on the packed route; it is MAG's
+    landed check, with main's `KAM.Magnetic.Data.CsegGraph`;
+  - the frequency facts for `ωstar`: MAG's Frequency module.
+- The clock and extended-Hamiltonian glue to the frozen statement (`magHamC`, frequency `![magAlpha, 1]`) is MAG's
+  own work, and the same on either route.
+
+**1. Core files that must land on main first.**
+- These are all new files, after AUDIT-MAG-PACKED-GATE-1, about 2,000 lines in the core library `KAM`:
+  - `KAM/CertificateSharp/Packed/Shift/{Base,Node,Chain,Cons,Tors}.lean`;
+  - `JetLift.lean`, `JetConsLift.lean`, `JetConsLiftOf.lean`, `CheckParts.lean` (same folder);
+  - `CertifiedCongr.lean` (same folder, new with this note): the field-wise bridge, item 3.
+- They import only main's landed packed layer. Main has not changed under `KAM/CertificateSharp/` or `KAM/Magnetic/`
+  since this branch's base `747ef8e4b`, so they apply as they are; the root part is regenerated.
+- The generators: `scripts/packed/{mag_data_emit, mag_jet_extract, mag_jet, gmpmul, mag_prod_gen, mag_tors,
+  mag_witness_packed, mag_pk_gen, mag_run, mag_cost}.py`. They import LG00's generators, all already on main
+  (`jet_low_gen`, `jet_gate_gen`, `gen_packed`, `gen_cert`, `run_packed`, `py_capped.sh`), and patch them in memory
+  only.
+
+**2. What MAG imports.**
+- **The theorem:** `MagP.PK.Main` (`MagP.mag_certifiedTorus`); optionally `MagP.PK.Landed.Static`
+  (`MagP.magStatic`).
+- **Its closure, 807 modules:**
+  - MAG's data `MagP.Data.*`: 168 modules, MAG's emitter output renamed;
+  - the jet `MagP.Jet` and its bridge `MagP.JetBridge` (`magHamExpr.jet = magJet`);
+  - the witness `MagP.WitnessP`;
+  - the chains `MagP.Jet.{Low,Full}.*`: 393 modules;
+  - the packed stages `MagP.PK.*`: 243 modules.
+- **Placement.** These modules import application data, so by D51 they cannot be core. Two options:
+  - an opt-in package outside the library that requires the core, as now and as LG00's chain package;
+  - modules under the `KAMMagneticBarrier` application's prefix `KAM.Magnetic.Data` (e.g.
+    `KAM.Magnetic.Data.Packed.*`), built through `scripts/prebuild_heavy.py --lib KAMMagneticBarrier`.
+- **Pins.** The input is MAG's JSON at mag-pilot `0098a031` (`certificates/magnetic/`, whose SHA256SUMS pass). The
+  emitter blob and the hashes are in `MagP/Data/EMIT.json`. A new certificate (another `err`, box or precision)
+  means regenerating: about 2.2 CPU-h for the packed route, plus the data.
+
+**3. The bridge to MAG's own certificate constants**, once `KAM.Magnetic.Data.Mag.*` exist and are built in the same
+environment as the package.
+- **Why it is definitional.** The same emitter ran on the same JSON. So every `MagP.Data.X` elaborates to the term
+  of `KAM.Magnetic.Data.Mag.X`, with `MagP.Data.*` names in place of `KAM.Magnetic.Data.Mag.*`. The emit adds
+  `open KAM.Magnetic KAM.Magnetic.Data`, so every name that MAG's nested namespace resolves still resolves to the
+  same constant.
+- **The form to use: field-wise, which never compares the advice books.**
+  ```lean
+  theorem mag_certifiedTorus_packed {ωstar : Fin 2 → ℝ}
+      (hω : FreqEncloses 2 KAM.Magnetic.Data.Mag.base.freqBox ωstar)
+      (hdio : IsDiophantine (KAM.Magnetic.Data.Mag.base.params.γ : ℝ)
+        (KAM.Magnetic.Data.Mag.base.params.tau : ℝ) ωstar) :
+      CertifiedTorus KAM.Magnetic.Data.Mag.base ωstar :=
+    KAM.CertificateSharp.Packed.certifiedTorus_transfer (c := MagP.Data.base)
+      rfl rfl rfl rfl rfl rfl rfl MagP.mag_certifiedTorus hω hdio
+  ```
+  - The seven `rfl`s are `params`, `ham`, `weightH`, `centre`, `radius`, `K` (the embedding: 2,407 terms) and
+    `freqBox`. `certifiedTorus_congr` / `_congr_emb` give the equivalence itself.
+  - Probe `MagP.Probe.Bridge` (copy: `docs/campaign/studies/MAG-PACKED-GATE/adopt/Bridge.lean.txt`): the same term,
+    for a copy of `base` that differs in fields the black box does not read. It builds in 8.2 CPU-s at 0.53 GB,
+    with standard axioms (`adopt/axioms.txt`).
+- **What is not tested:**
+  - **Across the two namespaces,** because MAG's data modules do not exist yet. If one `rfl` is slow (the
+    elaborator may first compare the two `base`s whole), state that field on the named constants instead, e.g.
+    `(rfl : MagP.Data.emb = KAM.Magnetic.Data.Mag.emb)` together with
+    `certifiedTorus_congr_emb`.
+  - **The whole-term form `:= MagP.mag_certifiedTorus hω hdio`.** LG00B used this form: its copy had no advice, so
+    unification failed fast and fell back to the fields `CertifiedTorus` reads. Here the two certificates are equal
+    in every field, so unification would walk both data trees in the elaborator and in the kernel, including the
+    16.6 MB of advice books. This is unmeasured, and it risks the default heartbeats.
+- **Cost.** Both data trees live in one environment, so MAG's data is built twice (about 1.9 CPU-h more).
+- **Alternative without a bridge.** Regenerate the packed modules over MAG's own data namespace, so that they state
+  `CertifiedTorus KAM.Magnetic.Data.Mag.base ωstar` directly; the data is then built once.
+  - This needs the generators' root `MagP` made a parameter: about 40 occurrences in `mag_pk_gen`, `mag_prod_gen`,
+    `mag_witness_packed` and `mag_data_emit`. It is a small change, and I can make it.
+  - The rebuild costs about 2.2 CPU-h. I recommend this path if MAG adopts after option 2, which regenerates anyway.
+
+**4. The witness MAG must use:** `MagP.refinedWitP`, in module `MagP.WitnessP`, from
+`scripts/packed/mag_witness_packed.py`, which calls MAG's own `okB_at` and `refinedCore`.
+- **Its claims:**
+  - frame claims `bL = 2479/1000`, `bN = 869/500`, `bNt = 23/8`, `bT = 489/125`: the packed route's weighted ℓ¹
+    bounds, rounded up;
+  - Hamiltonian claims: MAG's.
+- **What passes:** `okB` and `refinedCore`; the route margin is 1.82 decades (MAG's witness: 1.94).
+- **Why not MAG's `refinedWit`:** its frame claims are the landed corner bounds, 4–7 % tighter, and the packed frame
+  tests reject them.
+- **Why it does not matter for the statement:** the witness is `checkV2With`'s second argument, not a field of the
+  certificate. `CertifiedTorus` does not mention it, so neither does the frozen statement.
+- A packed corner bound in the core would let MAG's own witness pass. It is not needed.
+
+**5. The 8 GB exceptions.** Today 26 modules need 8 GB: the Gram defect entries, the torsion stage entries and the
+frame sup norms. Built under the 4 GB rule, MAG's library would need the same exception. Option 2 (next, below) is
+meant to remove them, and to shrink the Low ledger about 10×. So adopt after option 2 lands, and build serially
+through the capped driver.
+
+**6. A ruling is needed: line caps for the generated ledgers.**
+- 137 of the 138 ledger modules (`Jet.{Low,Full}.Led*`) have 7,352–61,684 lines, with hex literal lines of up to 270
+  characters. Together they are 4.55 M lines and 585 MB of source.
+- LG00's released chains are the same: `LG00Chains/TP/Jet/Full/Led14.lean` has 125,750 lines.
+- 286 other generated lines (block and chain templates) are 104–126 characters. That is fixable in the generator; I
+  will fix it in option 2's regeneration.
+- **The question for the owner** (V2-PACKED owner question 1, still open, now for MAG): may generated packed-literal
+  data modules exceed the 1,500-line and 100-character caps?
+  - Either in an opt-in package outside the sources, as now, or in the repository under `KAM.Magnetic.Data`.
+    `APPLICATIONS.md` requires an application package to pass the core's rules, the 1,500-line cap included.
+  - Without a waiver, the ledgers must be split into about 3,000 modules of at most 1,500 lines. At about 5 CPU-s
+    of fixed cost each, that adds about 4 CPU-h: more than the route costs now.
+  - V2-PACKED's chunked literals (§1: 72-digit chunks joined by `natJoin`) respect the line width but not the line
+    count.
+  - Option 2's smaller Low box cuts the Low share of the 585 MB about 10×. The Full ledger keeps the data box.
+
 ## Progress after the ruling (orchestrator, ~11:45 UTC: option 1, shifts in new files; the probe first)
 
 **Correction to step 0.** Low, Gram and torsion do not fit at a small box after all. The core's exact `DK` memo

@@ -54,6 +54,7 @@ public import KAM.CertificateSharp.Packed.Avg
 public import KAM.CertificateSharp.Packed.Box
 public import KAM.CertificateSharp.Packed.Bridge
 public import KAM.CertificateSharp.Packed.CertCongr
+public import KAM.CertificateSharp.Packed.CertifiedCongr
 public import KAM.CertificateSharp.Packed.CheckParts
 public import KAM.CertificateSharp.Packed.Complex
 public import KAM.CertificateSharp.Packed.Digits

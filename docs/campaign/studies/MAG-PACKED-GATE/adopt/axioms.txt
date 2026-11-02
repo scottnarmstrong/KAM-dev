@@ -1,0 +1,3 @@
+'MagP.Probe.copy_certifiedTorus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.CertificateSharp.Packed.certifiedTorus_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.CertificateSharp.Packed.certifiedTorus_congr_emb' depends on axioms: [propext, Classical.choice, Quot.sound]

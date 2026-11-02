@@ -1,0 +1,37 @@
+/-
+Copyright (c) 2026 Scott Armstrong, Zohar Komargodski. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong, Zohar Komargodski
+-/
+module
+
+public import MagP.PK.Main
+public import KAM.CertificateSharp.Packed.CertifiedCongr
+
+/-!
+# Probe: the field-wise bridge from the gate's theorem to another certificate
+
+`baseCopy` differs from `MagP.Data.base` in fields the black box does not read (`gramInv` and
+`torsInv` are empty), so the two certificates are not equal. `certifiedTorus_transfer` carries the
+gate's theorem across with `rfl` on the seven fields it needs. This is the pattern of the bridge to
+MAG's own `KAM.Magnetic.Data.Mag.base` (MAG-PACKED-GATE handoff, "For MAG").
+-/
+
+@[expose] public noncomputable section
+
+namespace MagP.Probe
+
+open KAM KAM.Certificate KAM.CertificateSharp.Packed
+
+/-- A copy of the certificate without the inverse witnesses. -/
+def baseCopy : TorusCertificate 2 KAM.Magnetic.MagBackend :=
+  { MagP.Data.base with gramInv := [], torsInv := [] }
+
+/-- The gate's theorem for the copy, by the field-wise bridge. -/
+theorem copy_certifiedTorus {ωstar : Fin 2 → ℝ} (hω : FreqEncloses 2 baseCopy.freqBox ωstar)
+    (hdio : IsDiophantine (baseCopy.params.γ : ℝ) (baseCopy.params.tau : ℝ) ωstar) :
+    CertifiedTorus baseCopy ωstar :=
+  certifiedTorus_transfer (c := MagP.Data.base) rfl rfl rfl rfl rfl rfl rfl
+    MagP.mag_certifiedTorus hω hdio
+
+end MagP.Probe
