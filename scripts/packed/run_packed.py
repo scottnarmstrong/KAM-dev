@@ -19,7 +19,7 @@ passed, only while the user's anon memory is below `--anon-gb` GB, default 20). 
 modules: if Lake builds any besides it, they are listed in LOGDIR/extra.tsv (two more ledger columns: their count and
 Lake's seconds) and reported (`EXTRA`).
 Usage: python3 -I scripts/packed/run_packed.py LOGDIR CAP TARGET_MODULE... [--pkg DIR] [--dry] [--jobs N]
-       [--anon-gb G] [--never-build PREFIX,...]
+       [--anon-gb G] [--never-build PREFIX,...] [--fresh] [--src-root DIR]... [--local ROOT]...
        python3 -I scripts/packed/run_packed.py --summary LOGDIR      (totals per stage)
 """
 import os
@@ -56,8 +56,15 @@ echo "oom_kill $(grep oom_kill $cg/memory.events | awk '{print $2}')" >> "$2.tim
 '''
 
 
+SRC_ROOTS = []                              # more source roots (`--src-root`: a dependency's sources)
+
+
 def src(pkg, m):
-    return os.path.join(pkg, *m.split(".")) + ".lean"
+    rel = os.path.join(*m.split(".")) + ".lean"
+    for r in [pkg] + SRC_ROOTS:
+        if os.path.exists(os.path.join(r, rel)):
+            return os.path.join(r, rel)
+    return os.path.join(pkg, rel)
 
 
 MISSING = {}                                # module -> its package imports with no source (not yet emitted)
@@ -231,6 +238,17 @@ def main():
         i = args.index("--anon-gb")
         anon_max = int(args[i + 1]) * 10 ** 9
         del args[i:i + 2]
+    global LOCAL
+    while "--src-root" in args:              # a dependency's sources, built here module by module (fresh clones)
+        i = args.index("--src-root")
+        SRC_ROOTS.append(os.path.abspath(args[i + 1]))
+        del args[i:i + 2]
+    while "--local" in args:                 # another module root to build here (e.g. `KAM` in a fresh clone)
+        i = args.index("--local")
+        LOCAL = LOCAL + (args[i + 1],)
+        del args[i:i + 2]
+    fresh_build = "--fresh" in args          # a fresh checkout: no core check, no staleness prediction (all stale)
+    args = [a for a in args if a != "--fresh"]
     never = ()
     if "--never-build" in args:              # module-name prefixes of modules this run must not build
         i = args.index("--never-build")
@@ -260,6 +278,9 @@ def main():
     core = sorted({d for m in mods for d in IMP.findall(open(src(pkg, m), encoding="utf-8").read())
                    if d.split(".")[0] not in LOCAL})
     for attempt in range(2):                  # once more after a pause: a concurrent Lake may hold the lock
+        if fresh_build:
+            r = subprocess.CompletedProcess([], 0, "", "")
+            break
         r = subprocess.run(["lake", "build", "--no-build"] + core, cwd=CORE, capture_output=True, text=True)
         if r.returncode == 0:
             break
@@ -275,7 +296,7 @@ def main():
             print(m, "passed" if m in done else "")
         return 0
     todo = [m for m in mods if m not in done]
-    stale = predict_stale(pkg, todo, deps, LG00_CORE)
+    stale = set(todo) if fresh_build else predict_stale(pkg, todo, deps, LG00_CORE)
     fresh = [m for m in todo if m not in stale]
     if fresh and not no_build(pkg, fresh):     # the prediction is checked by Lake; bisect if it was wrong
         stale |= stale_set(pkg, fresh)
