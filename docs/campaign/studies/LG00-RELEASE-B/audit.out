@@ -1,0 +1,13 @@
+=== audit 11:12:43
+1332 modules, 784 already passed
+549 to do, 8 stale (to build), 541 up to date (reused)
+LG00Audit.TP.CertAudited	1.95	0.96	0:02.78	1719812	458141696	0	built	0.00	4G	0	0.0
+LG00Audit.TP.Fields	1.86	1.01	0:02.79	1710836	449384448	0	built	0.00	4G	0	0.0
+LG00Audit.TP.Statement	3.21	1.07	0:04.14	1890888	532058112	0	built	0.00	4G	0	0.0
+LG00Audit.TPP.CertAudited	1.94	0.97	0:02.82	1720028	459259904	0	built	0.00	4G	0	0.0
+LG00Audit.TPP.Fields	1.82	1.02	0:02.74	1714824	455245824	0	built	0.00	4G	0	0.0
+LG00Audit.TPP.Statement	3.29	1.15	0:04.27	1889940	517922816	0	built	0.00	4G	0	0.0
+LG00Audit.Confinement	4.52	1.29	0:05.63	2228764	526733312	0	built	0.00	4G	0	0.0
+LG00Audit	4.52	1.21	0:05.54	2214424	550109184	0	built	0.00	4G	0	0.0
+DONE: 1332 passed, 0 failed []
+EXIT 0

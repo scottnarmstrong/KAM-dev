@@ -1,0 +1,13 @@
+import LG00
+import LG00Audit
+#print axioms LG00.Confinement.lg00_confinement
+#print axioms LG00.TP.lg00_kamTorus
+#print axioms LG00.TPP.lg00_kamTorus
+#print axioms LG00.TP.lg00_kamTorusStatement_packed
+#print axioms LG00.TPP.lg00_kamTorusStatement_packed
+#print axioms LG00.TPP.lg00_hamBounds_packed
+#print axioms LG00.Confinement.lg00_confinement_audited
+#print axioms LG00.TP.lg00_kamTorus_audited
+#print axioms LG00.TPP.lg00_kamTorus_audited
+#print axioms LG00Audit.TP.cfgLow_eq
+#print axioms LG00Audit.TPP.wit_eq

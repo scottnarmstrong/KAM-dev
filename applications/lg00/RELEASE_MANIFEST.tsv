@@ -1,5 +1,5 @@
 # LG00-RELEASE-B manifest: sha256, bytes, path (package-relative) of the release's closure
-# (RELEASE_MODULES.txt) and the audit's (RELEASE_AUDIT_MODULES.txt); branch lg00-release-b at f9ea55bb3ae740e7f42a7aef405479ba70d26b0f
+# (RELEASE_MODULES.txt) and the audit's (RELEASE_AUDIT_MODULES.txt); branch lg00-release-b at 5e8b0ea4ef5a8d8044ba305d02860da8e806edb7
 # (core and hand-written modules tracked there; generated modules pinned here)
 9dee46b7c4448c6479dfc16cbeda0843390f09c6d2303456d60e0fe8a222cc48	1647	lakefile.lean
 3d6b6daf84db8df41a126f3bb16d787fb0ff1274f98e861d7862f9c1151d9b01	3377	lake-manifest.json

@@ -1,0 +1,46 @@
+{
+ "TP Low": {
+  "ungrouped_files": 110,
+  "grouped_files": 45,
+  "groups": 12,
+  "shared_files": 32,
+  "byte_identical": 2,
+  "blocks_ungrouped": 77,
+  "blocks_grouped": 77,
+  "block_theorems_identical": true,
+  "chain_body_identical": false
+ },
+ "TP Full": {
+  "ungrouped_files": 197,
+  "grouped_files": 44,
+  "groups": 22,
+  "shared_files": 21,
+  "byte_identical": 3,
+  "blocks_ungrouped": 175,
+  "blocks_grouped": 175,
+  "block_theorems_identical": true,
+  "chain_body_identical": true
+ },
+ "TPP Low": {
+  "ungrouped_files": 110,
+  "grouped_files": 45,
+  "groups": 12,
+  "shared_files": 32,
+  "byte_identical": 32,
+  "blocks_ungrouped": 77,
+  "blocks_grouped": 77,
+  "block_theorems_identical": true,
+  "chain_body_identical": true
+ },
+ "TPP Full": {
+  "ungrouped_files": 197,
+  "grouped_files": 44,
+  "groups": 22,
+  "shared_files": 21,
+  "byte_identical": 21,
+  "blocks_ungrouped": 175,
+  "blocks_grouped": 175,
+  "block_theorems_identical": true,
+  "chain_body_identical": true
+ }
+}

@@ -1,0 +1,19 @@
+#!/bin/bash
+# LG00-RELEASE-B: both tori's chains, grouped (owner decision 3, 2 Nov): kamx-packed's emitter (v2-packed-group
+# 97c5f2364, read-only copy in tools/), at LG00's own constants (--prefix=LG00), module root LG00Chains (the chain
+# library: Elab.async false), no tag (the names of the ungrouped chains). One emission at a time, 8G cap each.
+export XDG_RUNTIME_DIR=/run/user/$(id -u); export DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus
+B=/home/scott/kam-data/lg00-release-b; P=/home/scott/KAM-dev-worktrees/v2-packed/.lake/v2-packed-prod
+G=$B/tools/scripts/packed
+for t in TP TPP; do
+  d=$P/$(echo $t | tr A-Z a-z)
+  for s in Low Full; do
+    lc=$(echo $s | tr A-Z a-z)
+    if [ $s = Full ]; then a="--seg-io=13 --led-nodes=40 --group=8"; else a="--seg-io=40 --led-nodes=40 --group=8 --group-alone=64,71"; fi
+    echo "=== $t $s $(date -u +%H:%M:%S)"
+    ( time bash $G/py_capped.sh $G/jet_prod_gen.py $d/$lc.json $d/${lc}_mirror.pkl $B/emit --stage=$s --tree=$t \
+        --prefix=LG00 --modroot=LG00Chains $a ) > $B/emit_${t}_$s.log 2>&1
+    echo "rc=$? $(tail -1 $B/emit_${t}_$s.log)"
+  done
+done
+echo EMIT DONE
