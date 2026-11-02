@@ -12,7 +12,7 @@ Fourier coefficients by an exact integer DFT at scale 2^FB. Output (JSON): per p
 coefficients c_k (|k| <= K_j) of each monomial, as integers at scale 2^FB, and the alias and tail estimates.
 
 Usage: python3 -I tf_cell.py OUT.json [--Kc=140] [--Kb=20] [--Nc=512] [--Nb=64] [--ec=0.6] [--h_xc=3/100 ...] [--rot_b=3/5,4/5]
-       python3 -I tf_cell.py OUT.json --plan=PLAN.json --cell=K [--R0=64/49] [--Kc --Kb --Nc --Nb]
+       python3 -I tf_cell.py OUT.json --plan=PLAN.json --cell=K [--R0=64/49] [--Kc --Kb --Nc --Nb] [--hscale=j:f,...]
        (a fitted-cover cell: centre, half-widths and frame from the plan, expanded on R0 x the cell)
 Run under the 8 GB cap (systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0 nice -n 10 ...).
 Apache-2.0.
@@ -286,7 +286,10 @@ def main():
         cq = plan_cell_of(opt("plan", ""), int(opt("cell", "0")))
         plan_cell = dict(index=int(opt("cell", "0")), slab=cq["slab"], c=[str(x) for x in cq["c"]],
                          h=[str(x) for x in cq["h"]], a=str(cq["a"]), b=str(cq["b"]))
-        c6, h6 = cq["c"], cq["h"]
+        c6, h6 = cq["c"], list(cq["h"])
+        for item in [x for x in opt("hscale", "").split(",") if x]:   # --hscale=2:1/2,3:1/2: a refined sub-cell
+            j, f_ = item.split(":")
+            h6[int(j)] = h6[int(j)] * Fr(f_)
         cen_c = (HM.R(c6[0]), HM.R(c6[2]), HM.R(c6[3]))
         cen_b = (HM.R(c6[1]), HM.R(c6[4]), HM.R(c6[5]))
         h = dict(Lc=h6[0] * R0, Lb=h6[1] * R0, xc=h6[2] * R0, ec=h6[3] * R0, xb=h6[4] * R0, eb=h6[5] * R0)

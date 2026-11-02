@@ -99,3 +99,58 @@ costs one to two orders of magnitude more CPU for the full cover. The decision i
   diagnostics.
 - Results: `~/kam-data/hd11964/hd-layer/order2m-c{49,28}.json`, `order2mf-c{49,28}.json` and `.log`. Copies are in
   `docs/campaign/studies/HD-LAYER-PIECES/order2m*-c*.json`.
+
+## METHOD-SCOPE (owner request, ~16:00 UTC): certification routes, from the engine side
+
+No Lean was built. Only Python mirrors ran (8 GB caps, `OMP_NUM_THREADS=1`). Labels: **[m]** measured (kernel or
+bit-exact mirror), **[mm]** measured in the majorant mirror (an estimate of a certificate's bound), **[e]** estimated.
+kamx-hd11964's METHOD-SCOPE (`HD11964-PROD-G.md` on `hd11964-p2`) covers the analysis side. This note adds the
+engine's numbers and one new measurement: the order-1 rate.
+
+### Engine facts
+
+- **Kernel cost at P = 64** [m].
+  - The pair-function cell, built as a single production theorem: 0.75 CPU-h (#28) and 1.13 CPU-h (#49).
+  - Unit costs: coefficient blocks 1.25–1.5 s + 0.75–2.4 s per conjunct + 0.19–0.21 s per pair; linear blocks
+    0.9–1.4 s per conjunct; ramp 1.0–1.8 s; tail 0.6–1.4 s; assembly about 10 s.
+  - Every process stays ≤ 4 GiB (the linear groups need ≤ 10 conjuncts at #49's box); the 2^24-bit numeral cap
+    holds up to #49's window (725 × 85 × 224).
+- **The order-2 program (Cauchy version, as rehearsed)** [e from m]: 8–14 CPU-h per cell.
+- **Forward-mode slow derivatives** (design A + forward mode) [e]:
+  - P's first slow derivatives through the chain rule: `∂_u P = Σ (∂f/∂x)(∂x/∂u)`, the Cartesian gradient times
+    the single-planet leaf derivatives. That is about 30 products, against about 90 for a generic forward mode.
+  - The differentiated homological witnesses for `χ₁`'s slow derivatives (about 28 θ-constant `ω` products and
+    ramps).
+  - The brackets of `B₁`'s slow derivatives (about 96 products).
+  - About 3.6× the products: **35–60 CPU-h per cell [e]**, 1.8k–3k CPU-h for 50 cells.
+  - Lean: design A's majorants (about 1800 lines [e]) plus forward mode (about 700–1200 [e]).
+
+**The order-1 rate** [mm] (new). `{F₁, H} = −T₁ + {D_i χ₁, P}`, with forward-mode slow derivatives:
+
+| cell | `{D_iχ₁, P}` polynomial part (c / b) | `η₁` certified (c / b) | 10³ yr (2.7e-7) | 10² yr (2.7e-6) |
+|---|---:|---:|---|---|
+| #49 | 1.14e-6 / 1.9e-7 | 2.1e-6 / 1.4e-6 | fails, already in the polynomial part | margin 1.3× / 1.9× |
+| #28 | 2.4e-7 / 1.7e-7 | 5.8e-7 / 1.5e-6 | fails | margin 4.7× / 1.8× |
+
+Order 1 is cheaper (about one third of order 2's products [e]) but too thin even at 10² yr. **Order 2 is needed.**
+
+### The candidates (engine view)
+
+| # | route | engine verdict | kernel / Lean |
+|---|---|---|---|
+| 1 | adaptive refinement of slow cells at the worst cells | Each halving in two variables gives about ×4 cells. It cuts the remainder parts by `(1/2)^{D+1}` ≈ /16 at best [e], and needs forward mode anyway (design A alone stays 10³× over). Planet b is marginal in every slab [mm on #28 b, #49 b], so refinement would be everywhere for b. | ×4 cells where refined; no new Lean (plan data) |
+| 2 | smaller region | Engine side: fewer and cheaper cells (smaller Fourier boxes at lower `e_c`; #28's box is 4.0 Mbit against #49's 6.9). Statement side: kamx-hd11964 shows the AMD region cannot shrink (2a) and that per-planet `e` bounds are row 7. | − |
+| 3 | order-3 normal form | One more bracket level propagates the remainders deeper: products and remainder growth both rise. Not useful: the order-2 rate is already ≥ 135× under the budget. | ×2–3 products [e] |
+| 4 | grid in slow variables + Lipschitz / second-derivative bounds | Exact point jets have no slow Taylor remainder, which is attractive. But the bound between points needs the rate's derivatives over the cell, i.e. the same remainder propagation, and a 6-D grid costs `n⁶` point programs, each like a degree-4 program. | ≫ row 6 |
+| 5 | validated integration, or a hybrid | 10³ yr is ≈ 9.6e3 orbits of c and 190 of b [m, model `ω`] (≈ 5e5 Taylor-model steps). The packed layer is a Fourier-in-angle engine, not a time stepper: a kernel validated ODE layer is new work (≥ 5–10k lines [e]), and the region of initial conditions needs many boxes. | not viable in the kernel |
+| **6** | **T = 10² yr, order 2, forward mode, current cover** | **Measured headroom.** Margins on the measured cells: #49 4.0× / 11.7×, #28 29× / 9.7× (c / b; against 2.7e-6). The per-slab check is below. | 35–60 CPU-h per cell [e]; Lean ≈ 2500–3000 [e] |
+| 7 | (kamx-hd11964) secular confinement for 10³ yr | Engine: same blocks; the integral `Γ_c` adds one observable model. b needs refinement (row 1) at 10³ yr. | as row 6, plus b-cells ×4 [e] |
+| 8 | Jacobi chart | Engine: the packed layer is chart-agnostic; only the leaves change (a new `tf_cell` chart). Gain on b: ≈ α⁻² ≈ 200 [e, kamx]. | producers only on the engine side |
+
+### Recommendation (engine)
+
+**Row 6, with order 2:** `T = 10²` yr, design A majorants plus forward-mode slow derivatives, on the current cover.
+It is the only route with measured headroom. It re-uses every built block (closed-form ramp, mask, products,
+production assembly). The new engine work is the per-mode majorants and forward mode. The per-slab check
+(kamx-hd11964's request) follows.
+

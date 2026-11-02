@@ -22,7 +22,7 @@ Leaves: their per-mode Taylor tail (`geo_tail`: the degree-4 part times max(2, 1
 degree-4/degree-3 ratio capped at 0.9; modes above 0.9 are counted) and the producer's Fourier-tail radius.
 Usage: python3 -I tf_order2m.py CELL.json GEN.json.gz OUT.json [--P=64] [--s=7/8] [--Kc=80] [--Kb=20]
        [--fwd-slow] (diagnostic: slow derivatives' remainders emulate forward mode, per mode)
-       [--zero-Prem] (diagnostic: P's remainder 0)
+       [--zero-Prem] (diagnostic: P's remainder 0) [--order1] (also the order-1 rate {F1, H} = -T1 + {D_i chi1, P})
        (CELL.json from `tf_cell.py --plan --cell --R0=1/s^2`). Run under the 8 GB cap, OMP_NUM_THREADS=1. Apache-2.0.
 """
 import gzip
@@ -45,6 +45,7 @@ opt = TS.opt
 TF = TS.TF
 FWD_SLOW = "--fwd-slow" in sys.argv          # diagnostic: emulated forward-mode slow derivatives
 ZERO_PREM = "--zero-Prem" in sys.argv        # diagnostic: P's remainder set to 0
+ORDER1 = "--order1" in sys.argv              # also the order-1 rate term {D_i chi1, P} (a6; eta1 = a1 + a6)
 
 
 # -------------------------------------------------------------------------------------------------- arrays
@@ -407,6 +408,7 @@ def program(R, Pm, X1, X2, x2tail, consts, s, Kc, Kb, planets, omega):
         B1 = R.bracket(dD1, dX1, lev1, "B1%s" % nm)
         T3 = R.bracket(dDr1, dX1, lev1, "T3%s" % nm)
         T4 = R.bracket(dD2, dP, lev1, "T4%s" % nm)
+        O1 = R.bracket(dD1, dP, lev1, "O1%s" % nm) if ORDER1 else None   # the order-1 rate: {F1, H} = -T1 + {D_i chi1, P}
         T2 = R.ramp(r2, i, "T2%s" % nm)
         T5 = R.bracket(R.ders(R.pin(B1, "B1%sp" % nm), s, "B1%s" % nm), dP1, consts(2), "T5%s" % nm)
         D1r, D2r = R.rescale(D1, s, "D%sX1r" % nm), R.rescale(D2, s, "D%sX2r" % nm)
@@ -420,6 +422,10 @@ def program(R, Pm, X1, X2, x2tail, consts, s, Kc, Kb, planets, omega):
             res[key + "_poly"] = poly
             res[key + "_rem"] = b - poly
         res["eta"] = res["a1"] + res["a2"] + res["a3"] + res["a4"] + res["a5"] / 2
+        if O1 is not None:
+            b6, p6 = R.bound(O1, F(s))
+            res["a6"], res["a6_poly"], res["a6_rem"] = b6, p6, b6 - p6
+            res["eta1"] = res["a1"] + b6                    # the order-1 rate bound (F1 = Lam + D_i chi1)
         out[nm] = res
         print(nm, json.dumps({k: float("%.4g" % v) for k, v in res.items()}), flush=True)
     out["min_k_omega_S"] = kwmin
@@ -468,6 +474,21 @@ def main():
     g1, _, res = O2.load_gen(gen_path, "chi1", P, R0, TS.D)
     g2, _, _ = O2.load_gen(gen_path, "chi2", P, R0, TS.D)
     t1m, t2m, gfl = gen_majorants(G, gen_path, R0, Kc, Kb)
+    hgen = [F(x) for x in res["cell"]["h"]]
+    hcel = [F(x) for x in cell["hq"]]
+    fj = [hcel[j] / hgen[j] for j in range(6)]
+    if any(f_ != 1 for f_ in fj):
+        # a refined sub-cell with the same centre: u_gen = f u_cell, the coefficient of u^m times prod f_j^m_j
+        for g in (g1, g2):
+            for mon in list(g):
+                fac = 1
+                for j in range(6):
+                    fac *= fj[j] ** mon[j]
+                g[mon] = {k: (round(F(v[0]) * fac), round(F(v[1]) * fac)) for k, v in g[mon].items()}
+        degmax = max(f_ for f_ in fj)
+        t1m = t1m * float(degmax) ** 4                   # the dropped degree scales as f^4 (the largest f)
+        t2m = t2m * float(degmax) ** 3
+        print("generators rescaled to the sub-cell: f = %s" % [str(x) for x in fj], flush=True)
     print("chi1 modes with a degree ratio above 0.9: %d" % gfl, flush=True)
     X1 = R.setm(R.tag(O2.gen_model(C, bk, g1, "X1", 0), 0, 0), t1m)
     X2 = R.setm(R.tag(O2.gen_model(C, bk, g2, "X2", 0), 0, 0), np.zeros(G.shape))
