@@ -138,6 +138,30 @@ def emit_chain():
                                                                  L1, L2, name, pi))
         return "⟨%s,\n    %s⟩" % tuple(parts)
     JP.pc_text = pc_text
+
+    def spread_step(a, b, h, k, Y):                    # JetIngest.spreadStep, `X (2^x - 1)` as `(X << x) - X`
+        X = Y & JG.periodic(b * (2 * h), k, ((1 << (a * h)) - 1) << (a * h))
+        return Y + ((X << ((b - a) * h)) - X)
+
+    def narrow(C, Z):                                  # `jet_gate_gen.narrow`, the literal assembled from bytes
+        L = C.Lb
+        d = JG.unpack(L, Z)
+        wn = max([abs(c) for c in d.values()] + [1]).bit_length() + 1
+        wn += (-wn) % 8
+        nb, off = wn // 8, 1 << (wn - 1)
+        buf = bytearray(nb * L.dims[0] * L.dims[1])
+        for r in range(L.dims[0]):
+            for c in range(L.dims[1]):
+                v = d.get((L.lo[0] + r, L.lo[1] + c), 0) + off
+                assert 0 <= v < (1 << wn)
+                i = (r * L.dims[1] + c) * nb
+                buf[i:i + nb] = v.to_bytes(nb, "little")
+        Y = int.from_bytes(bytes(buf), "little")
+        L1, L2 = JG.ceil_log2(L.dims[0] * L.dims[1]), JG.ceil_log2(L.dims[0])
+        assert JG.j_spread(L.dims[0], L.dims[1], L.S, L.w, wn, L1, L2, Y) == Z, "jSpread mirror"
+        return wn, Y, L1, L2
+    JG.spread_step = spread_step
+    JG.narrow = narrow
     D = json.load(open(sys.argv[1]))
     import pickle
     ck = pickle.load(open(sys.argv[2], "rb"))

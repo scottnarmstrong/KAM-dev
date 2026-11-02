@@ -14,7 +14,8 @@ tooling; the kernel re-checks everything). A port of `gen_packed.py`'s jet route
     as theorems of their own (`decide +kernel`): MAG has no landed tree;
   - the final theorem `mag_certifiedTorus`: `CertifiedTorus base ωstar` from the frequency facts `FreqEncloses`
     and `IsDiophantine` (the hypotheses of the core's soundness theorem, as on the landed route).
-Usage: python3 -I scripts/packed/mag_pk_gen.py DATA LOW.json LOW.pkl FULL.json FULL.pkl PKG
+Usage: python3 -I scripts/packed/mag_pk_gen.py DATA LOW.json LOW.pkl FULL.json FULL.pkl PKG WITNESS.json
+(WITNESS.json: `mag_witness_packed.py`'s output, the witness of `MagP/WitnessP.lean`)
 """
 import itertools
 import json
@@ -66,6 +67,7 @@ class Emit:
         txt = GP.wrap_long(txt)
         lines = txt.split("\n")
         assert not [l for l in lines if len(l) > 100], (name, [l for l in lines if len(l) > 100][:2])
+
         assert len(lines) <= 1500, (name, len(lines))
         path = os.path.join(self.pkg, *name.split(".")) + ".lean"
         os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -78,15 +80,19 @@ class Emit:
         out, cur, cl = [], [], 0
         for d in defs:
             k = d[1].count("\n") + 2
-            if cur and cl + k > GP.MAXLINES:
+            if cur and cl + k > 1100:
                 out.append(cur)
                 cur, cl = [], 0
             cur.append(d)
             cl += k
         if cur:
             out.append(cur)
-        return [self.write("%s%d" % (rel, i), imports, "%s, part %d of %d" % (title, i + 1, len(out)), doc,
-                           "\n".join(t for _, t in part)) for i, part in enumerate(out)]
+        names = []
+        for i, part in enumerate(out):       # each part imports the previous one (definitions may span parts)
+            names.append(self.write("%s%d" % (rel, i), list(imports) + names[-1:],
+                                    "%s, part %d of %d" % (title, i + 1, len(out)), doc,
+                                    "\n".join(t for _, t in part)))
+        return names[-1:]
 
 
 def gram_book(D):
@@ -115,6 +121,17 @@ def gram_book(D):
     return dict(L1=(loK, dK), LB=(loB, dB), s0=s0, width=width, lK=lK, lB=lB, lD=lD, BK=BK, BB=BB)
 
 
+def ldefL(name, typ, terms, per=1000):
+    """A `List (CertKey × ℤ)` definition, split into parts of at most `per` terms (joined by `++`) so that every
+    definition fits a module."""
+    if len(terms) <= per:
+        return [(name, ldef(name, typ, zlist(terms)))]
+    parts = [terms[i:i + per] for i in range(0, len(terms), per)]
+    out = [("%s_p%d" % (name, i), ldef("%s_p%d" % (name, i), typ, zlist(p))) for i, p in enumerate(parts)]
+    return out + [(name, "def %s : %s :=\n  %s\n" % (name, typ, " ++ ".join("%s_p%d" % (name, i)
+                                                                          for i in range(len(parts)))))]
+
+
 def emit_format(E):
     body = ("/-- Zigzag decoding of a natural to an integer. -/\n"
             "def dz (m : ℕ) : ℤ := if m % 2 = 0 then Int.ofNat (m / 2) else Int.negSucc (m / 2)\n\n"
@@ -130,8 +147,8 @@ def emit_data(E, S, fmt):
     S["gbook"] = gb
     defs = []
     for (r, a), e in sorted(D["gm"].items()):
-        defs.append(("re", ldef("pkGMre_%d_%d" % (r, a), "List (CertKey × ℤ)", zlist(e[0]))))
-        defs.append(("im", ldef("pkGMim_%d_%d" % (r, a), "List (CertKey × ℤ)", zlist(e[1]))))
+        defs.extend(ldefL("pkGMre_%d_%d" % (r, a), "List (CertKey × ℤ)", e[0]))
+        defs.extend(ldefL("pkGMim_%d_%d" % (r, a), "List (CertKey × ℤ)", e[1]))
     parts = E.chunks("Data.GMemo", [fmt], "the Gram memo (the landed DK models' mantissas)",
                      "The memoized `DK` entries of the packed Gram stage, checked entry by entry against the landed "
                      "`dkModel` by `pgEntryOk`.", defs)
@@ -151,9 +168,9 @@ def emit_data(E, S, fmt):
     for i, e in enumerate(D["d2"]):
         nm = "pkTd2_%d" % i
         names.append(nm)
-        defs.append((nm, ldef(nm + "_re", "List (CertKey × ℤ)", zlist(e[0])) + "\n" +
-                     ldef(nm + "_im", "List (CertKey × ℤ)", zlist(e[1])) + "\n" +
-                     "def %s : MemoEntry :=\n  (%s_re, %s_im,\n    %s)\n" % (nm, nm, nm, qlit(e[2]))))
+        defs.extend(ldefL(nm + "_re", "List (CertKey × ℤ)", e[0]))
+        defs.extend(ldefL(nm + "_im", "List (CertKey × ℤ)", e[1]))
+        defs.append((nm, "def %s : MemoEntry :=\n  (%s_re, %s_im,\n    %s)\n" % (nm, nm, nm, qlit(e[2]))))
     parts = E.chunks("Data.TMemo", [fmt], "the torsion boundary memo",
                      "The memoized `D²K` entries of the rounded packed torsion (`ptD2Ok`); `DX_H ∘ K` and `DH ∘ K` "
                      "come from the jet.", defs)
@@ -167,10 +184,10 @@ def emit_data(E, S, fmt):
             for j in range(Cc):
                 re_, im_ = R.node_lists(memo[(i, j)])
                 e = "pkR%s_%d_%d" % (nm, i, j)
-                defs.append((e, ldef(e + "_re", "List (CertKey × ℤ)", zlist(re_)) + "\n" +
-                             ldef(e + "_im", "List (CertKey × ℤ)", zlist(im_)) + "\n" +
-                             "def %s : NodeEntry :=\n  (%s_re, %s_im,\n    %s,\n    %s)\n" % (
-                                 e, e, e, qlit(F(mats[(i, j)][1], 2 ** P)), qlit(F(mats[(i, j)][2], 2 ** P)))))
+                defs.extend(ldefL(e + "_re", "List (CertKey × ℤ)", re_))
+                defs.extend(ldefL(e + "_im", "List (CertKey × ℤ)", im_))
+                defs.append((e, "def %s : NodeEntry :=\n  (%s_re, %s_im,\n    %s,\n    %s)\n" % (
+                    e, e, e, qlit(F(mats[(i, j)][1], 2 ** P)), qlit(F(mats[(i, j)][2], 2 ** P)))))
     parts = E.chunks("Data.RMemo", [fmt], "the rounded node memo",
                      "The memoized nodes `N`, `D L`, `DG`, `C`, `D(G⁻¹)`, `DN`, `X_N` of the rounded packed torsion, "
                      "each checked by its exact residual on the window (`stageOk`).", defs)
@@ -460,7 +477,8 @@ def main():
     D = MT.load_mag(data)
     S = MT.compute_j(D, low, lowc)
     assert S["ok"], "the torsion mirror fails"
-    wit = json.load(open(os.path.join(data, "mag_witness.json")))[0]["witness"]
+    wpath = sys.argv[7] if len(sys.argv) > 7 else os.path.join(data, "mag_witness.json")
+    wit = json.load(open(wpath))[0]["witness"]      # the witness of `MagP.WitnessP` (`mag_witness_packed.py`)
     fr = MT.frames(S, wit["R"])
     assert all(fr["ok"].values()), ("frames", fr["ok"])
     ie = MT.inv_energy(S, full, fullc)
