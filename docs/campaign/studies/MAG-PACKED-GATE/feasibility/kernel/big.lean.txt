@@ -1,0 +1,4 @@
+-- MAG window scale: 46.5 Mbit numbers built by shiftLeft, one product, a shiftRight, a mod
+def E : Nat := 46500000
+theorem b1 : (((1 <<< E) - 12345) * ((1 <<< (E / 2)) + 977)) % 1000003 = 833992 := by decide +kernel
+theorem b2 : ((((1 <<< E) - 12345) * ((1 <<< (E / 2)) + 977)) >>> (E / 3)) % 1000003 = 994982 := by decide +kernel

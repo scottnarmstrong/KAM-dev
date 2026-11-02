@@ -1,0 +1,154 @@
+# MAG-PACKED-GATE handoff: the magnetic barrier torus by the packed route (one-torus gate)
+
+Brief: `/home/scott/kam-tools/briefs/MAG-PACKED-GATE.md` (2026-11-02). Worker kamx-pk-cons; branch `mag-packed` from
+`origin/main` `747ef8e4b` (local, not pushed). Input: the MAG packed-gate package `certificates/magnetic/` at
+`origin/mag-pilot` `0098a031`, copied read-only to `~/kam-data/mag-packed/data/`.
+
+## Step 0: feasibility (2026-11-02, 11:16–11:45 UTC)
+
+**Verdict: CONDITIONAL.**
+- **What fits as is at P = 128:** the Low chain, Gram, torsion and frames. Their boxes are chosen by tolerance and
+  sit well under the kernel's limit.
+- **What does not fit as is:** the Full chain. It must hold the certificate's whole Fourier box, and its product
+  window is 46–67 Mbit, which is 2.8–4.0× the `Nat.pow` exponent limit of 2^24 bits.
+- **No split of the window is needed.** Measured, the kernel handles numbers this large: only `Nat.pow` is limited,
+  and only by its exponent. Shifts, products, masks and `%` on a 70 Mbit number take 0.43 CPU-s and 0.56 GB.
+- **The fix is new core files, not a redesign:**
+  - spell the window-sized powers of the landed packed checks as shifts (`2 ^ e` as `1 <<< e`), with equality
+    lemmas, so the existing soundness proofs carry over unchanged;
+  - give the window's packed norm a weight table that does not cost gigabytes at this size.
+- **Kernel memory per process at MAG's Full window is the open risk.** The memory probe is written but could not
+  run: the user systemd manager stopped at 11:26 UTC (below).
+
+Receipts: `docs/campaign/studies/MAG-PACKED-GATE/feasibility/`; the sizes come from `scripts/packed/mag_feasibility.py`.
+
+### Checksums
+
+`sha256sum -c SHA256SUMS` passes for all six JSON files (`feasibility/sha256sums_check.txt`).
+
+### The program is small
+
+MAG's jet program is `adv_jet.jet(2, mag_ham_expr())` (`feasibility/program.txt`):
+- 810 operations in all;
+- **Full** (invariance `d1` and energy `v0`): 180 live slots and **14 genuine products** (model × model), plus 73
+  scalar products and 8 character operations;
+- **Low** (torsion `d1`, `d2`): 358 live slots and **27 genuine products**.
+
+LG00's chains have about 345 genuine products each (V2-PACKED §12.6), so MAG's are 12–25× shorter. MAG's cost will
+come from the size of its boxes, not the length of its chains.
+
+### Box and window sizes
+
+The support of the embedding is a thin band along the resonance directions (2, −1), (3, −2). Its ℓ∞ bounding box
+in the certificate's keys is large and mostly empty: 2,407 keys in a 223 × 131 box, i.e. 8 %.
+
+For each threshold below, the box holds every coefficient whose weighted size is above it. The product window is
+the jet layout's `Lw`, 4H + 1 slots per axis. LG00's Full book has slot width w = 400.
+
+| weighted threshold | box (k, l) | window slots | Mbit at w = 400 | fits 2^24? |
+|---|---|---:|---:|---|
+| 10⁻¹⁰ | 34 × 20 | 11,097 | 4.4 | yes |
+| 10⁻¹² | 43 × 25 | 17,473 | 7.0 | yes |
+| 10⁻¹⁵ | 55 × 33 | 29,393 | 11.8 | yes |
+| 10⁻¹⁸ | 68 × 40 | 43,953 | 17.6 | no (1.05×) |
+| 10⁻²² | 88 × 52 | 73,777 | 29.5 | no (1.8×) |
+| 10⁻²⁶ (the data's own truncation) | 111 × 65 | 116,145 | 46.5 | no (2.8×) |
+| the landed Full's largest input layout | 130 × 77 | 160,989 | 64.4–67.0 (w 400–416) | no (3.8–4.0×) |
+
+The largest window under the limit at w = 400 has 41,943 slots. LG00's windows were 10.2k slots (Low) and 37.2k
+slots (Full, 14.9 Mbit).
+
+**Low and the non-jet stages fit.**
+- The landed Low already rounds each product at a relative budget of 10⁻⁸ (remainders sum to 1.7·10⁻⁶).
+- The claim's tightest slack is about 6·10⁻⁵ relative (`d2x`, `d2h` against `checkHamBounds`), and the torsion and
+  Gram margins are 0.23 and 0.22.
+- A Low box at 10⁻¹⁰–10⁻¹² (34 × 20 to 43 × 25, 4.4–7.0 Mbit) is therefore ample. It is LG00's Low size, with 27
+  genuine products instead of about 345.
+- Gram, torsion and frames take their boxes from the same tolerances.
+
+**Full does not fit.** Invariance is the binding check:
+- its rows are 1.24·10⁻²³, 0, 7.29·10⁻²² and 4.61·10⁻²² against err = 7.3·10⁻²²;
+- the margin is 1.27·10⁻²⁴, 0.17 % of err (LG00's T′ margin was about 0.1 %);
+- so the Full box may drop at most about 10⁻²⁵ of weighted mass in total, over all reduces.
+
+That needs the data's whole box at least (111 × 65). The landed Full multiplies inputs up to ±130 × ±77, and keeps
+outputs up to ±169 × ±99 at its 10⁻²⁷ rounding budget. The packed Full window is therefore 46.5–67 Mbit.
+
+Three things do not avoid this:
+- **Raising err:** to about 10⁻²⁰, within the route's threshold of 10⁻¹⁹·¹⁹, is a certificate change for the MAG
+  orchestrator. It still leaves about 88 × 52 (29.5 Mbit, 1.8×).
+- **P = 64:** excluded by the brief.
+- **Lower slot widths:** the width is set by 2P plus the load and weight bits, so the floor is about 330 bits.
+
+### What limits the kernel (measured)
+
+Lean v4.35.0, no imports, each test under the 4 GB scope (`feasibility/kernel/results.txt`):
+
+| expression | result |
+|---|---|
+| `2 ^ (2^24 + 8)` | **refused**: "the kernel refused to evaluate `Nat.pow` because the result would exceed the maximum numeral size; increase the LEAN_NAT_MAX_SIZE environment variable" |
+| `(2 ^ (2^23)) ^ 3`, a 25.2 Mbit result | accepted |
+| `1 <<< (2^24 + 8)` | accepted |
+| product of two 16.8 Mbit numbers; `>>>`, `&&&` on 25 Mbit | accepted (0.28 s for the file) |
+| MAG scale: `(1 <<< 46.5M) − c` times `(1 <<< 23.25M) + c`, a 69.8 Mbit product, then `>>>` and `%` | accepted, **0.43 s user, 564 MB** |
+| negative control (a false equation) | fails, as it must |
+
+So the limit is `Nat.pow`'s exponent, not the size of numbers. The earlier reading "numbers over 2^24 bits are
+refused" (kamx-hd-layer; V2-PACKED §12.3 "numeral cap") is too strong.
+
+The landed packed checks stop at MAG's window size because they spell window-sized powers with `Nat.pow`. These
+definitions take `2 ^ e` with e proportional to the window's bits:
+- `Digits.periodic` (`2 ^ (w * N)`), used by `Round`, `Norm.packAbs`, `Box`, `StageZ` and `JetIngest.spreadStep`;
+- `Enc.pcUnit` and `Complex.pcUnitSub` (`2 ^ (w * p)`, p the box's zero slot, about half the window);
+- `Round.loadOk` (`< 2 ^ (w * N)`) and `Round.natDigitsSh`;
+- the bound of `Box.boxOk`;
+- `Avg`'s `bmod (2 ^ (w * (p + 1)))`.
+
+### Options for the Full chain
+
+1. **(Recommended) Cap-free spellings, in new core files under `KAM/CertificateSharp/Packed/`.**
+   - `pow2 e := 1 <<< e` with `pow2 e = 2 ^ e` (`Nat.shiftLeft_eq`, `one_mul`).
+   - Parallel executable definitions down the call tree of the Full chain's checks (`periodicS`, `pcUnitS`, …, up
+     to the segment and consumer checks the generated blocks call), each with an equality lemma to the landed
+     definition. The landed soundness theorems then apply unchanged.
+   - Estimate: 600–1,200 lines, mostly mechanical: about 30–60 definitions, and induction for the recursive ones
+     (`natDigitsSh`, `spreadAux`, `rowsPack`).
+   - The Low chain and the other stages keep the landed definitions.
+2. **`LEAN_NAT_MAX_SIZE` raised for the Full chain's processes.** No Lean change for the limit. But every replay of
+   these kernel checks (a Lake rebuild, an external checker) must set the variable. It reverses the earlier
+   decision "no `LEAN_NAT_MAX_SIZE` change" (V2-PACKED §12.8), so it needs an owner ruling.
+3. **Split windows (sub-box bands), as the brief proposed.** Now unnecessary, since the kernel computes at full
+   size. It would be 2,000–3,500 lines (banded nodes, products, reduces and consumers). Not recommended.
+
+**Common to options 1 and 2: memory per process.**
+- The landed window norm builds its weight table `weightRev` by `rowsPack`, one accumulator step per row. kamx-hd-layer
+  measured +2.0 GB per process at a 45k-slot window.
+- Extrapolated to MAG's 116k–161k slots: +5–7 GB, over the 4 GB cap. Needed: a balanced or banded construction of
+  the table, about 150–300 lines; kamx-hd-layer's `weightRevB` halved the cost.
+- Box nodes of 5–8k terms are 3–4× LG00's, so Full segments get a few genuine products each. With 14 products, that
+  is about 4–6 segments.
+
+**The probe that settles memory**
+- `scratchpad/normprobe/`: the landed `weightRev` and `packNorm` at windows of 37k (LG00 control), 116k and 161k
+  slots. `LEAN_NAT_MAX_SIZE` is raised for the probe only.
+- It is written but not run.
+
+### Blocker for running anything capped
+
+At 11:26 UTC the user systemd manager of `scott` stopped:
+- `/run/user/1004` is gone, and `loginctl show-user scott` reports "not logged in or lingering";
+- so every `systemd-run --user --scope` fails with "Failed to connect to bus", with or without the exported
+  variables;
+- the Lean caps and `py_capped.sh` both need it.
+
+Only an administrator's `loginctl enable-linger scott`, or a new login session, brings the scopes back. I started
+no uncapped process.
+
+### Plan after the ruling
+
+- **Step 1, which needs no ruling:**
+  - emit the LG00-format tree from `mag_cert.json` (mag-pilot has `scripts/magnetic/mag_sofx_lean.py`; read only);
+  - generalize the generators to rectangular boxes (the core's layouts and `JetIngest` already take per-axis
+    extents; the generators fix a square H);
+  - build Gram, torsion and frames, then the Low chain.
+- **Step 2:** the Full chain with option 1 (or 2), after the memory probe.

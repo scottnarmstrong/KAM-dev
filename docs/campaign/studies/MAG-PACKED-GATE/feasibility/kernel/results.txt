@@ -1,0 +1,19 @@
+Kernel limits of big naturals, Lean v4.35.0 (`~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean FILE`, no imports),
+each under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0`, nice 5, 2026-11-02 ~11:20 UTC
+(before the user manager stopped at 11:26). The files are kept as `*.lean.txt` (they are not modules).
+
+ok.lean   (t2: (2^(2^23))^3, a 25.2 Mbit result; t4: product of two 16.8 Mbit numbers; t5/t6: >>> and &&& on a 25 Mbit number)
+          0.28 s, 508 MB max RSS, exit 0: all accepted.
+pow.lean  (t1: 2^(2^24 + 8))
+          exit 1: "(kernel) the kernel refused to evaluate `Nat.pow` because the result would exceed the maximum
+          numeral size; increase the LEAN_NAT_MAX_SIZE environment variable to allow it"
+shl.lean  (t3: 1 <<< (2^24 + 8))
+          0.18 s, exit 0: accepted.
+neg.lean  (n4: t4 with a false right-hand side; negative control)
+          exit 1 (decide evaluates to false): the evaluation is real.
+big.lean  (MAG window scale: (1 <<< 46,500,000) - 12345 times (1 <<< 23,250,000) + 977, a 69.8 Mbit product, then
+          % 1000003, and >>> 15,500,000 then % 1000003; right-hand sides from Python)
+          0.58 s wall, 0.43 s user, 564 MB max RSS, exit 0: accepted.
+
+Reading: only `Nat.pow` is limited, by its exponent (base 2^(2^23) with exponent 3 passes). `Nat.shiftLeft`,
+multiplication, `>>>`, `&&&` and `%` run on numbers of tens of Mbit at GMP speed.

@@ -1,0 +1,2 @@
+-- (c) shiftLeft by more than 2^24
+theorem t3 : (1 <<< (2^24 + 8)) % 3 = 1 := by decide +kernel

@@ -1,0 +1,17 @@
+embedding: u 749 half-keys, p 836 half-keys, J 822 half-keys
+thresh    keys | box (k,l)          window Mbit400 Mbit416 | box (a,b)       window   Mbit
+1e-08      143 | 23 x 14              5301     2.1     2.2 | 6 x 6              625    0.2
+1e-10      260 | 34 x 20             11097     4.4     4.6 | 8 x 8             1089    0.4
+1e-12      411 | 43 x 25             17473     7.0     7.3 | 11 x 10           1845    0.7
+1e-15      694 | 55 x 33             29393    11.8    12.2 | 14 x 12           2793    1.1
+1e-18     1050 | 68 x 40             43953    17.6    18.3 | 17 x 15           4209    1.7
+1e-20     1346 | 80 x 47             60669    24.3    25.2 | 20 x 17           5589    2.2
+1e-22     1666 | 88 x 52             73777    29.5    30.7 | 23 x 19           7161    2.9
+1e-24     2022 | 97 x 57             89081    35.6    37.1 | 25 x 21           8585    3.4
+1e-26     2407 | 111 x 65           116145    46.5    48.3 | 29 x 23          10881    4.4
+Nat.pow exponent limit: 16777216 bits = 16.78 Mbit
+largest window under the limit at w = 400: 41943 slots
+cfgFull: 99 products (80 with a one-slot factor); largest input layout +-130 x +-77; kept outputs up to |k| <= 169, |l| <= 99; landed slot widths 270..286; remainder sum 8.02e-26
+cfgLow: 224 products (170 with a one-slot factor); largest input layout +-120 x +-70; kept outputs up to |k| <= 88, |l| <= 52; landed slot widths 261..286; remainder sum 1.74e-06
+invariance: rows ['1.24e-23', '1.18e-38', '7.29e-22', '4.61e-22'], err 7.3e-22, margin 1.27e-24 (0.17 % of err)
+energy: value 3.28e-23, err 7.3e-22

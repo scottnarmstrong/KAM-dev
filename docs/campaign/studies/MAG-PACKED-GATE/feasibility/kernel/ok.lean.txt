@@ -1,0 +1,7 @@
+-- (b) a power whose exponent is under 2^24 but whose result is above 2^24 bits: (2^(2^23))^3 = 2^(3·2^23)
+theorem t2 : ((2 ^ (2^23)) ^ 3) % 3 = 1 := by decide +kernel
+-- (d) Nat.mul of two 16.8 Mbit numbers (a 33.6 Mbit product)
+theorem t4 : ((2 ^ (2^24) + 1) * (2 ^ (2^24) + 3)) % 5 = 3 := by decide +kernel
+-- (e) shiftRight and land on a number above 2^24 bits (built by a product)
+theorem t5 : (((2 ^ (2^23)) ^ 3 - 1) >>> (2^24)) % 7 = (2 ^ (2^23) - 1) % 7 := by decide +kernel
+theorem t6 : (((2 ^ (2^23)) ^ 3 - 1) &&& (2 ^ 24 - 1)) = 2 ^ 24 - 1 := by decide +kernel

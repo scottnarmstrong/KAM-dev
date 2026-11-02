@@ -1,0 +1,2 @@
+-- (a) Nat.pow with an exponent above 2^24
+theorem t1 : (2 ^ (2^24 + 8)) % 3 = 1 := by decide +kernel

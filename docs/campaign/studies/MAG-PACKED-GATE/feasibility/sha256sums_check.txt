@@ -1,0 +1,6 @@
+design_thresholds.json: OK
+mag_advice.json: OK
+mag_cert.json: OK
+mag_report.json: OK
+mag_rot.json: OK
+mag_witness.json: OK

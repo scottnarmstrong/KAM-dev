@@ -1,0 +1,10 @@
+MAG's jet program: adv_jet.jet(2, sofx_mag.mag_ham_expr()) (scripts of origin/mag-pilot 0098a031, copied to a scratch
+directory and run read-only with python3 -I), live closures by adv_jet.closure, products classed by adv_jet.kinds
+(CC constant x constant, CM constant x model: a scalar, MM model x model: a genuine packed product).
+
+program length 810 {'const': 137, 'action': 5, 'char': 8, 'add': 208, 'mul': 452}
+Full: invariance (d1)    live  156  {'CC': 3, 'CM': 64, 'MM': 10}  chars 8
+Full: energy (v0)        live   70  {'CC': 0, 'CM': 19, 'MM': 7}  chars 8
+Full: d1 + v0            live  180  {'CC': 3, 'CM': 73, 'MM': 14}  chars 8
+Low: torsion (d1, d2)    live  358  {'CC': 10, 'CM': 158, 'MM': 27}  chars 8
+whole program            live  810  {'CC': 17, 'CM': 340, 'MM': 95}  chars 8
