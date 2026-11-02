@@ -44,7 +44,9 @@ def clean(res):
                                         "frame tests); not about this witness", **inh)
     r["checked"] = dict(frames="kernel: MagP.pkFramesJ (packed frame tests at these claims)",
                         hamClaim="kernel: MagP.magHamClaim (the Hamiltonian claims are MAG's)",
-                        refinedCore="kernel: MagP.magRefinedCore", okB="this script (Python mirror)")
+                        refinedCore="kernel: MagP.magRefinedCore",
+                        okB="kernel: MagP.magRefinedCore (refinedCore contains Q.okB, V2/RouteARefined.lean:63-68); "
+                            "also this script (Python mirror)")
     return r
 
 

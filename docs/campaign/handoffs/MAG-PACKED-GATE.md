@@ -94,6 +94,9 @@ No exception module was OOM-killed (`oom_kill 0` in every receipt).
   for the bridge and the witness. `MagP.Data.Witness` is outside the theorem's closure but counted here. They are
   estimated at the measured mean of the advice books (46.4 s) and at
   about 5 s for each small module.
+  - AUDIT-MAG-PACKED-GATE-2 replayed the 11 of them in the theorem's closure from source at the 4 GB cap, all exit
+    0: `MagP.Jet` 2.4 CPU-s, `MagP.WitnessP` 1.9 CPU-s, and the 9 advice books 33–90 CPU-s each (2.04–2.18 GB
+    maxrss). The books took 556 CPU-s against the estimated 418, on a loaded machine: about +0.04 CPU-h in all.
 - **Fixed cost.** About 4–6 CPU-s of each module is the process's import load (e.g. `PK.Main`: 8.2 s in all). So
   roughly 1 CPU-h of the 4.1 is per-process fixed cost, which grouping (`Elab.async false` chain libraries, as
   ruled for LG00) would cut.
@@ -128,7 +131,11 @@ No exception module was OOM-killed (`oom_kill 0` in every receipt).
      lines of up to 270 characters. The landed LG00 chains in the release clone are the same:
      `LG00Chains/TP/Jet/Full/Led14.lean`
      is 125,750 lines.
-   - 286 other generated lines run 104–126 characters: LG00's block and chain templates with MAG's longer names.
+   - 286 other generated lines exceed 100 characters (corrected by AUDIT-MAG-PACKED-GATE-2):
+     - 271 of them are at most 126 characters: LG00's block and chain templates with MAG's longer names;
+     - 15 are longer, up to 2,305 characters: list literals in `MagP/Jet/Low/Data.lean` (6, up to 2,305) and
+       `MagP/Jet/Full/Data.lean` (4, up to 1,189), and `Chain.lean` lines up to 129.
+     - So the generator fix must split the literals too, not only wrap the templates.
    - Landing this package in a repository needs the same ruling as LG00's chains (V2-PACKED owner question 1).
      Otherwise the ledger literals must be split across about 3,000 more modules, at about 5 CPU-s of fixed cost
      each.
@@ -228,11 +235,20 @@ only):
   modules (`TorsJ.StDGi`).
 - The split stage entries peak at 1.43–1.83 GB (N) and 1.35–2.25 GB (DN, XN).
 - `mag_cost_t.py` lists every module of the closure built above the 4 GB cap or charged above 4 GiB: none.
+- **Headroom (AUDIT-MAG-PACKED-GATE-2).**
+  - The peaks are sampled from the scope's `memory.current` every 0.2 s, since kernel 5.15 has no `memory.peak`.
+    So they are lower bounds, and the operative evidence is `oom_kill 0` in every receipt.
+  - Five of the gate's Full chain blocks, which option 2 keeps unchanged, charged 95–98.5 % of the 4 GiB cap: `B4`
+    4.228 GB (98.45 %), `B15` 4.220, `B16` 4.162, `B18` 4.086, `B17` 4.083. Four more charged 93–95 % (`B5`, `B19`,
+    `B6`, `B7`). The audit counted four above 95 %; `B17` is at 95.07 %.
+  - They passed, but they have less headroom than any option 2 module. If the cap or the data grow, splitting the
+    Full chain into smaller blocks (the block size of LG00's chain generator) is the remedy.
 
 **Cost: one torus, Lean CPU, by import closure** (`scripts/packed/mag_cost_t.py`; `opt2/cost_t.txt`, `cost_t.json`).
 - It is the last passing row per module, over the gate's ten ledgers and option 2's three.
 - 11 gate modules with no passing row are estimated as in "Result": 9 advice books at their measured mean of
-  46.4 s, `MagP.Jet` and `MagP.WitnessP` at 5 s each.
+  46.4 s, `MagP.Jet` and `MagP.WitnessP` at 5 s each. AUDIT-MAG-PACKED-GATE-2 replayed all 11 at the 4 GB cap,
+  exit 0. The books measured 556 CPU-s against the estimated 418, on a loaded machine: about +0.04 CPU-h.
 
 | stage | gate: modules | gate: CPU-s | option 2: modules | option 2: CPU-s |
 |---|---:|---:|---:|---:|
@@ -275,12 +291,19 @@ only):
 - The core was built serially. The package was built by the harness (above).
 
 **Deviations and open points.**
-1. **Line caps.** 19 Low ledger modules (`MagT.Jet.LowT.Led*`) have 7,184–26,270 lines: 294 k lines and 37 MB,
-   against the gate's 87 modules, 2.89 M lines and 369 MB. With the Full ledger (51 modules, 1.66 M lines, 215 MB),
-   option 2's ledgers total 1.95 M lines and 252 MB, against the gate's 4.55 M and 584 MB.
-   - 69 of the 70 ledger modules exceed 1,500 lines, with hex lines of up to 268 characters.
-   - 75 other lines of the Low chain's block, book and data modules exceed 100 characters. They are LG00's
-     templates with MAG's names, and list literals.
+1. **Line caps** (figures corrected by AUDIT-MAG-PACKED-GATE-2, and re-measured).
+   - 19 Low ledger modules (`MagT.Jet.LowT.Led*`) have 7,184–26,270 lines: 294 k lines and 37.7 MB, against the
+     gate's 87 modules, 2.89 M lines and 369.6 MB.
+   - With the Full ledger (51 modules, 1.66 M lines, 215.4 MB), option 2's ledgers total 1.95 M lines and 253 MB,
+     against the gate's 4.55 M and 585 MB.
+   - 69 of the 70 ledger modules exceed 1,500 lines, with hex lines of up to 270 characters (the Full ledgers; the
+     Low ledgers reach 268).
+   - **184 other lines of option 2's closure exceed 100 characters, up to 1,189:**
+     - 75 in the Low chain on the box, up to 1,074 (24 list-literal lines of `LowT/Data.lean` exceed 126, and 3
+       of `LowT/Chain.lean`, up to 129);
+     - 109 in the gate's Full chain, which option 2 keeps, up to 1,189 (`Full/Data.lean`, 4 lines over 126;
+       `Full/Chain.lean`, 4 lines up to 129).
+     - 35 of the 184 exceed 126 characters. The rest are LG00's templates with MAG's names.
    - **Not fixed in this build**, although item 6 of "For MAG" promised it. The wrap belongs in `mag_prod_gen`, and
      changing those sources would rebuild the chain and nearly every module after it. So it is left for the
      regeneration at landing, under the same ruling question as the ledgers ("For MAG", item 6).
@@ -303,7 +326,10 @@ only):
    - 50×30 would cost a window 39 % larger (24,321 slots) for the Low chain, the Gram and the torsion.
 3. **`TorsJ.StN` is split by entry** (run-opt2c, above): its entries peak at 1.43–1.83 GB, against 3.76 GB whole.
 
-## Landing branch for main: `mag-core-land` (2026-11-02, 19:50 UTC)
+## Landing branch for main: `mag-core-land` (2026-11-02, 19:50 UTC): LANDED on main
+
+**Landed** by the orchestrator after AUDIT-MAG-PACKED-GATE-2 (which covers `Trunc/`): `22baf9a16` "Land
+mag-core-land …", merged into `origin/main` at `bfd3a0b0e`. `CertifiedCongr.lean` was kept in.
 
 The orchestrator asked for a landing branch with only the generic core additions; MAG's data and packages are MAG's
 call.
@@ -366,11 +392,41 @@ The audit ran on `e0f2c0154`; those commits are not rewritten. The changes are i
   - `Shift/` is 1,253 lines (step 2 below);
   - the stale fields of `mag_witness_packed.json`: `frameMajorants`, `frame_parts`, `disp_min` and `exact.frame` were
     MAG's values for MAG's own claims. They now sit under `inherited_from_mag`, with a note, and a `checked` field says
-    where each claim is checked (the kernel, or the Python mirror for `okB`).
+    where each claim is checked (the kernel; `okB` is checked in the kernel through `refinedCore`, which contains
+    `Q.okB`, and also in the Python mirror; corrected after AUDIT-MAG-PACKED-GATE-2).
     - `mag_witness_packed.py` writes it that way (`clean`, `--clean-only`). `WitnessP.lean` is unchanged.
     - Copies: `~/kam-data/mag-packed/witness/` (the old file is `mag_witness_packed.pre-clean.json`) and `mirrors/`.
 - **The 8 GB exceptions** are recorded as the orchestrator's ruling of 2 Nov, about 15:05 UTC: one at a time, started
   only while user anon memory was below 12 GB ("Result").
+
+## AUDIT-MAG-PACKED-GATE-2 (PASS WITH CHANGES): the changes made
+
+The audit ran on `b8f77ec2d`, before the `StN` split, and found the bridge genuine, `Trunc/` sound and option 2 the
+gate's statement. `mag-core-land` then landed on main (`bfd3a0b0e`). These are documentation fixes, in a later
+commit; no history is rewritten.
+- **C1, "one import change":** qualified in "For MAG", item 3. It holds only if MAG's data imports main's
+  `KAM.Magnetic.Data.Format`. mag-pilot moves that module to `KAM.Magnetic.Support.Format`. Landing that move forces
+  a re-emission and rebuild, and keeping both paths makes the Format modules clash. The way around it is the
+  regenerate-under-MAG's-names alternative.
+- **C2, the line-cap figures:** corrected in "Result" (deviation 1), "Option 2" (deviation 1) and "For MAG" (items 5
+  and 6), and re-measured:
+  - the gate: 286 non-ledger lines over 100 characters, up to 2,305 (15 over 126, list literals), and ledgers of
+    4.55 M lines, 585 MB, width 270;
+  - option 2's closure: 184 such lines, up to 1,189 (35 over 126), and ledgers of 1.95 M lines, 253 MB, width 270.
+- **C3:**
+  - the headroom of the gate's Full chain blocks, which option 2 keeps: five at 95–98.5 % of the cap (the audit
+    counted four; `B17` is at 95.07 %), with the peaks sampled every 0.2 s ("Option 2", "For MAG" item 5);
+  - the 11 closure modules without a build receipt, and the audit's replays of them at 4 GB, all exit 0 ("Result"
+    estimates; "Option 2" cost);
+  - `checked.okB` in `mag_witness_packed.json` (and in `mag_witness_packed.py`): checked in the kernel through
+    `refinedCore`, and also in the Python mirror.
+    - Re-recorded with `--clean-only` from `mag_witness_packed.pre-clean.json`; only that field changed. The
+      previous file is `mag_witness_packed.pre-okB.json`.
+    - Copies: `~/kam-data/mag-packed/witness/` and `mirrors/`.
+  - "1.82 decades" is labelled as a Python-mirror figure ("For MAG" item 4, and step 1–2 findings).
+- **Optional, not done:** a bridge for option 2's theorem, `certifiedTorus_transfer … MagP.mag_certifiedTorusT`.
+  The audit elaborated it in 3.5 CPU-s with standard axioms. Building it here would need the bridge package to
+  require option 2's package as well.
 
 ## For MAG: taking the packed torus to the frozen `KAM.Magnetic.magnetic_barrier`
 
@@ -389,14 +445,13 @@ The audit ran on `e0f2c0154`; those commits are not rewritten. The changes are i
 - The clock and extended-Hamiltonian glue to the frozen statement (`magHamC`, frequency `![magAlpha, 1]`) is MAG's
   own work, and the same on either route.
 
-**1. Core files that must land on main first.**
-- These are all new files, after AUDIT-MAG-PACKED-GATE-1, about 2,000 lines in the core library `KAM`:
+**1. Core files: LANDED on main** (`22baf9a16`, merged at `bfd3a0b0e`, after AUDIT-MAG-PACKED-GATE-2).
+- All new files, 3,095 lines in the core library `KAM` (section "Landing branch"):
   - `KAM/CertificateSharp/Packed/Shift/{Base,Node,Chain,Cons,Tors}.lean`;
   - `JetLift.lean`, `JetConsLift.lean`, `JetConsLiftOf.lean`, `CheckParts.lean` (same folder);
   - `CertifiedCongr.lean` (same folder, new with this note): the field-wise bridge, item 3;
   - for option 2 (recommended, item 5): `Trunc/{Gram,Tors,Route}.lean` (same folder, 1,098 lines).
-- They import only main's landed packed layer. Main has not changed under `KAM/CertificateSharp/` or `KAM/Magnetic/`
-  since this branch's base `747ef8e4b`, so they apply as they are; the root part is regenerated.
+- They import only main's landed packed layer, so MAG's packages can build on main as it is now.
 - The generators: `scripts/packed/{mag_data_emit, mag_jet_extract, mag_jet, gmpmul, mag_prod_gen, mag_tors,
   mag_witness_packed, mag_pk_gen, mag_bridge_gen, mag_run, mag_cost}.py`, and for option 2 `mag_tors_t`,
   `mag_pk_gen_t` and `mag_cost_t`. They import LG00's generators, all already on main
@@ -443,7 +498,18 @@ The audit ran on `e0f2c0154`; those commits are not rewritten. The changes are i
   - The 168 files equal the gate's `MagP.Data.*` after mapping the module prefix, the namespace line and the gate's
     added `open` line: "168 files; 168 identical" (`bridge/compare.txt`).
 - **When MAG lands its data** under `KAM/Magnetic/Data/Mag/`, only the bridge's import `MagB.Data.Cert` changes, to
-  MAG's `Cert` module. The statement and the proof name declarations, not modules, so neither changes.
+  MAG's `Cert` module, **provided MAG's data imports main's `KAM.Magnetic.Data.Format`.** The statement and the
+  proof name declarations, not modules, so neither changes. (Qualified after AUDIT-MAG-PACKED-GATE-2, C1.)
+  - **The Format module.** mag-pilot `0098a0310` moves main's `KAM/Magnetic/Data/Format.lean` to
+    `KAM/Magnetic/Support/Format.lean`: same text, namespace `KAM.Magnetic.Data`, constants `tm`, `unzero`,
+    `natChunks`, `ratOf`, …. MAG's emitter imports the new path in 154 files. The gate's `MagP.Data.*` and the
+    bridge's `MagB.Data.*` were emitted against main's path (`mag_data_emit.py` rewrites that import).
+  - **If MAG lands the move,** the gate's package loses an import. `MagP.Data.*` must be re-emitted and everything
+    downstream rebuilt: the gate's closure (806 modules) or option 2's (531).
+  - **If both paths exist,** the two Format modules declare the same constants and cannot be imported together,
+    which the bridge needs.
+  - **The way around it** is the alternative below: regenerate the packed modules over MAG's own data, under
+    MAG's names and MAG's Format path, so that there is one data tree and no bridge.
 - **The form: field-wise, on the named constants.** The certificates are never compared whole, and the advice books
   are never compared.
   - One lemma for each field that `CertifiedTorus` and the soundness hypotheses read. Each is stated on the named
@@ -484,7 +550,9 @@ The audit ran on `e0f2c0154`; those commits are not rewritten. The changes are i
   - frame claims `bL = 2479/1000`, `bN = 869/500`, `bNt = 23/8`, `bT = 489/125`: the packed route's weighted ℓ¹
     bounds, rounded up;
   - Hamiltonian claims: MAG's.
-- **What passes:** `okB` and `refinedCore`; the route margin is 1.82 decades (MAG's witness: 1.94).
+- **What passes:** `okB` and `refinedCore`, both in the kernel (`MagP.magRefinedCore`; `refinedCore` contains
+  `Q.okB`). The route margin is 1.82 decades (MAG's witness: 1.94): a Python-mirror figure
+  (`mag_witness_packed.py`, `log10_err_over_thr`), not a kernel one.
 - **Why not MAG's `refinedWit`:** its frame claims are the landed corner bounds, 4–7 % tighter, and the packed frame
   tests reject them.
 - **Why it does not matter for the statement:** the witness is `checkV2With`'s second argument, not a field of the
@@ -494,9 +562,11 @@ The audit ran on `e0f2c0154`; those commits are not rewritten. The changes are i
 **5. The 8 GB exceptions: option 2 removes them; adopt option 2.**
 - The gate's route needs 8 GB for 26 modules: the Gram defect entries, the torsion stage entries and the frame sup
   norms. Built under the 4 GB rule, MAG's library would need the same exception.
-- Option 2's closure was built entirely at the 4 GB cap. The largest charged peak is 4.23 GB, the gate's Full
-  chain block (3.94 GiB); option 2's own modules peak at 3.29 GB.
-- Option 2 also halves the packed route (1.08 CPU-h against 2.18) and cuts the ledgers' source from 584 MB to 252
+- Option 2's closure was built entirely at the 4 GB cap. The largest sampled charged peak is 4.23 GB, a gate Full
+  chain block (3.94 GiB, 98.45 % of the cap); option 2's own modules peak at 3.29 GB.
+  - Five Full chain blocks ran at 95–98.5 % of the cap (section "Option 2", headroom). MAG building under the
+    4 GB rule should expect that, or split the Full chain's blocks smaller.
+- Option 2 also halves the packed route (1.08 CPU-h against 2.18) and cuts the ledgers' source from 585 MB to 253
   MB (section "Option 2").
 - So adopt option 2, after its core lands (`Trunc/`, item 1), and build serially through the capped driver.
 
@@ -504,8 +574,14 @@ The audit ran on `e0f2c0154`; those commits are not rewritten. The changes are i
 - 137 of the 138 ledger modules (`Jet.{Low,Full}.Led*`) have 7,352–61,684 lines, with hex literal lines of up to 270
   characters. Together they are 4.55 M lines and 585 MB of source.
 - LG00's released chains are the same: `LG00Chains/TP/Jet/Full/Led14.lean` has 125,750 lines.
-- 286 other generated lines (block and chain templates) are 104–126 characters. That is fixable in the generator.
-  It was not fixed in option 2's build: 75 such lines remain in its Low chain (section "Option 2", deviation 1).
+- Other generated lines over 100 characters (corrected by AUDIT-MAG-PACKED-GATE-2):
+  - in the gate's package, 286, up to **2,305** characters: 271 template lines of at most 126, and 15 longer lines,
+    list literals in `Jet/{Low,Full}/Data.lean` and `Chain.lean` lines up to 129;
+  - in option 2's closure, **184**, up to **1,189**: 75 in its Low chain (up to 1,074) and 109 in the gate's Full
+    chain (up to 1,189); 35 of them exceed 126.
+  - Fixable in the generators: wrap the templates and split the list literals. Not done in option 2's build
+    (section "Option 2", deviation 1).
+- Option 2's ledgers: 70 modules, 1.95 M lines, 253 MB, hex lines up to 270 characters.
 - **The question for the owner** (V2-PACKED owner question 1, still open, now for MAG): may generated packed-literal
   data modules exceed the 1,500-line and 100-character caps?
   - Either in an opt-in package outside the sources, as now, or in the repository under `KAM.Magnetic.Data`.
@@ -514,7 +590,7 @@ The audit ran on `e0f2c0154`; those commits are not rewritten. The changes are i
     of fixed cost each, that adds about 4 CPU-h: more than the route costs now.
   - V2-PACKED's chunked literals (§1: 72-digit chunks joined by `natJoin`) respect the line width but not the line
     count.
-  - Option 2's smaller Low box cuts the Low ledger from 369 MB to 37 MB. The Full ledger (215 MB) keeps the data
+  - Option 2's smaller Low box cuts the Low ledger from 369.6 MB to 37.7 MB. The Full ledger (215.4 MB) keeps the data
     box. Option 2's 70 ledger modules have 1.95 M lines in all, and 69 of them exceed 1,500 lines: without a
     waiver, splitting them would mean about 1,300 more modules, about 1.8 CPU-h of fixed cost.
 
@@ -635,7 +711,7 @@ products on the 116k-slot window, two window norms, and decodes memo lists of 1�
   - its frame claims are the packed bounds rounded up (2.479, 1.738, 2.875, 3.912);
   - its Hamiltonian claims are MAG's;
   - `okB` and `refinedCore` pass, the certificate's `disp` stays admissible, and the route margin is 1.82 decades
-    (MAG's: 1.94).
+    (MAG's: 1.94; Python-mirror figures).
 - The theorem is still about MAG's certificate `MagP.Data.base`. A packed corner bound in the core would let the
   packed route accept MAG's own witness; that is future work.
 
