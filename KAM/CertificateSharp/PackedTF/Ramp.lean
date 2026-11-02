@@ -13,8 +13,8 @@ public import KAM.CertificateSharp.PackedTF.Block
 The ramp of a packed array along the axis `j` multiplies every slot by the `j`-th entry of its
 key: `Σ_k c_k χ_k ↦ Σ_k k_j c_k χ_k` (for a trigonometric polynomial in the angles `λ = 2π θ`
 this is `-i ∂_{λ_j}`; only the slot-sum identity `slotSum_rampSlots` is proved here, and a
-consumer proves its own link to the derivative). It is what `∂_λ χ` and `ω·∂_λ χ` of a generator candidate need. No single
-convolution computes it, so this fallback walks the slots once:
+consumer proves its own link to the derivative). It is what `∂_λ χ` and `ω·∂_λ χ` of a generator
+candidate need. No single convolution computes it, so this fallback walks the slots once:
 
 * `unpackSlots` (balanced, `Round.lean`) reads the signed slots;
 * `rampAux` multiplies slot `i` by `(keyOf L i)_j`;
