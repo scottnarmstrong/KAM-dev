@@ -1,0 +1,12 @@
+RampM_small_a0,wall_s=1.52 user_s=0.96 maxrss_kb=1799580 exit=0 cgroup_sampled_peak_bytes=390328320 ,type checking took 4.19ms
+RampM_small_a1,wall_s=1.46 user_s=0.89 maxrss_kb=1797428 exit=0 cgroup_sampled_peak_bytes=359956480 ,type checking took 3.98ms
+RampM_small_base,wall_s=1.48 user_s=0.87 maxrss_kb=1796636 exit=0 cgroup_sampled_peak_bytes=355373056 ,type checking took 2.83ms
+RampM_worst_a0,wall_s=3.08 user_s=2.47 maxrss_kb=2110236 exit=0 cgroup_sampled_peak_bytes=668561408 ,type checking took 1.25s
+RampM_worst_a1,wall_s=2.67 user_s=2.13 maxrss_kb=2064196 exit=0 cgroup_sampled_peak_bytes=579919872 ,type checking took 876ms
+RampM_worst_atk,wall_s=3.13 user_s=2.52 maxrss_kb=2113072 exit=0 cgroup_sampled_peak_bytes=653914112 ,type checking took 1.31s
+RampM_worst_base,wall_s=2.50 user_s=1.96 maxrss_kb=1975008 exit=0 cgroup_sampled_peak_bytes=543846400 ,type checking took 766ms
+O2c28_base,wall_s=2.77 user_s=2.34 maxrss_kb=2030724 exit=0 peak_anon_bytes=468602880 ,type checking took 799ms
+O2c28_rampbad,wall_s=2.97 user_s=2.44 maxrss_kb=2134788 exit=0 peak_anon_bytes=601051136 ,type checking took 971ms
+O2c28_ramp,wall_s=2.99 user_s=2.45 maxrss_kb=2131632 exit=0 peak_anon_bytes=569270272 ,type checking took 1.01s
+O2c28_tailbad,wall_s=2.42 user_s=1.81 maxrss_kb=1992768 exit=0 peak_anon_bytes=485322752 ,type checking took 626ms
+O2c28_tail,wall_s=2.45 user_s=1.83 maxrss_kb=1994692 exit=0 peak_anon_bytes=475045888 ,type checking took 618ms

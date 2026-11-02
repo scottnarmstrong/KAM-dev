@@ -9,23 +9,11 @@ cap=$1; f=$2; logdir=$3
 name=$(basename "$f" .lean)
 mkdir -p "$logdir"
 cd "$(dirname "$0")/../.." || exit 2
-while true; do
-  a=$(grep '^anon ' /sys/fs/cgroup/user.slice/user-1004.slice/memory.stat | awk '{print $2}')
-  [ "$a" -lt 21474836480 ] && break
-  sleep 30
-done
-systemd-run --user --scope -q -p MemoryMax="$cap" -p MemorySwapMax=0 bash -c '
-  cg=/sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup)
-  pkf="$2/$3.peak"
-  ( pk=0; while true; do c=$(cat $cg/memory.current 2>/dev/null || echo 0); [ "$c" -gt "$pk" ] && pk=$c;
-      echo $pk > "$pkf"; sleep 0.2; done ) &
-  smp=$!
-  LEAN_NUM_THREADS=1 /usr/bin/time -f "wall_s %e\nuser_s %U\nsys_s %S\nmaxrss_kb %M\nexit %x" \
-    nice -n 5 lake env lean "$1" > "$2/$3.out" 2> "$2/$3.cost"
-  kill $smp 2>/dev/null
-  echo "cgroup_sampled_peak_bytes $(cat "$pkf")" >> "$2/$3.cost"; rm -f "$pkf"
-  echo "oom_kill $(grep oom_kill $cg/memory.events | awk "{print \$2}")" >> "$2/$3.cost"
-' _ "$f" "$logdir" "$name"
+scripts/packed_tf/anon_gate.sh
+LEAN_NUM_THREADS=1 scripts/packed_tf/capped.sh "$cap" "$logdir/$name.info" \
+  /usr/bin/time -f "wall_s %e\nuser_s %U\nsys_s %S\nmaxrss_kb %M\nexit %x" \
+  nice -n 5 lake env lean "$f" > "$logdir/$name.out" 2> "$logdir/$name.cost"
+cat "$logdir/$name.info" >> "$logdir/$name.cost"
 tc=$(grep -o "type checking took [0-9.]*m\?s" "$logdir/$name.out" | tail -1)
 err=$(grep -c "error" "$logdir/$name.out")
 echo "$name: $(tr '\n' ' ' < "$logdir/$name.cost") | $tc | errors $err"

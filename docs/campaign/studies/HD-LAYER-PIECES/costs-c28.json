@@ -1,0 +1,114 @@
+{
+ "kinds": {
+  "book": {
+   "n": 1,
+   "cpu": 38.56,
+   "wall": 33.11,
+   "peak": 1.6250495910644531,
+   "oom": 0,
+   "fail": 0
+  },
+  "data": {
+   "n": 21,
+   "cpu": 723.4,
+   "wall": 503.4199999999999,
+   "peak": 1.87310791015625,
+   "oom": 0,
+   "fail": 0
+  },
+  "coef": {
+   "n": 288,
+   "cpu": 1218.5999999999997,
+   "wall": 1217.72,
+   "peak": 1.9122695922851562,
+   "oom": 0,
+   "fail": 0,
+   "conj": 504,
+   "pairs": 1938
+  },
+  "rad": {
+   "n": 6,
+   "cpu": 39.96,
+   "wall": 39.9,
+   "peak": 0.9122505187988281,
+   "oom": 0,
+   "fail": 0
+  },
+  "lin": {
+   "n": 42,
+   "cpu": 675.69,
+   "wall": 672.36,
+   "peak": 3.9999542236328125,
+   "oom": 0,
+   "fail": 0
+  },
+  "shift": {
+   "n": 1,
+   "cpu": 2.63,
+   "wall": 2.62,
+   "peak": 0.690216064453125,
+   "oom": 0,
+   "fail": 0
+  },
+  "wit": {
+   "n": 1,
+   "cpu": 2.85,
+   "wall": 2.82,
+   "peak": 0.415985107421875,
+   "oom": 0,
+   "fail": 0
+  },
+  "assembly": {
+   "n": 1,
+   "cpu": 8.75,
+   "wall": 8.8,
+   "peak": 1.1081466674804688,
+   "oom": 0,
+   "fail": 0
+  }
+ },
+ "total_cpu_s": 2710.4399999999996,
+ "total_wall_s": 2480.75,
+ "modules": 361,
+ "coef_fit": {
+  "c0": 1.5019313113352322,
+  "per_conj": 0.7531513293913362,
+  "per_pair": 0.20972936652333304
+ },
+ "lin_per_conj_cpu": 0.8937698412698414,
+ "order2_estimate": {
+  "coef_cpu_h": 3.314011724464397,
+  "lin_cpu_h": 3.9561728946208117,
+  "ramp_cpu_h": 0.5656,
+  "tail_cpu_h": 0.02884,
+  "pin_cpu_h": 0.08652,
+  "rad_cpu_h": 0.06659999999999999,
+  "total_cpu_h": 8.017744619085208,
+  "blocks": {
+   "coef": 6048,
+   "lin": 15935,
+   "ramp": 2016,
+   "tail": 168,
+   "pin": 504,
+   "products": 72
+  },
+  "assumptions": "estimated: products x 84 coefficients in groups of 18, <= 455 pairs each, priced by the production fit; scales/sums at the production's per-conjunct linear cost; ramp, tail, pin at the full-size order-2 probes' type-checking time (upper bound: the literals' load included)"
+ },
+ "order2_probes": {
+  "base": {
+   "cpu": 3.02,
+   "kernel_s": 0.799,
+   "peak_gb": 0.4364204406738281
+  },
+  "ramp": {
+   "cpu": 3.2300000000000004,
+   "kernel_s": 1.01,
+   "peak_gb": 0.5301742553710938
+  },
+  "tail": {
+   "cpu": 2.58,
+   "kernel_s": 0.618,
+   "peak_gb": 0.44242095947265625
+  }
+ }
+}

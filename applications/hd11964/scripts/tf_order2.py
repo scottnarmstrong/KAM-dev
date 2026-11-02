@@ -21,6 +21,7 @@ remainders are estimated from the generators' top degree; the tails (1 - Pi_S) o
 
 Usage: python3 -I tf_order2.py CELL.json GEN.json.gz OUT.json [--P=64] [--s=7/8] [--Kc=80] [--Kb=20] [--planets=0,1]
        [--samples=S.pkl] (the heaviest ramp and tail instances and the book, for `order2_probe.py`)
+       [--zero-rem] (diagnostic: the input remainders of P, chi1, chi2 set to 0; the blocks' rounding radii kept)
        CELL.json from `tf_cell.py --plan=... --cell=K --R0=...` (the same R0 = 1/s^2), GEN from `prod2_hp.py --plan`.
 Run under the 8 GB cap. Apache-2.0.
 """
@@ -358,6 +359,9 @@ def main():
     q2 = n2[3] / n2[2] if n2[2] else 0.5
     r_chi1 = 2 * top1
     r_chi2 = 2 * n2[3] * q2 / max(1e-300, 1 - q2) if q2 < 1 else float("inf")
+    if "--zero-rem" in sys.argv:                      # diagnostic: the polynomial parts only (rounding radii kept)
+        r_chi1 = r_chi2 = 0.0
+        Pm.r0 = 0
     X1 = R.tag(gen_model(C, bk, g1, "X1", r_chi1), 0, 0)
     X2 = R.tag(gen_model(C, bk, g2, "X2", r_chi2), 0, 0)
     h = [F(x) for x in res["cell"]["h"]] if "cell" in res and "h" in res["cell"] else None
