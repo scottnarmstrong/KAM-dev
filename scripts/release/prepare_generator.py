@@ -108,10 +108,37 @@ def originals():
         open(os.path.join(d, "%s_T38.lean.in" % t), "w", encoding="utf-8").write(sp.scrub(txt))
 
 
+def torsion():
+    """The certificate's torsion slot models, the one part of LG00's landed torsion stage the packed generator reads
+    (`gen_cert.load`: `Torsion/D0.lean`'s `lg00TMs_i`, `lg00TMs`, and their term lists from `Torsion/V*.lean`),
+    extracted by the same functions: `inputs/torsion/<T>_D0.lean.in`, `<T>_V0.lean.in`."""
+    sys.path[:0] = [SRC, os.path.join(CORE, "scripts", "spin_orbit")]
+    import gram_gate_gen as G
+    import gen_cert as GC
+    d = os.path.join(OUT, "inputs", "torsion")
+    os.makedirs(d, exist_ok=True)
+    for t in ("TP", "TPP"):
+        tors = os.path.join(APP, "LG00", t, "Torsion")
+        d0 = os.path.join(tors, "D0.lean")
+        mdefs, tdefs = [], []
+        for i in range(20):
+            mdef = G.grab(d0, "lg00TMs_%d" % i)
+            lst = re.search(r"⟨(\d+), ⟨(lg00TMs_\d+t_\d+)⟩, ⟨(\d+)⟩⟩", GC.flat(mdef)).group(2)
+            tdefs.append(GC.T.grab_any(tors, r"V\d+\.lean", lst))
+            mdefs.append(mdef)
+        mdefs.append(G.grab(d0, "lg00TMs"))
+        head = "/-! The torsion slot models of the certificate of `LG00.%s` (%s; extracted from LG00's tree). -/\n\n"
+        ns = "namespace LG00.%s\n\n" % t, "\nend LG00.%s\n" % t     # `grab` ends a definition at `end`
+        for f, what, defs in (("D0", "the models", mdefs), ("V0", "their term lists", tdefs)):
+            open(os.path.join(d, "%s_%s.lean.in" % (t, f)), "w", encoding="utf-8").write(
+                head % (t, what) + ns[0] + "\n".join(defs) + "\n" + ns[1])
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     inputs()
     originals()
+    torsion()
     bad = []
     for f, edits in EDITS.items():
         s = open(os.path.join(SRC, f), encoding="utf-8").read()

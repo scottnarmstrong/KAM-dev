@@ -1,0 +1,73 @@
+/-! The torsion slot models of the certificate of `LG00.TPP` (the models; extracted from LG00's tree). -/
+
+namespace LG00.TPP
+
+noncomputable def lg00TMs_0 : CertModel LGF :=
+  ⟨1, ⟨lg00TMs_0t_0⟩, ⟨117622738738064586504214837386667057⟩⟩
+
+noncomputable def lg00TMs_1 : CertModel LGF :=
+  ⟨1, ⟨lg00TMs_1t_0⟩, ⟨159938184714388356996877399520000443⟩⟩
+
+noncomputable def lg00TMs_2 : CertModel LGF :=
+  ⟨0, ⟨lg00TMs_2t_0⟩, ⟨106831427237798549136821723253338024⟩⟩
+
+noncomputable def lg00TMs_3 : CertModel LGF :=
+  ⟨0, ⟨lg00TMs_3t_0⟩, ⟨194204794835360201005567411040004621⟩⟩
+
+noncomputable def lg00TMs_4 : CertModel LGF :=
+  ⟨2, ⟨lg00TMs_4t_0⟩, ⟨116701522644836121856062377173333778⟩⟩
+
+noncomputable def lg00TMs_5 : CertModel LGF :=
+  ⟨2, ⟨lg00TMs_5t_0⟩, ⟨73799714211166064010744177706667149⟩⟩
+
+noncomputable def lg00TMs_6 : CertModel LGF :=
+  ⟨1, ⟨lg00TMs_6t_0⟩, ⟨107166747804137252037749716373338024⟩⟩
+
+noncomputable def lg00TMs_7 : CertModel LGF :=
+  ⟨1, ⟨lg00TMs_7t_0⟩, ⟨87663237091535825220050994506667373⟩⟩
+
+noncomputable def lg00TMs_8 : CertModel LGF :=
+  ⟨2, ⟨lg00TMs_8t_0⟩, ⟨73799714211166064010744177706667149⟩⟩
+
+noncomputable def lg00TMs_9 : CertModel LGF :=
+  ⟨2, ⟨lg00TMs_9t_0⟩, ⟨237793477427884522203369900266667217⟩⟩
+
+noncomputable def lg00TMs_10 : CertModel LGF :=
+  ⟨1, ⟨lg00TMs_10t_0⟩, ⟨80828041975675739840750379680000583⟩⟩
+
+noncomputable def lg00TMs_11 : CertModel LGF :=
+  ⟨1, ⟨lg00TMs_11t_0⟩, ⟨191516289115742293121515262453337954⟩⟩
+
+noncomputable def lg00TMs_12 : CertModel LGF :=
+  ⟨1, ⟨lg00TMs_12t_0⟩, ⟨107166747804137252037749716373338024⟩⟩
+
+noncomputable def lg00TMs_13 : CertModel LGF :=
+  ⟨1, ⟨lg00TMs_13t_0⟩, ⟨80828041975675739840750379680000583⟩⟩
+
+noncomputable def lg00TMs_14 : CertModel LGF :=
+  ⟨0, ⟨lg00TMs_14t_0⟩, ⟨97718841525494155584280212266671613⟩⟩
+
+noncomputable def lg00TMs_15 : CertModel LGF :=
+  ⟨0, ⟨lg00TMs_15t_0⟩, ⟨93044675113705500331932184106671593⟩⟩
+
+noncomputable def lg00TMs_16 : CertModel LGF :=
+  ⟨1, ⟨lg00TMs_16t_0⟩, ⟨87663237091535825220050994506667373⟩⟩
+
+noncomputable def lg00TMs_17 : CertModel LGF :=
+  ⟨1, ⟨lg00TMs_17t_0⟩, ⟨191516289115742293121515262453337954⟩⟩
+
+noncomputable def lg00TMs_18 : CertModel LGF :=
+  ⟨0, ⟨lg00TMs_18t_0⟩, ⟨93044675113705500331932184106671593⟩⟩
+
+noncomputable def lg00TMs_19 : CertModel LGF :=
+  ⟨0, ⟨lg00TMs_19t_0⟩, ⟨88739144610860842383630830613338086⟩⟩
+
+/-- The jet models read by the torsion (`torsionSlots`; from the cfgLow ledger). -/
+
+noncomputable def lg00TMs : List (CertModel LGF) :=
+  [lg00TMs_0, lg00TMs_1, lg00TMs_2, lg00TMs_3, lg00TMs_4, lg00TMs_5, lg00TMs_6, lg00TMs_7,
+    lg00TMs_8, lg00TMs_9, lg00TMs_10, lg00TMs_11, lg00TMs_12, lg00TMs_13, lg00TMs_14, lg00TMs_15,
+    lg00TMs_16, lg00TMs_17, lg00TMs_18, lg00TMs_19]
+
+
+end LG00.TPP

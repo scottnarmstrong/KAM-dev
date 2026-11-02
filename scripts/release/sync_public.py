@@ -192,9 +192,10 @@ def main():
     open(os.path.join(dest, "lakefile.lean"), "w", encoding="utf-8").write(lakefile())
     open(os.path.join(dest, "lake-manifest.json"), "w", encoding="utf-8").write(manifest())
     shutil.copy2(os.path.join(PKG, "lean-toolchain"), os.path.join(dest, "lean-toolchain"))
-    open(os.path.join(dest, ".gitignore"), "w").write("/.lake/\n")
+    open(os.path.join(dest, ".gitignore"), "w").write("/.lake/\n__pycache__/\n")
     if os.path.isdir(PUBLIC):
-        for d, _, fs in os.walk(PUBLIC):
+        for d, ds, fs in os.walk(PUBLIC):
+            ds[:] = [x for x in ds if x != "__pycache__"]   # Python's byte code, never shipped
             for f in fs:
                 rel = os.path.relpath(os.path.join(d, f), PUBLIC)
                 os.makedirs(os.path.dirname(os.path.join(dest, rel)) or dest, exist_ok=True)
@@ -203,6 +204,8 @@ def main():
     bad = []
     for d, ds, fs in os.walk(dest):
         ds[:] = [x for x in ds if x not in (".git", ".lake")]
+        if os.path.basename(d) == "__pycache__":
+            bad.append("%s: byte code directory" % os.path.relpath(d, dest))
         for f in fs:
             p = os.path.join(d, f)
             try:

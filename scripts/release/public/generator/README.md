@@ -8,7 +8,7 @@ regenerate the modules below from the inputs in `inputs/`.
 | modules | written by | from |
 |---|---|---|
 | `LG00Chains/<T>/Jet/<S>/` (the jet chains, `T ∈ {TP, TPP}`, `S ∈ {Low, Full}`) | `jet_prod_gen.py` | `inputs/chains/<T>_<S>.json` and its mirror (KAM-dev's `scripts/packed/jet_low_gen.py --mirror-only`) |
-| `LG00/<T>/PK/`, `LG00/PKFormat.lean` (the packed proof of each torus) | `gen_packed.py` | LG00's certificate tree `LG00/<T>/` and the mirrors of both chains |
+| `LG00/<T>/PK/`, `LG00/PKFormat.lean` (the packed proof of each torus) | `gen_packed.py` | LG00's certificate tree `LG00/<T>/`, the torsion slot models `inputs/torsion/` and the mirrors of both chains |
 | `LG00/<T>/Data/Cert.lean`, `LG00/{TP,TPP,Box}/Balls/T38{,a,b}.lean`, `LG00/<T>/{Main,Packed}.lean`, `LG00Audit/`, `LG00.lean` | `assemble.py` | the complete certificates `LG00Audit/<T>/CertAudited.lean` and `inputs/originals/` |
 
 The remaining generated modules (`LG00/TP/`, `LG00/TPP/`, `LG00/Box/` apart from the files above: certificate data,
@@ -46,5 +46,7 @@ python3 -I generator/gen_packed.py --tree T --prefix LG00 --cert CERT_TREE --pkg
 python3 -I generator/assemble.py OUT
 ```
 
-where `CERT_TREE` is `LG00/T/` with `Main.lean` replaced by `inputs/originals/T_Main.lean.in` and `Data/Cert.lean`
-by the complete certificate (`LG00Audit/T/CertAudited.lean` in namespace `LG00.T`), as `check.py` does.
+where `CERT_TREE` is `LG00/T/` with `Main.lean` replaced by `inputs/originals/T_Main.lean.in`, `Data/Cert.lean`
+by the complete certificate (`LG00Audit/T/CertAudited.lean` in namespace `LG00.T`), and `Torsion/D0.lean`,
+`Torsion/V0.lean` from `inputs/torsion/T_D0.lean.in`, `T_V0.lean.in` (the certificate's torsion slot models), as
+`check.py` does.

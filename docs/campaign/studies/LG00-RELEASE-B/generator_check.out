@@ -1,0 +1,10 @@
+=== rerun3 13:56:09
+mirrors: done
+chains: done
+packed modules: done
+assembly: done
+regenerated 432 modules: 432 identical in code, 0 different, 0 not in the repository; 0 repository modules not regenerated
+EXIT 0
+
+# first run (11:56): mirrors and chains done, then gen_packed stopped: no Torsion/D0.lean in the certificate tree
+# (the generator reads the certificate's torsion slot models; now shipped as generator/inputs/torsion/)

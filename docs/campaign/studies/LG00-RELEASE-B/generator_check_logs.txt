@@ -1,0 +1,16 @@
+== mirror_TP_Full.log
+book {'lb': 140, 'lr': 325, 'lrb': 310, 'ln': 141, 'aW': 325, 'aB': 310, 'smax': 128, 'ls': 325, 'lsb': 310, 'off': 9312, 'w': 400, 'P': 128, 'aC': 154, 'lc': 155, 'lrc': 310, 'lnc': 141} steps 1693
+== mirror_TP_Low.log
+book {'lb': 140, 'lr': 323, 'lrb': 309, 'ln': 141, 'aW': 323, 'aB': 309, 'smax': 128, 'ls': 323, 'lsb': 309, 'off': 2550, 'w': 392, 'P': 128, 'aC': 154, 'lc': 155, 'lrc': 309, 'lnc': 141} steps 3601
+== mirror_TPP_Full.log
+book {'lb': 140, 'lr': 325, 'lrb': 310, 'ln': 141, 'aW': 325, 'aB': 310, 'smax': 128, 'ls': 325, 'lsb': 310, 'off': 9312, 'w': 400, 'P': 128, 'aC': 154, 'lc': 155, 'lrc': 310, 'lnc': 141} steps 1693
+== mirror_TPP_Low.log
+book {'lb': 140, 'lr': 323, 'lrb': 309, 'ln': 141, 'aW': 323, 'aB': 309, 'smax': 128, 'ls': 323, 'lsb': 309, 'off': 2550, 'w': 392, 'P': 128, 'aC': 154, 'lc': 155, 'lrc': 309, 'lnc': 141} steps 3601
+== chains_TP_Full.log
+{"blocks": 175, "kinds": {"actions": 5, "tstart": 4, "tstep": 28, "texp": 4, "pows": 12, "chars": 24, "seg": 94, "sqrt": 2, "inv": 2}, "ledger_nodes": 706, "parts": 18, "max_seg_io": 13, "b": 141}
+== chains_TP_Low.log
+{"blocks": 77, "kinds": {"actions": 1, "expo": 4, "powsX": 4, "chars": 6, "seg": 58, "sqrt": 2, "inv": 2}, "ledger_nodes": 1129, "parts": 29, "max_seg_io": 40, "b": 141}
+== chains_TPP_Full.log
+{"blocks": 175, "kinds": {"actions": 5, "tstart": 4, "tstep": 28, "texp": 4, "pows": 12, "chars": 24, "seg": 94, "sqrt": 2, "inv": 2}, "ledger_nodes": 706, "parts": 18, "max_seg_io": 13, "b": 141}
+== chains_TPP_Low.log
+{"blocks": 77, "kinds": {"actions": 1, "expo": 4, "powsX": 4, "chars": 6, "seg": 58, "sqrt": 2, "inv": 2}, "ledger_nodes": 1129, "parts": 29, "max_seg_io": 40, "b": 141}

@@ -59,6 +59,8 @@ def main():
     # 2. the grouped chains
     for t in TREES:
         for s in STAGES:
+            if os.path.exists(os.path.join(out, "modules_%s.txt" % s if t == "TP" else "modules_%s_%s.txt" % (t, s))):
+                continue                      # emitted by an earlier run
             run(py + [os.path.join(HERE, "jet_prod_gen.py"), inp(t, s), mirror(t, s), out, "--stage=" + s,
                       "--tree=" + t, "--prefix=LG00", "--modroot=LG00Chains"] + GROUP[s],
                 os.path.join(work, "chains_%s_%s.log" % (t, s)))
@@ -75,6 +77,10 @@ def main():
         aud = aud.replace("namespace LG00.%s.Audited\n" % t, "namespace LG00.%s\n" % t, 1)
         aud = aud.replace("\nend LG00.%s.Audited\n" % t, "\nend LG00.%s\n" % t, 1)
         open(os.path.join(app, t, "Data", "Cert.lean"), "w", encoding="utf-8").write(aud)
+        os.makedirs(os.path.join(app, t, "Torsion"), exist_ok=True)   # the torsion slot models the generator reads
+        for f in ("D0", "V0"):
+            shutil.copy2(os.path.join(HERE, "inputs", "torsion", "%s_%s.lean.in" % (t, f)),
+                         os.path.join(app, t, "Torsion", f + ".lean"))
         run(py + [os.path.join(HERE, "gen_packed.py"), "--tree", t, "--prefix", "LG00", "--cert",
                   os.path.join(app, t), "--pkg", out, "--stages", "jet", "--ham-ported", "--asm-suffix", "",
                   "--pk-root", "LG00.{T}.PK", "--pk-format", "LG00.PKFormat", "--jet-low", mirror(t, "Low"),

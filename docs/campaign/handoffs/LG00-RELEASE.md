@@ -48,19 +48,21 @@ commit; its from-scratch build check in a fresh clone).
   `set_option`. The README's and `docs/STATEMENT.md`'s Lean blocks are verbatim substrings of their sources, each
   followed by `:=`.
 - **Size.** 1,335 Lean files, 740 MB (the chains' ledgers ≈ 664 MB of hex literals).
-- **Defaults taken, for the orchestrator's ruling:** the generated sources are committed as Lean files (not an
-  archive); the generator scripts are not shipped yet (they reference the campaign's tooling and inputs: a scrubbed
-  `generator/` with the small JSON inputs is the proposal); `LG00Audit` ships, opt-in; the package is
-  `lg00-confinement`.
-- **Fresh-clone build check: RESUMED 11:47 UTC** after the orchestrator enabled linger for `scott` (`/run/user/1004`
-  back; `scott` in `/var/lib/systemd/linger/`). It had been **blocked at 11:26 UTC** (environment): user `scott`'s systemd user manager stopped (no
-  login session left; lingering not enabled: `/var/lib/systemd/linger/` lists only `jaume`, `zulip`), so
-  `/run/user/1004` and `user-1004.slice` are gone and `systemd-run --user` (the 4G scopes of every Lean process) fails
-  ("Failed to connect to bus"). The check had built 85 modules (step 1 and `LG00.JetBridge`, 6.08 GB, 26.5 s, from
-  `KAM-dev`'s GitHub source) and its first step-3 modules failed without running (empty logs); stopped by PID
-  (exit 143). To resume: an administrator runs `loginctl enable-linger scott` (or Scott opens a login session), then
-  `export XDG_RUNTIME_DIR=/run/user/1004 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1004/bus` and rerun
-  `bash ~/kam-data/lg00-repo-check/clone_build.sh` (the failed rows are retried; passed modules skipped).
+- **Rulings (orchestrator, 2 Nov):** the generated sources are committed as Lean files; a scrubbed `generator/`
+  ships with the small inputs and a README (it references `KAM-dev`'s public scripts by the pinned commit, never a
+  private path); `LG00Audit` ships, opt-in; the package is `lg00-confinement` (GitHub name and publication: Scott).
+- **`generator/`** (written by `scripts/release/prepare_generator.py` from kamx-packed's `jet_prod_gen.py` and this
+  branch's `gen_packed.py`, edits asserted; `assemble.py`, `check.py`, README from `scripts/release/public/`): inputs
+  `inputs/chains/<T>_<S>.json` (the four chain states), `inputs/originals/` (the pre-assembly `Main` and `T38`
+  files), `inputs/torsion/<T>_{D0,V0}.lean.in` (the certificate's torsion slot models, the one part of LG00's
+  landed torsion stage `gen_packed.py` reads; extracted with the generator's own functions, and checked to give the
+  text it reads from LG00's tree, both tori).
+- **Generator check: PASS** (14:12 UTC; `python3 -I generator/check.py ~/kam-data/lg00-repo-check/gen --jobs 2` in
+  `/home/scott/LG00-confinement`, `KAM_DEV` = the clone's `kam` at `617c5ddb`, under an 8 GB cap): the four mirrors
+  (KAM-dev's `jet_low_gen.py --mirror-only`), the grouped chains, both tori's packed modules and the assembly
+  regenerated: **432 modules, 432 identical in code** (outside comments, token for token), 0 different, 0 extra, 0
+  repository module not regenerated (`docs/campaign/studies/LG00-RELEASE-B/generator_check.out`). Its first run
+  stopped at the packed step (no `Torsion/D0.lean` in the certificate tree): hence `inputs/torsion/`.
 - **Fresh-clone build check** (`~/kam-data/lg00-repo-check/`): the synced tree in a scratch repository with
   a provisional commit (`src/`, "scratch: fresh-clone build check (not the release commit)"), cloned (`clone/`);
   `lake exe cache get` (Mathlib from its cache; `KAM-dev` cloned from GitHub at `617c5ddb`); then every module built
