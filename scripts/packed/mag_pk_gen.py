@@ -132,6 +132,50 @@ def ldefL(name, typ, terms, per=1000):
                                                                           for i in range(len(parts)))))]
 
 
+def gram_parts(D):
+    """`T.gram_core` (the mirror of `gramPackedCore`) returning every defect entry `pgDn i j` and witness norm
+    `pgBn i k` (backend mantissas)."""
+    B, w, q = MT.A.FixedB(P), D["w"], Q
+    K = {k: T.pdict(e[0], e[1]) for k, e in D["gm"].items()}
+    Bm = {}
+    for i in range(n):
+        for k in range(n):
+            mt = MT.SP.toMants(B, P, MT.C.gramInvPoly(D["Bpolys"], i, k))
+            Bm[(i, k)] = T.pdict(mt[0], mt[1])
+    Kn = {k: B.ofRatUp(F(T.wnorm(v, w, q), 2 ** (P + 2 * q))) for k, v in K.items()}
+    Kr = {k: B.ofRatUp(D["gm"][k][2]) for k in D["gm"]}
+    Bn = {k: B.ofRatUp(F(T.wnorm(v, w, q), 2 ** (P + 2 * q))) for k, v in Bm.items()}
+    Gp = {}
+    for k in range(n):
+        for j in range(n):
+            acc = {}
+            for r in range(2 * n):
+                acc = T.padd(acc, T.pmul(K[(r, k)], K[(r, j)]))
+            Gp[(k, j)] = acc
+    Gr = {(k, j): MT.M.sumUp(B, [B.upAdd(B.upAdd(B.upMul(Kn[(r, k)], Kr[(r, j)]), B.upMul(Kn[(r, j)], Kr[(r, k)])),
+                                         B.upMul(Kr[(r, k)], Kr[(r, j)])) for r in range(2 * n)])
+          for k in range(n) for j in range(n)}
+    Dn = {}
+    for i in range(n):
+        for j in range(n):
+            acc = {}
+            for k in range(n):
+                acc = T.padd(acc, T.pmul(Bm[(i, k)], Gp[(k, j)]))
+            d = {kk: (-r, -im) for kk, (r, im) in acc.items()}
+            if i == j:
+                r0, i0 = d.get((0, 0), (0, 0))
+                d[(0, 0)] = (r0 + 2 ** (3 * P), i0)
+            Dn[(i, j)] = B.upAdd(B.ofRatUp(F(T.wnorm(d, w, q), 2 ** (3 * P + 2 * q))),
+                                 MT.M.sumUp(B, [B.upMul(Bn[(i, k)], Gr[(k, j)]) for k in range(n)]))
+    return Dn, Bn
+
+
+def valthm(name, lhs, v):
+    """`lhs = ⟨v⟩` (a backend value), the mantissa decided in the kernel."""
+    return ("theorem %s :\n%s\n  rw [show (⟨%d⟩ : %s) = ⟨(%s).m⟩ by\n    congr 1\n    decide +kernel]\n"
+            % (name, swrap("%s = (⟨%d⟩ : %s) := by" % (lhs, v, BACK)), v, BACK, lhs))
+
+
 def emit_format(E):
     body = ("/-- Zigzag decoding of a natural to an integer. -/\n"
             "def dz (m : ℕ) : ℤ := if m % 2 = 0 then Int.ofNat (m / 2) else Int.negSucc (m / 2)\n\n"
@@ -269,11 +313,43 @@ def emit_gram(E, data):
                                 "One boundary entry of the packed Gram stage: the landed `dkModel` against the memo.",
                                 thm("pkGramE_%d_%d" % (r, a), "pgEntryOk %s %d %d = true" % (args, r, a))))
     sig = "(%s.params.σB - %s.params.μ)" % (c, c)
-    core = E.write("Gram.Core", imp + ["KAM.CertificateSharp.Kernel.SegDefs"], "the Gram core",
-                   "The core of the packed Gram check (`gramPackedCore`, through `gramPackedCoreS`): it returns the "
-                   "mirror's `(δ, β)`.",
-                   thmS("pkGramCore", "gramPackedCore 2 %s %s %s pkGBook pkGMemo %s = some pkGDB" % (Bi, W, cfg, sig),
-                        "gramPackedCoreS_eq") + "\n" + thm("pkEps_eq", "gramInvRadius pkGDB = some pkEps"))
+    Dn, Bn = gram_parts(E.D)
+    guard = E.write("Gram.Guard", imp, "the Gram core's guard", "`gramInvShapeOk` and `pgGuard`.",
+                    thm("pkGramGuard", "(gramInvShapeOk 2 %s && pgGuard 2 %s %s %s pkGBook pkGMemo) = true"
+                        % (Bi, Bi, W, cfg)))
+    parts = [guard]
+    for i in range(n):
+        for j in range(n):
+            parts.append(E.write("Gram.Dn%d_%d" % (i, j), imp, "Gram defect entry (%d, %d)" % (i, j),
+                                 "`pgDnS i j` as a value (two exact `B G` products on the window, its norm and the "
+                                 "propagated radius).",
+                                 valthm("pkGramDn_%d_%d" % (i, j), "pgDnS 2 %s %s %s pkGBook pkGMemo %d %d"
+                                        % (Bi, W, cfg, i, j), Dn[(i, j)])))
+            parts.append(E.write("Gram.Bn%d_%d" % (i, j), imp, "Gram witness norm (%d, %d)" % (i, j),
+                                 "`pgBnS i k` as a value.",
+                                 valthm("pkGramBn_%d_%d" % (i, j), "pgBnS %s %s %s pkGBook %d %d" % (Bi, W, cfg, i, j),
+                                        Bn[(i, j)])))
+    lst = lambda pf: "[%s]" % ", ".join("[%s]" % ", ".join("pk%s_%d_%d" % (pf, i, j) for j in range(n))
+                                        for i in range(n))
+    cases = lambda pf, nm: ("intro i hi j hj\n    have hi' : i < 2 := hi\n    have hj' : j < 2 := hj\n"
+                            "    interval_cases i <;> interval_cases j\n" + "\n".join(
+                                "    · exact pkGram%s_%d_%d" % (nm, i, j) for i in range(n) for j in range(n)))
+    vals = "".join("def pk%s_%d_%d : %s := ⟨%d⟩\n" % (pf, i, j, BACK, V[(i, j)]) for pf, V in (("GDv", Dn), ("GBv", Bn))
+                   for i in range(n) for j in range(n))
+    body = (vals + "\ndef pkGD (i j : ℕ) : %s := (%s.getD i []).getD j ⟨0⟩\n" % (BACK, lst("GDv")) +
+            "def pkGB (i j : ℕ) : %s := (%s.getD i []).getD j ⟨0⟩\n\n" % (BACK, lst("GBv")) +
+            "theorem pkGramDnAll :\n    ∀ i < 2, ∀ j < 2, pgDnS 2 %s %s %s pkGBook pkGMemo i j = pkGD i j := by\n    %s\n\n"
+            % (Bi, W, cfg, cases("GDv", "Dn")) +
+            "theorem pkGramBnAll :\n    ∀ i < 2, ∀ k < 2, pgBnS %s %s %s pkGBook i k = pkGB i k := by\n    %s\n\n"
+            % (Bi, W, cfg, cases("GBv", "Bn").replace("intro i hi j hj", "intro i hi j hj")) +
+            "/-- The core of the packed Gram check from its parts (`gramPackedCoreS_of_parts`). -/\n"
+            "theorem pkGramCore :\n%s\n  rw [← gramPackedCoreS_eq, gramPackedCoreS_of_parts _ pkGramGuard pkGramDnAll pkGramBnAll]\n"
+            "  decide +kernel\n\n" % swrap("gramPackedCore 2 %s %s %s pkGBook pkGMemo %s = some pkGDB := by"
+                                             % (Bi, W, cfg, sig)) +
+            thm("pkEps_eq", "gramInvRadius pkGDB = some pkEps"))
+    core = E.write("Gram.Core", parts + ["KAM.CertificateSharp.Kernel.SegDefs", "Mathlib.Tactic.IntervalCases"],
+                   "the Gram core", "The core of the packed Gram check from its parts: the guard, every defect "
+                   "entry and witness norm (each in its own module), and the bound test on their rows.", body)
     hs = "\n".join("  · exact pkGramE_%d_%d" % (r, a) for r in range(2 * n) for a in range(n))
     body = ("theorem pkGramEntries :\n%s\n"
             "  refine pgEntries_of (h := fun r hr a ha => ?_)\n"
@@ -294,8 +370,32 @@ def emit_landed(E):
     """MAG's landed checks (common to both routes), one theorem each."""
     imp = ["MagP.Data.Cert", "MagP.WitnessP", "KAM.CertificateSharp.V2.RouteARefinedEngine"]
     out = {}
+    pc = "%s.params" % c
+    eparts = []
+    for i in range(n):
+        eparts.append(E.write("Landed.EmbA%d" % i, imp, "the embedding's angle %d" % i, "`angleImOk` at `%d`." % i,
+                              thm("magEmbA_%d" % i, "angleImOk 2 %s.emb %s.weight %s.piEnc %s.rho (%s.weightH.rho - "
+                                  "%s.rho - %s.μ) %d = true" % (c, c, c, pc, c, pc, pc, i))))
+        eparts.append(E.write("Landed.EmbS%d" % i, imp, "the embedding's action shift %d" % i,
+                              "The action shift's sup bound at `%d`." % i,
+                              thm("magEmbS_%d" % i, "ble ((actionShiftModel 2 %s.emb %s.weight %s.piEnc (%s.centre.getD "
+                                  "%d 0) %d).supBound %s.weight) (ofRatDown (%s.radius.getD %d 0 - %s.μ)) = true"
+                                  % (c, c, c, c, i, i, c, c, i, pc))))
+    for r in range(2 * n):
+        eparts.append(E.write("Landed.EmbD%d" % r, imp, "the embedding's DK row %d" % r, "`dkRowUp` at `%d`." % r,
+                              thm("magEmbD_%d" % r, "ble (dkRowUp 2 %s.emb %s.weight %s.piEnc %d) (ofRatDown (%s.σK - "
+                                  "%s.μ)) = true" % (c, c, c, r, pc, pc))))
+    body = ("/-- **The embedding check of the MAG certificate** from its eight conjuncts. -/\n"
+            "theorem magEmbedding : checkEmbedding %s = true := by\n"
+            "  refine checkEmbedding_of (fun i hi => ?_) (fun i hi => ?_) (fun r hr => ?_)\n"
+            "  · have hi' : i < 2 := hi\n    interval_cases i\n    · exact magEmbA_0\n    · exact magEmbA_1\n"
+            "  · have hi' : i < 2 := hi\n    interval_cases i\n    · exact magEmbS_0\n    · exact magEmbS_1\n"
+            "  · have hr' : r < 4 := hr\n    interval_cases r\n%s\n" % (c, "\n".join("    · exact magEmbD_%d" % r
+                                                                               for r in range(2 * n))))
+    out["Embedding"] = E.write("Landed.Embedding", eparts + ["KAM.CertificateSharp.Packed.CheckParts",
+                                                             "Mathlib.Tactic.IntervalCases"],
+                               "the landed `checkEmbedding`", "From its conjuncts (`checkEmbedding_of`).", body)
     for nm, st in (("Static", "checkStatic %s = true" % c), ("HamBounds", "checkHamBounds %s = true" % c),
-                   ("Embedding", "checkEmbedding %s = true" % c),
                    ("HamClaim", "checkHamClaim %s %s.R = true" % (c, WIT)),
                    ("RefinedCore", "refinedCore 2 %s.params %s.freqBox %s = true" % (c, c, WIT))):
         out[nm] = E.write("Landed.%s" % nm, imp, "the landed `%s`" % nm,
@@ -485,6 +585,7 @@ def main():
     print("invariance/energy (mirror):", json.dumps(ie))
     assert all(r["ok"] for r in ie["rows"]) and ie["energy"]["ok"], "invariance or energy fails in the mirror"
     E = Emit(pkg, src)
+    E.D = D
     E.fmt = emit_format(E)
     data_ = emit_data(E, S, E.fmt)
     gram = emit_gram(E, data_)

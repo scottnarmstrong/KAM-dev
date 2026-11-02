@@ -179,7 +179,7 @@ def emit_chain():
     C_, CFG = STAGE, "cfg" + STAGE
     base = "%s.Jet.%s" % (NS, C_)
     mods = []
-    wanted = sorted(D["wanted"])
+    wanted = sorted(set(D["wanted"]))      # Low: d2 repeats the constant slot 0
     lift = lambda nd: JG.mul_load(C.LU0, C.Lb, nd.A, 1) if nd.u else nd.A   # `jetLoadL` (JetLift.lean)
     bmax = max(lift(node_of[("slot", j)]) for j in wanted)
     book = ("def jb%s : JBook where\n  Lb := %s\n  LU0 := %s\n  Lw := %s\n  q := %d\n  lb := %d\n  lr := %d\n"

@@ -308,4 +308,44 @@ theorem trYCheckJS_eq (J : HamJet) (js : JSlots α) :
 
 end Eq
 
+/-! ### The Gram core from its parts -/
+
+section Parts
+
+variable {α : Type} [CertArith α] {n : ℕ} {Binv : List (List (CertPoly α))} {W : CertWeight}
+  {cfg : ModelConfig α} {bk : PGramBook} {mm : PGramMemo}
+
+/-- **The Gram core from its parts** (each in its own declaration: the guard, every defect entry
+`pgDnS i j` and every witness norm `pgBnS i k` as a value): the core is the bound test on the
+rows of those values. -/
+theorem gramPackedCoreS_of_parts {D Bv : ℕ → ℕ → α} (σBμ : ℚ)
+    (hg : (gramInvShapeOk n Binv && pgGuard n Binv W cfg bk mm) = true)
+    (hD : ∀ i < n, ∀ j < n, pgDnS n Binv W cfg bk mm i j = D i j)
+    (hB : ∀ i < n, ∀ k < n, pgBnS Binv W cfg bk i k = Bv i k) :
+    gramPackedCoreS n Binv W cfg bk mm σBμ =
+      if gramBoundsOk
+          (List.ofFn fun i : Fin n => sumUp (fun j : Fin n => D i.val j.val) (List.finRange n))
+          (List.ofFn fun i : Fin n => sumUp (fun k : Fin n => Bv i.val k.val) (List.finRange n))
+          (maxCandidate
+            (List.ofFn fun i : Fin n => sumUp (fun j : Fin n => D i.val j.val) (List.finRange n)))
+          (maxCandidate
+            (List.ofFn fun i : Fin n => sumUp (fun k : Fin n => Bv i.val k.val) (List.finRange n)))
+          σBμ then
+        some (maxCandidate
+            (List.ofFn fun i : Fin n => sumUp (fun j : Fin n => D i.val j.val) (List.finRange n)),
+          maxCandidate
+            (List.ofFn fun i : Fin n => sumUp (fun k : Fin n => Bv i.val k.val) (List.finRange n)))
+      else none := by
+  have e1 : pgDRowsS n Binv W cfg bk mm =
+      List.ofFn fun i : Fin n => sumUp (fun j : Fin n => D i.val j.val) (List.finRange n) :=
+    congrArg List.ofFn (funext fun i => congrArg (fun f : Fin n → α => sumUp f (List.finRange n))
+      (funext fun j => hD i.val i.isLt j.val j.isLt))
+  have e2 : pgBRowsS n Binv W cfg bk =
+      List.ofFn fun i : Fin n => sumUp (fun k : Fin n => Bv i.val k.val) (List.finRange n) :=
+    congrArg List.ofFn (funext fun i => congrArg (fun f : Fin n → α => sumUp f (List.finRange n))
+      (funext fun k => hB i.val i.isLt k.val k.isLt))
+  simp only [gramPackedCoreS, hg, e1, e2, ↓reduceIte]
+
+end Parts
+
 end KAM.CertificateSharp.Packed
