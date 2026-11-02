@@ -74,7 +74,7 @@ Owner decision (Scott, 2 Nov ~08:20 UTC) on AUDIT-LG00-CONF-PACKED-1 C1/C2: "App
   the template (`lg00_confinement` "applies `lg00_confinement_assembly`"). That remains true of the proof's first
   step.
 
-**Option B release confirmed (2026-11-02, 11:30 UTC):** kamx-pk-gen built the option-B release (advice-free
+**Option B release confirmed (2026-11-02, 11:16 UTC; before the 11:26 user-manager outage):** kamx-pk-gen built the option-B release (advice-free
 `lg00Cert`, grouped chains) on `lg00-release-b` at `b5627c209`: 784/784 modules, 0 failed. I checked it read-only
 from `/home/scott/KAM-dev-worktrees/lg00-release-b`:
 - `applications/lg00/LG00/Confinement/Theorem1.lean` equals `.lake/conf-final/release/Theorem1.lean` (`cmp`).
