@@ -1,0 +1,23 @@
+⚠ [2840/2906] Replayed KAM.Certificate.Arith.PiHigh
+warning: KAM/Certificate/Arith/PiHigh.lean:218:8: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2959/3072] Replayed KAM.Certificate.Expr.Basic
+warning: KAM/Certificate/Expr/Basic.lean:93:5: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [3316/3316] Building LG00P.TPP.Jet.Low64.Data (6.6s)
+trace: .> LEAN_PATH=/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/Cli/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/batteries/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/Qq/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/aesop/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/importGraph/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/plausible/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/mathlib/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/v2-packed-prod/pkg/.lake/build/lib/lean /home/scott/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /home/scott/KAM-dev-worktrees/v2-packed/.lake/v2-packed-prod/pkg/LG00P/TPP/Jet/Low64/Data.lean -o /home/scott/KAM-dev-worktrees/v2-packed/.lake/v2-packed-prod/pkg/.lake/build/lib/lean/LG00P/TPP/Jet/Low64/Data.olean -i /home/scott/KAM-dev-worktrees/v2-packed/.lake/v2-packed-prod/pkg/.lake/build/lib/lean/LG00P/TPP/Jet/Low64/Data.ilean -c /home/scott/KAM-dev-worktrees/v2-packed/.lake/v2-packed-prod/pkg/.lake/build/ir/LG00P/TPP/Jet/Low64/Data.c --setup /home/scott/KAM-dev-worktrees/v2-packed/.lake/v2-packed-prod/pkg/.lake/build/ir/LG00P/TPP/Jet/Low64/Data.setup.json --json
+error: LG00P/TPP/Jet/Low64/Data.lean:205:18: Unknown identifier `candLow_2745`
+error: LG00P/TPP/Jet/Low64/Data.lean:208:17: Unknown identifier `candLow_2746`
+error: LG00P/TPP/Jet/Low64/Data.lean:216:18: Unknown identifier `candLow_2772`
+error: LG00P/TPP/Jet/Low64/Data.lean:219:17: Unknown identifier `candLow_2773`
+Some required targets logged failures:
+- LG00P.TPP.Jet.Low64.Data

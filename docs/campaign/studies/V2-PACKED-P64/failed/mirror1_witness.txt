@@ -1,0 +1,12 @@
+    st["lb"] = max(st["lb"], lb_of(C, x2))
+                             ~~~~~^^^^^^^
+  File "/home/scott/KAM-dev-worktrees/v2-packed/scripts/packed/jet_gate_gen.py", line 322, in lb_of
+    return max([abs(c) for z in x2 for c in unpack(C.Lb, z).values()] + [1]).bit_length()
+                                            ~~~~~~^^^^^^^^^
+  File "/home/scott/KAM-dev-worktrees/v2-packed/scripts/packed/jet_gate_gen.py", line 105, in unpack
+    assert 0 <= Y < 2 ** (w * N)
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+real	7m51.533s
+user	7m48.331s
+sys	0m1.360s

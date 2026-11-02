@@ -871,6 +871,21 @@ the jet bridge was reused:
 run18 has 1,177 of T″'s Full modules, at 26,940.1 CPU-s, and no Low row. A complete landed T″ Full stage is
 estimated at about 44,960 CPU-s, about 20.9× the packed chain.
 
+### 12.14 `P = 64`: the rounding leaf, and T″'s Low chain at 2^64 (branch `v2-packed-p64`; `docs/campaign/handoffs/V2-PACKED-P64.md`)
+
+**Built.**
+- **`JetLeafR.jLeafR`** reads a landed model's mantissas at `CertFixed 128`'s own scale 2^128, floor-divides them
+  to `2^jb.P`, and puts the weighted remainders into the radius. `jLeafR_sound` has `jLeaf_sound`'s signature.
+- **`Packed/R`** is the landed jet stack with `jLeaf → jLeafR` (`scripts/packed/fork_r.py`). It is needed because
+  `jLeaf` is called inline in the landed checkers.
+
+**Measured.** T″'s Low chain at P = 64 against P = 128: the same plan and blocks, three processes at a time.
+- CPU: 1,428.9 against 1,789.4 CPU-s, 1.25×. The ledger gains 1.67×, the block theorems 1.10×; the source and
+  the Python halve.
+- **Radii:** 1.8e-9 to 7.9e-8 against 1.1e-17 to 2.7e-15. At 2^64 the arithmetic's rounding dominates, amplified
+  by about 10^8 along the chain.
+- **Recommendation:** keep P = 128 for LG00.
+
 ## 13. Packed frames and the packed route-A-refined engine (branch `v2-packed-frames`; `docs/campaign/handoffs/V2-PACKED-FRAMES.md`)
 
 Route A refined tests `checkHamClaim && checkFrameMajorants && refinedCore`. The landed `checkFrameMajorants`

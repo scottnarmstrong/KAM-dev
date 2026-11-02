@@ -8,7 +8,10 @@ landing branch; this branch is not part of that landing). Commits:
 - `33a26244`: `JetLeafR` and the forked stack `Packed/R`;
 - `c8404dc2`: the rounding leaf's kernel tests;
 - `a88d2897`: the mirror and the emitter at `--p=64`;
-- the handoff and receipts (final commit).
+- `351c6503`: the first draft of this handoff;
+- three fixes found by the first P = 64 run (Process events): `ae8ad7cd` (the witness candidate), `2822c254`
+  (`R.jSpread`) and `49849dde` (the tagged candidates);
+- the final commit: the receipts and this handoff.
 
 ## The rounding leaf (Lean; `KAM/CertificateSharp/Packed/JetLeafR.lean`, new, built)
 
@@ -61,12 +64,120 @@ landed ones.
 
 ## Result
 
-(pending: the P = 64 build of T″'s Low chain)
+**T″'s whole Low chain at the packed scale 2^64 is one theorem**, built and checked in the kernel.
+- `LG00P.TPP.jetLow64_check : R.jetCheck 2 lg00Cert.weight lg00Cert.piEnc lg00Cert.cfgLow lg00Cert.emb lg00Jet.prog
+  jdLow64 bLow64 wantedLow64 = true`, and `jetLow64_check_cert` at `lg00Cert.ham.jet.prog` with
+  `torsionSlots 2 lg00Cert.ham.jet`.
+- The same certificate copy (`LG00P.TPP.lg00Cert`, `CertFixed 128`, the landed embedding) and the same jet bridge
+  are used. `R.jetPacked_sound` turns the theorem into the `PEnc` of every torsion slot, with the landed
+  conclusion.
+- **Axioms** (`audit/`):
+  - `[propext, Classical.choice, Quot.sound]` for `jetLow64_check`, `jetLow64_check_cert`, `R.jetPacked_sound`,
+    `R.jetCheck_of`, `R.jChainK_slot` and `jLeafR_sound`;
+  - `[propext, Quot.sound]` for `R.orderOk_spec`.
+- **The build.** 110 modules, every one exit 0 and no OOM kill, three Lean processes at a time, each under 4 GiB.
+  - The book and the 29 ledger parts were built at 23:50–23:52 UTC. Their sources were then re-emitted
+    byte-identical (checked by sha256), so those receipts stand.
+  - The rest was built from 23:58 to 00:05.
+
+**Measured: the same chain at P = 128 and at P = 64.** Both are T″'s Low chain, with the same extraction and
+plan (`--seg-io=40 --led-nodes=40`) and the same block structure: 77 blocks (58 segments, actions, 4
+exponentials, 4 power blocks, 6 character blocks, 2 `inv`, 2 `sqrt`) and 1,129 ledger nodes in 29 parts. Both
+were built three processes at a time.
+
+| T″ Low | P = 128 (`Low`, PROD-TPP) | P = 64 (`Low64`) | ratio |
+|---|---:|---:|---:|
+| all 110 modules, CPU-s | 1,789.4 | **1,428.9** | 1.25× |
+| ledger parts (29), CPU-s | 647.1 | 387.4 | 1.67× |
+| block theorems (77), CPU-s | 1,111.9 | 1,007.3 | 1.10× |
+| book, data, chain, `ChainCert`, CPU-s | 30.4 | 34.2 | |
+| largest charge | 3.72 GB (`B71`) | 3.27 GB (`B71`) | |
+| generated Lean source | 114 MB | 58 MB | 2.0× |
+| book: slot width `w`, digit bound `lb`, window load `lr` | 392, 140, 323 bits | 264, 76, 195 bits | |
+| mirror (Python) | 19 min 47 s | 9 min 54 s | 2.0× |
+| emission (Python) | 5 min 40 s | 2 min 12 s | 2.6× |
+| **radii of the wanted (torsion) slots** | **1.1e-17 to 2.7e-15** | **1.8e-9 to 7.9e-8** | **about 10^7 worse** |
+
+**Reading.**
+- **Halving the digits halves the data, not the kernel.**
+  - The literals, the ledger elaboration (1.67×) and the Python (2×) scale with the digits.
+  - The block theorems gain only 10%. The kernel's cost there is mostly not in the width of the numbers: list
+    and slot traversal, the window reductions, `pnorm`.
+- **The precision cost is large.** At P = 128 the radii come from the landed leaves (the models' own radii and the
+  box truncation); the arithmetic's rounding, of order 2^-128 per operation, does not show.
+  - At P = 64 the arithmetic's rounding dominates. Each product's reduction to 2^64 and each rounding leaf adds
+    up to about 2^-64 times the box's weight sum, Σ w^{|k|₁} ≈ 7.0e3 on the 51 × 51 box, so about 4e-16. The chain amplifies that by about 10^8, through the
+    norms it multiplies by.
+- **Whether 8e-8 is acceptable** is the torsion consumer's question (kamx-pk-cons's `checkTorsionJ`). It is not
+  decided here.
+  - kamx-pk-gen reports T″'s jet torsion margin as 1.3e-3. kamx-pk-cons's T″ gate reports δ_T 4.94e-9 at the
+    P = 128 radii.
+  - The consumers take `R.jetPacked_sound`'s conclusion unchanged. A `jetLowOk_of` over `R.jetCheck` would be a
+    one-line copy.
+- **Recommendation: keep P = 128 for LG00.**
+  - P = 64 saves 20% of the Low chain's CPU (360 CPU-s on T″) for seven orders of magnitude of radius.
+  - The ledger's literal cost is better reduced without losing precision, for instance by sharing nodes between
+    the ledger parts, or by `P = 96` if a middle point is wanted. Both are untested.
+
+## Process events (three fixes before the measured build)
+
+1. **The first P = 64 mirror failed** in pass 1, after 7 min 52 s (`failed/mirror1_witness.txt`). The `inv`/`sqrt`
+   candidates were packed from the extraction's 2^128 mantissas, so at P = 64 they were 2^64 times too large and
+   the products overflowed the pass-1 window.
+   - Fixed in `ae8ad7cd`: the candidate is the leaf's mantissas floor-divided to 2^P.
+   - The candidate is untrusted, since the residual check validates it, so any reasonable rounding is sound.
+2. **The first emission's ledger parts did not elaborate** (`failed/Led0_jSpread.out`). The packed literals named
+   `jSpread`, which is defined in a forked module and so is `R.jSpread` in the forked mode. Fixed in `2822c254`.
+   - The pipeline was stopped by PID; the 29 failed receipts are kept apart.
+3. **The second emission's `Data` did not elaborate** (`failed/Data_cand.out`). The `inv`/`sqrt` literals named
+   `candLow_j`, while the tagged chain defines `candLow64_j`. Fixed in `49849dde`.
+   - The re-emission left the book and the 29 ledger parts byte-identical, so their receipts stand.
+
+None of the three touched Lean code in `KAM/`. At P = 128 with no tag, all three are identities: `round_leaf`
+returns the leaf unchanged, `rn` adds no prefix, and the tag is empty. So the emitter regression, run before
+them, stands by inspection; it was not rerun.
+
+## Checks
+
+- **Builds.**
+  - `lake build KAM.CertificateSharp.Packed.R.JetCheck`: the eight forked modules, 23 s.
+  - `KAM.CertificateSharp.Packed.JetLeafRTests`: the four kernel tests pass.
+  - Everything under 4 GiB.
+- **`scripts/lint_sources.sh`:** `check_lean_modules: PASS (4183 Lean files)` and `FROZEN-ANCHOR GUARD OK`. The ABI
+  step fails as before (a frozen `.olean` is not built in this worktree). `gen_root_imports.py --check` exits 0;
+  the roots were regenerated by it.
+- **`python3 -I scripts/packed/fork_r.py --check`** exits 0: the files on disk are the generator's output.
+- **Source limits.** Every line of `JetLeafR.lean`, `JetLeafRTests.lean` and `Packed/R/*.lean` is at most 100
+  characters. No forbidden token or option appears (no `sorry`, `axiom`, `native_decide`, `set_option`, ...).
+- **Emitter regression at P = 128.** It reproduces T″'s 110 built Low modules and the plan byte for byte.
+- **`#print axioms`:** above (`audit/Axioms64.lean.txt`).
+
+## Errata and deviations
+
+- **Errata:** no suspected defect in a pinned source.
+- **Deviations:**
+  - The jet stack is duplicated (`Packed/R`, 2,550 generated lines). The landed modules call `jLeaf` inline
+    and are read only. A leaf-parametric stack would remove the duplication, but it means editing the landed
+    modules, which is the owner's call.
+  - `jLeafP0 = 128` is a constant: the precision of the landed arithmetic. A leaf for another landed precision
+    would need its own constant.
+
+## Next
+
+- Keep P = 128 for LG00's chains (Result). If the owner wants P = 64's data savings, the decision rests on the
+  torsion consumer's tolerance of radii near 1e-7, which kamx-pk-cons can check with `R.jetPacked_sound`.
+- The `R` stack is not needed for P = 128. If P = 64 is not adopted, `Packed/R` and `JetLeafR` can stay off the
+  landing (this branch is separate from `v2-packed-prod`).
 
 ## Resume after reboot (lemma.farm reboots at 05:00 UTC Mon 2 Nov; /tmp is wiped)
 
-**State (interim, 23:35 UTC).** The Lean is committed and built. The P = 64 mirror of T″'s Low chain is running;
-`p64_pipe.sh` follows it automatically (emission, then the build, three processes at a time).
+**State at 00:10 UTC (2 Nov).**
+- Done: the rounding leaf, the forked stack, its tests, the generators, and T″'s Low chain at P = 64, built and
+  measured.
+- Everything is committed on `v2-packed-p64`. No Lean process of mine is running.
+- Nothing needs rerunning after the reboot.
+- The receipts are in `docs/campaign/studies/V2-PACKED-P64/`; the mirror cache `low64_mirror.pkl` has sha256
+  `97b66af5…d286`.
 
 Inputs and outputs under `/home` (they survive the reboot):
 - `.lake/v2-packed-prod/tpp/low.json` (T″'s Low extraction) and `low64_mirror.pkl` (the P = 64 mirror);

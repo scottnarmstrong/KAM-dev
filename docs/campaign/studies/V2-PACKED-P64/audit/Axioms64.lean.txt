@@ -1,0 +1,16 @@
+module
+
+public import LG00P.TPP.Jet.Low64.ChainCert
+
+/-! # Axioms of T″'s Low chain at the packed scale 2^64 (V2-PACKED-P64 receipt; not part of the format) -/
+
+open KAM.CertificateSharp.Packed LG00P.TPP
+
+#print axioms jetLow64_check
+#print axioms jetLow64_check_cert
+#print axioms R.jetPacked_sound
+#print axioms R.jetCheck_of
+#print axioms R.jChainK_slot
+#print axioms R.orderOk_spec
+#print axioms jLeafR_sound
+#check @jetLow64_check_cert

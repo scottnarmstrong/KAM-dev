@@ -1,0 +1,59 @@
+⚠ [2840/3000] Replayed KAM.Certificate.Arith.PiHigh
+warning: KAM/Certificate/Arith/PiHigh.lean:218:8: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2959/3000] Replayed KAM.Certificate.Expr.Basic
+warning: KAM/Certificate/Expr/Basic.lean:93:5: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [3286/3286] Building LG00P.TPP.Jet.Low64.Led0 (5.9s)
+trace: .> LEAN_PATH=/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/Cli/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/batteries/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/Qq/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/aesop/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/importGraph/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/plausible/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/packages/mathlib/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/build/lib/lean:/home/scott/KAM-dev-worktrees/v2-packed/.lake/v2-packed-prod/pkg/.lake/build/lib/lean /home/scott/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /home/scott/KAM-dev-worktrees/v2-packed/.lake/v2-packed-prod/pkg/LG00P/TPP/Jet/Low64/Led0.lean -o /home/scott/KAM-dev-worktrees/v2-packed/.lake/v2-packed-prod/pkg/.lake/build/lib/lean/LG00P/TPP/Jet/Low64/Led0.olean -i /home/scott/KAM-dev-worktrees/v2-packed/.lake/v2-packed-prod/pkg/.lake/build/lib/lean/LG00P/TPP/Jet/Low64/Led0.ilean -c /home/scott/KAM-dev-worktrees/v2-packed/.lake/v2-packed-prod/pkg/.lake/build/ir/LG00P/TPP/Jet/Low64/Led0.c --setup /home/scott/KAM-dev-worktrees/v2-packed/.lake/v2-packed-prod/pkg/.lake/build/ir/LG00P/TPP/Jet/Low64/Led0.setup.json --json
+error: LG00P/TPP/Jet/Low64/Led0.lean:356:4: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:729:4: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:1101:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:1474:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:1847:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:2220:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:2594:4: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:2967:4: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:3339:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:3712:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:4086:4: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:4459:4: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:4832:4: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:5205:4: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:5577:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:5950:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:6324:4: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:6697:4: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:7069:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:7442:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:7775:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:8108:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:8441:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:8774:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:9107:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:9440:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:9773:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:10106:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:10439:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:10772:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:11105:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:11438:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:11771:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:12104:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:12437:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:12770:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:13103:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:13436:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:13769:23: Unknown identifier `jSpread`
+error: LG00P/TPP/Jet/Low64/Led0.lean:14102:23: Unknown identifier `jSpread`
+Some required targets logged failures:
+- LG00P.TPP.Jet.Low64.Led0
