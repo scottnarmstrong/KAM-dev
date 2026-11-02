@@ -1,0 +1,4 @@
+'LG00P.TPP.jetFullG_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LG00P.TPP.jetFullG_check_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LG00P.TPP.blkFullG_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LG00P.TPP.blkFullG_174' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,17 @@
+import took 1.37s
+cumulative profiling times:
+	attribute application 0.00614ms
+	declTypeLinter 1.11ms
+	elaboration 0.775ms
+	fix level params 0.00381ms
+	import 1.37s
+	initialization 36.7ms
+	instantiate metavars 0.00129ms
+	interpretation 157ms
+	linting 0.492ms
+	module linting 0.00554ms
+	parsing 0.251ms
+	process pre-definitions 0.0753ms
+	share common exprs 0.00369ms
+	tacticAnalysis 0.255ms
+	type checking 0.0174ms

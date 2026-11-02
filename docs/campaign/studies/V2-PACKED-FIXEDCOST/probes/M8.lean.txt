@@ -1,0 +1,71 @@
+/-
+Copyright (c) 2026 Scott Armstrong, Zohar Komargodski. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong, Zohar Komargodski
+-/
+module
+
+public import LG00P.TPP.Jet.Full.Data
+public import LG00P.TPP.Data.Cert
+public import LG00P.Jet
+
+/-!
+# Fixed-cost probe (scratch, V2-PACKED-FIXEDCOST)
+
+Blocks 100 to 107 of T″ Full in one module.
+-/
+
+@[expose] public noncomputable section
+
+namespace LG00P.TPP
+
+open KAM KAM.Certificate KAM.CertificateSharp.Packed
+
+theorem blkFull_100 :
+    (kbFull_100.toT (jdFull.L.look (α := LGF))).ok 2 lg00Cert.weight lg00Cert.piEnc
+      lg00Cert.cfgFull jbFull lg00Cert.emb lg00Jet.prog = true := by
+  decide +kernel
+
+
+theorem blkFull_101 :
+    (kbFull_101.toT (jdFull.L.look (α := LGF))).ok 2 lg00Cert.weight lg00Cert.piEnc
+      lg00Cert.cfgFull jbFull lg00Cert.emb lg00Jet.prog = true := by
+  decide +kernel
+
+
+theorem blkFull_102 :
+    (kbFull_102.toT (jdFull.L.look (α := LGF))).ok 2 lg00Cert.weight lg00Cert.piEnc
+      lg00Cert.cfgFull jbFull lg00Cert.emb lg00Jet.prog = true := by
+  decide +kernel
+
+
+theorem blkFull_103 :
+    (kbFull_103.toT (jdFull.L.look (α := LGF))).ok 2 lg00Cert.weight lg00Cert.piEnc
+      lg00Cert.cfgFull jbFull lg00Cert.emb lg00Jet.prog = true := by
+  decide +kernel
+
+
+theorem blkFull_104 :
+    (kbFull_104.toT (jdFull.L.look (α := LGF))).ok 2 lg00Cert.weight lg00Cert.piEnc
+      lg00Cert.cfgFull jbFull lg00Cert.emb lg00Jet.prog = true := by
+  decide +kernel
+
+
+theorem blkFull_105 :
+    (kbFull_105.toT (jdFull.L.look (α := LGF))).ok 2 lg00Cert.weight lg00Cert.piEnc
+      lg00Cert.cfgFull jbFull lg00Cert.emb lg00Jet.prog = true := by
+  decide +kernel
+
+
+theorem blkFull_106 :
+    (kbFull_106.toT (jdFull.L.look (α := LGF))).ok 2 lg00Cert.weight lg00Cert.piEnc
+      lg00Cert.cfgFull jbFull lg00Cert.emb lg00Jet.prog = true := by
+  decide +kernel
+
+
+theorem blkFull_107 :
+    (kbFull_107.toT (jdFull.L.look (α := LGF))).ok 2 lg00Cert.weight lg00Cert.piEnc
+      lg00Cert.cfgFull jbFull lg00Cert.emb lg00Jet.prog = true := by
+  decide +kernel
+
+end LG00P.TPP

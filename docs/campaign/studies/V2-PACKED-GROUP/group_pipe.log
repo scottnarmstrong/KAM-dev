@@ -1,0 +1,47 @@
+SAME
+LG00PG.TPP.Jet.FullG.Book: wall_s 8.30 user_s 2.71 sys_s 3.96 maxrss_kb 1458052 exit 0 cgroup_sampled_peak_bytes 645517312 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led0: wall_s 48.64 user_s 42.72 sys_s 5.56 maxrss_kb 1976308 exit 0 cgroup_sampled_peak_bytes 1223372800 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led1: wall_s 49.72 user_s 43.88 sys_s 5.62 maxrss_kb 2154636 exit 0 cgroup_sampled_peak_bytes 1370750976 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led2: wall_s 53.18 user_s 48.20 sys_s 4.81 maxrss_kb 2228088 exit 0 cgroup_sampled_peak_bytes 1457500160 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led4: wall_s 49.53 user_s 44.89 sys_s 4.68 maxrss_kb 2116852 exit 0 cgroup_sampled_peak_bytes 1307115520 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led3: wall_s 54.11 user_s 47.36 sys_s 5.71 maxrss_kb 2139328 exit 0 cgroup_sampled_peak_bytes 1364779008 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led5: wall_s 50.24 user_s 43.94 sys_s 5.54 maxrss_kb 2142932 exit 0 cgroup_sampled_peak_bytes 1399271424 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led7: wall_s 45.10 user_s 41.03 sys_s 4.21 maxrss_kb 2016136 exit 0 cgroup_sampled_peak_bytes 1179488256 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led6: wall_s 51.11 user_s 46.72 sys_s 3.50 maxrss_kb 2056600 exit 0 cgroup_sampled_peak_bytes 1268584448 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led8: wall_s 48.91 user_s 45.19 sys_s 3.74 maxrss_kb 2108104 exit 0 cgroup_sampled_peak_bytes 1257295872 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led9: wall_s 50.23 user_s 45.86 sys_s 4.21 maxrss_kb 2155016 exit 0 cgroup_sampled_peak_bytes 1276641280 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led10: wall_s 49.38 user_s 45.56 sys_s 3.60 maxrss_kb 2016808 exit 0 cgroup_sampled_peak_bytes 1189330944 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led11: wall_s 49.26 user_s 45.43 sys_s 3.64 maxrss_kb 2083092 exit 0 cgroup_sampled_peak_bytes 1278300160 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led12: wall_s 51.17 user_s 47.47 sys_s 3.67 maxrss_kb 2134288 exit 0 cgroup_sampled_peak_bytes 1348108288 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led13: wall_s 56.63 user_s 53.45 sys_s 3.22 maxrss_kb 2088532 exit 0 cgroup_sampled_peak_bytes 1290735616 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led14: wall_s 58.41 user_s 54.67 sys_s 3.76 maxrss_kb 2143288 exit 0 cgroup_sampled_peak_bytes 1361313792 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led15: wall_s 54.54 user_s 51.38 sys_s 2.91 maxrss_kb 2108732 exit 0 cgroup_sampled_peak_bytes 1254612992 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led17: wall_s 42.55 user_s 39.99 sys_s 2.51 maxrss_kb 2100516 exit 0 cgroup_sampled_peak_bytes 1196806144 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Led16: wall_s 54.16 user_s 51.22 sys_s 3.02 maxrss_kb 2202480 exit 0 cgroup_sampled_peak_bytes 1298083840 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Data: wall_s 10.00 user_s 7.98 sys_s 1.99 maxrss_kb 1689800 exit 0 cgroup_sampled_peak_bytes 923422720 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G1: wall_s 25.95 user_s 23.13 sys_s 2.70 maxrss_kb 3270776 exit 0 cgroup_sampled_peak_bytes 2266853376 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G2: wall_s 33.37 user_s 30.50 sys_s 2.83 maxrss_kb 3303436 exit 0 cgroup_sampled_peak_bytes 2296348672 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G0: wall_s 62.25 user_s 58.90 sys_s 3.12 maxrss_kb 3304668 exit 0 cgroup_sampled_peak_bytes 2295324672 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G4: wall_s 26.49 user_s 23.45 sys_s 2.88 maxrss_kb 3311308 exit 0 cgroup_sampled_peak_bytes 2302627840 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G3: wall_s 32.78 user_s 29.59 sys_s 2.89 maxrss_kb 3327824 exit 0 cgroup_sampled_peak_bytes 2333061120 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G6: wall_s 30.31 user_s 27.34 sys_s 2.95 maxrss_kb 3240896 exit 0 cgroup_sampled_peak_bytes 2238574592 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G5: wall_s 38.24 user_s 35.36 sys_s 2.80 maxrss_kb 3322584 exit 0 cgroup_sampled_peak_bytes 2321567744 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G7: wall_s 50.20 user_s 45.94 sys_s 4.04 maxrss_kb 3754924 exit 0 cgroup_sampled_peak_bytes 2754772992 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G8: wall_s 49.64 user_s 45.74 sys_s 3.63 maxrss_kb 3778832 exit 0 cgroup_sampled_peak_bytes 2800672768 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G9: wall_s 50.12 user_s 46.35 sys_s 3.35 maxrss_kb 4013120 exit 0 cgroup_sampled_peak_bytes 3023302656 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G10: wall_s 60.05 user_s 55.14 sys_s 4.52 maxrss_kb 4291776 exit 0 cgroup_sampled_peak_bytes 3328733184 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G11: wall_s 54.28 user_s 49.48 sys_s 4.45 maxrss_kb 4018656 exit 0 cgroup_sampled_peak_bytes 3048558592 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G12: wall_s 60.76 user_s 55.89 sys_s 4.38 maxrss_kb 3910676 exit 0 cgroup_sampled_peak_bytes 2903162880 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G13: wall_s 57.26 user_s 52.91 sys_s 3.87 maxrss_kb 4263812 exit 0 cgroup_sampled_peak_bytes 3361693696 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G14: wall_s 58.50 user_s 54.61 sys_s 3.60 maxrss_kb 4108672 exit 0 cgroup_sampled_peak_bytes 3104755712 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G15: wall_s 46.93 user_s 43.07 sys_s 3.52 maxrss_kb 4355636 exit 0 cgroup_sampled_peak_bytes 3380072448 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G16: wall_s 55.86 user_s 51.97 sys_s 3.55 maxrss_kb 4147676 exit 0 cgroup_sampled_peak_bytes 3158675456 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G17: wall_s 61.53 user_s 57.71 sys_s 3.53 maxrss_kb 4152588 exit 0 cgroup_sampled_peak_bytes 3157622784 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G18: wall_s 65.20 user_s 60.87 sys_s 4.14 maxrss_kb 4008440 exit 0 cgroup_sampled_peak_bytes 3022901248 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G19: wall_s 63.73 user_s 59.77 sys_s 3.85 maxrss_kb 4161856 exit 0 cgroup_sampled_peak_bytes 3162607616 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G20: wall_s 60.87 user_s 57.13 sys_s 3.45 maxrss_kb 4181308 exit 0 cgroup_sampled_peak_bytes 3206791168 oom_kill 0 
+LG00PG.TPP.Jet.FullG.G21: wall_s 57.23 user_s 52.97 sys_s 4.19 maxrss_kb 4346928 exit 0 cgroup_sampled_peak_bytes 3385688064 oom_kill 0 
+LG00PG.TPP.Jet.FullG.Chain: wall_s 9.12 user_s 7.39 sys_s 1.72 maxrss_kb 2013980 exit 0 cgroup_sampled_peak_bytes 982249472 oom_kill 0 
+WAVES DONE .lake/v2-packed-prod/pkg/modules_TPP_FullG.txt
+LG00PG.TPP.Jet.FullG.ChainCert: wall_s 5.45 user_s 3.79 sys_s 1.69 maxrss_kb 1537392 exit 0 cgroup_sampled_peak_bytes 471015424 oom_kill 0 
+GROUP DONE 02:26:06

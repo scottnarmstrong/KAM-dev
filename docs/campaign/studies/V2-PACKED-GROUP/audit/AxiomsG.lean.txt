@@ -1,0 +1,15 @@
+/-
+Copyright (c) 2026 Scott Armstrong, Zohar Komargodski. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong, Zohar Komargodski
+-/
+module
+
+public import LG00PG.TPP.Jet.FullG.ChainCert
+
+/-! # The axioms of T″'s grouped Full chain (V2-PACKED-GROUP, scratch audit) -/
+
+#print axioms LG00P.TPP.jetFullG_check
+#print axioms LG00P.TPP.jetFullG_check_cert
+#print axioms LG00P.TPP.blkFullG_0
+#print axioms LG00P.TPP.blkFullG_174

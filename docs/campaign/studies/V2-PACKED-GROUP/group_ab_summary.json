@@ -1,0 +1,54 @@
+{
+ "rounds": [
+  {
+   "grouped_cpu": 153.95,
+   "singles_cpu": 287.9,
+   "grouped_peak": 3311853568,
+   "singles_peak": 3303190528,
+   "all_ok": true,
+   "per_group": {
+    "2": {
+     "grouped": 32.87,
+     "singles": 77.3
+    },
+    "10": {
+     "grouped": 56.86,
+     "singles": 102.69
+    },
+    "18": {
+     "grouped": 64.22,
+     "singles": 107.91
+    }
+   },
+   "saved_cpu": 133.95,
+   "saved_per_module_removed": 6.379,
+   "ratio": 0.535
+  },
+  {
+   "grouped_cpu": 151.71,
+   "singles_cpu": 288.54,
+   "grouped_peak": 3319009280,
+   "singles_peak": 3296808960,
+   "all_ok": true,
+   "per_group": {
+    "2": {
+     "grouped": 31.22,
+     "singles": 77.35
+    },
+    "10": {
+     "grouped": 56.63,
+     "singles": 101.2
+    },
+    "18": {
+     "grouped": 63.86,
+     "singles": 109.99
+    }
+   },
+   "saved_cpu": 136.83,
+   "saved_per_module_removed": 6.516,
+   "ratio": 0.526
+  }
+ ],
+ "median_ratio": 0.53,
+ "median_saved_per_module_removed": 6.447
+}

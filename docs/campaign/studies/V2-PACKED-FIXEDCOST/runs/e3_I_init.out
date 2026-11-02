@@ -1,0 +1,15 @@
+import took 219ms
+cumulative profiling times:
+	attribute application 0.00749ms
+	elaboration 0.762ms
+	fix level params 0.00504ms
+	import 219ms
+	initialization 31.2ms
+	instantiate metavars 0.00183ms
+	interpretation 3.09ms
+	linting 0.361ms
+	module linting 0.00162ms
+	parsing 0.373ms
+	process pre-definitions 0.109ms
+	share common exprs 0.00487ms
+	type checking 0.0289ms

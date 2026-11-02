@@ -1,0 +1,7 @@
+wall_s 12.64
+user_s 10.20
+sys_s 2.52
+maxrss_kb 4092036
+exit 0
+cgroup_sampled_peak_bytes 3084247040
+oom_kill 0

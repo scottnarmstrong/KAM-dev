@@ -1,0 +1,17 @@
+/-
+Copyright (c) 2026 Scott Armstrong, Zohar Komargodski. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong, Zohar Komargodski
+-/
+module
+
+public import KAM.CertificateSharp.Packed.JetCheck
+public import LG00P.Jet
+public import LG00P.TPP.Data.Cert
+public import LG00P.TPP.Jet.Full.Book
+
+/-! # Fixed-cost probe (scratch) -/
+
+@[expose] public section
+
+example : True := trivial

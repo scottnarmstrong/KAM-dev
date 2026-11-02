@@ -5,21 +5,28 @@ shared-data format of `docs/campaign/design/V2-PACKED-PROD-API.md`.
 Reads `jet_extract_low.py`'s JSON and the mirror cache of `jet_low_gen.py --mirror-only --cache=…` (the exact nodes,
 steps, characters and witness candidates), cuts the chain into blocks as `jet_low_gen.py` does (segments of at most
 `--heavy` heavy steps and `--seg-io` imports + exports, the action slots by `--act`, the staged exponentials by
-`--taylor`, the powers by `--pows`, the characters by `--char-keys`/`--char-io`), and writes under OUT/<P>/<T>/Jet/<C>/:
+`--taylor`, the powers by `--pows`, the characters by `--char-keys`/`--char-io`), and writes under OUT/<R>/<T>/Jet/<C>/
+(`<R>` the module root `--modroot`, default the prefix; `<C>` the stage followed by `--tag`):
   - `Book`:     `jb<C> : JBook`, `b<C> : ℕ` (the largest load of a wanted node);
   - `Led<k>`:   the ledger nodes `n<C>_<key> : JLed` (each node once) and `led<C>_<k> : JLedger`, and the `inv`/`sqrt`
                 candidates `cand<C>_<j> : PC`;
   - `Data`:     the key-only blocks `kb<C>_<i> : KBlock`, `blocks<C>`, the order certificate `cert<C>`, `jd<C>`;
-  - `B<i>`:     `blk<C>_<i> : (kb<C>_<i>.toT (jd<C>.L.look (α := LGF))).ok 2 … = true` (`decide +kernel`);
+  - `B<i>`:     `blk<C>_<i> : (kb<C>_<i>.toT (jd<C>.L.look (α := LGF))).ok 2 … = true` (`decide +kernel`); with
+                `--group=N`, the modules `G<g>` instead, each with up to N of these theorems (consecutive blocks; a
+                block of `--group-alone=i,j,…` alone), checked one after another by the chain library's option
+                `Elab.async false` (V2-PACKED-GROUP; the package's lakefile, `prod_pkg_gen.py`);
   - `Chain`:    `jet<C>_check : jetCheck 2 lg00Cert.weight lg00Cert.piEnc lg00Cert.cfg<C> lg00Cert.emb lg00Jet.prog
                 jd<C> b<C> wanted<C> = true` (`jetCheck_of`), and `jet<C>_check_cert`, the same at
                 `lg00Cert.ham.jet` (the jet bridge `lg00Ham_jet`).
 The order certificate names, for every import, the block that exports its key; every import is checked to have an
 earlier exporter and every ledger node to be the exporter's exact node (by construction from the mirror).
-Prints the module list in dependency order (`modules.txt`) and the plan (`<C>Plan.json`).
+Writes the module list in dependency order (OUT/`modules_<C>.txt`) and the plan (OUT/`<C>Plan.json`); for a tree
+other than `TP` these are OUT/`modules_<T>_<C>.txt` and OUT/`<T><C>Plan.json` (one package holds several tori).
 Usage: python3 -I scripts/packed/jet_prod_gen.py CHAIN.json MIRROR.pkl OUT --stage=Low|Full [--prefix=LG00P]
        [--tree=TP] [--heavy=8] [--seg-io=13] [--char-keys=2] [--char-io=12] [--act=4] [--taylor=3] [--pows=2]
-       [--led-nodes=12]
+       [--led-nodes=12] [--tag=] [--modroot=<prefix>] [--group=0] [--group-alone=i,j,…]
+       (the defaults shown are Full's; Low's are --heavy=34 and no node cap, --seg-io=0; the T′/T″ Low plans use
+       --seg-io=40)
 """
 import json
 import os
@@ -41,6 +48,12 @@ STAGE = JL.STAGE
 PRE, TREE = opt("prefix", "LG00P"), opt("tree", "TP")
 NS = "%s.%s" % (PRE, TREE)
 CFG = "cfg" + STAGE
+# V2-PACKED-GROUP: the chain's names carry `--tag` (`<C>` = stage + tag), its modules live under `--modroot` (the
+# chain library of the package), and `--group=N` puts up to N block theorems in one module `G<g>` (consecutive
+# blocks; every block of `--group-alone=i,j,…` in a module of its own). The theorems are unchanged.
+TAG, MODROOT = opt("tag", ""), opt("modroot", PRE)
+GROUP = int(opt("group", "0"))
+ALONE = {int(x) for x in opt("group-alone", "").split(",") if x}
 
 
 def tf(b):
@@ -233,9 +246,9 @@ def plan_blocks(C, D, S, steps, CH, wits):
             put(slot(j), S[j])
             cands[j] = wits[j]
             if ops[j][0] == "inv":
-                lit = ".inv %d %d cand%s_%d" % (a, j, STAGE, j)
+                lit = ".inv %d %d cand%s_%d" % (a, j, STAGE + TAG, j)
             else:
-                lit = ".sqrt %d %d cand%s_%d 1 1 (1 / 2 : ℚ)" % (a, j, STAGE, j)
+                lit = ".sqrt %d %d cand%s_%d 1 1 (1 / 2 : ℚ)" % (a, j, STAGE + TAG, j)
             blocks.append(KB(ops[j][0], lit, [slot(a)], [slot(j)], 2))
             continue
         ch = chunks[v]
@@ -267,7 +280,29 @@ def order_cert(blocks):
     return cert
 
 
-CH = 32                                                 # blocks per chunk of the block list
+CHUNK = 32                                              # blocks per chunk of the block list
+
+
+def groups_of(n, size, alone):
+    """The block modules: consecutive blocks, at most `size` per module; a block of `alone` in a module of its own.
+    `size` 0 means one block per module (the modules `B<i>`)."""
+    if size <= 0:
+        return [[i] for i in range(n)]
+    gs, cur = [], []
+    for i in range(n):
+        if i in alone:
+            if cur:
+                gs.append(cur)
+            gs.append([i])
+            cur = []
+            continue
+        cur.append(i)
+        if len(cur) == size:
+            gs.append(cur)
+            cur = []
+    if cur:
+        gs.append(cur)
+    return gs
 
 
 HEAD = """/-
@@ -318,8 +353,8 @@ def main():
     src = "lg00-app %s" % D["lg00_cert_commit"][:8]
     blocks, node_of, cands = plan_blocks(C, D, S, steps, CH, wits)
     cert = order_cert(blocks)
-    C_ = STAGE
-    base = "%s.Jet.%s" % (NS, C_)
+    C_ = STAGE + TAG
+    base = "%s.%s.Jet.%s" % (MODROOT, TREE, C_)
     mods = []
     # the book
     wanted = sorted(D["wanted"])
@@ -335,7 +370,10 @@ def main():
     mods.append(base + ".Book")
     # the ledger, in parts of at most `--led-nodes` nodes (in key order of first export)
     per = int(opt("led-nodes", "12"))
-    keys = list(node_of)
+    # the wanted slots first: a consumer's read of a wanted slot then stops at the head of the ledger
+    # (V2-PACKED-CONS-LOOKUP); every other key in order of first export
+    wk = [("slot", j) for j in wanted]
+    keys = wk + [k for k in node_of if k not in set(wk)]
     parts = [keys[i:i + per] for i in range(0, len(keys), per)]
     cand_items = sorted(cands.items())
     led_names = []
@@ -356,11 +394,11 @@ def main():
     body = []
     for i, b in enumerate(blocks):
         body.append("def kb%s_%d : KBlock :=\n  %s\n" % (C_, i, b.lit))
-    # the block list in chunks of at most CH blocks (every list and proof of the chain stays shallow)
-    nch = (len(blocks) + CH - 1) // CH
+    # the block list in chunks of at most CHUNK blocks (every list and proof of the chain stays shallow)
+    nch = (len(blocks) + CHUNK - 1) // CHUNK
     for c in range(nch):
         body.append("def blocks%s_%d : List KBlock :=\n  [%s]\n" % (C_, c, ", ".join(
-            "kb%s_%d" % (C_, i) for i in range(c * CH, min(len(blocks), (c + 1) * CH)))))
+            "kb%s_%d" % (C_, i) for i in range(c * CHUNK, min(len(blocks), (c + 1) * CHUNK)))))
     body.append("def blocks%s : List KBlock :=\n  %s\n" % (C_, " ++ ".join("blocks%s_%d" % (C_, c)
                                                                            for c in range(nch))))
     body.append("def cert%s : List (List ℕ) :=\n  [%s]\n" % (C_, ", ".join("[%s]" % ", ".join(map(str, r))
@@ -373,12 +411,36 @@ def main():
     mods.append(base + ".Data")
     stmt = lambda i: ("(kb%s_%d.toT (jd%s.L.look (α := LGF))).ok 2 lg00Cert.weight lg00Cert.piEnc\n"
                       "      lg00Cert.%s jb%s lg00Cert.emb lg00Jet.prog = true" % (C_, i, C_, CFG, C_))
-    for i, b in enumerate(blocks):
-        write(out, "%s.B%d" % (base, i), [base + ".Data", "%s.%s.Data.Cert" % (PRE, TREE), PRE + ".Jet"],
-              "Block %d of the %s chain" % (i, C_), "A `%s` block, %d heavy steps, %d imports, %d exports."
-              % (b.kind, b.heavy, len(b.imports), len(b.exports)),
-              "theorem blk%s_%d :\n    %s := by\n  decide +kernel\n" % (C_, i, stmt(i)), src)
-        mods.append("%s.B%d" % (base, i))
+    thm = lambda i: "theorem blk%s_%d :\n    %s := by\n  decide +kernel\n" % (C_, i, stmt(i))
+    bimp = [base + ".Data", "%s.%s.Data.Cert" % (PRE, TREE), PRE + ".Jet"]
+    gs = groups_of(len(blocks), GROUP, ALONE)
+    bmods = []
+    for g, ids in enumerate(gs):
+        if GROUP <= 0:
+            i = ids[0]
+            b = blocks[i]
+            write(out, "%s.B%d" % (base, i), bimp,
+                  "Block %d of the %s chain" % (i, C_), "A `%s` block, %d heavy steps, %d imports, %d exports."
+                  % (b.kind, b.heavy, len(b.imports), len(b.exports)), thm(i), src)
+            bmods.append("%s.B%d" % (base, i))
+            continue
+        kinds = {}
+        for i in ids:
+            kinds[blocks[i].kind] = kinds.get(blocks[i].kind, 0) + 1
+        if len(ids) == 1:
+            b = blocks[ids[0]]
+            title = "Block %d of the %s chain" % (ids[0], C_)
+            doc = ("A `%s` block, %d heavy steps, %d imports, %d exports%s." %
+                   (b.kind, b.heavy, len(b.imports), len(b.exports),
+                    ", alone (`--group-alone`)" if ids[0] in ALONE else ""))
+        else:
+            title = "Blocks %d to %d of the %s chain" % (ids[0], ids[-1], C_)
+            doc = ("%d block theorems: %s. They are checked one after another (the chain library's option "
+                   "`Elab.async false`)." % (len(ids), ", ".join("%d `%s`" % (v, k)
+                                                                  for k, v in sorted(kinds.items()))))
+        write(out, "%s.G%d" % (base, g), bimp, title, doc, "\n".join(thm(i) for i in ids), src)
+        bmods.append("%s.G%d" % (base, g))
+    mods += bmods
     wl = "torsionSlots 2 lg00Jet" if STAGE == "Low" else "lg00Jet.v0 :: d1Slots 2 lg00Jet"
     wlc = "torsionSlots 2 lg00Cert.ham.jet" if STAGE == "Low" else \
         "lg00Cert.ham.jet.v0 :: d1Slots 2 lg00Cert.ham.jet"
@@ -386,7 +448,7 @@ def main():
           "lg00Cert.emb lg00Jet.prog = true" % (C_, CFG, C_))
     chunks_txt = []
     for c in range(nch):
-        ids = range(c * CH, min(len(blocks), (c + 1) * CH))
+        ids = range(c * CHUNK, min(len(blocks), (c + 1) * CHUNK))
         chunks_txt.append("/-- The blocks of chunk %d. -/\ntheorem chunk%s_%d :\n    ∀ kb ∈ blocks%s_%d, %s := by\n"
                           "  simp only [blocks%s_%d, List.forall_mem_cons]\n  exact ⟨%s,\n    List.forall_mem_nil _⟩\n"
                           % (c, C_, c, C_, c, P_, C_, c, ",\n    ".join("blk%s_%d" % (C_, i) for i in ids)))
@@ -401,7 +463,7 @@ def main():
              "  exact ⟨%s⟩\n"
              % (C_, C_, wl, "\n".join(chunks_txt), C_, C_, CFG, C_, C_, C_, C_, P_, C_,
                 ", ".join("chunk%s_%d" % (C_, c) for c in range(nch))))
-    write(out, base + ".Chain", ["%s.B%d" % (base, i) for i in range(len(blocks))],
+    write(out, base + ".Chain", bmods,
           "The %s chain as one theorem" % C_, "`jetCheck_of` over the %d block theorems, the order certificate "
           "(decided on keys) and the wanted slots." % len(blocks), chain, src)
     mods.append(base + ".Chain")
@@ -415,14 +477,17 @@ def main():
     write(out, base + ".ChainCert", [base + ".Chain", PRE + ".JetBridge"],
           "The %s chain at the certificate's jet" % C_, "`jet%s_check` moved to `lg00Cert.ham.jet` by the jet "
           "bridge (LG00's shared `lg00Ham_jet`; built once, above 4 GiB)." % C_, cert_chain, src)
-    with open(os.path.join(out, "modules_%s.txt" % C_), "w") as f:
+    tag = "" if TREE == "TP" else TREE
+    with open(os.path.join(out, "modules_%s%s.txt" % (tag + "_" if tag else "", C_)), "w") as f:
         f.write("\n".join(mods) + "\n")
     plan = dict(stage=STAGE, source=src, blocks=[dict(i=i, kind=b.kind, heavy=b.heavy, imports=len(b.imports),
                                                       exports=len(b.exports)) for i, b in enumerate(blocks)],
                 ledger_nodes=len(node_of), ledger_parts=len(parts), wanted=wanted, b=bmax,
                 wanted_radii={str(j): [float(JL.F(node_of[("slot", j)].r, 2 ** P)),
                                        float(JL.F(node_of[("slot", j)].nb, 2 ** P))] for j in wanted})
-    json.dump(plan, open(os.path.join(out, "%sPlan.json" % C_), "w"), indent=1)
+    if GROUP > 0:
+        plan["groups"] = gs
+    json.dump(plan, open(os.path.join(out, "%s%sPlan.json" % (tag, C_)), "w"), indent=1)
     kinds = {}
     for b in blocks:
         kinds[b.kind] = kinds.get(b.kind, 0) + 1
