@@ -1,0 +1,13 @@
+# cd .lake/mag-packed/pkg; systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 lake env lean MagAxioms.lean
+# MagAxioms.lean:
+#   import MagP.PK.Main
+#   #check @MagP.mag_certifiedTorus
+#   #print axioms MagP.mag_certifiedTorus
+@MagP.mag_certifiedTorus : ∀ {ωstar : Fin 2 → ℝ},
+  KAM.Certificate.FreqEncloses 2 MagP.Data.base.freqBox ωstar →
+    KAM.IsDiophantine (↑MagP.Data.base.params.γ) (↑MagP.Data.base.params.tau) ωstar →
+      KAM.Certificate.CertifiedTorus MagP.Data.base ωstar
+'MagP.mag_certifiedTorus' depends on axioms: [propext, Classical.choice, Quot.sound]
+	User time (seconds): 3.18
+	System time (seconds): 2.53
+	Maximum resident set size (kbytes): 4358084

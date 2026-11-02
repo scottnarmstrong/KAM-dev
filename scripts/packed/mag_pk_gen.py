@@ -598,14 +598,13 @@ def emit_j(E, S, jet, front, data, gram, landed):
                   "theorem pkEngineJ :\n    refinedTestPackedJL %s jdLowW %s %s = true := by\n"
                   "  simp only [refinedTestPackedJL, magHamClaim, pkFramesJ, magRefinedCore, Bool.and_self]\n"
                   % (bk, c, WIT))
-    chk = E.write("Asm.CheckJ", [eng, base], "the v2 certifier on the jet route",
+    chk = E.write("Asm.CheckJ", [eng, base, "KAM.CertificateSharp.Packed.JetConsLiftOf"],
+                  "the v2 certifier on the jet route",
                   "The certifier with `jetBase` and route A refined on the jet's packed frames passes.",
                   "/-- **The v2 certifier passes on the MAG certificate through the packed route.** -/\n"
                   "theorem pk_checkJ :\n    checkV2With (jetBaseL %s jdLowW pkIBook jdFullW)\n"
-                  "      (routeARefinedPackedJL %s jdLowW) %s %s = true := by\n"
-                  "  show (jetBaseL %s jdLowW pkIBook jdFullW).check %s &&\n"
-                  "    refinedTestPackedJL %s jdLowW %s %s = true\n"
-                  "  rw [pkBaseJ, pkEngineJ]\n  rfl\n" % (bk, bk, c, WIT, bk, c, bk, c, WIT))
+                  "      (routeARefinedPackedJL %s jdLowW) %s %s = true :=\n"
+                  "  checkV2With_jetBaseLPackedJL_of pkBaseJ pkEngineJ\n" % (bk, bk, c, WIT))
     body = ("/-- **The MAG torus is certified through the packed route**: the certificate's `CertifiedTorus` at\n"
             "every frequency of its box that is Diophantine (the hypotheses of the core's soundness theorem\n"
             "`checkV2With_sound`, as on the landed route; the frequency facts are route-independent). -/\n"

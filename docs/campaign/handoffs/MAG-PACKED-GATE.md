@@ -4,6 +4,131 @@ Brief: `/home/scott/kam-tools/briefs/MAG-PACKED-GATE.md` (2026-11-02). Worker ka
 `origin/main` `747ef8e4b` (local, not pushed). Input: the MAG packed-gate package `certificates/magnetic/` at
 `origin/mag-pilot` `0098a031`, copied read-only to `~/kam-data/mag-packed/data/`.
 
+## Result (2026-11-02, 16:30 UTC): the gate passes
+
+**`MagP.mag_certifiedTorus` is kernel-checked, with standard axioms only.**
+- The statement (`.lake/mag-packed/pkg/MagP/PK/Main.lean`):
+  `∀ {ωstar : Fin 2 → ℝ}, FreqEncloses 2 MagP.Data.base.freqBox ωstar →`
+  `IsDiophantine ↑MagP.Data.base.params.γ ↑MagP.Data.base.params.tau ωstar → CertifiedTorus MagP.Data.base ωstar`.
+- The hypotheses are those of the core's `checkV2With_sound`, on either route.
+- The proof is `checkV2With_jetBaseLPackedJL_sound … pk_checkJ hω hdio`. The certifier's run `pk_checkJ` is
+  `checkV2With_jetBaseLPackedJL_of pkBaseJ pkEngineJ`, from the base check and the refined engine test, each
+  assembled from per-part kernel decisions.
+- `#print axioms MagP.mag_certifiedTorus`: `[propext, Classical.choice, Quot.sound]`
+  (`docs/campaign/studies/MAG-PACKED-GATE/build/axioms.txt`).
+- `MagP.Data.base` is MAG's certificate as MAG's own emitter writes it (`mag_sofx_lean.py` from mag-pilot
+  `0098a031`, on the JSON whose SHA256SUMS pass). The only changes are the namespace and one import path (§3 below).
+  Its identity with mag-pilot's `KAM.Magnetic.Data.Mag.base` holds by construction. It is not kernel-compared,
+  because mag-pilot's data modules are not on main.
+- The witness is `MagP.refinedWitP`: MAG's Hamiltonian claims and packed-bound frame claims (finding B). It is
+  untrusted input, and `CertifiedTorus` does not mention it.
+
+**The build.**
+- The package has 807 modules (`.lake/mag-packed/pkg`, opt-in, on no branch's library). The last harness pass
+  (`run-main6`) gives "806 passed, 0 failed": every module in `MagP.PK.Main`'s closure.
+- 26 modules ran under the owner's 8 GB exception (below). All others ran at the 4 GB cap, at most 2 at a time,
+  and only while user anon memory was below 18 GB.
+
+**The 8 GB exceptions.** Each ran alone (`--jobs 1`), was started only while user anon memory was below 12 GB, and
+had no other Lean process of mine beside it. The receipts are in `build/exceptions_8G.tsv`, with ledgers
+`ledger_exc.tsv` and `ledger_exc2.tsv`. CPU is user + sys; the peak is the cgroup's charged peak.
+
+| modules | count | charged peak (GB) | CPU-s each |
+|---|---:|---:|---:|
+| Gram defect entries `Gram.Dn{0,1}_{0,1}` | 4 | 6.38–6.48 | 28.4–31.3 |
+| torsion stage DG entries `TorsJ.StDG_{0_1,1_0}` | 2 | 5.34–5.35 | 23.4–23.7 |
+| torsion stage DN entries `TorsJ.StDN_{0,2,3}_{0,1}` | 6 | 5.38–5.53 | 34.5–42.6 |
+| torsion stage XN entries `TorsJ.StXN_{0,2,3}_{0,1}` | 6 | 4.47–4.78 | 29.0–31.3 |
+| torsion averages `TorsJ.T_{0,1}_{0,1}` | 4 | 4.45–4.61 | 27.6–30.1 |
+| frame sup norms `FramesJ.T_{0,1}_{0,1}` | 4 | 4.76–5.00 | 27.7–28.2 |
+| **total** | **26** | **max 6.48** | **811 CPU-s** |
+
+No exception module was OOM-killed (`oom_kill 0` in every receipt).
+
+**Cost against MAG's projection (30–130 CPU-h for the landed route, mag-pilot `FREEZE-PROPOSAL.md`).**
+Measured over all ten run ledgers (last passing row per module, current modules only; `build/cost.txt`,
+`build/cost.json`, `scripts/packed/mag_cost.py`):
+
+| stage | modules | CPU-s | CPU-h | peak GB |
+|---|---:|---:|---:|---:|
+| MAG's data: advice books (never evaluated by the packed route) | 134 + 9 est. | 6,219 + ≈ 418 est. | 1.84 | 1.03 |
+| MAG's data: embedding, witnesses, certificate | 24 + 1 est. | 104 + ≈ 5 est. | 0.03 | 0.57 |
+| MAG's landed checks (static, Hamiltonian bounds and claim, embedding, `refinedCore`) | 13 | 156 | 0.04 | 2.20 |
+| jet literal and bridge | 1 + 1 est. | 5 + ≈ 5 est. | 0.00 | 1.02 |
+| Low chain (ledger 87, blocks 156, book/data/chain 4) | 247 | 3,412 | 0.95 | 3.81 |
+| Full chain (ledger 51, blocks 91, book/data/chain 4) | 146 | 1,562 | 0.43 | 4.23 |
+| packed data (memos, books, fronts) | 108 | 469 | 0.13 | 1.34 |
+| packed Gram | 19 | 323 | 0.09 | 6.48 |
+| packed torsion on the jet | 82 | 1,793 | 0.50 | 5.53 |
+| packed frames, invariance, energy | 17 | 235 | 0.07 | 5.00 |
+| route witness, assembly and statement | 4 + 1 est. | 31 + ≈ 5 est. | 0.01 | 0.51 |
+| **all, one torus** | **807** | **≈ 14,750** | **≈ 4.1** | **6.48** |
+| **the packed route proper** (without MAG's data and landed checks) | 624 | 7,829 | **2.17** | 6.48 |
+
+- **About 7–32× below MAG's projection all-in, and 14–60× for the packed route proper.** MAG's data, 1.9 CPU-h,
+  is paid by either route.
+- **Estimates.** 12 modules have no passing ledger row, because their receipts were overwritten by a later reuse
+  check: 9 advice books, `MagP.Data.Witness`, `MagP.Jet` and `MagP.WitnessP`. The last three were built by hand
+  for the bridge and the witness. They are estimated at the measured mean of the advice books (46.4 s) and at
+  about 5 s for each small module.
+- **Fixed cost.** About 4–6 CPU-s of each module is the process's import load (e.g. `PK.Main`: 8.2 s in all). So
+  roughly 1 CPU-h of the 4.1 is per-process fixed cost, which grouping (`Elab.async false` chain libraries, as
+  ruled for LG00) would cut.
+- **Not in the table, being one-off or overhead:**
+  - the core build of this worktree (the new Packed files and 23 snapshot gaps): 79 CPU-s
+    (`build/ledger_core.tsv`);
+  - failed attempts during development: 74 receipts, 47 of them OOM kills at 4 GB, 1,088 CPU-s (0.30 CPU-h).
+
+**New core (all new files, under `KAM/CertificateSharp/Packed/`, standard axioms):**
+- `Shift/{Base,Node,Chain,Cons,Tors}.lean`: the shift spellings with their `…S_eq` lemmas, and the per-part
+  assembly lemmas;
+- `JetLift.lean`, `JetConsLift.lean`: the lifted constant slots and the consumers that use them;
+- `CheckParts.lean`: `checkEmbedding_of`;
+- `JetConsLiftOf.lean`: `checkV2With_jetBaseLPackedJL_of`. Proving the run by `show … ; rw; rfl` hit "maximum
+  recursion depth"; there was no override, and a generic lemma replaces it;
+- 1,933 lines in all, every file under 1,500 lines and every line within 100 characters. No existing `KAM/**.lean`
+  file is edited. `KAM/Root/CertificateSharp.lean` was regenerated by `scripts/gen_root_imports.py`.
+
+**Checks.**
+- `scripts/lint_sources.sh`: "OK" and "FROZEN-ANCHOR GUARD OK".
+- Its ABI-hash step then stops on a missing olean of this worktree's seeded snapshot,
+  `KAM.Frozen.Magnetic.Defs.MagAlpha`. 172 of the 316 frozen modules (Magnetic, SpinOrbit, Wave, the top-level
+  theorems, …) have no olean here. It is not caused by this branch: `git diff 747ef8e4b -- KAM/Frozen manifest` is
+  empty.
+- The core modules were built serially (`~/kam-data/mag-packed/corebuild/build.sh`, "ALL-OK").
+- The package was built by `scripts/packed/mag_run.py`, ending "DONE: 806 passed, 0 failed []".
+
+**Deviations and open points.**
+1. **Line caps in the generated scratch package.** The package uses LG00's chain-ledger format, and it is outside
+   the sources and unlinted, like LG00's chain package.
+   - Of its 138 ledger modules (`MagP.Jet.{Low,Full}.Led*`), 137 have 7,352–61,684 lines, with packed hex literal
+     lines of up to 270 characters. The landed LG00 chains in the release clone are the same: `LG00Chains/TP/Jet/Full/Led14.lean`
+     is 125,750 lines.
+   - 286 other generated lines run 104–126 characters: LG00's block and chain templates with MAG's longer names.
+   - Landing this package in a repository needs the same ruling as LG00's chains (V2-PACKED owner question 1).
+     Otherwise the ledger literals must be split across about 3,000 more modules, at about 5 CPU-s of fixed cost
+     each.
+2. **The witness.** It is `refinedWitP` (packed frame claims), not MAG's `refinedWit` (finding B). A packed corner
+   bound in the core would accept MAG's own witness.
+3. **Rule breach, reported earlier.** At one point 3 Lean processes ran at once. After that, the data runner was
+   held at 1 job while compiling.
+4. **Errata.** None in MAG's pinned sources. Invariance on the packed route is 50× below err (finding C); this is
+   not a defect.
+
+**Reproduce:**
+- the generators, in this order:
+  - `scripts/packed/mag_data_emit.py`;
+  - `mag_jet_extract.py`, then `mag_jet.py` and `mag_prod_gen.py` for Low and Full;
+  - `mag_tors.py`, `mag_witness_packed.py`, then `mag_pk_gen.py`;
+  - their inputs are in `~/kam-data/mag-packed/{data,jet,witness}`;
+- then `python3 -I scripts/packed/mag_run.py LOGDIR 4G MagP.PK.Main --pkg .lake/mag-packed/pkg --jobs 2
+  --anon-gb 18`, with the 26 exception modules first at `8G --jobs 1 --anon-gb 12`
+  (`~/kam-data/mag-packed/exc_targets.txt` and the four `FramesJ.T_*`).
+
+**Follow-up (ruled, after the gate): option 2.** A truncated `DK` memo check would allow small boxes for Gram,
+torsion and Low. The windows would shrink about 10×, so no 8 GB exceptions would be needed, and Low would cost
+less.
+
 ## Progress after the ruling (orchestrator, ~11:45 UTC: option 1, shifts in new files; the probe first)
 
 **Correction to step 0.** Low, Gram and torsion do not fit at a small box after all. The core's exact `DK` memo

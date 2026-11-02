@@ -70,6 +70,7 @@ public import KAM.CertificateSharp.Packed.JetConsEnergy
 public import KAM.CertificateSharp.Packed.JetConsFrames
 public import KAM.CertificateSharp.Packed.JetConsInv
 public import KAM.CertificateSharp.Packed.JetConsLift
+public import KAM.CertificateSharp.Packed.JetConsLiftOf
 public import KAM.CertificateSharp.Packed.JetConsLoad
 public import KAM.CertificateSharp.Packed.JetConsTests
 public import KAM.CertificateSharp.Packed.JetConsTors

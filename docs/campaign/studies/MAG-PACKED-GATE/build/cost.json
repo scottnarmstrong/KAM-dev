@@ -29,30 +29,30 @@
   },
   {
    "stage": "Low chain: ledger",
-   "modules": 85,
-   "cpu_s": 979.7,
+   "modules": 87,
+   "cpu_s": 1076.3,
    "peak_gb": 0.92,
    "failed": 0,
-   "slowest": "MagP.Jet.Low.Led81",
-   "slowest_cpu_s": 18.5
+   "slowest": "MagP.Jet.Low.Led62",
+   "slowest_cpu_s": 23.3
   },
   {
    "stage": "Low chain: blocks",
-   "modules": 145,
-   "cpu_s": 1694.0,
-   "peak_gb": 4.25,
+   "modules": 156,
+   "cpu_s": 2311.4,
+   "peak_gb": 3.81,
    "failed": 0,
-   "slowest": "MagP.Jet.Low.B108",
-   "slowest_cpu_s": 15.3
+   "slowest": "MagP.Jet.Low.B16",
+   "slowest_cpu_s": 19.5
   },
   {
    "stage": "Low chain: book, data, chain",
-   "modules": 2,
-   "cpu_s": 8.5,
-   "peak_gb": 0.79,
+   "modules": 4,
+   "cpu_s": 24.2,
+   "peak_gb": 0.85,
    "failed": 0,
-   "slowest": "MagP.Jet.Low.Data",
-   "slowest_cpu_s": 5.5
+   "slowest": "MagP.Jet.Low.Chain",
+   "slowest_cpu_s": 9.4
   },
   {
    "stage": "Full chain: ledger",
@@ -84,56 +84,56 @@
   {
    "stage": "packed data (memos, books, fronts)",
    "modules": 108,
-   "cpu_s": 451.6,
-   "peak_gb": 1.66,
+   "cpu_s": 469.4,
+   "peak_gb": 1.34,
    "failed": 0,
    "slowest": "MagP.PK.Front.Low1",
-   "slowest_cpu_s": 17.9
+   "slowest_cpu_s": 23.5
   },
   {
    "stage": "packed Gram",
-   "modules": 13,
-   "cpu_s": 184.4,
-   "peak_gb": 2.27,
+   "modules": 19,
+   "cpu_s": 322.5,
+   "peak_gb": 6.48,
    "failed": 0,
-   "slowest": "MagP.PK.Gram.E2_1",
-   "slowest_cpu_s": 26.9
+   "slowest": "MagP.PK.Gram.Dn0_0",
+   "slowest_cpu_s": 31.3
   },
   {
    "stage": "packed torsion on the jet",
-   "modules": 22,
-   "cpu_s": 311.4,
-   "peak_gb": 3.81,
+   "modules": 82,
+   "cpu_s": 1792.7,
+   "peak_gb": 5.53,
    "failed": 0,
    "slowest": "MagP.PK.TorsJ.Pack",
-   "slowest_cpu_s": 27.5
+   "slowest_cpu_s": 42.7
   },
   {
    "stage": "packed frames",
-   "modules": 2,
-   "cpu_s": 16.0,
-   "peak_gb": 2.61,
+   "modules": 8,
+   "cpu_s": 142.5,
+   "peak_gb": 5.0,
    "failed": 0,
-   "slowest": "MagP.PK.FramesJ.L",
-   "slowest_cpu_s": 10.5
+   "slowest": "MagP.PK.FramesJ.T_1_1",
+   "slowest_cpu_s": 28.2
   },
   {
    "stage": "packed invariance",
-   "modules": 6,
-   "cpu_s": 52.9,
+   "modules": 7,
+   "cpu_s": 75.0,
    "peak_gb": 1.92,
    "failed": 0,
-   "slowest": "MagP.PK.InvJ.Row3",
-   "slowest_cpu_s": 10.5
+   "slowest": "MagP.PK.InvJ.Row0",
+   "slowest_cpu_s": 13.8
   },
   {
    "stage": "packed energy",
    "modules": 2,
-   "cpu_s": 14.6,
-   "peak_gb": 0.92,
+   "cpu_s": 17.5,
+   "peak_gb": 0.93,
    "failed": 0,
    "slowest": "MagP.PK.EnJ.Parts",
-   "slowest_cpu_s": 8.2
+   "slowest_cpu_s": 10.3
   },
   {
    "stage": "landed checks (both routes)",
@@ -143,8 +143,23 @@
    "failed": 0,
    "slowest": "MagP.PK.Landed.EmbD3",
    "slowest_cpu_s": 32.5
+  },
+  {
+   "stage": "assembly and statement",
+   "modules": 4,
+   "cpu_s": 30.6,
+   "peak_gb": 0.51,
+   "failed": 0,
+   "slowest": "MagP.PK.Main",
+   "slowest_cpu_s": 8.2
   }
  ],
- "total_cpu_s": 11758.5,
- "route_cpu_s": 5279.8
+ "total_cpu_s": 14307.5,
+ "route_cpu_s": 7828.8,
+ "modules": 795,
+ "failed_attempts": {
+  "receipts": 74,
+  "oom": 47,
+  "cpu_s": 1087.52
+ }
 }
