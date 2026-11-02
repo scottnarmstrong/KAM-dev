@@ -12,6 +12,8 @@ Fourier coefficients by an exact integer DFT at scale 2^FB. Output (JSON): per p
 coefficients c_k (|k| <= K_j) of each monomial, as integers at scale 2^FB, and the alias and tail estimates.
 
 Usage: python3 -I tf_cell.py OUT.json [--Kc=140] [--Kb=20] [--Nc=512] [--Nb=64] [--ec=0.6] [--h_xc=3/100 ...] [--rot_b=3/5,4/5]
+       python3 -I tf_cell.py OUT.json --plan=PLAN.json --cell=K [--R0=64/49] [--Kc --Kb --Nc --Nb]
+       (a fitted-cover cell: centre, half-widths and frame from the plan, expanded on R0 x the cell)
 Run under the 8 GB cap (systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0 nice -n 10 ...).
 Apache-2.0.
 """
@@ -236,6 +238,27 @@ def planet(m, j, centre, h, N, K, rot=None):
     return dict(mons=[list(x) for x in S.mons], funcs=funcs, N=N, K=K)
 
 
+def plan_cell_of(path, K):
+    """The K-th distinct cell of a rational cover plan (`cover2_plan_lean.py`'s JSON = HD11964.CoverPlan.fitPlan), in
+    plan order, as kamx-hd11964's `prod2_hp.plan_cells`: slab, exact c, h (Fractions), frame a, b."""
+    with open(path) as fh:
+        plan = json.load(fh)
+    out, seen = [], set()
+    for si, sl in enumerate(plan["slabs"]):
+        cands = []
+        if sl["disc"] is not None:
+            cands.append((sl["disc"]["c"], sl["disc"]["h"], sl["disc"]["a"], sl["disc"]["b"]))
+        for w in sl["wedges"]:
+            cands.append((w["c"], w["h"], w["frame"][0], w["frame"][1]))
+        for c, h, a, b in cands:
+            key = (tuple(c), tuple(h), a, b)
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(dict(slab=si, c=[Fr(x) for x in c], h=[Fr(x) for x in h], a=Fr(a), b=Fr(b)))
+    return out[K]
+
+
 def main():
     out = sys.argv[1]
     Kc, Kb = int(opt("Kc", "140")), int(opt("Kb", "20"))
@@ -254,8 +277,26 @@ def main():
         h[key] = Fr(opt("h_" + key, str(h[key])))
     cen_c = (Lc[0], xi_c, mp.mpf(0))
     cen_b = (Lc[1], mp.mpf(0), mp.mpf(0))
-    pc = planet(m, 0, cen_c, [HM.R(h["Lc"]), HM.R(h["xc"]), HM.R(h["ec"])], Nc, Kc)
     rot = None
+    R0 = Fr(opt("R0", "1"))
+    plan_cell = None
+    if opt("plan", ""):
+        # a cell of the fitted cover (HD11964.CoverPlan.fitPlan): centre c, half-widths h, frame (a, b) of
+        # (xi_b, eta_b); the data are expanded on the polydisc R0 x the cell (u = R0 v0)
+        cq = plan_cell_of(opt("plan", ""), int(opt("cell", "0")))
+        plan_cell = dict(index=int(opt("cell", "0")), slab=cq["slab"], c=[str(x) for x in cq["c"]],
+                         h=[str(x) for x in cq["h"]], a=str(cq["a"]), b=str(cq["b"]))
+        c6, h6 = cq["c"], cq["h"]
+        cen_c = (HM.R(c6[0]), HM.R(c6[2]), HM.R(c6[3]))
+        cen_b = (HM.R(c6[1]), HM.R(c6[4]), HM.R(c6[5]))
+        h = dict(Lc=h6[0] * R0, Lb=h6[1] * R0, xc=h6[2] * R0, ec=h6[3] * R0, xb=h6[4] * R0, eb=h6[5] * R0)
+        assert cq["a"] ** 2 + cq["b"] ** 2 == 1
+        if cq["b"] != 0 or cq["a"] != 1:
+            rot = (HM.R(cq["a"]), HM.R(cq["b"]))
+        hq = [str(x) for x in h6]
+    else:
+        hq = [str(h[k] / R0) for k in ("Lc", "Lb", "xc", "ec", "xb", "eb")]
+    pc = planet(m, 0, cen_c, [HM.R(h["Lc"]), HM.R(h["xc"]), HM.R(h["ec"])], Nc, Kc)
     if opt("rot_b", ""):                                # --rot_b=cs,sn: an exact rational rotation of (xi_b, eta_b)
         cs, sn = (Fr(x) for x in opt("rot_b", "").split(","))
         assert cs * cs + sn * sn == 1, "rot_b must be an exact rotation"
@@ -264,6 +305,7 @@ def main():
     res = dict(FB=FB, DJ=DJ, prec=PREC, ec=str(ec), nu=[str(x) for x in m.nu], mu=str(m.mu),
                centre=dict(Lam=[mp.nstr(x, 30) for x in Lc], xi_c=mp.nstr(xi_c, 30), Gam_c=mp.nstr(Gc, 30)),
                h={k: str(v) for k, v in h.items()}, rot_b=opt("rot_b", ""), c=pc, b=pb,
+               R0=str(R0), hq=hq, plan_cell=plan_cell,
                vars=["dLam_c", "dLam_b", "dxi_c", "deta_c", "dxi_b", "deta_b"])
     with open(out, "w") as fh:
         json.dump(res, fh)

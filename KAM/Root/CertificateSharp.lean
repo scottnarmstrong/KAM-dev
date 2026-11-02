@@ -115,6 +115,8 @@ public import KAM.CertificateSharp.PackedTF.Model
 public import KAM.CertificateSharp.PackedTF.ModelS
 public import KAM.CertificateSharp.PackedTF.Mono
 public import KAM.CertificateSharp.PackedTF.Pair
+public import KAM.CertificateSharp.PackedTF.PairPin
+public import KAM.CertificateSharp.PackedTF.Production
 public import KAM.CertificateSharp.PackedTF.Ramp
 public import KAM.CertificateSharp.PackedTF.RampM
 public import KAM.CertificateSharp.PackedTF.Tests

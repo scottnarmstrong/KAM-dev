@@ -97,3 +97,65 @@ The cell format, as kamx-hd11964 should state the cover lemma: see `HD-LAYER.md`
 - Lean: `cellMap`, `TFModel.bound_of_cellMap` and `TFModel.bound_of_cell` in `PackedTF/Assembly.lean`.
 - `tf_cell.py --rot_b=cos,sin` produces the chart data in such a cell. The generators must be expanded through the
   same `c_k`, `M_k`.
+
+## 6. Update (2 November, HD-LAYER-PIECES): the derivative interface (what kamx-hd11964's lemmas discharge)
+
+The engine side is built: `PackedTF/RampM.lean`, `Deriv.lean`, `ModelS.lean`, `Mask.lean`, `Production.lean`. The
+polynomial parts of all derivatives and tails are proved exactly. Each remainder derivative is a **named hypothesis
+`hR`** of a conditional helper. The helper never stands in for the estimate; the consumer's lemma must prove `hR`.
+
+**Derivatives** are complex line derivatives (`Deriv.lean`), for `F : (Fin n → ℂ) → (Fin d → ℂ) → ℂ`:
+- `dTh j F θ u = deriv (fun t : ℂ => F (θ + Pi.single j t) u) 0`;
+- `dLam j F θ u = dTh j F θ u / (2π)`, i.e. `∂/∂λ_j` with `λ = 2πθ`, the `D_k` of the identity on characters
+  `e^{2πi k·θ}`;
+- `dU j F θ u = deriv (fun t : ℂ => F θ (u + Pi.single j t)) 0`.
+
+A one-variable Cauchy estimate applies directly to `t ↦ F θ (u + Pi.single j t)`, and likewise in `θ`.
+
+**Models**:
+- `TFModelS n W jb ρ d M mons N r f`: the nodes `N` are enclosed on `T_{W.rho}`, and
+  `‖f − tfPoly φ‖ ≤ val r` on `T_ρ × D(1)` with `ρ ≤ W.rho`.
+- `TFPin n jb ρ d M mons x r f`: the exact packed polynomial `pinPoly n jb M mons x` (`pcFun` of the packed values
+  `x k`, scale `2^P`) plus `r`. `TFModelS.pin` gives it, with the node radii moved into `r`.
+
+**The two hypotheses to discharge** (`ModelS.lean`):
+
+| helper | hypothesis `hR` (the consumer proves it) | from |
+|---|---|---|
+| `TFPin.dLam_of_rem` (angle) | `∀ θ ∈ T_{ρ'}, ∀ u ∈ D(1), ‖dLam j f θ u − dLam j (pinPoly … x) θ u‖ ≤ r'` | `‖f − pinPoly‖ ≤ r` on `T_ρ × D(1)`, `ρ' < ρ`; Cauchy: `r' = r / (2π(ρ − ρ'))` |
+| `TFPin.dU_of_remZ` (slow) | `∀ θ ∈ T_ρ, ∀ v ∈ D(1), ‖dU j f θ (s v) − dU j (pinPoly … x) θ (s v)‖ ≤ r'` | the same on `T_ρ × D(1)`; Cauchy: `r' = r / (1 − s)` |
+
+In both rows `f − pinPoly` must be holomorphic on a neighbourhood of `T_ρ × D(1)`. The polynomial part is entire.
+
+**The slow-variable levels.**
+- The base models live on `D(1)` in `v₀ = u / R₀`, with `R₀ = 1/s²` and `s = 7/8` (dyadic, so the factors
+  `(m_j + 1) s^{|m|}` are exact).
+- One slow derivative maps level `l` to `l + 1` (`v_l = s v_{l+1}`), and the fitted cell `|u| ≤ 1` is `D(s^{2−l})`
+  at level `l`.
+- Chart derivatives at level `l`: `∂/∂x_j = (R₀ h_j s^{l−1})⁻¹ × (the dU output)`.
+- The `(ξ_b, η_b)` rotation has determinant 1, so that pair's bracket term is scaled by `1/(h₄ h₅)`, like the others.
+- The bracket constants are rounded to `z/2^P` (`tfScaleZOk`). The rounding error enters the remainder through
+  `TFModelS.perturb`.
+
+**The tails `(1 − Π_S)`** (`Mask.lean`):
+- `tfTailOk` checks a named node against the input minus its restriction to the sub-box of slots
+  `[a₀, a₀+D₀) × [a₁, a₁+D₁)` (`subSel_iff`), i.e. the keys `|k_c| ≤ K_c`, `|k_b| ≤ K_b`.
+- `pcFun_pcTail` gives the read-back function `pcFun x − pcFunR x` (`pcFunR`: the slot sum of the restricted
+  slots).
+- The consumer's `Π_S` is the Fourier projection on that key box minus `k = 0`. `D_i` kills `k = 0`, so the
+  `(1 − Π_S)` of the polynomial part is exact.
+- **Open (design): the tail of the remainder.** `D_i (1 − Π_S) R` for a model remainder `R` bounded only on
+  `T_{W.rho}` (`ρ = 1/1000`) has no useful bound. The crude bound `(1 + |S|) r / (2π Δρ)` is reported apart in the
+  rehearsal, and it dominates `a₁` and `a₂`.
+- What T1 and T2 need: either the remainder bounded on a strip wide enough for the `|k| > K` decay (θ-width ≈ 0.03,
+  i.e. `e^{−2πρ·80}` small), or a mode-resolved remainder.
+- A wider `W.rho` costs slot width (≈ 40–80 bits) under the 2^24-bit numeral cap.
+
+**The χ* remainder.**
+- The rehearsal estimates `r_χ₁` as 2 × the ℓ¹ norm of `χ₁`'s stored degree-4 part on `D(1)` in `v₀`, and `r_χ₂`
+  from the degree-3/degree-2 ratio.
+- The certified form (design §6.3, the homological witness) needs the residual
+  `E = Π_S P − (ω_c ∂_{λ_c} + ω_b ∂_{λ_b}) χ_cand` in the kernel.
+- That residual is a combination of built blocks: ramps (`tfDThOk`), products with the θ-constant `ω_j(Λ)` models
+  (`TFModelS.mul`), the tail (`tfTailOk`), sums.
+- The bound `‖E‖ / min_{S, D(1)} |k·ω|` is the consumer's lemma.
