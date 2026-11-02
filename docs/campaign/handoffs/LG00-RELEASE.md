@@ -118,26 +118,40 @@ Expected cost (from the measured runs of the same modules): data ≈ 2 × 3,400,
 
 ## Resume after reboot (lemma.farm reboots 05:00 UTC Mon 2 Nov; `/tmp` is wiped)
 
-State: the build stops starting Lean processes at 04:30 UTC (`RUN_DEADLINE`) and dies with the reboot; everything
-it built is under `/home` (the worktree's `applications/lg00/.lake`) and its ledger under `~/kam-data/lg00-release/`.
-Next step: rerun the driver (it skips every module whose ledger row passed and every module Lake finds up to date):
+**State.** The from-scratch build stopped cleanly at the 04:30 UTC deadline (`RUN_DEADLINE`: no module started after
+it; the module in flight finished and wrote its olean before the harness exited, `STOP: deadline` then `EXIT` in
+`~/kam-data/lg00-release/build.out`). Built modules: (recorded at the stop, below; ≥ 1,400) of 1,761 (ledger
+`~/kam-data/lg00-release/build/ledger.tsv`; every row exit 0). Everything built is under `/home` (the worktree's
+`applications/lg00/.lake/build`, the core's `.lake` seeded from the integration worktree) and survives. Committed: the
+package's tracked part, the generator, the driver, the manifest (`applications/lg00/RELEASE_MANIFEST.tsv`); the
+generated sources (untracked, in the worktree) are also archived in `~/kam-data/lg00-release/generated_sources.tar.zst`.
+
+**Next step: continue the build** with the same driver (one Lean process at a time; it skips every module whose
+ledger row passed, Lake skips every built module, and `LG00.JetBridge` is not rebuilt). Do not use a bare
+`lake build LG00`: Lake would run many Lean processes at once, uncapped.
 ```
 cd /home/scott/KAM-dev-worktrees/lg00-release
 grep '^anon ' /sys/fs/cgroup/user.slice/user-1004.slice/memory.stat     # < 20 GB before any Lean process
-(RUN_DEADLINE=<epoch or omit> bash scripts/release/build_lg00_release.sh /home/scott/kam-data/lg00-release/build \
-  >> /home/scott/kam-data/lg00-release/build.out 2>&1; echo "EXIT $?" >> /home/scott/kam-data/lg00-release/build.out) &
+ls -la applications/lg00/.lake/packages      # must be the link -> ../../../.lake/packages (the driver checks it)
+(echo "=== resume $(date -u +%H:%M:%S)"; bash scripts/release/build_lg00_release.sh \
+  /home/scott/kam-data/lg00-release/build; echo "EXIT $?") >> /home/scott/kam-data/lg00-release/build.out 2>&1 &
 ```
-When it reports `DONE: 1761 passed, 0 failed`: the axioms (one Lean process, 4 GB), then the manifest check, then
-`LG00-RELEASE BUILT <sha>`:
+(no `RUN_DEADLINE` after the reboot; set one, in epoch seconds, to stop starting modules at a time.) Progress:
+`awk -F'\t' 'NF>=7 && $7=="0"' ~/kam-data/lg00-release/build/ledger.tsv | wc -l`; done when `build.out` ends with
+`DONE: 1761 passed, 0 failed []` and `EXIT 0`.
+
+**Then** (one Lean process, 4 GB): the axioms, the manifest check, `LG00-RELEASE BUILT <sha>`:
 ```
 cd /home/scott/KAM-dev-worktrees/lg00-release/applications/lg00
-lake build --no-build LG00                                              # up to date
+lake build --no-build LG00                                              # All targets up-to-date
 systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 nice -n 5 \
   lake env lean /home/scott/kam-data/lg00-release/AxR.lean             # lg00_confinement, both tori, the names
-python3 -I ../../scripts/release/gen_lg00_release.py --step closure,manifest && git diff --stat RELEASE_MANIFEST.tsv
+cd ../.. && python3 -I scripts/release/gen_lg00_release.py --step closure,manifest
+git diff --stat -- applications/lg00/RELEASE_MANIFEST.tsv               # unchanged except the header's commit
 ```
-(the manifest must be unchanged). kamx-conf asked for the result and the release commit to re-read its four files
-against `ec47bc7b`.
+Then tell kamx-conf (it re-reads its four files against `ec47bc7b`) and kamx-pk-cons (the elaborated type of
+`lg00_kamTorus` against run18's, offered), and record the ledger totals (`run_packed.py --summary
+~/kam-data/lg00-release/build`) in "The build".
 
 ## Deviations and notes
 
