@@ -1,0 +1,13 @@
+# SHA-256 of the generator inputs of the measured slice (commit 65c88472c tree)
+1e8a54b09f76af580ecf0fc6ed5b4b351c2352eba756aa390164f355db7010ac  applications/hd11964/data/hd11964-pilot.json
+82ab5453cea1a8a28547905c98e61de33ff06ef74c22edebcb994927285372fd  applications/hd11964/scripts/tf_cell.py
+c6c6ca52e3e8b024b44222bdce14fd660d49b4ae360f8fe8de7e7a5fe45c87a1  applications/hd11964/scripts/tf_slice.py
+b9c2bad11e39074d5ebe2dddf307dd54a0e15122f3dd835676e0630783afb528  applications/hd11964/scripts/hd11964_model.py
+5e98643710314972a9ca7d463d38d300bc27a8fa01f30348d3a7deb8aa1788d3  scripts/packed_tf/tfmirror.py
+63bf5f270315d99d3b4e0e50e3e16c8aec87644fc1f1ef8f0a4520e733be64db  scripts/packed/jet_gate_gen.py
+935fdec62642d0cba43d392e12abbaa8e7d56eca9a642c1fe31b54aee67a0e71  scripts/spin_orbit/sofx_arith.py
+29c7c849be794c8a469bc5292e0917d0bc7a14210f3416ad28db01d848de4372  ~/kam-data/hd11964/hd-layer/cell.json
+a297fd5b386db39c6a7f1ee2b3b02706e4361fac442cd61bd345ce76e08fe187  ~/kam-data/hd11964/hd-layer/cell80.json
+# slice parameters: tf_cell.py --Kc=140 --Nc=512 --Kb=20 --Nb=64 (ec 0.6); tf_slice.py --newton=2 --width=352 --attacks (P=128, Q=20, rho=1/1000, w=1007/1000, lb=134)
+# interior cell: tf_cell.py --Kc=80 --Nc=384 --ec=0.5915 --h_xc=3/500 --h_ec=3/500; tf_slice.py --newton=1 --width=352 --attacks
+# P=64: tf_slice.py cell.json --P=64 --lb=70 --width=224 --newton=2

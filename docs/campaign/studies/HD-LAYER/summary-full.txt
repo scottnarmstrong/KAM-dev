@@ -1,0 +1,14 @@
+kind       n  okGen    okB  fail   OOM     cpu_s  kernel_s  peakGen peakUsed  pairs
+attack     5      5      0     0     0      36.0      11.7     3.27     3.27      0
+book       1      1      0     0     0       3.1       0.6     0.45     0.45      0
+bound      1      1      0     0     0       3.6       0.5     0.51     0.51      0
+cand      10     10      0     0     0     359.5      79.1     3.45     3.45      0
+coef     288    163    125     0   125    5941.9    1888.5     4.29     4.29   1938
+lin       99     28     71     0    71    3577.4    1103.3     4.29     4.29      0
+rad        6      6      0     0     0     110.5      44.0     1.70     1.70      0
+wit        2      2      0     0     0       7.1       0.9     0.53     0.53      0
+total    412    216    196     0   196   10039.2    3128.5   (planned 412; CPU of OOM-killed first runs 5946.0 s)
+
+generated form vs balanced table, same probes (14):
+  generated: cpu 304.4 s, kernel 88.9 s, max peak 4.29 GB, 14 ok
+  balanced:  cpu 289.3 s, kernel 81.8 s, max peak 3.40 GB, 14 ok

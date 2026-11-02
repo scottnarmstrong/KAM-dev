@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """HD-LAYER: the measured slice, all receipts together (untrusted tooling).
 
-  python3 -I summarize.py PLAN_DIR LOG_DIR RETRY_LOG [FASTB_LOG] [--csv=OUT] [--json=OUT]
+  python3 -I summarize.py PLAN_DIR LOG_DIR RETRY_LOG [FASTB_LOG] [--split=SPLIT_LOG] [--csv=OUT] [--json=OUT]
 
 Per probe of the plan: its receipt in LOG_DIR (the generated form, `Block.lean`); for a probe the 4 GiB cap OOM-killed
 there, the receipt of its balanced-table form (`<name>B`, `Fast.lean`) in RETRY_LOG, which decides the same Boolean
@@ -34,13 +34,23 @@ def main():
         b = RP.parse(retry, p["name"] + "B") if (c["oom_kill"] or 0) > 0 else None
         if b is not None and b["user_s"] is None:
             b = None
-        used = b if (b is not None and b["ok"]) else c
+        split = None
+        if b is not None and not b["ok"] and opt("split", ""):
+            # the balanced form split into one probe per conjunct (split_any.py): counts if every part passes
+            sd = opt("split", "")
+            parts = sorted(f[:-5] for f in os.listdir(sd) if f.startswith(p["name"] + "B_s") and f.endswith(".cost"))
+            pr = [RP.parse(sd, q) for q in parts]
+            if pr and all(x is not None and x["ok"] for x in pr):
+                split = dict(ok=True, user_s=sum(x["user_s"] for x in pr), sys_s=sum(x["sys_s"] for x in pr),
+                             kernel_s=sum(x["kernel_s"] for x in pr), oom_kill=0,
+                             cgroup_sampled_peak_bytes=max(x["cgroup_sampled_peak_bytes"] or 0 for x in pr))
+        used = split if split is not None else (b if (b is not None and b["ok"]) else c)
         k = kinds.setdefault(p["kind"], dict(n=0, ok_first=0, ok_fast=0, fail=0, oom_first=0, cpu=0.0, kernel=0.0,
                                              peak_first=0.0, peak_used=0.0, cpu_wasted=0.0, pairs=0, outputs=0))
         k["n"] += 1
         k["ok_first"] += c["ok"]
         k["oom_first"] += int((c["oom_kill"] or 0) > 0)
-        k["ok_fast"] += int(b is not None and b["ok"])
+        k["ok_fast"] += int((b is not None and b["ok"]) or split is not None)
         k["fail"] += int(not used["ok"])
         k["cpu"] += used["user_s"] + used["sys_s"]
         k["kernel"] += used["kernel_s"] or 0
@@ -48,10 +58,13 @@ def main():
         k["peak_used"] = max(k["peak_used"], (used["cgroup_sampled_peak_bytes"] or 0) / 1e9)
         if used is not c:
             k["cpu_wasted"] += c["user_s"] + c["sys_s"]
+        if split is not None:
+            k["cpu_wasted"] += b["user_s"] + b["sys_s"]
         k["pairs"] += p.get("pairs", 0)
         k["outputs"] += len(p.get("outputs", []))
         rows.append(dict(name=p["name"], kind=p["kind"], nodes=p.get("nodes", 0), pairs=p.get("pairs", 0),
-                         outputs=len(p.get("outputs", [])), form="B" if used is not c else "generated",
+                         outputs=len(p.get("outputs", [])),
+                         form="split" if split is not None else ("B" if used is not c else "generated"),
                          ok=used["ok"], cpu=used["user_s"] + used["sys_s"], kernel=used["kernel_s"],
                          peak=used["cgroup_sampled_peak_bytes"], first_oom=int((c["oom_kill"] or 0) > 0)))
     tot = {key: sum(k[key] for k in kinds.values()) for key in ("n", "ok_first", "ok_fast", "fail", "oom_first", "cpu",
