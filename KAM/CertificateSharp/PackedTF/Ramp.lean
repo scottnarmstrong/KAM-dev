@@ -11,8 +11,9 @@ public import KAM.CertificateSharp.PackedTF.Block
 # The axis ramp, list-walk form (`HD11964-PILOT.md` §7, new layer item 2, the fallback)
 
 The ramp of a packed array along the axis `j` multiplies every slot by the `j`-th entry of its
-key: `Σ_k c_k χ_k ↦ Σ_k k_j c_k χ_k`, i.e. `-i ∂_{λ_j}` of a trigonometric polynomial in the
-angles `λ = 2π θ`. It is what `∂_λ χ` and `ω·∂_λ χ` of a generator candidate need. No single
+key: `Σ_k c_k χ_k ↦ Σ_k k_j c_k χ_k` (for a trigonometric polynomial in the angles `λ = 2π θ`
+this is `-i ∂_{λ_j}`; only the slot-sum identity `slotSum_rampSlots` is proved here, and a
+consumer proves its own link to the derivative). It is what `∂_λ χ` and `ω·∂_λ χ` of a generator candidate need. No single
 convolution computes it, so this fallback walks the slots once:
 
 * `unpackSlots` (balanced, `Round.lean`) reads the signed slots;
@@ -20,7 +21,7 @@ convolution computes it, so this fallback walks the slots once:
 * `packBal` packs them back by balanced halving (`packSum` in `O(N log N)` limb work, not the
   quadratic accumulator).
 
-`rampKeyOk` bounds every key entry by `K` once per layout; then `SRep.ramp` and `PCRep.ramp`:
+`rampKeyOk` bounds every key entry by `K` once per layout; then `SRep_ramp` and `PCRep.ramp`:
 the ramp of a packed array within `B` is a packed array within `K B` of the ramp sum
 `Σ_i (keyOf L i)_j d_i χ_{keyOf L i}`.
 -/
@@ -95,7 +96,7 @@ theorem mem_getD {d : List ℤ} {c : ℤ} (h : c ∈ d) : ∃ i < d.length, d.ge
   exact ⟨i, hi, by simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi]⟩
 
 /-- **The ramp of slot data.** -/
-theorem _root_.KAM.CertificateSharp.Packed.SRep.ramp {L : PackLayout} {B K j : ℕ} {Z : ℤ}
+theorem SRep_ramp {L : PackLayout} {B K j : ℕ} {Z : ℤ}
     {d : List ℤ} (h : SRep L B Z d)
     (hw : 0 < L.width) (hB : 2 * B < 2 ^ L.width) (hK : rampKeyOk L j K = true) :
     SRep L (K * B) (rampZ L j Z) (rampSlots L j d) := by
@@ -131,7 +132,7 @@ theorem PCRep.ramp {L : PackLayout} {A K j n : ℕ} {x : PC} {F : (Fin n → ℂ
       (fun θ => slotSum L n (rampSlots L j dr) θ + Complex.I * slotSum L n (rampSlots L j di) θ) ∧
       ∀ θ, F θ = slotSum L n dr θ + Complex.I * slotSum L n di θ := by
   obtain ⟨dr, di, hr, hi, hF⟩ := hx
-  exact ⟨dr, di, ⟨_, _, hr.ramp hw hA hK, hi.ramp hw hA hK, fun _ => rfl⟩, hF⟩
+  exact ⟨dr, di, ⟨_, _, SRep_ramp hr hw hA hK, SRep_ramp hi hw hA hK, fun _ => rfl⟩, hF⟩
 
 /-- The ramp sum, slot by slot: `Σ_i (keyOf L i)_j d_i χ_{keyOf L i}`. -/
 theorem slotSum_rampSlots (L : PackLayout) (n j : ℕ) (d : List ℤ) (θ : Fin n → ℂ) :
