@@ -1,4 +1,5 @@
 # cd .lake/mag-packed/pkg2; systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 lake env lean MagAxioms.lean
+# (after the StN split, run-opt2c)
 # MagAxioms.lean:
 #   import MagT.PK.Main
 #   #check @MagP.mag_certifiedTorusT
@@ -10,4 +11,4 @@
       KAM.Certificate.CertifiedTorus MagP.Data.base ωstar
 'MagP.mag_certifiedTorusT' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MagP.pk_checkJT' depends on axioms: [propext, Classical.choice, Quot.sound]
-4.68 s 4364668 KB
+5.64 s 4365084 KB

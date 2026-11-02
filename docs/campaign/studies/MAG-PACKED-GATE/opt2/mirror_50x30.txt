@@ -1,0 +1,11 @@
+# bash mirror.sh 50 30 (mirror only; not built). Low extract, Low mirror, then mag_tors_t.py at the box 50x30.
+stage Low box (50, 30) program 810 live 358 stop 800 Counter({'const': 73, 'action': 3}) dropped terms 2280 {'0': 630, '1': 0} max leaf radius 8.781e-14
+book {'lb': 144, 'lr': 312, 'lrb': 290, 'ln': 145, 'aW': 312, 'aB': 290, 'smax': 128, 'ls': 312, 'lsb': 290, 'off': 6080, 'w': 384, 'P': 128, 'aC': 137, 'lc': 138, 'lrc': 290, 'lnc': 145} steps 347
+123.32 s wall 99.13 user 1279388 KB exit 0
+DONE
+gram core, full memo (mirror): [8.277899062418784e-12, 2.473476856838182] eps 2.047519175447433e-11
+gram core, truncated memo (mirror): [6.0249621480479875e-09, 2.4734768544616785] eps 1.490260460177967e-08 box (50, 30) dropped DK terms 4252
+torsion final (mirror) True {'a': 3.4721749655668765e-12, 'b': 1.9716793685720404, 'r': 2.2766650174214597e-06, 'deltaT': 4.488856916174562e-06, 'margin': 0.22631076492045785}
+frames (mirror): {'L': True, 'N': True, 'T': True} {'L': 2.4781260622941095, 'N': 1.737859010264398, 'Nt': 2.874291446477551, 'T': 3.9117846931331997} {'bL': 2.479, 'bN': 1.738, 'bNt': 2.875, 'bT': 3.912}
+invariance (mirror, full memo): {"err": 7.3e-22, "rows": [{"value": 1.2405411410148622e-23, "radius": 5.7336794498561646e-27, "ok": true}, {"value": 0.0, "radius": 0.0, "ok": true}, {"value": 1.494524198695801e-23, "radius": 2.0307838453183702e-25, "ok": true}, {"value": 1.364621084124787e-23, "radius": 1.3181782413543256e-25, "ok": true}], "energy": {"value": 1.2967174906842013e-26, "ok": true}}
+400.16 s wall total

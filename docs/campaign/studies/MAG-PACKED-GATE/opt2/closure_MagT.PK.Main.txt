@@ -510,6 +510,14 @@ MagT.PK.TorsJ.StDN_2_1
 MagT.PK.TorsJ.StDN_3_0
 MagT.PK.TorsJ.StDN_3_1
 MagT.PK.TorsJ.StN
+MagT.PK.TorsJ.StN_0_0
+MagT.PK.TorsJ.StN_0_1
+MagT.PK.TorsJ.StN_1_0
+MagT.PK.TorsJ.StN_1_1
+MagT.PK.TorsJ.StN_2_0
+MagT.PK.TorsJ.StN_2_1
+MagT.PK.TorsJ.StN_3_0
+MagT.PK.TorsJ.StN_3_1
 MagT.PK.TorsJ.StXN
 MagT.PK.TorsJ.StXN_0_0
 MagT.PK.TorsJ.StXN_0_1

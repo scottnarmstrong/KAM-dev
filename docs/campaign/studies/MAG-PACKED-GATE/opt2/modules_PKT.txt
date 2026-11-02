@@ -60,6 +60,14 @@ MagT.PK.TorsJ.D2All
 MagT.PK.TorsJ.LowOk
 MagT.PK.TorsJ.Lay
 MagT.PK.TorsJ.Pack
+MagT.PK.TorsJ.StN_0_0
+MagT.PK.TorsJ.StN_0_1
+MagT.PK.TorsJ.StN_1_0
+MagT.PK.TorsJ.StN_1_1
+MagT.PK.TorsJ.StN_2_0
+MagT.PK.TorsJ.StN_2_1
+MagT.PK.TorsJ.StN_3_0
+MagT.PK.TorsJ.StN_3_1
 MagT.PK.TorsJ.StN
 MagT.PK.TorsJ.StDL
 MagT.PK.TorsJ.StDG

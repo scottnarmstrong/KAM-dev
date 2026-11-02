@@ -246,8 +246,8 @@
  },
  "opt2": {
   "top": "MagT.PK.Main",
-  "modules": 523,
-  "cpu_s": 10686.8,
+  "modules": 531,
+  "cpu_s": 10798.7,
   "no_peak": [
    "MagT.PK.Data.RMemo29"
   ],
@@ -325,15 +325,15 @@
    },
    {
     "stage": "torsion on the small box",
-    "modules": 36,
-    "cpu_s": 727.1,
-    "peak_gb": 3.76,
+    "modules": 44,
+    "cpu_s": 837.9,
+    "peak_gb": 3.29,
     "est": 0
    },
    {
     "stage": "frames on the small box",
     "modules": 4,
-    "cpu_s": 37.7,
+    "cpu_s": 37.8,
     "peak_gb": 2.79,
     "est": 0
    },
@@ -347,8 +347,8 @@
    {
     "stage": "assembly and statement",
     "modules": 4,
-    "cpu_s": 23.1,
-    "peak_gb": 0.5,
+    "cpu_s": 24.1,
+    "peak_gb": 0.51,
     "est": 0
    }
   ],

@@ -1,0 +1,20 @@
+# full lint (scripts/lint_sources.sh) in mag-core-land, exit 1 at the ABI step only:
+
+OK
+FROZEN-ANCHOR GUARD OK
+/home/scott/KAM-dev-worktrees/mag-core-land/.lake/abi-scratch/tmpzgq17oi8.lean:1:0: error: object file '/home/scott/KAM-dev-worktrees/mag-core-land/.lake/build/lib/lean/KAM/Frozen/Magnetic/Defs/MagAlpha.olean' of module KAM.Frozen.Magnetic.Defs.MagAlpha does not exist
+
+
+# the same lint without the abi_hashes.py step (as land-side.sh NEW_ANCHORS_ABI_ONLY), exit 0:
+Ran 25 tests in 4.404s
+
+OK
+FROZEN-ANCHOR GUARD OK
+
+# after the rebase onto origin/main d3fa788fd: the lint without the ABI step, exit 0:
+
+OK
+FROZEN-ANCHOR GUARD OK
+
+# after the rebase: lake build --no-build of the 13 new modules, exit 0:
+All targets up-to-date (3566 jobs).

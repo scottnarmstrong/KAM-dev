@@ -1,0 +1,17 @@
+#!/bin/bash
+# MAG-CORE-LAND: serial targeted builds of the landing branch's new core modules, one `lake build M` per capped scope
+# (4 GB, no swap, nice 5, one Lean thread), each started only while user anon memory < 18 GB and no other Lean
+# process of this worker runs. Each build must compile exactly its module (its imports are built first): the count
+# of `Built` lines of the module's log is recorded and must be 1.
+export XDG_RUNTIME_DIR=/run/user/1004 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1004/bus
+L=/home/scott/kam-data/mag-packed/landbuild; cd /home/scott/KAM-dev-worktrees/mag-core-land
+for M in "$@"; do
+  while :; do a=$(awk '/^anon /{print int($2/1e9)}' /sys/fs/cgroup/user.slice/user-1004.slice/memory.stat); [ "$a" -lt 18 ] && break; sleep 30; done
+  LEAN_NUM_THREADS=1 /usr/bin/time -f "%e %U %S %M %x" -o $L/$M.time timeout 3600 systemd-run --user --scope -q \
+    -p MemoryMax=4G -p MemorySwapMax=0 nice -n 5 lake build $M > $L/$M.log 2>&1
+  rc=$?; nb=$(grep -c "Built " $L/$M.log)
+  echo -e "$M\t$rc\t$nb\t$(tail -1 $L/$M.time)" >> $L/ledger.tsv
+  [ $rc -ne 0 ] && { echo "FAIL $M"; tail -20 $L/$M.log; exit $rc; }
+  [ "$nb" -ne 1 ] && { echo "EXTRA $M built $nb modules"; grep "Built " $L/$M.log | head; }
+done
+echo ALL-OK

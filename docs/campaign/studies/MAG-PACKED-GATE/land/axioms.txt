@@ -1,0 +1,49 @@
+# cd mag-core-land; systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 nice -n 5 lake env lean LandAxioms.lean
+#   import KAM.CertificateSharp.Packed.Trunc.Route
+#   import KAM.CertificateSharp.Packed.JetConsLiftOf
+#   import KAM.CertificateSharp.Packed.CheckParts
+#   import KAM.CertificateSharp.Packed.CertifiedCongr
+#   import KAM.CertificateSharp.Packed.Shift.Chain
+#   import KAM.CertificateSharp.Packed.Shift.Tors
+#   open KAM.CertificateSharp.Packed
+#   #print axioms checkV2With_jetBaseLPackedJL_sound
+#   #print axioms checkV2With_jetBaseLPackedJL_of
+#   #print axioms checkV2With_jetBaseLTPackedJLT_sound
+#   #print axioms checkV2With_jetBaseLTPackedJLT_of
+#   #print axioms gramPackedCheckT_sound
+#   #print axioms torsRJT_sound
+#   #print axioms certifiedTorus_transfer
+#   #print axioms KAM.Certificate.checkEmbedding_of
+#   #print axioms jetCheckL_of
+#   #print axioms JBlockT.okS_ok
+#   #print axioms JBlock.okS_eq
+#   #print axioms weightRevS_eq
+#   #print axioms jSpreadS_eq
+#   #print axioms ivRowOkS_eq
+#   #print axioms enOkS_eq
+#   #print axioms trStDNS_eq
+#   #print axioms stageAllS_of
+'KAM.CertificateSharp.Packed.checkV2With_jetBaseLPackedJL_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KAM.CertificateSharp.Packed.checkV2With_jetBaseLPackedJL_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.CertificateSharp.Packed.checkV2With_jetBaseLTPackedJLT_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KAM.CertificateSharp.Packed.checkV2With_jetBaseLTPackedJLT_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KAM.CertificateSharp.Packed.gramPackedCheckT_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.CertificateSharp.Packed.torsRJT_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.CertificateSharp.Packed.certifiedTorus_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.Certificate.checkEmbedding_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.CertificateSharp.Packed.jetCheckL_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.CertificateSharp.Packed.JBlockT.okS_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.CertificateSharp.Packed.JBlock.okS_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.CertificateSharp.Packed.weightRevS_eq' depends on axioms: [propext, Quot.sound]
+'KAM.CertificateSharp.Packed.jSpreadS_eq' depends on axioms: [propext, Quot.sound]
+'KAM.CertificateSharp.Packed.ivRowOkS_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.CertificateSharp.Packed.enOkS_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.CertificateSharp.Packed.trStDNS_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KAM.CertificateSharp.Packed.stageAllS_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+4.22 s 3629324 KB

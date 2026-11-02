@@ -286,7 +286,9 @@ def emit_tors(E, S, data, front, gram):
     # as the gate (`mag_pk_gen.emit_j`: `stageOkS` per entry, `stageAllS_of`)
     rbS = ("pkRBookT.q pkRBookT.lW pkRBookT.lR pkRBookT.Lw pkRBookT.Lb pkRBookT.Lu pkRBookT.bR (2 * pkRBookT.P) "
            "pkRBookT.P")
-    split = {"DN": ("trStDNS", "trMDNS 2 %s %s %s pkRBookT pkGMemoT pkRMemoT pkEpsT" % (Bi, W, cfg), 2 * n),
+    # N (10,146 terms) passed whole at a 3.76 GB charged peak, 88 % of the cap: split too, for headroom (orchestrator)
+    split = {"N": ("trStNS", "trMNS 2 %s %s %s pkRBookT pkGMemoT pkEpsT" % (Bi, W, cfg), 2 * n),
+             "DN": ("trStDNS", "trMDNS 2 %s %s %s pkRBookT pkGMemoT pkRMemoT pkEpsT" % (Bi, W, cfg), 2 * n),
              "XN": ("trStXNJS", "trMXNJ 2 %s %s pkRBookT pkRMemoT" % (J, jsL), 2 * n)}
     for nm, full_st, eq, extra in stages:
         if nm not in split:
