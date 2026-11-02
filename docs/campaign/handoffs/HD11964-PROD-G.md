@@ -10,7 +10,8 @@ the reduced Delaunay action of the landed `ObservableBridge`/`ReducedElements` a
   18.3), so that DESIGN A's cells can certify the `F − G` form.
 - The data format to be coordinated with kamx-hd-layer through the orchestrator.
 
-**Status: RESULTS PENDING** (the 50-cell run is in progress). The METHOD-SCOPE note is at the end.
+**Status: DONE.** All 50 cells ran (exit 0). The high-precision margin is **18.30** against the float 18.32
+(see Results). The data format still awaits kamx-hd-layer's answer. The METHOD-SCOPE note is at the end.
 
 ## What was built
 
@@ -43,6 +44,56 @@ the reduced Delaunay action of the landed `ObservableBridge`/`ReducedElements` a
 
 `scripts/prodg_summary.py` compares the outputs with `cover2_obs.py`'s float records
 (`~/kam-data/hd11964/cover2/obs-k0.2-d2e-3.jsonl`) and recomputes the margins.
+
+## Results (all measured)
+
+Command, per cell `K = 0..49`, serially under `systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0`:
+`python3 -I scripts/prod2_hp.py --plan=validation/cover2-plan-k0.2-d2e-3.json --cell=K --obs --out=obs-cK.json.gz`.
+Outputs are in `~/kam-data/hd11964/prodg/` (815 MB, 10.7–13.4 MB per cell; not committed). The summary is
+`validation/prodg-obs-summary.json` (committed), from
+`python3 -I scripts/prodg_summary.py --dir=~/kam-data/hd11964/prodg --float=~/kam-data/hd11964/cover2/obs-k0.2-d2e-3.jsonl`.
+
+**Ranges over the cover** (the union over the 50 cells, at `R(d + ε)`, rounded outward):
+
+| planet | `F − Λ` | `G − Λ` | `F − G` | float `F − G` (`cover2_obs`) |
+|---|---|---|---|---|
+| c | ±3.113e-5 | ±7.386e-6 | [−2.43957e-5, 2.43986e-5] | contained in the HP range |
+| b | [−1.6742e-4, 1.6779e-4] | [−1.6543e-4, 1.6592e-4] | [−4.57614e-5, 4.56489e-5] | contained in the HP range |
+
+**Agreement with the float figures:**
+- In every cell and for both planets, the HP `F − G` range contains the float one. Its width is 1.00008–1.0019 ×
+  the float width.
+- The largest deviation of a bound, relative to the float width, is 9.7e-4 (c, cell 7) for `F − G` and 8.0e-6 for
+  `G − Λ`.
+- That deviation comes from the remainder estimate only. At `DJ = 4` the HP `F − Λ` has Taylor degree 3 and uses the
+  geometric continuation, while the float run has degree 4 and uses `2 ×` the degree-4 `ℓ¹`. With the float
+  remainder substituted, the HP bounds agree to ≤ 6.8e-6 of the width in every cell (`dev_rel_same_rem_max`). So the
+  exact parts `ℓ¹` and `c₀` match the float run.
+- The exact plan's slightly enlarged `h` (≤ 3.5e-5 relative) is inside these figures.
+
+**Margins** (the float `η` of `cover2_obs`, `T` = 10³ yr = 6741.897):
+- `margin_bound_obs = d_obs / max_p (η_p T + width(F_p − G_p)) = 18.304`, against the float 18.318.
+- The baseline form `F − Λ` at `d = 2e-3` gives 5.915 (float 5.917).
+- The smallest per-cell margin is 18.43 (cells 43 and 44), then 18.68 (cells 38 and 39).
+
+**Checks** (every cell, both planets):
+- `keplerAction ν (chart) − Λ` vanishes to ≤ 1.04e-76;
+- the closed form at `u = 0` agrees to ≤ 1.11e-76.
+
+**Cost:**
+- 22 508 s wall in total (6.25 h), 251–1376 s per cell. The slowest is cell 46 (368 × 80).
+- Peak anon is 3.8–7.0 GB per cell under the 8 GB cap; the highest is 7.03 GB on cell 48 (496 × 64).
+- Grids: 36 cells at 256 × 80, 6 at 288 × 80, 4 at 368 × 80, 3 at 496 × 64, 1 at 544 × 64.
+- The runner set `OMP_NUM_THREADS=2`; the work is Python integers, so BLAS threads hardly matter. It waited before
+  each cell until the user's total RssAnon was below 13 GB (the 20 GB gate).
+
+**What is and is not rigorous.**
+- Exact: the integer DFTs, the coefficients, `ℓ¹`, `c₀`, and the outward rounding.
+- Not rigorous: `rem` is the producer's estimate, the same kind as `cover2_obs`'s. The layer's certified remainder
+  (`tfBoundOk`) replaces it.
+- Not rigorous: the margins use the float `η`. The certified `η` is the layer's (forward mode), and the METHOD-SCOPE
+  note shows it does not fit the 10³-yr budget on the current cover.
+- So these ranges are the targets `[lo_i, hi_i]` the layer certifies against, not certificates themselves.
 
 ## Data format (proposal for kamx-hd-layer, through the orchestrator)
 
