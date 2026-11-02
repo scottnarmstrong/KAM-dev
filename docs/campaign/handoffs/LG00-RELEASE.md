@@ -138,6 +138,14 @@ against `ec47bc7b`.
 
 ## Deviations and notes
 
+- 03:10 UTC, during the build: the docstrings of `LG00.<T>.PK.{Xfer,Asm.BaseJ,MainJ}` said "on the copy" (text written
+  for kamx-packed's copies); `gen_packed.py` now words them for LG00's own constants (the copy routes re-emit
+  byte-identical, checked) and the six modules were re-emitted (`058430e02`; manifest updated in exactly those six
+  rows). `LG00.TP.PK.Xfer` had already been built from the old text, so Lake rebuilds it once inside its first
+  importer's build: the harness records that in `extra.tsv`, not in the importer's row.
+- kamx-conf's corrected closure of `Theorem1` (747 modules; 10 `LG00.TP.Final.*` reached through `Xfer`): all in the
+  release closure.
+
 - `LG00/<T>/Main.lean`: proofs and imports changed, statements unchanged (the release proves the audited theorems by
   the packed route); `LG00.lean` is now the release root (it imported every module, including the landed route).
 - `Theorem1`: two import lines and one docstring sentence (kamx-conf's text).
