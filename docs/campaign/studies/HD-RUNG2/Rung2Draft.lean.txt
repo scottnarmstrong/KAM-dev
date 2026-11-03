@@ -1,0 +1,130 @@
+import KAM.CertificateSharp.PackedTF.ModelS
+import KAM.Strip.Fourier
+
+/-!
+# HD-RUNG2 statement draft (scratch; type-checked with `lake env lean`, not part of the build)
+
+Real-point Fourier-majorant models (design A) with forward-mode derivatives, for the T = 10² yr rung.
+Statements are `Prop`-valued definitions (`…_stmt`); nothing is proved here.
+-/
+
+noncomputable section
+
+open KAM KAM.CertificateSharp.Packed KAM.CertificateSharp.PackedTF
+open scoped Real
+
+namespace HDRung2Draft
+
+variable {n d : ℕ}
+
+/-! ## S1. Real points, weights, Fourier majorants -/
+
+/-- Real angles as a complex point (`θ = λ/2π`). -/
+def rθ (t : Fin n → ℝ) : Fin n → ℂ := fun i => (t i : ℂ)
+
+/-- Real cell variables as a complex point. -/
+def ru (v : Fin d → ℝ) : Fin d → ℂ := fun j => (v j : ℂ)
+
+/-- The real cell `|v_j| ≤ 1`. -/
+def realCell (d : ℕ) : Set (Fin d → ℝ) := {v | ∀ j, |v j| ≤ 1}
+
+/-- The mode weight `(1 + |k|₁)^q` (`q` angle derivatives to spare on the tail). -/
+def modeWt (q : ℕ) (k : Fin n → ℤ) : ℝ := (1 + ∑ i, |((k i : ℤ) : ℝ)|) ^ q
+
+/-- **Fourier majorant at real points.** At every real cell point `v`, `R(·, v)` is the absolutely
+convergent Fourier series `Σ_k c_k(v) e(k·θ)` (weighted by `modeWt q`) at real `θ`; on the window
+`win` the coefficients are bounded by `ρ k`, uniformly in `v`; off it their weighted `ℓ¹` sum is at
+most `τ`. -/
+def FMaj (n d q : ℕ) (win : Finset (Fin n → ℤ)) (ρ : (Fin n → ℤ) → ℝ) (τ : ℝ)
+    (R : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) : Prop :=
+  ∃ c : (Fin n → ℤ) → (Fin d → ℝ) → ℂ,
+    (∀ v ∈ realCell d, Summable fun k => ‖c k v‖ * modeWt q k) ∧
+    (∀ t : Fin n → ℝ, ∀ v ∈ realCell d,
+      R (rθ t) (ru v) = ∑' k, c k v * character k (rθ t)) ∧
+    (∀ k ∈ win, ∀ v ∈ realCell d, ‖c k v‖ ≤ ρ k) ∧
+    (∀ v ∈ realCell d,
+      ∑' k, (↑win : Set (Fin n → ℤ))ᶜ.indicator (fun k => ‖c k v‖ * modeWt q k) k ≤ τ)
+
+/-! ## S2. Pinned majorant models -/
+
+/-- **A pinned majorant model**: `f` is the exact packed Taylor × Fourier polynomial of the pinned
+values `x` (`pinPoly`, scale `2^P`, degree `≤ D` through `mons`) plus a remainder with Fourier
+majorant `(ρ, τ)` at real points. -/
+def TFPinM (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (x : ℕ → PC) (q : ℕ)
+    (win : Finset (Fin n → ℤ)) (ρ : (Fin n → ℤ) → ℝ) (τ : ℝ)
+    (f : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) : Prop :=
+  FMaj n d q win ρ τ (fun θ u => f θ u - pinPoly (d := d) n jb M mons x θ u)
+
+/-- The Fourier coefficient at `k` of the `i`-th pinned coefficient function. -/
+def pinCoef (jb : JBook) (x : ℕ → PC) (i : ℕ) (k : Fin n → ℤ) : ℂ :=
+  torusCoeff (fun t => pcFun jb.Lb n (x i) (rθ t) / 2 ^ jb.P) k
+
+/-- Its absolute array of degree class `e`: `Σ_{i<M, |mons i| = e} |x̂_i(k)|`. -/
+def absDeg (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (x : ℕ → PC) (e : ℕ)
+    (k : Fin n → ℤ) : ℝ :=
+  ∑ i ∈ Finset.range M, if monoDeg d (mons i) = e then ‖pinCoef jb x i k‖ else 0
+
+/-- Finite convolution of window arrays. -/
+def mconv (S : Finset (Fin n → ℤ)) (a b : (Fin n → ℤ) → ℝ) (k : Fin n → ℤ) : ℝ :=
+  ∑ l ∈ S, a l * b (k - l)
+
+/-! ## S3. Block statements (level 1, real arithmetic; level 2 = kernel checks ⇒ these specs) -/
+
+/-- **Product** (level 1). With `A_e`, `B_e` the degree-class arrays of `xA`, `xB` on their box
+`S`, `|A| = Σ_e A_e`, the exact product `Σ_{(i,j)→t} x̂A_i ∗ x̂B_j` and its pinned output `xC`:
+for every window mode `k`,
+`ρC k ≥ (|A| ∗ ρB + ρA ∗ |B| + ρA ∗ ρB)(k) + Σ_{e₁+e₂>D} (A_{e₁} ∗ B_{e₂})(k) + pinErr(k) + cross`,
+where `cross = max|A|·τB + τA·max|B| + max ρA·τB + τA·max ρB + τA·τB`; and `τC` bounds the weighted
+mass of all these convolutions off the window plus
+`‖A‖_w τB + τA ‖B‖_w + ‖ρA‖_w τB + τA ‖ρB‖_w + τA τB` (`wt(k) ≤ wt(l) wt(k − l)`).
+Conclusion: `TFPinM xC (ρC, τC) (f g)`. The exact `mulSpec` is written out in `Major.lean`. -/
+def mul_stmt (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (q : ℕ) (win : Finset (Fin n → ℤ))
+    (mulSpec : (ℕ → PC) → (ℕ → PC) → (ℕ → PC) → ((Fin n → ℤ) → ℝ) → ℝ →
+      ((Fin n → ℤ) → ℝ) → ℝ → ((Fin n → ℤ) → ℝ) → ℝ → Prop) : Prop :=
+  ∀ (xA xB xC : ℕ → PC) (ρA ρB ρC : (Fin n → ℤ) → ℝ) (τA τB τC : ℝ)
+    (f g : (Fin n → ℂ) → (Fin d → ℂ) → ℂ),
+    mulSpec xA xB xC ρA τA ρB τB ρC τC →
+    TFPinM jb M mons xA q win ρA τA f → TFPinM jb M mons xB q win ρB τB g →
+    TFPinM jb M mons xC q win ρC τC (fun θ u => f θ u * g θ u)
+
+/-! ## S4. Forward-mode derivatives at real points -/
+
+/-- The real partial derivative in the slow variable `j`, at real points (only real points are
+visited). -/
+def dUR (j : Fin d) (F : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) (t : Fin n → ℝ) (v : Fin d → ℝ) : ℂ :=
+  deriv (fun s : ℝ => F (rθ t) (ru (v + Pi.single j s))) 0
+
+/-- The real angle derivative `∂/∂λ_i = (2π)⁻¹ ∂/∂θ_i`, at real points. -/
+def dLR (i : Fin n) (F : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) (t : Fin n → ℝ) (v : Fin d → ℝ) : ℂ :=
+  deriv (fun s : ℝ => F (rθ (t + Pi.single i s)) (ru v)) 0 / (2 * π)
+
+/-- A function on real points, lifted back (its values off real points are irrelevant here). -/
+def liftR (g : (Fin n → ℝ) → (Fin d → ℝ) → ℂ) : (Fin n → ℂ) → (Fin d → ℂ) → ℂ :=
+  fun θ u => g (fun i => (θ i).re) (fun j => (u j).re)
+
+/-- **Angle derivative of a majorant model** (exact on the Fourier series; no Cauchy):
+`TFPinM x (ρ, τ) f` at weight `q + 1` gives `TFPinM (ramp x) (|k_i| ρ, τ) (dLR i f)` at weight `q`. -/
+def dLR_stmt (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (q : ℕ) (win : Finset (Fin n → ℤ))
+    (i : Fin n) (ramp : (ℕ → PC) → ℕ → PC) : Prop :=
+  ∀ (x : ℕ → PC) (ρ : (Fin n → ℤ) → ℝ) (τ : ℝ) (f : (Fin n → ℂ) → (Fin d → ℂ) → ℂ),
+    TFPinM jb M mons x (q + 1) win ρ τ f →
+    TFPinM jb M mons (ramp x) q win (fun k => |((k i : ℤ) : ℝ)| * ρ k) τ
+      (liftR (dLR i f))
+
+/-- **Forward mode, product rule** (calculus at real points). -/
+def dUR_mul_stmt : Prop :=
+  ∀ (j : Fin d) (f g : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) (t : Fin n → ℝ) (v : Fin d → ℝ),
+    DifferentiableAt ℝ (fun s : ℝ => f (rθ t) (ru (v + Pi.single j s))) 0 →
+    DifferentiableAt ℝ (fun s : ℝ => g (rθ t) (ru (v + Pi.single j s))) 0 →
+    dUR j (fun θ u => f θ u * g θ u) t v = dUR j f t v * g (rθ t) (ru v) + f (rθ t) (ru v) * dUR j g t v
+
+/-! ## S6. The homological solution (core form of kamx-hd11964's `genChi` at real points) -/
+
+/-- `χ(θ, v) = Σ_{k ∈ S} P̂_k(v) / (i k·ω(v)) e(k·θ)` at real points, `P̂_k(v)` the real-torus
+coefficient. kamx-hd11964's `genChi S om P` agrees with it at real points (link lemma). -/
+def homSol (S : Finset (Fin n → ℤ)) (om : (Fin d → ℝ) → Fin n → ℝ)
+    (P : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) (t : Fin n → ℝ) (v : Fin d → ℝ) : ℂ :=
+  ∑ k ∈ S, torusCoeff (fun s => P (rθ s) (ru v)) k *
+    (Complex.I * ∑ i, ((k i : ℤ) : ℂ) * (om v i : ℂ))⁻¹ * character k (rθ t)
+
+end HDRung2Draft

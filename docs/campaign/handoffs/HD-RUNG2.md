@@ -1,0 +1,248 @@
+# Handoff HD-RUNG2 (HD 11964, the T = 10² yr rung: forward mode, rounding fix, #47 halved, 2-cell certified rehearsal)
+
+Worker kamx-hd-layer, branch `hd-layer`, from 3 November 2026.
+
+**Owner decision** (Scott, about 13:10 UTC, 3 November): build the Lean for the T = 10² yr rung; decide the run later.
+- **Scope.**
+  - Forward-mode slow derivatives on top of the layer (design A, row 6).
+  - The rounding fix: measure folding against P = 96 on one cell's blocks, then pick the cheaper one that makes
+    the rounding negligible.
+  - Cell #47 halved for planet b.
+  - Then a **2-cell certified rehearsal** with real bounds: #46 or #47's worst sub-cell, and #49, in the `F − G`
+    form at T = 10² yr.
+- **Rules.**
+  - Statements first, in this handoff.
+  - Additive.
+  - One independent audit per milestone.
+  - One Lean process at a time under 4 GB (exceptions logged); heavy Python under the 8 GB cap.
+  - The lemma side (remainder, Cauchy, holomorphy inputs) is coordinated with kamx-hd11964 through the
+    orchestrator.
+  - The full 53-cell run is a separate decision.
+- **Print** `HD-RUNG2 LEAN DONE <sha>` at the rehearsal.
+
+**Status: M0 (statements) drafted, awaiting its audit.** No Lean module is built yet. The draft below type-checks as
+`Prop`s (`docs/campaign/studies/HD-RUNG2/Rung2Draft.lean.txt`, `lake env lean` exit 0).
+
+## Design decisions (for the audit)
+
+**D1. Real points only.**
+- The consumer needs only real points. Its per-cell premise is `hcell` (`HD11964/Glue.lean`,
+  `bracket_bound_of_cellBounds`, `range_bound_of_cellBounds`): `‖G (θ : ℝ²) (cellMapC c Mx (u : ℝ⁶))‖ ≤ η` for
+  `|u_j| ≤ 1`.
+- With forward mode there is no Cauchy step in the cell variables, and the angle derivatives act exactly on Fourier
+  series. So the new models claim nothing at complex points.
+- Consequences:
+  - no holomorphy on complex polydiscs or strips is needed;
+  - kamx-hd11964's complex-polydisc conditions (HD11964-HOLO: Kepler slack ≤ 0.011, or failing) and the
+    commutation lemmas (2b)–(2e) are off the critical path, except one generic lemma (K5 below);
+  - derivatives are real line derivatives at real points (`dUR`, `dLR`), which visit only real points. So a function
+    that agrees with the real chart function at real points has the chart's real derivatives, and no extension
+    argument is needed.
+
+**D2. A model is a pinned polynomial plus a Fourier majorant of its remainder.**
+- **The polynomial part** is the exact packed Taylor × Fourier polynomial `pinPoly x` (pins: no node radii).
+- **The remainder** `f − pinPoly x` is, at every real cell point, an absolutely convergent Fourier series in `θ`:
+  - per mode on the window, its coefficients are bounded uniformly in `v` (`ρ k`);
+  - off the window, its `(1 + |k|₁)^q`-weighted `ℓ¹` sum is at most `τ`.
+- Every error lands in `ρ` per mode: rounding to the pins, the window → box reduce, the degree truncation.
+- The weighted `ℓ¹` is a Banach algebra (`wt(k + l) ≤ wt(k) wt(l)`). So products, and the Kepler fixed point in the
+  majorant cone, produce the representation and its tail themselves (the Wiener algebra). No strip decay is used.
+
+**D3. Forward mode: derivatives are modelled as functions in their own right.**
+- A slow derivative `dUR j f` gets its own pinned majorant model, built through the calculus identities at real
+  points:
+  - product rule;
+  - quotient and square-root rules;
+  - implicit differentiation of the Kepler fixed point;
+  - the differentiated homological equation.
+- Each identity needs only real differentiability at real points. For the base functions this is a named premise
+  supplied by kamx-hd11964 (K1).
+- The angle derivatives are exact: `|k_i| ρ_k` on the majorant (the closed-form ramp on the majorant array), and
+  the weight order drops by one on the tail.
+
+**D4. No slow levels.**
+- Without Cauchy, the `R₀ = 64/49` enlargement and the `s = 7/8` rescales serve no purpose. The models live on the
+  cell itself (`|u_j| ≤ 1`), and the slow derivative of a polynomial is the exact shift (`dShiftOk`, factor
+  `m_j + 1`).
+- To be confirmed by the real forward-mode mirror (M0b).
+
+**D5. The rounding fix: fold the chart scales into the derivative models.**
+- Forward mode makes folding natural: a leaf's derivative is computed directly in chart coordinates (`∂/∂x_j =
+  h_j⁻¹ ∂/∂u_j`; the rotated `(ξ_b, η_b)` pair through `R(a, b) diag(h₄⁻¹, h₅⁻¹)`).
+- Every later derivative model inherits those coordinates, so no bracket carries a constant larger than `2⁻¹`, and
+  the absolute `2^-P` rounding is no longer multiplied by up to 3·10⁴.
+- P = 96 is measured against it as the owner asked (M0c).
+
+**D6. Inverse and square root per mode.**
+- `1/x` is `y Σ_n E^n`, with `E = 1 − x y` from the pinned candidate `y`. The per-mode majorant is the first `N`
+  Neumann terms as explicit convolutions, plus the weighted-`ℓ¹` tail `‖y‖ ‖E‖^{N+1} / (1 − ‖E‖)` into `τ`.
+- **Erratum in my float mirror:** `|y| ∗ |E| / (1 − ‖E‖)` per mode is not a valid per-mode bound, because
+  convolution powers spread. Numerically it is minor, since `‖E‖ ≈ 0.003–0.02`. The square root is handled likewise.
+
+**D7. The Kepler leaves.**
+- The real fixed point `φ = T(φ; θ, v)` is solved in the majorant cone. This gives a majorant model of the true
+  solution, with its uniqueness at real points.
+- The leaves' slow derivatives come by implicit differentiation, `∂φ = ∂_v T / (1 − ∂_φ T)` (an inverse witness),
+  with no second fixed point.
+- Second derivatives are obtained the same way, from the differentiated identity.
+
+**D8. The `F − G` form.**
+- `G_i − Λ_i` is built in the layer from the chart leaves at `ν' = ν/√(1 + μν)`: products, `inv`, `sqrt`; no slow
+  derivatives are needed.
+- The answers to kamx-hd11964's PROD-G questions:
+  - no pinned `F − G` coefficients are needed;
+  - degree 3 suffices;
+  - its `GmL_coef` serves as a cross-check of the candidates.
+
+## Statements
+
+### S1. Real points and Fourier majorants (draft, type-checked)
+
+```lean
+def rθ (t : Fin n → ℝ) : Fin n → ℂ := fun i => (t i : ℂ)
+def ru (v : Fin d → ℝ) : Fin d → ℂ := fun j => (v j : ℂ)
+def realCell (d : ℕ) : Set (Fin d → ℝ) := {v | ∀ j, |v j| ≤ 1}
+def modeWt (q : ℕ) (k : Fin n → ℤ) : ℝ := (1 + ∑ i, |((k i : ℤ) : ℝ)|) ^ q
+
+/-- At every real cell point `v`, `R(·, v)` is the absolutely convergent Fourier series
+`Σ_k c_k(v) e(k·θ)` at real `θ`; `‖c_k(v)‖ ≤ ρ k` on the window, uniformly in `v`; the weighted
+`ℓ¹` sum off the window is `≤ τ`. -/
+def FMaj (n d q : ℕ) (win : Finset (Fin n → ℤ)) (ρ : (Fin n → ℤ) → ℝ) (τ : ℝ)
+    (R : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) : Prop :=
+  ∃ c : (Fin n → ℤ) → (Fin d → ℝ) → ℂ,
+    (∀ v ∈ realCell d, Summable fun k => ‖c k v‖ * modeWt q k) ∧
+    (∀ t : Fin n → ℝ, ∀ v ∈ realCell d,
+      R (rθ t) (ru v) = ∑' k, c k v * character k (rθ t)) ∧
+    (∀ k ∈ win, ∀ v ∈ realCell d, ‖c k v‖ ≤ ρ k) ∧
+    (∀ v ∈ realCell d,
+      ∑' k, (↑win : Set (Fin n → ℤ))ᶜ.indicator (fun k => ‖c k v‖ * modeWt q k) k ≤ τ)
+```
+
+`character k θ = exp(2πi k·θ)` (`KAM.Strip.Fourier`), equal to kamx-hd11964's `charE` for `n = 2`.
+
+### S2. Pinned majorant models (draft, type-checked)
+
+```lean
+def TFPinM (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (x : ℕ → PC) (q : ℕ)
+    (win : Finset (Fin n → ℤ)) (ρ : (Fin n → ℤ) → ℝ) (τ : ℝ)
+    (f : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) : Prop :=
+  FMaj n d q win ρ τ (fun θ u => f θ u - pinPoly (d := d) n jb M mons x θ u)
+```
+
+- `pinCoef jb x i k = torusCoeff (fun t => pcFun jb.Lb n (x i) (rθ t) / 2 ^ jb.P) k`, the `k`-th Fourier
+  coefficient of the `i`-th pinned coefficient function.
+- `absDeg … e k = Σ_{i<M, |mons i| = e} ‖pinCoef jb x i k‖`, the absolute array of degree class `e`.
+- **Level 2.** The packed majorant arrays are nonnegative slot data `dm` on the window layout `Lw`, at scale
+  `2^P` (`SRep Lw B z dm`, all digits `≥ 0`). The majorant is read back by
+  `majOf Lw P dm k = Σ_slots [key = k] dm_i / 2^P`, and the window is `win = keys of Lw`. Each kernel check below
+  implies its level-1 spec.
+
+### S3. Block theorems (level 1: real arithmetic; level 2: a kernel check implies the level-1 spec)
+
+| block | conclusion | level-1 spec (hypotheses) |
+|---|---|---|
+| `TFPinM.mul` | `TFPinM xC (ρC, τC) (f g)` from the models of `f` (`xA`, `ρA`, `τA`) and `g` (`xB`, `ρB`, `τB`) | for `k ∈ win`: `ρC k ≥ (|A| ∗ ρB + ρA ∗ |B| + ρA ∗ ρB)(k) + Σ_{e₁+e₂>D}(A_{e₁} ∗ B_{e₂})(k) + pinErr(k) + cross`. Here `pinErr(k) = Σ_t |ê_t(k) − x̂C_t(k)|`, with `e_t` the exact degree-`≤ D` product coefficient, and `cross = max|A| τB + τA max|B| + max ρA τB + τA max ρB + τA τB`. The tail: `τC ≥` the weighted mass of all these off the window `+ ‖A‖_w τB + τA ‖B‖_w + ‖ρA‖_w τB + τA ‖ρB‖_w + τA τB`. |
+| `.add`, `.sub`, `.neg` | sums | `ρC ≥ ρA + ρB + pinErr`, `τC ≥ τA + τB` |
+| `.scale` (`c`, rational) | `c f` | `ρC ≥ |c| ρA + pinErr`, `τC ≥ |c| τA` |
+| `.dLR i` (angle derivative) | `TFPinM (ramp_i x) (|k_i| ρ, τ) (dLR i f)`, weight `q + 1 → q` | none beyond the ramp check (`tfDThOk`, closed-form `rampZM` on the majorant) |
+| `.dUshift j` (polynomial part only) | the exact derivative of `pinPoly` | `dShiftOk`; used inside the forward-mode identities, never on a remainder |
+| `.mask S` (`(1 − Π_S)`, `Π_S`) | `TFPinM (tail x) (ρ·1_{k∉S}, τ) ((1 − Π_S) f)` | `tfTailOk`; the majorant masked (exact) |
+| `.bound` | `∀ t, ∀ v ∈ realCell d, ‖f (rθ t) (ru v)‖ ≤ Σ_{i,k} ‖x̂_i(k)‖ + Σ_{k∈win} ρ k + τ` | none |
+| `.inv` | `TFPinM xY (ρY', τY') (1/g)` | the residual `E = 1 − g y` modelled with `Σ_k ρE + τE + ‖Ê‖₁ < 1`; `ρY'` = the `N` Neumann terms; the tail as D6 |
+| `.sqrt` | the same for `√g` (principal branch at real points with `Re g > 0`) | the residual witness |
+
+### S4. Forward mode at real points (draft, type-checked)
+
+```lean
+def dUR (j : Fin d) (F : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) (t : Fin n → ℝ) (v : Fin d → ℝ) : ℂ :=
+  deriv (fun s : ℝ => F (rθ t) (ru (v + Pi.single j s))) 0
+def dLR (i : Fin n) (F : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) (t : Fin n → ℝ) (v : Fin d → ℝ) : ℂ :=
+  deriv (fun s : ℝ => F (rθ (t + Pi.single i s)) (ru v)) 0 / (2 * π)
+```
+
+The calculus statements are product, quotient, square root, and the chain rule through the cell map. Each is
+stated with explicit real-differentiability premises along the line at the point (e.g. `dUR_mul_stmt` in the
+draft).
+
+**Forward-mode model theorems.** Given models of `f, ∂f, g, ∂g` and their differentiability, the model of
+`∂(f g)` is `mul + add` of models. The same holds for `1/g` (`−∂g/g²`) and `√g` (`∂g/(2√g)`).
+
+### S5. Kepler leaves (statement shape; the exact `T` comes from kamx-hd11964's chart, K1)
+
+For planet `p` and a Kepler map `T(φ; θ, v) = a(θ, v) + b(θ, v) sin φ + c(θ, v) cos φ`, with `a, b, c` majorant
+models:
+- **if** the majorant-cone contraction check passes (`‖b‖ + ‖c‖ ≤ κ < 1` in the weighted Wiener norm, with `T`'s
+  residual at the candidate `x` modelled),
+- **then**, for every real `θ` and `v ∈ realCell`:
+  - the equation has exactly one real solution `φ*`;
+  - `TFPinM x (ρ, τ) φ*` holds, with `ρ` from the geometric series in the cone.
+
+The derivative: if `φ*` is differentiable along `u_j` at real points (premise K1), then `dUR j φ*` has the model
+`(∂_v T)/(1 − ∂_φ T)`, using `.inv`.
+
+### S6. The homological solution (draft, type-checked)
+
+```lean
+def homSol (S : Finset (Fin n → ℤ)) (om : (Fin d → ℝ) → Fin n → ℝ)
+    (P : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) (t : Fin n → ℝ) (v : Fin d → ℝ) : ℂ :=
+  ∑ k ∈ S, torusCoeff (fun s => P (rθ s) (ru v)) k *
+    (Complex.I * ∑ i, ((k i : ℤ) : ℂ) * (om v i : ℂ))⁻¹ * character k (rθ t)
+```
+
+- **Witness theorem.** Take a candidate `χc` with residual `E = Π_S P − (ω·∂_λ) χc`, with `ω` a θ-constant model.
+  If `|k·ω(v)| ≥ δ_k > 0` on `S` and the window, then `TFPinM xχ (ρE/δ, …) (homSol S ω P)`.
+- **Derivative.** `dUR j (homSol S ω P)` is `homSol S ω (dUR j P) − Σ_{k∈S} P̂_k (i k·∂_jω)/(i k·ω)² e_k`. It needs
+  `dUR j` to commute with `torusCoeff` (K5). It is modelled by the same witness with the differentiated residual.
+
+### S7. The per-cell theorem (consumer form; the target of the rehearsal)
+
+Notation, for a cell with centre `c`, matrix `Mx = cellMap`, half-widths `h` and frame `(a, b)`:
+- the chart coordinates `x = cellMapC c Mx u` and the angles `λ = 2πθ`;
+- `pbX a b`, the Poisson bracket in chart coordinates `(λ, Λ, ξ, η)` at real points, through `dLR`, `dUR` and the
+  cell map. Its sign convention is that of `KAM.Application.LambdaDrift.pb` (kamx-hd11964's `pb a b =
+  fderiv a (X_b)`);
+- `Π_S F = Σ_{k∈S} F̂_k e_k`;
+- `r₁ = (1 − Π_S) P`, `χ₁ = homSol S ω P`, `A₂ = (P + r₁)/2`, `G₂ = pbX A₂ χ₁`, `χ₂ = homSol S ω G₂`,
+  `r₂ = (1 − Π_S) G₂`;
+- `rate₂ᵢ = −D_i r₁ − D_i r₂ + pbX (D_i r₁) χ₁ + pbX (D_i χ₂) P − ½ pbX (pbX (D_i χ₁) χ₁) P`.
+
+**The theorem** (per planet `i`; `P` the true perturbation in chart coordinates, from the leaves):
+
+```text
+∀ t : Fin 2 → ℝ, ∀ v ∈ realCell 6,
+  ‖rate₂ᵢ (rθ t) (cellMapC c Mx (ru v))‖ ≤ ηᵢ
+  ∧ ‖(D_i χ₁ + D_i χ₂ − ½ pbX (D_i χ₁) χ₁ − (Gᵢ − Λᵢ)) (rθ t) (cellMapC c Mx (ru v)) − c₀ᵢ‖ ≤ wᵢ
+```
+
+This is exactly the form of `hcell` in `bracket_bound_of_cellBounds` and `range_bound_of_cellBounds`. The
+`(1 − Π_S)` forms of `r₁`, `r₂` are equal to kamx-hd11964's `residual₁`, `residual₂` by their tail lemmas
+(`residual₁_tail`); that equality is part of the link K4.
+
+## Interface with kamx-hd11964 (requests, through the orchestrator)
+
+| | what | who | used by |
+|---|---|---|---|
+| **K1** | **The leaves at real points.** The Kepler equation `φ = T(φ; θ, v)` of each planet in the cell variables, `T` in the form of S5 (from LP's chart / `planetChartC` at real points). The chart's `q`, `p` as explicit formulas in `(θ, v, φ)`. `φ` C³ in `v` along real lines at real points of the cell (forward mode to second order). | kamx-hd11964 | S5; the leaves |
+| **K2** | `P = μ fMov(q, p)` at real points of the cell (`lpChart_hamiltonian`), and `G − Λ` at `ν'` as formulas of the leaves (`keplerAction ν'`). | kamx-hd11964 | the pair function, `G` |
+| **K3** | `genChi S om P` equals `homSol S ω P` at real points (`fourierCoeff2 = torusCoeff`), with `S = −S`, `0 ∉ S`, `k·ω ≠ 0` on `S` as hypotheses. | kamx-hd11964 (a short link) | S6 |
+| **K4** | The links `hlink`: `fderiv F (X_H) = Re rate₂ᵢ` and `F − Λ_i − (G_i − Λ_i) = Re(…)` at the representatives. These come from the P2B identity, `residual₁/₂` as `(1 − Π_S)` forms, `pb` in chart coordinates, and the cell map's chain rule. | kamx-hd11964 | S7 → `Glue` |
+| **K5** | `∂_v torusCoeff(F(·, v)) = torusCoeff(∂_v F(·, v))` for `F` C¹ on torus × interval (differentiation under the torus integral). It is generic and on the core side. | **kamx-hd-layer**, unless kamx-hd11964 prefers it (it is their open (2b)) | S6 |
+| **K6** | Not needed under D1: complex-polydisc holomorphy, strip-decay tails, (2c)–(2e). The majorant algebra and the Kepler cone produce the tails. | — | — |
+
+## Milestones (each ends in one independent audit)
+
+| | content | status |
+|---|---|---|
+| **M0a** | These statements; the type-checked draft | drafted, awaiting audit |
+| **M0b** | The real forward-mode float mirror: no emulation; derivative models carried from the leaves (jets of degree 5); no levels (D4); the D6 inverse. Its figures replace HD-SLAB45's emulated ones, on #49, #46, #47 and s22. It is also the prototype of the producers. | next |
+| **M0c** | The rounding fix measured: folding (D5) against P = 96 on one cell's blocks. The mirror's rounding emulation, plus kernel probes of a coefficient block at the two slot widths. | next |
+| **M1** | Lean core: `FMaj`/`TFPinM`, the Wiener-algebra lemmas (Cauchy product, termwise angle derivative, tails), the level-1 block theorems, `Abs` (digit-wise absolute value), the packed majorant checks (level 2) | — |
+| **M2** | Forward-mode calculus at real points; the inverse and square-root witnesses; the Kepler cone fixed point with derivatives | — |
+| **M3** | The homological witness with its slow derivatives (K5); `homSol` models | — |
+| **M4** | The producers (Python, exact) and the production assembly per cell; the per-cell theorem S7 | — |
+| **M5** | #47 halved (the plan and the cover data); the 2-cell certified rehearsal (s22 or #46, and #49); `HD-RUNG2 LEAN DONE` | — |
+
+**Estimates** [e]:
+- Lean on this side is about 3,000–4,000 lines.
+- Per cell, about 35–60 CPU-h of kernel at the rehearsal; that number is re-measured at M4.
+- At one Lean process at a time, the rehearsal is several days of serial build.
