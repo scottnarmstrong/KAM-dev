@@ -3,12 +3,14 @@ import KAM.CertificateSharp.PackedTF.Mask
 import KAM.Strip.Fourier
 
 /-!
-# HD-RUNG2 statement draft v2 (scratch; type-checked with `lake env lean`, not part of the build)
+# HD-RUNG2 statement draft v4 (scratch; type-checked with `lake env lean`, not part of the build)
 
 Real-point Fourier-majorant models (design A) with forward-mode derivatives, for the T = 10² yr rung.
-v2 answers AUDIT-HD-RUNG2-M0a: every block spec is a concrete `Prop` (R1); the inverse/sqrt/exp
-Neumann-type tails sit on every window mode (C1); the Kepler step is Newton–Kantorovich (C2); the
-mode set excludes `0` (C3). Statements are `Prop`-valued definitions (`…_stmt`); nothing is proved.
+v2 answered AUDIT-HD-RUNG2-M0a (concrete specs, R1; mode set without `0`, C3); v3 replaced the
+off-window tail `τ` by an `ℓ¹` part `σ` (no per-mode spreading); v4 answers AUDIT-HD-RUNG2-M0a-v3
+(window arrays zero off the window, C-A; `Big ⊇ Bx ∪ win`, C-B; the Neumann recursion and its
+supports, C-C; `Π_S` keeps `σ`, C-D). In `MulSpec` the parameters named `τ` are the `ℓ¹` parts.
+Statements are `Prop`-valued definitions (`…_stmt`); nothing is proved here.
 -/
 
 noncomputable section
@@ -79,9 +81,12 @@ def mconv (S : Finset (Fin n → ℤ)) (a b : (Fin n → ℤ) → ℝ) (k : Fin 
 def cconv (S : Finset (Fin n → ℤ)) (a b : (Fin n → ℤ) → ℂ) (k : Fin n → ℤ) : ℂ :=
   ∑ l ∈ S, a l * b (k - l)
 
-/-- `ℓ¹` and weighted `ℓ¹` of an array on `S`. -/
-def l1 (S : Finset (Fin n → ℤ)) (a : (Fin n → ℤ) → ℝ) : ℝ := ∑ k ∈ S, a k
+/-- The weighted `ℓ¹` of an array on `S`. -/
 def wl1 (q : ℕ) (S : Finset (Fin n → ℤ)) (a : (Fin n → ℤ) → ℝ) : ℝ := ∑ k ∈ S, modeWt q k * a k
+
+/-- A window array (R3): nonnegative, and zero off the window (level 2's `majOf`). -/
+def WinArr (win : Finset (Fin n → ℤ)) (ρ : (Fin n → ℤ) → ℝ) : Prop :=
+  ∀ k, 0 ≤ ρ k ∧ (k ∉ win → ρ k = 0)
 
 /-- The pins vanish off the box `Bx` (implied by `SRep`'s box condition at level 2). -/
 def PinSupp (jb : JBook) (M : ℕ) (x : ℕ → PC) (Bx : Finset (Fin n → ℤ)) : Prop :=
@@ -112,7 +117,8 @@ structure MulSpec (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (D q : ℕ) (
   tables : partOk M ((List.range M).flatMap pg ++ tl) = true ∧ pgOk d M mons pg = true ∧
     ∀ p ∈ tl, D < monoDeg d (mons p.1) + monoDeg d (mons p.2)
   supp : PinSupp jb M xA Bx ∧ PinSupp jb M xB Bx ∧ PinSupp jb M xC Bx
-  big : win ⊆ Big ∧ ∀ k ∈ Bx ∪ win, ∀ l ∈ Bx ∪ win, k + l ∈ Big
+  arrs : WinArr win ρA ∧ WinArr win ρB ∧ WinArr win ρC
+  big : Bx ∪ win ⊆ Big ∧ ∀ k ∈ Bx ∪ win, ∀ l ∈ Bx ∪ win, k + l ∈ Big
   win_le : ∀ k ∈ win, mulPerMode (d := d) jb M mons D pg Bx win xA xB xC ρA ρB k ≤ ρC k
   tail_le : (∑ k ∈ Big \ win, modeWt q k *
       mulPerMode (d := d) jb M mons D pg Bx win xA xB xC ρA ρB k) +
@@ -145,17 +151,18 @@ def dLR_stmt : Prop :=
 
 /-- **The mode set** of the generators: `S = sub-box ∖ {0}` (C3). The masks keep mode `0` in
 `(1 − Π_S)` (a centre-slot block beside `tfTailOk`). Statement: given the masked pins `xT`
-(= `x` off `S`, `0` on `S`) and `xS` (= `x` on `S`), the models of `(1 − Π_S) f` and `Π_S f`. -/
+(= `x` off `S`, `0` on `S`) and `xS` (= `x` on `S`), the models of `(1 − Π_S) f` and `Π_S f`;
+both keep the `ℓ¹` part `σ` (C-D). -/
 def mask_stmt : Prop :=
   ∀ (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (q : ℕ) (win S : Finset (Fin n → ℤ))
-    (x xT xS : ℕ → PC) (ρ : (Fin n → ℤ) → ℝ) (τ : ℝ) (f : (Fin n → ℂ) → (Fin d → ℂ) → ℂ),
+    (x xT xS : ℕ → PC) (ρ : (Fin n → ℤ) → ℝ) (σ : ℝ) (f : (Fin n → ℂ) → (Fin d → ℂ) → ℂ),
     (0 : Fin n → ℤ) ∉ S → S ⊆ win →
     (∀ t < M, ∀ k, coefR (pinFun jb xT t) k = if k ∈ S then 0 else coefR (pinFun jb x t) k) →
     (∀ t < M, ∀ k, coefR (pinFun jb xS t) k = if k ∈ S then coefR (pinFun jb x t) k else 0) →
-    TFPinM jb M mons x q win ρ τ f →
-    TFPinM jb M mons xT q win (fun k => if k ∈ S then 0 else ρ k) τ
+    TFPinM jb M mons x q win ρ σ f →
+    TFPinM jb M mons xT q win (fun k => if k ∈ S then 0 else ρ k) σ
         (fun θ u => f θ u - ∑ k ∈ S, KAM.torusCoeff (fun t => f (rθ t) u) k * KAM.character k θ) ∧
-      TFPinM jb M mons xS q win (fun k => if k ∈ S then ρ k else 0) 0
+      TFPinM jb M mons xS q win (fun k => if k ∈ S then ρ k else 0) σ
         (fun θ u => ∑ k ∈ S, KAM.torusCoeff (fun t => f (rθ t) u) k * KAM.character k θ)
 
 /-- **The inverse** (C1, v3): candidate pins `xY`, the residual `E = 1 − g y` modelled (by the
@@ -169,11 +176,13 @@ def inv_stmt : Prop :=
     (g E : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) (νs : ℕ → (Fin n → ℤ) → ℝ),
     (∀ θ u, E θ u = 1 - g θ u * pinPoly (d := d) n jb M mons xY θ u) →
     TFPinM jb M mons xE q win ρE σE E →
-    PinSupp jb M xY Bx → PinSupp jb M xE Bx → win ⊆ Big →
+    PinSupp jb M xY Bx → PinSupp jb M xE Bx → Bx ∪ win ⊆ Big →
     (∀ k ∈ Bx ∪ win, ∀ l ∈ Bx ∪ win, k + l ∈ Big) →
     wl1 q Bx (absAll jb M xE) + wl1 q win ρE + σE ≤ ew → ew < 1 →
     (∀ k, νs 1 k = absAll jb M xE k + (if k ∈ win then ρE k else 0)) →
-    (∀ m, 1 ≤ m → ∀ k, νs (m + 1) k = mconv (Bx ∪ win) (νs m) (νs 1) k) →
+    (∀ m, 1 ≤ m → ∀ k, νs (m + 1) k = mconv (Bx ∪ win) (νs 1) (νs m) k) →
+    (∀ m ∈ Finset.Icc 1 N, ∀ k ∉ Big, mconv Bx (absAll jb M xY) (νs m) k = 0) →
+    WinArr win ρE → WinArr win ρY →
     (∀ k ∈ win, ∑ m ∈ Finset.Icc 1 N, mconv Bx (absAll jb M xY) (νs m) k ≤ ρY k) →
     ((∑ k ∈ Big \ win, modeWt q k * ∑ m ∈ Finset.Icc 1 N, mconv Bx (absAll jb M xY) (νs m) k) +
       wl1 q Bx (absAll jb M xY) * (σE / (1 - ew) ^ 2 + ew ^ (N + 1) / (1 - ew)) ≤ σY) →

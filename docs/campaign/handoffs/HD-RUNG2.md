@@ -20,9 +20,13 @@ Worker kamx-hd-layer, branch `hd-layer`, from 3 November 2026.
   - The full 53-cell run is a separate decision.
 - **Print** `HD-RUNG2 LEAN DONE <sha>` at the rehearsal.
 
-**Status: M0a audited (approve with changes), revised (v2), and S1 refined (v3, below); M0c done (folding);
-M0b running: #49 measured (η 6.1e-9 / 2.7e-9), the rehearsal candidates next.** No Lean module is built yet. The v2 draft type-checks as `Prop`s
-(`docs/campaign/studies/HD-RUNG2/Rung2Draft.lean.txt`, `lake env lean` exit 0).
+**Status.**
+- **M0 statements: v4.** M0a has been audited twice (approve with changes, both times); v4 answers the second audit
+  (table below).
+- **M0b and M0c are measured.**
+- **M1 has started:** `PackedTF.Wiener` and `PackedTF.WienerDeriv` are built, with standard axioms.
+- The v4 draft type-checks as `Prop`s (`docs/campaign/studies/HD-RUNG2/Rung2Draft.lean.txt`, `lake env lean`
+  exit 0).
 
 ## AUDIT-HD-RUNG2-M0a and the v2 changes
 
@@ -43,6 +47,23 @@ what v2 does about it. Where the audit text and v2 differ, v2 is in the draft.
 | **R6** interface gaps | **K8** (`CoversReps` for #47's sub-cells) added. K3/K4 state that `homSol` is real at real points. K5 covers the masks and second order. |
 | **R7** rules | The per-cell production theorems are an **opt-in application library inside `applications/hd11964`** (rule 8; to be agreed with kamx-hd11964). S7's hypotheses are only `= true` kernel checks and discharged K-lemmas. **The "about 15 more digit bits" for folding is withdrawn:** folded derivative models are chart-coordinate derivatives of size O(1)–O(10). M0b measures the largest coefficient. |
 | N1–N6 | N1: v2 opens only `KAM.CertificateSharp.*`, so `KAM.character` is qualified. N2: core `cellMap`. N3, N5, N6: adopted. N4: `ν'` gets an enclosure, and the chart leaves stay at `ν`. |
+
+## AUDIT-HD-RUNG2-M0a-v3 (focused re-audit: approve with changes) and v4
+
+| finding | v4 |
+|---|---|
+| **C-A** `mul_stmt` read `ρA`, `ρB` off the window, where they were unconstrained (counterexample: negative `ρB`) | `WinArr win ρ` (nonnegative, zero off the window) for `ρA`, `ρB`, `ρC` (`MulSpec.arrs`) |
+| **C-B** `Big` need not contain `Bx` | `big : Bx ∪ win ⊆ Big ∧ …` |
+| **C-C** `inv_stmt`: `Big` too small for `y·E_a^m`, and the recursion read `ν_m` only on `Bx ∪ win` | `ν_{m+1} = mconv (Bx ∪ win) ν₁ ν_m`; the support premise `∀ m ≤ N, ∀ k ∉ Big, mconv Bx |Y| ν_m k = 0`; `Bx ∪ win ⊆ Big`; `WinArr` of `ρE`, `ρY` |
+| **C-D** `Π_S f` was given `ℓ¹` part 0 | both halves keep `σ` |
+| **C-E** the handoff's statement sections were stale, and S5 had not been rewritten | S1–S5 rewritten to v4 (below); S5 is Newton–Kantorovich |
+| **R1** a self-map is not a contraction | S5 adds `Z₀ + ‖J‖ C r < 1` |
+| **R2** the fixed point must be real | S5 works in the subalgebra real at real points |
+| **R3** a window-array helper | `WinArr` |
+| N1–N3 | `l1` dropped; `.bound` includes the polynomial part; N3 (K7 as a corollary of `range_bound_of_cellBounds` with `F' = F − reducedAction i + Λ_i`, if `reducedAction` is rotation-invariant) is passed to kamx-hd11964 |
+
+The audit found **no conclusion-shaped hypotheses** (rule 6). It found `dLR_stmt`, `dUR_mul_stmt` and
+`dUR_torusCoeff_stmt` true, and `mul_stmt` true after C-A and C-B.
 
 ## v3 of S1 (found while building M0b): the `ℓ¹` part `σ`
 
@@ -191,7 +212,8 @@ is kept in those tools, marked here.
 - **The polynomial part** is the exact packed Taylor × Fourier polynomial `pinPoly x` (pins: no node radii).
 - **The remainder** `f − pinPoly x` is, at every real cell point, an absolutely convergent Fourier series in `θ`:
   - per mode on the window, its coefficients are bounded uniformly in `v` (`ρ k`);
-  - off the window, its `(1 + |k|₁)^q`-weighted `ℓ¹` sum is at most `τ`.
+  - the rest is an `ℓ¹` part with `(1 + |k|₁)^q`-weighted sum at most `σ`, which absorbs the off-window tail
+    (v3).
 - Every error lands in `ρ` per mode: rounding to the pins, the window → box reduce, the degree truncation.
 - The weighted `ℓ¹` is a Banach algebra (`wt(k + l) ≤ wt(k) wt(l)`). So products, and the Kepler fixed point in the
   majorant cone, produce the representation and its tail themselves (the Wiener algebra). No strip decay is used.
@@ -242,91 +264,79 @@ is kept in those tools, marked here.
   - degree 3 suffices;
   - its `GmL_coef` serves as a cross-check of the candidates.
 
-## Statements
+## Statements (v4; the Lean is `docs/campaign/studies/HD-RUNG2/Rung2Draft.lean.txt`, type-checked)
 
-### S1. Real points and Fourier majorants (draft, type-checked)
+### S1. Real points and Fourier majorants
 
-```lean
-def rθ (t : Fin n → ℝ) : Fin n → ℂ := fun i => (t i : ℂ)
-def ru (v : Fin d → ℝ) : Fin d → ℂ := fun j => (v j : ℂ)
-def realCell (d : ℕ) : Set (Fin d → ℝ) := {v | ∀ j, |v j| ≤ 1}
-def modeWt (q : ℕ) (k : Fin n → ℤ) : ℝ := (1 + ∑ i, |((k i : ℤ) : ℝ)|) ^ q
+- **Real points.** `rθ t`, `ru v`, `realCell d = {|v_j| ≤ 1}`. The weight is `modeWt q k = (1 + |k|₁)^q`, i.e.
+  `polyWt` in `PackedTF.Wiener` (built).
+- **`FMaj n d q win ρ σ R`.** At every real cell point `v`, `R(·, v) = Σ_k (a_k(v) + b_k(v)) e(k·θ)` at real `θ`:
+  - the **per-mode part** `a` is supported on `win`, with `‖a_k(v)‖ ≤ ρ k`;
+  - the **`ℓ¹` part** `b` has `Σ_k (1 + |k|₁)^q ‖b_k(v)‖ ≤ σ`, carries no mode information, and absorbs every
+    off-window tail;
+  - nothing is ever spread per mode.
+  `character k θ = exp(2πi k·θ)`, which is kamx-hd11964's `charE` for `n = 2`.
+- **`WinArr win ρ`.** `ρ ≥ 0`, and `ρ = 0` off `win` (AUDIT v3 R3). Level 2's `majOf` satisfies it by
+  construction.
 
-/-- At every real cell point `v`, `R(·, v)` is the absolutely convergent Fourier series
-`Σ_k c_k(v) e(k·θ)` at real `θ`; `‖c_k(v)‖ ≤ ρ k` on the window, uniformly in `v`; the weighted
-`ℓ¹` sum off the window is `≤ τ`. -/
-def FMaj (n d q : ℕ) (win : Finset (Fin n → ℤ)) (ρ : (Fin n → ℤ) → ℝ) (τ : ℝ)
-    (R : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) : Prop :=
-  ∃ c : (Fin n → ℤ) → (Fin d → ℝ) → ℂ,
-    (∀ v ∈ realCell d, Summable fun k => ‖c k v‖ * modeWt q k) ∧
-    (∀ t : Fin n → ℝ, ∀ v ∈ realCell d,
-      R (rθ t) (ru v) = ∑' k, c k v * character k (rθ t)) ∧
-    (∀ k ∈ win, ∀ v ∈ realCell d, ‖c k v‖ ≤ ρ k) ∧
-    (∀ v ∈ realCell d,
-      ∑' k, (↑win : Set (Fin n → ℤ))ᶜ.indicator (fun k => ‖c k v‖ * modeWt q k) k ≤ τ)
-```
+### S2. Pinned majorant models
 
-`character k θ = exp(2πi k·θ)` (`KAM.Strip.Fourier`), equal to kamx-hd11964's `charE` for `n = 2`.
+- **`TFPinM jb M mons x q win ρ σ f`** is `FMaj` of `f − pinPoly x`. The pinned polynomial is exact: no node radii.
+  Every rounding, reduce and truncation error goes to `ρ` per mode.
+- **The arrays.**
+  - `coefR F k = torusCoeff (F ∘ rθ) k`;
+  - `pinFun jb x i` is the `i`-th coefficient function;
+  - `absAll` (`Σ_i |x̂_i(k)|`) and `absDeg` (by degree class);
+  - `mconv`, `cconv`: convolutions over the support of the first argument;
+  - `wl1`;
+  - `PinSupp`: the pins vanish off the box `Bx`, implied by `SRep`'s box condition.
+- **Level 2.** A packed majorant array is nonnegative slot data `dm` on the window layout at scale `2^P`; its
+  read-back is `majOf`. Each kernel check implies its level-1 spec.
 
-### S2. Pinned majorant models (draft, type-checked)
+### S3. Block specs (level 1, concrete `Prop`s; a level-2 kernel check implies each)
 
-```lean
-def TFPinM (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (x : ℕ → PC) (q : ℕ)
-    (win : Finset (Fin n → ℤ)) (ρ : (Fin n → ℤ) → ℝ) (τ : ℝ)
-    (f : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) : Prop :=
-  FMaj n d q win ρ τ (fun θ u => f θ u - pinPoly (d := d) n jb M mons x θ u)
-```
-
-- `pinCoef jb x i k = torusCoeff (fun t => pcFun jb.Lb n (x i) (rθ t) / 2 ^ jb.P) k`, the `k`-th Fourier
-  coefficient of the `i`-th pinned coefficient function.
-- `absDeg … e k = Σ_{i<M, |mons i| = e} ‖pinCoef jb x i k‖`, the absolute array of degree class `e`.
-- **Level 2.** The packed majorant arrays are nonnegative slot data `dm` on the window layout `Lw`, at scale
-  `2^P` (`SRep Lw B z dm`, all digits `≥ 0`). The majorant is read back by
-  `majOf Lw P dm k = Σ_slots [key = k] dm_i / 2^P`, and the window is `win = keys of Lw`. Each kernel check below
-  implies its level-1 spec.
-
-### S3. Block theorems (level 1: real arithmetic; level 2: a kernel check implies the level-1 spec)
-
-| block | conclusion | level-1 spec (hypotheses) |
+| block | spec in the draft | status |
 |---|---|---|
-| `TFPinM.mul` | `TFPinM xC (ρC, τC) (f g)` from the models of `f` (`xA`, `ρA`, `τA`) and `g` (`xB`, `ρB`, `τB`) | for `k ∈ win`: `ρC k ≥ (|A| ∗ ρB + ρA ∗ |B| + ρA ∗ ρB)(k) + Σ_{e₁+e₂>D}(A_{e₁} ∗ B_{e₂})(k) + pinErr(k) + cross`. Here `pinErr(k) = Σ_t |ê_t(k) − x̂C_t(k)|`, with `e_t` the exact degree-`≤ D` product coefficient, and `cross = max|A| τB + τA max|B| + max ρA τB + τA max ρB + τA τB`. The tail: `τC ≥` the weighted mass of all these off the window `+ ‖A‖_w τB + τA ‖B‖_w + ‖ρA‖_w τB + τA ‖ρB‖_w + τA τB`. |
-| `.add`, `.sub`, `.neg` | sums | `ρC ≥ ρA + ρB + pinErr`, `τC ≥ τA + τB` |
-| `.scale` (`c`, rational) | `c f` | `ρC ≥ |c| ρA + pinErr`, `τC ≥ |c| τA` |
-| `.dLR i` (angle derivative) | `TFPinM (ramp_i x) (|k_i| ρ, τ) (dLR i f)`, weight `q + 1 → q` | none beyond the ramp check (`tfDThOk`, closed-form `rampZM` on the majorant) |
-| `.dUshift j` (polynomial part only) | the exact derivative of `pinPoly` | `dShiftOk`; used inside the forward-mode identities, never on a remainder |
-| `.mask S` (`(1 − Π_S)`, `Π_S`) | `TFPinM (tail x) (ρ·1_{k∉S}, τ) ((1 − Π_S) f)` | `tfTailOk`; the majorant masked (exact) |
-| `.bound` | `∀ t, ∀ v ∈ realCell d, ‖f (rθ t) (ru v)‖ ≤ Σ_{i,k} ‖x̂_i(k)‖ + Σ_{k∈win} ρ k + τ` | none |
-| `.inv` | `TFPinM xY (ρY', τY') (1/g)` | the residual `E = 1 − g y` modelled with `Σ_k ρE + τE + ‖Ê‖₁ < 1`; `ρY'` = the `N` Neumann terms; the tail as D6 |
-| `.sqrt` | the same for `√g` (principal branch at real points with `Re g > 0`) | the residual witness |
+| product | `MulSpec` / `mulPerMode` / `mul_stmt`. Tables (`partOk`, `pgOk`, the truncated list `tl`); supports `PinSupp`; `WinArr` of `ρA`, `ρB`, `ρC` (C-A); `Big ⊇ Bx ∪ win` and all pairwise sums (C-B); `win_le` (per-mode); `tail_le` (`σC` ≥ the off-window `mulPerMode` mass plus the five weighted cross terms). | true per AUDIT v3 (with C-A, C-B) |
+| angle derivative | `dLR_stmt`: the per-coefficient `tfDThOk`, `|k_i| ρ ≤ ρ'`, weight `q + 1 → q`, `σ` kept | true per AUDIT v3 |
+| masks | `mask_stmt`: `0 ∉ S ⊆ win`; `(1 − Π_S)` keeps mode 0 (C3); both halves keep `σ` (C-D) | true after C-D |
+| inverse | `inv_stmt`: `N` Neumann majorants with `ν_{m+1} = ν₁ ∗ ν_m` (C-C) and their supports inside `Big`; `σY ≥ the off-window mass + ‖Y‖_w (σE/(1 − e_w)² + e_w^{N+1}/(1 − e_w))`, `e_w < 1` | true after C-C (per AUDIT v3) |
+| bound | `‖f‖ ≤ Σ_{i,k} ‖x̂_i(k)‖ + Σ_win ρ + σ` at real points (N2) | to be written as a `Prop` with M1 |
+| sum, scale, affine | `ρC ≥ ρA + ρB + pinErr`, `σC ≥ σA + σB`; `|c|` scalings | to be written with M1 |
+| `sqrt`, `exp` | the residual witness, as `inv` (binomial / exponential series: `N` explicit terms per mode, the rest in `σ`) | to be written before M2 |
 
-### S4. Forward mode at real points (draft, type-checked)
+### S4. Forward mode at real points
 
-```lean
-def dUR (j : Fin d) (F : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) (t : Fin n → ℝ) (v : Fin d → ℝ) : ℂ :=
-  deriv (fun s : ℝ => F (rθ t) (ru (v + Pi.single j s))) 0
-def dLR (i : Fin n) (F : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) (t : Fin n → ℝ) (v : Fin d → ℝ) : ℂ :=
-  deriv (fun s : ℝ => F (rθ (t + Pi.single i s)) (ru v)) 0 / (2 * π)
-```
+- `dUR`, `dLR` are real line derivatives: only real points are visited.
+- **`RegC3 F`** is the regularity premise (R3): `C³` jointly on an open set of real points containing torus ×
+  closed cell.
+- **Calculus statements.** Product, quotient, square root, the chain rule through the cell map, and Schwarz
+  symmetry `dUR ∘ dLR = dLR ∘ dUR`, each under `RegC3` (`dUR_mul_stmt`).
+- **The model theorems are compositions.** A model of `∂(f g)` is `mul + add` of the models of `f, ∂f, g, ∂g`. The
+  same holds for `1/g` (`−Y² ∂g`), `√g` (`Y ∂g / 2`), and second order (M0b's ledger, R2).
+- **K5** (`dUR_torusCoeff_stmt`): `∂_v` commutes with `torusCoeff` under `RegC3`. It is this worker's.
 
-The calculus statements are product, quotient, square root, and the chain rule through the cell map. Each is
-stated with explicit real-differentiability premises along the line at the point (e.g. `dUR_mul_stmt` in the
-draft).
+### S5. Kepler leaves (rewritten for C2; R1, R2 of AUDIT v3)
 
-**Forward-mode model theorems.** Given models of `f, ∂f, g, ∂g` and their differentiability, the model of
-`∂(f g)` is `mul + add` of models. The same holds for `1/g` (`−∂g/g²`) and `√g` (`∂g/(2√g)`).
-
-### S5. Kepler leaves (statement shape; the exact `T` comes from kamx-hd11964's chart, K1)
-
-For planet `p` and a Kepler map `T(φ; θ, v) = a(θ, v) + b(θ, v) sin φ + c(θ, v) cos φ`, with `a, b, c` majorant
-models:
-- **if** the majorant-cone contraction check passes (`‖b‖ + ‖c‖ ≤ κ < 1` in the weighted Wiener norm, with `T`'s
-  residual at the candidate `x` modelled),
-- **then**, for every real `θ` and `v ∈ realCell`:
-  - the equation has exactly one real solution `φ*`;
-  - `TFPinM x (ρ, τ) φ*` holds, with `ρ` from the geometric series in the cone.
-
-The derivative: if `φ*` is differentiable along `u_j` at real points (premise K1), then `dUR j φ*` has the model
-`(∂_v T)/(1 − ∂_φ T)`, using `.inv`.
+- **The unknown.** For each planet it is the periodic correction `φ = F − λ`, solving `Φ(φ) := φ − T(φ) = 0` with
+  `T(φ) = v₀ sin(λ + φ) − v₁ cos(λ + φ)` (`tf_cell.chart_jets`; kamx-hd11964's chart through K1).
+- **Newton–Kantorovich in the real subalgebra** (R2). We work in functions real at real points: the candidate `x`,
+  the inverse witness `J` and the data are real there. The fixed point is then real.
+- **The data.**
+  - the residual `Φ(x)`, modelled through the `exp` block (`sin`, `cos` of a model);
+  - `J ≈ (1 − ∂_φ T(x))⁻¹`, by `inv_stmt`;
+  - `Y₀ ≥ ‖J Φ(x)‖_w`, `Z₀ ≥ ‖1 − J (1 − ∂_φ T(x))‖_w`;
+  - `C` bounding `‖∂²_φ T‖_w` on the ball `B(x, r)`, through the `exp` block (`cosh` of the ball radius).
+- **The conditions.**
+  - `Y₀ + Z₀ r + ‖J‖_w C r²/2 ≤ r` (the self-map);
+  - **and** `Z₀ + ‖J‖_w C r < 1` (the contraction, R1).
+- **The conclusion.**
+  - A unique real fixed point in `B(x, r)`.
+  - At every real point it is the chart's `φ*`. The real Kepler equation has exactly one real solution, since
+    `|∂_φ T| ≤ e < 1` at real `φ`.
+  - The per-mode majorant is `|J Φ(x)|` plus the uniform terms in `σ`.
+- **Derivatives (D7).** `∂_v φ* = (∂_v T)/(1 − ∂_φ T)`, from the same `J` (`inv_stmt`), under `RegC3` (K1).
+- **Statement.** It is to be written as a `Prop` before M2 and audited with M2.
 
 ### S6. The homological solution (draft, type-checked)
 
