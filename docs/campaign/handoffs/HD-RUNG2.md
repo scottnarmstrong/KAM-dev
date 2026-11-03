@@ -20,8 +20,52 @@ Worker kamx-hd-layer, branch `hd-layer`, from 3 November 2026.
   - The full 53-cell run is a separate decision.
 - **Print** `HD-RUNG2 LEAN DONE <sha>` at the rehearsal.
 
-**Status: M0 (statements) drafted, awaiting its audit.** No Lean module is built yet. The draft below type-checks as
-`Prop`s (`docs/campaign/studies/HD-RUNG2/Rung2Draft.lean.txt`, `lake env lean` exit 0).
+**Status: M0a audited (AUDIT-HD-RUNG2-M0a: approve with changes) and revised (v2); M0c done (folding chosen);
+M0b (the real forward-mode mirror) next.** No Lean module is built yet. The v2 draft type-checks as `Prop`s
+(`docs/campaign/studies/HD-RUNG2/Rung2Draft.lean.txt`, `lake env lean` exit 0).
+
+## AUDIT-HD-RUNG2-M0a and the v2 changes
+
+The audit was independent and read-only. Its verdict: **approve with changes.** The table gives each finding and
+what v2 does about it. Where the audit text and v2 differ, v2 is in the draft.
+
+| finding | v2 |
+|---|---|
+| **C1** `.inv`: the Neumann remainder went "into `τ`", which bounds only the off-window modes; the condition was unweighted | **Fixed** (`inv_stmt`). `N` explicit Neumann majorants `ν_m = |E|^{∗m}` (with `|E| = absAll xE + ρE`), and the uniform remainder `‖Y‖₁(τE + e₁^{N+1})/(1 − e₁)` on **every window mode**. The tail uses the weighted norm `e_w < 1`. **Consequence:** a uniform per-mode term lands on all 35k–60k window modes, so `N ≈ 6–8` is needed (`e₁ ≈ 0.003–0.02`). These are single-array convolutions, which are cheap. The square root and `exp` follow the same pattern. |
+| **C2** Kepler: the Wiener-norm contraction `‖b‖_w + ‖c‖_w = 2^{q+1} e` fails at `e_c ≈ 0.65`, and `sin` is `cosh R`-Lipschitz in the Wiener algebra | **Fixed (S5 rewritten).** Newton–Kantorovich (Krawczyk) in the Wiener algebra: the candidate `x`, the residual `Φ(x)`, and the inverse witness `J ≈ (1 − ∂_φT(x))⁻¹` (`inv_stmt`, which D7 needs anyway), with `‖J Φ(x)‖ + ‖1 − J Φ'(x)‖ r + ‖J‖ C r²/2 ≤ r`, where `C` bounds `∂²_φ T` on the ball through the `exp` block. Uniqueness at real points is pointwise (`|∂_φ T| ≤ e < 1`). The unknown is the periodic `φ = F − λ`. An `exp` block (`FMaj` analogue of `cexp_of_partial`, in-window remainder) is added to S3. |
+| **C3** `.mask` zeroed mode 0, while the consumer's `S` excludes it | **Fixed** (`mask_stmt`). `S = sub-box ∖ {0}`; `(1 − Π_S)` keeps the centre slot (a small centre-slot block beside `tfTailOk`). **My mirrors had the same bug** (`tf_order2m.py`, `tf_order2float.py`: `tail` zeroes `(0,0)`). It is fixed in the new mirror (M0b). HD-SLAB45's figures are re-checked there and any change is reported. |
+| **C4** S7's range conjunct had no consumer glue | **Fixed.** The rate conjunct feeds `bracket_bound_of_cellBounds`. The `F − G` conjunct needs a new glue **K7** on `ReducedRange` (kamx-hd11964), and S7's sentence is corrected below. |
+| **R1** specs as free parameters | **Done for the core blocks** (`MulSpec`/`mulPerMode`, `dLR_stmt` with the per-coefficient `tfDThOk` premises and the `|k_i|` majorant, `mask_stmt`, `inv_stmt`, `dUR_torusCoeff_stmt`). The `sqrt`, `exp`, Kepler and homological-witness specs follow the same pattern. They are written as `Prop`s before their milestone and audited with it. |
+| **R2** the second-order ledger | **Accepted.** `∂²P` (21 pairs), `∂²χ₁` (with `∂²ω` and `(k·∂ω)²/(k·ω)³`), `∂r₁ = (1 − Π_S)∂P` (K5), and Schwarz symmetry `dUR∘dLR = dLR∘dUR` (from `RegC3`). **The 35–60 CPU-h figure is withdrawn**; M0b counts the products. |
+| **R3** regularity | **Accepted** (`RegC3`): `C³` jointly on an open set of real points containing torus × closed cell. K1 and K2 ask for exactly that, with agreement with the chart on an open set. |
+| **R4** one `G` for all cells | **Accepted.** `rate₂ᵢ` is defined in chart coordinates, with the global `modesHD` and `keplerFreq ν`, through the core `pb`/`dirDeriv` (`KAM/Application/LambdaDrift`, on this branch). A chain-rule lemma takes it to each cell's models. `c₀ᵢ`, `wᵢ` are per planet and shared. |
+| **R5** weight `q ≥ 2` | **Accepted.** M0b measures `‖E‖_w` and the Newton constants at `q = 2`. |
+| **R6** interface gaps | **K8** (`CoversReps` for #47's sub-cells) added. K3/K4 state that `homSol` is real at real points. K5 covers the masks and second order. |
+| **R7** rules | The per-cell production theorems are an **opt-in application library inside `applications/hd11964`** (rule 8; to be agreed with kamx-hd11964). S7's hypotheses are only `= true` kernel checks and discharged K-lemmas. **The "about 15 more digit bits" for folding is withdrawn:** folded derivative models are chart-coordinate derivatives of size O(1)–O(10). M0b measures the largest coefficient. |
+| N1–N6 | N1: v2 opens only `KAM.CertificateSharp.*`, so `KAM.character` is qualified. N2: core `cellMap`. N3, N5, N6: adopted. N4: `ν'` gets an enclosure, and the chart leaves stay at `ν`. |
+
+## M0c (measured): the rounding fix is **folding**
+
+- **Effect.** Float mirror, `--fwd-slow`, emulated rounding (`--round=P`: `2^-P` per nonzero coefficient, a
+  base radius 8–25× the packed one, so conservative):
+
+  | cell | none | P = 64 | P = 64 folded | P = 96 | P = 96 folded |
+  |---|---:|---:|---:|---:|---:|
+  | #49 `η_c` | 1.539e-7 | 2.25e-5 (×146) | **1.556e-7 (+1.1%)** | 1.539e-7 | 1.539e-7 |
+  | #49 `η_b` | 1.574e-7 | 3.75e-6 | 1.577e-7 | 1.574e-7 | 1.574e-7 |
+  | #46 `η_c` | 3.973e-7 | 6.45e-6 | **3.987e-7 (+0.35%)** | 3.973e-7 | 3.973e-7 |
+  | #46 `η_b` | 8.109e-7 | 1.83e-6 | 8.111e-7 | 8.109e-7 | 8.109e-7 |
+
+  Both options make the rounding negligible.
+- **Cost.**
+  - P = 96 needs **288-bit** slots, not 256. The reduce's window slots must hold a product of two digits, about
+    `2 lb + 16` bits with `lb ≈ P + 6`; at 256 bits `j_red_w` fails its load check.
+  - At #49's window, 725 × 85 × 288 = 17.7 Mbit, which **breaks the 2²⁴-bit numeral cap**.
+  - Measured on #28 (production tree at `--P=96 --lb=102 --width=288`, the same modules as the 224-bit receipts,
+    one at a time under the 4 GB cap), P = 96 costs **1.51×** per coefficient block (20 probes: 73.4 s against
+    48.5 s, and 72.4 s against 47.1 s) and **2.55×** per data module.
+  - Folding keeps the 224-bit slots.
+- **Choice: folding (D5).** Receipts are in `docs/campaign/studies/HD-RUNG2/m0c/`.
 
 ## Design decisions (for the audit)
 
@@ -214,7 +258,9 @@ Notation, for a cell with centre `c`, matrix `Mx = cellMap`, half-widths `h` and
   ∧ ‖(D_i χ₁ + D_i χ₂ − ½ pbX (D_i χ₁) χ₁ − (Gᵢ − Λᵢ)) (rθ t) (cellMapC c Mx (ru v)) − c₀ᵢ‖ ≤ wᵢ
 ```
 
-This is exactly the form of `hcell` in `bracket_bound_of_cellBounds` and `range_bound_of_cellBounds`. The
+The rate conjunct has exactly the form of `hcell` in `bracket_bound_of_cellBounds`. The `F − G` conjunct has the
+form of `hcell`, but its glue is new (K7: an `F − G` range glue on `ReducedRange`), because
+`range_bound_of_cellBounds` links `F − Λ_i`, not `F − G_i` (C4). The
 `(1 − Π_S)` forms of `r₁`, `r₂` are equal to kamx-hd11964's `residual₁`, `residual₂` by their tail lemmas
 (`residual₁_tail`); that equality is part of the link K4.
 
@@ -228,14 +274,18 @@ This is exactly the form of `hcell` in `bracket_bound_of_cellBounds` and `range_
 | **K4** | The links `hlink`: `fderiv F (X_H) = Re rate₂ᵢ` and `F − Λ_i − (G_i − Λ_i) = Re(…)` at the representatives. These come from the P2B identity, `residual₁/₂` as `(1 − Π_S)` forms, `pb` in chart coordinates, and the cell map's chain rule. | kamx-hd11964 | S7 → `Glue` |
 | **K5** | `∂_v torusCoeff(F(·, v)) = torusCoeff(∂_v F(·, v))` for `F` C¹ on torus × interval (differentiation under the torus integral). It is generic and on the core side. | **kamx-hd-layer**, unless kamx-hd11964 prefers it (it is their open (2b)) | S6 |
 | **K6** | Not needed under D1: complex-polydisc holomorphy, strip-decay tails, (2c)–(2e). The majorant algebra and the Kepler cone produce the tails. | — | — |
+| **K7** | An `F − G` range glue (`hlink`: `F − reducedAction i = Re …`, on `HD11964/ReducedRange.lean`) and its bridge (C4). | kamx-hd11964 | S7's second conjunct |
+| **K8** | `CoversReps` for the cover with #47 replaced by its four sub-cells (`slab45/subplan45.json`, plan cells `s20`–`s23`). | kamx-hd11964 | the halved cell |
+| **K-reg** | (R3) K1 and K2 deliver `RegC3`: `C³` jointly on an open set of real points containing torus × closed cell (e.g. from `keplerSol_analyticAt`), with agreement with the chart on an open set. | kamx-hd11964 | forward mode |
+| **K-lib** | (R7) Where the rehearsal's per-cell production library lives: an opt-in library in `applications/hd11964`, importing core `PackedTF` and `HD11964`. | both, through the orchestrator | M4, M5 |
 
 ## Milestones (each ends in one independent audit)
 
 | | content | status |
 |---|---|---|
-| **M0a** | These statements; the type-checked draft | drafted, awaiting audit |
+| **M0a** | These statements; the type-checked draft | **audited (approve with changes); v2 drafted** |
 | **M0b** | The real forward-mode float mirror: no emulation; derivative models carried from the leaves (jets of degree 5); no levels (D4); the D6 inverse. Its figures replace HD-SLAB45's emulated ones, on #49, #46, #47 and s22. It is also the prototype of the producers. | next |
-| **M0c** | The rounding fix measured: folding (D5) against P = 96 on one cell's blocks. The mirror's rounding emulation, plus kernel probes of a coefficient block at the two slot widths. | next |
+| **M0c** | The rounding fix measured: folding (D5) against P = 96 on one cell's blocks | **done: folding** (above) |
 | **M1** | Lean core: `FMaj`/`TFPinM`, the Wiener-algebra lemmas (Cauchy product, termwise angle derivative, tails), the level-1 block theorems, `Abs` (digit-wise absolute value), the packed majorant checks (level 2) | — |
 | **M2** | Forward-mode calculus at real points; the inverse and square-root witnesses; the Kepler cone fixed point with derivatives | — |
 | **M3** | The homological witness with its slow derivatives (K5); `homSol` models | — |
@@ -244,5 +294,7 @@ This is exactly the form of `hcell` in `bracket_bound_of_cellBounds` and `range_
 
 **Estimates** [e]:
 - Lean on this side is about 3,000–4,000 lines.
-- Per cell, about 35–60 CPU-h of kernel at the rehearsal; that number is re-measured at M4.
-- At one Lean process at a time, the rehearsal is several days of serial build.
+- **The per-cell kernel cost is withdrawn (R2).** Second-order forward mode makes each product of order-2 bundles
+  about 97 products. M0b counts the real program.
+- At one Lean process at a time, the 2-cell rehearsal may take **weeks** of serial kernel time. That is for the
+  owner to weigh once M0b's count is in.

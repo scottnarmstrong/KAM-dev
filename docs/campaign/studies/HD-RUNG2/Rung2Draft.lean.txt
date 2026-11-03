@@ -1,16 +1,19 @@
 import KAM.CertificateSharp.PackedTF.ModelS
+import KAM.CertificateSharp.PackedTF.Mask
 import KAM.Strip.Fourier
 
 /-!
-# HD-RUNG2 statement draft (scratch; type-checked with `lake env lean`, not part of the build)
+# HD-RUNG2 statement draft v2 (scratch; type-checked with `lake env lean`, not part of the build)
 
 Real-point Fourier-majorant models (design A) with forward-mode derivatives, for the T = 10² yr rung.
-Statements are `Prop`-valued definitions (`…_stmt`); nothing is proved here.
+v2 answers AUDIT-HD-RUNG2-M0a: every block spec is a concrete `Prop` (R1); the inverse/sqrt/exp
+Neumann-type tails sit on every window mode (C1); the Kepler step is Newton–Kantorovich (C2); the
+mode set excludes `0` (C3). Statements are `Prop`-valued definitions (`…_stmt`); nothing is proved.
 -/
 
 noncomputable section
 
-open KAM KAM.CertificateSharp.Packed KAM.CertificateSharp.PackedTF
+open KAM.CertificateSharp.Packed KAM.CertificateSharp.PackedTF
 open scoped Real
 
 namespace HDRung2Draft
@@ -28,103 +31,189 @@ def ru (v : Fin d → ℝ) : Fin d → ℂ := fun j => (v j : ℂ)
 /-- The real cell `|v_j| ≤ 1`. -/
 def realCell (d : ℕ) : Set (Fin d → ℝ) := {v | ∀ j, |v j| ≤ 1}
 
-/-- The mode weight `(1 + |k|₁)^q` (`q` angle derivatives to spare on the tail). -/
+/-- The mode weight `(1 + |k|₁)^q`. -/
 def modeWt (q : ℕ) (k : Fin n → ℤ) : ℝ := (1 + ∑ i, |((k i : ℤ) : ℝ)|) ^ q
 
-/-- **Fourier majorant at real points.** At every real cell point `v`, `R(·, v)` is the absolutely
-convergent Fourier series `Σ_k c_k(v) e(k·θ)` (weighted by `modeWt q`) at real `θ`; on the window
-`win` the coefficients are bounded by `ρ k`, uniformly in `v`; off it their weighted `ℓ¹` sum is at
-most `τ`. -/
+/-- **Fourier majorant at real points** (unchanged from v1). -/
 def FMaj (n d q : ℕ) (win : Finset (Fin n → ℤ)) (ρ : (Fin n → ℤ) → ℝ) (τ : ℝ)
     (R : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) : Prop :=
   ∃ c : (Fin n → ℤ) → (Fin d → ℝ) → ℂ,
     (∀ v ∈ realCell d, Summable fun k => ‖c k v‖ * modeWt q k) ∧
     (∀ t : Fin n → ℝ, ∀ v ∈ realCell d,
-      R (rθ t) (ru v) = ∑' k, c k v * character k (rθ t)) ∧
+      R (rθ t) (ru v) = ∑' k, c k v * KAM.character k (rθ t)) ∧
     (∀ k ∈ win, ∀ v ∈ realCell d, ‖c k v‖ ≤ ρ k) ∧
     (∀ v ∈ realCell d,
       ∑' k, (↑win : Set (Fin n → ℤ))ᶜ.indicator (fun k => ‖c k v‖ * modeWt q k) k ≤ τ)
 
-/-! ## S2. Pinned majorant models -/
+/-! ## S2. Pinned majorant models and their arrays -/
 
-/-- **A pinned majorant model**: `f` is the exact packed Taylor × Fourier polynomial of the pinned
-values `x` (`pinPoly`, scale `2^P`, degree `≤ D` through `mons`) plus a remainder with Fourier
-majorant `(ρ, τ)` at real points. -/
+/-- `f` = the exact packed polynomial of the pins `x`, plus a Fourier-majorant remainder. -/
 def TFPinM (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (x : ℕ → PC) (q : ℕ)
     (win : Finset (Fin n → ℤ)) (ρ : (Fin n → ℤ) → ℝ) (τ : ℝ)
     (f : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) : Prop :=
   FMaj n d q win ρ τ (fun θ u => f θ u - pinPoly (d := d) n jb M mons x θ u)
 
-/-- The Fourier coefficient at `k` of the `i`-th pinned coefficient function. -/
-def pinCoef (jb : JBook) (x : ℕ → PC) (i : ℕ) (k : Fin n → ℤ) : ℂ :=
-  torusCoeff (fun t => pcFun jb.Lb n (x i) (rθ t) / 2 ^ jb.P) k
+/-- The real-torus Fourier coefficient of a function of the angles. -/
+def coefR (F : (Fin n → ℂ) → ℂ) (k : Fin n → ℤ) : ℂ := KAM.torusCoeff (fun t => F (rθ t)) k
 
-/-- Its absolute array of degree class `e`: `Σ_{i<M, |mons i| = e} |x̂_i(k)|`. -/
-def absDeg (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (x : ℕ → PC) (e : ℕ)
-    (k : Fin n → ℤ) : ℝ :=
-  ∑ i ∈ Finset.range M, if monoDeg d (mons i) = e then ‖pinCoef jb x i k‖ else 0
+/-- The `i`-th pinned coefficient function. -/
+def pinFun (jb : JBook) (x : ℕ → PC) (i : ℕ) : (Fin n → ℂ) → ℂ :=
+  fun θ => pcFun jb.Lb n (x i) θ / 2 ^ jb.P
 
-/-- Finite convolution of window arrays. -/
+/-- `|A|(k) = Σ_{i<M} |x̂_i(k)|`. -/
+def absAll (jb : JBook) (M : ℕ) (x : ℕ → PC) (k : Fin n → ℤ) : ℝ :=
+  ∑ i ∈ Finset.range M, ‖coefR (pinFun jb x i) k‖
+
+/-- The degree-class array `A_e(k) = Σ_{i<M, |mons i| = e} |x̂_i(k)|`. -/
+def absDeg (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (x : ℕ → PC) (e : ℕ) (k : Fin n → ℤ) : ℝ :=
+  ∑ i ∈ Finset.range M, if monoDeg d (mons i) = e then ‖coefR (pinFun jb x i) k‖ else 0
+
+/-- Convolution over the support `S` of the first argument. -/
 def mconv (S : Finset (Fin n → ℤ)) (a b : (Fin n → ℤ) → ℝ) (k : Fin n → ℤ) : ℝ :=
   ∑ l ∈ S, a l * b (k - l)
 
-/-! ## S3. Block statements (level 1, real arithmetic; level 2 = kernel checks ⇒ these specs) -/
+/-- Complex convolution of coefficient arrays over `S`. -/
+def cconv (S : Finset (Fin n → ℤ)) (a b : (Fin n → ℤ) → ℂ) (k : Fin n → ℤ) : ℂ :=
+  ∑ l ∈ S, a l * b (k - l)
 
-/-- **Product** (level 1). With `A_e`, `B_e` the degree-class arrays of `xA`, `xB` on their box
-`S`, `|A| = Σ_e A_e`, the exact product `Σ_{(i,j)→t} x̂A_i ∗ x̂B_j` and its pinned output `xC`:
-for every window mode `k`,
-`ρC k ≥ (|A| ∗ ρB + ρA ∗ |B| + ρA ∗ ρB)(k) + Σ_{e₁+e₂>D} (A_{e₁} ∗ B_{e₂})(k) + pinErr(k) + cross`,
-where `cross = max|A|·τB + τA·max|B| + max ρA·τB + τA·max ρB + τA·τB`; and `τC` bounds the weighted
-mass of all these convolutions off the window plus
-`‖A‖_w τB + τA ‖B‖_w + ‖ρA‖_w τB + τA ‖ρB‖_w + τA τB` (`wt(k) ≤ wt(l) wt(k − l)`).
-Conclusion: `TFPinM xC (ρC, τC) (f g)`. The exact `mulSpec` is written out in `Major.lean`. -/
-def mul_stmt (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (q : ℕ) (win : Finset (Fin n → ℤ))
-    (mulSpec : (ℕ → PC) → (ℕ → PC) → (ℕ → PC) → ((Fin n → ℤ) → ℝ) → ℝ →
-      ((Fin n → ℤ) → ℝ) → ℝ → ((Fin n → ℤ) → ℝ) → ℝ → Prop) : Prop :=
-  ∀ (xA xB xC : ℕ → PC) (ρA ρB ρC : (Fin n → ℤ) → ℝ) (τA τB τC : ℝ)
-    (f g : (Fin n → ℂ) → (Fin d → ℂ) → ℂ),
-    mulSpec xA xB xC ρA τA ρB τB ρC τC →
+/-- `ℓ¹` and weighted `ℓ¹` of an array on `S`. -/
+def l1 (S : Finset (Fin n → ℤ)) (a : (Fin n → ℤ) → ℝ) : ℝ := ∑ k ∈ S, a k
+def wl1 (q : ℕ) (S : Finset (Fin n → ℤ)) (a : (Fin n → ℤ) → ℝ) : ℝ := ∑ k ∈ S, modeWt q k * a k
+
+/-- The pins vanish off the box `Bx` (implied by `SRep`'s box condition at level 2). -/
+def PinSupp (jb : JBook) (M : ℕ) (x : ℕ → PC) (Bx : Finset (Fin n → ℤ)) : Prop :=
+  ∀ i < M, ∀ k ∉ Bx, coefR (pinFun jb x i) k = 0
+
+/-! ## S3. Block specs (level 1; a level-2 kernel check implies each) -/
+
+/-- The product's per-mode bound of everything but the tails' cross terms: the two
+polynomial × majorant convolutions, majorant × majorant, the degree truncation by classes, and the
+pinning error `Σ_t |ê_t(k) − x̂C_t(k)|` of the exact degree-`≤ D` product. -/
+def mulPerMode (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (D : ℕ) (pg : ℕ → List (ℕ × ℕ))
+    (Bx win : Finset (Fin n → ℤ)) (xA xB xC : ℕ → PC) (ρA ρB : (Fin n → ℤ) → ℝ)
+    (k : Fin n → ℤ) : ℝ :=
+  mconv Bx (absAll jb M xA) ρB k + mconv Bx (absAll jb M xB) ρA k + mconv win ρA ρB k +
+    (∑ e₁ ∈ Finset.range (D + 1), ∑ e₂ ∈ Finset.range (D + 1),
+      if D < e₁ + e₂ then
+        mconv Bx (absDeg (d := d) jb M mons xA e₁) (absDeg (d := d) jb M mons xB e₂) k
+      else 0) +
+    ∑ t ∈ Finset.range M, ‖((pg t).map fun p : ℕ × ℕ => cconv Bx (coefR (pinFun jb xA p.1))
+        (coefR (pinFun jb xB p.2)) k).sum - coefR (pinFun jb xC t) k‖
+
+/-- **The product spec**, concrete (R1). `pg t` lists the input pairs of output `t` (`pgOk`,
+`partOk` as in `TFModel.mul`: every pair `(i, j)` lands in exactly one `pg t` or in `tl`, and `tl`
+holds exactly the truncated pairs); `Big` contains every sum of supports. -/
+structure MulSpec (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (D q : ℕ) (pg : ℕ → List (ℕ × ℕ))
+    (tl : List (ℕ × ℕ)) (Bx win Big : Finset (Fin n → ℤ)) (xA xB xC : ℕ → PC)
+    (ρA ρB ρC : (Fin n → ℤ) → ℝ) (τA τB τC : ℝ) : Prop where
+  tables : partOk M ((List.range M).flatMap pg ++ tl) = true ∧ pgOk d M mons pg = true ∧
+    ∀ p ∈ tl, D < monoDeg d (mons p.1) + monoDeg d (mons p.2)
+  supp : PinSupp jb M xA Bx ∧ PinSupp jb M xB Bx ∧ PinSupp jb M xC Bx
+  big : win ⊆ Big ∧ ∀ k ∈ Bx ∪ win, ∀ l ∈ Bx ∪ win, k + l ∈ Big
+  win_le : ∀ k ∈ win, mulPerMode (d := d) jb M mons D pg Bx win xA xB xC ρA ρB k +
+    (l1 Bx (absAll jb M xA) * τB + τA * l1 Bx (absAll jb M xB) + l1 win ρA * τB +
+      τA * l1 win ρB + τA * τB) ≤ ρC k
+  tail_le : (∑ k ∈ Big \ win, modeWt q k *
+      mulPerMode (d := d) jb M mons D pg Bx win xA xB xC ρA ρB k) +
+    (wl1 q Bx (absAll jb M xA) * τB + τA * wl1 q Bx (absAll jb M xB) + wl1 q win ρA * τB +
+      τA * wl1 q win ρB + τA * τB) ≤ τC
+
+/-- **The product theorem** (to be proved in `Major.lean`). -/
+def mul_stmt : Prop :=
+  ∀ (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (D q : ℕ) (pg : ℕ → List (ℕ × ℕ)) (tl : List (ℕ × ℕ))
+    (Bx win Big : Finset (Fin n → ℤ)) (xA xB xC : ℕ → PC) (ρA ρB ρC : (Fin n → ℤ) → ℝ)
+    (τA τB τC : ℝ) (f g : (Fin n → ℂ) → (Fin d → ℂ) → ℂ),
+    (∀ t < M, monoDeg d (mons t) ≤ D) →
+    MulSpec (d := d) jb M mons D q pg tl Bx win Big xA xB xC ρA ρB ρC τA τB τC →
     TFPinM jb M mons xA q win ρA τA f → TFPinM jb M mons xB q win ρB τB g →
     TFPinM jb M mons xC q win ρC τC (fun θ u => f θ u * g θ u)
 
-/-! ## S4. Forward-mode derivatives at real points -/
+/-- **The angle derivative** (R1, N5): the per-coefficient ramp blocks and the `|k_i|` majorant;
+weight `q + 1 → q`. `T K` are the ramp's layout constants (`rampFactsOk`). -/
+def dLR_stmt : Prop :=
+  ∀ (W : KAM.Certificate.CertWeight) (jb : JBook) {α : Type} [KAM.Certificate.CertArith α]
+    (M : ℕ) (mons : ℕ → List ℕ) (q : ℕ) (win : Finset (Fin n → ℤ)) (T K : ℕ) (i : Fin n)
+    (x y : ℕ → PC) (nb : ℕ → α) (ρ ρ' : (Fin n → ℤ) → ℝ) (τ : ℝ)
+    (f : (Fin n → ℂ) → (Fin d → ℂ) → ℂ),
+    (∀ t < M, tfDThOk W jb T K i (x t) (y t) (nb t) = true) →
+    (∀ k ∈ win, |((k i : ℤ) : ℝ)| * ρ k ≤ ρ' k) →
+    TFPinM jb M mons x (q + 1) win ρ τ f →
+    TFPinM jb M mons y q win ρ' τ
+      (fun θ u => deriv (fun s : ℝ => f (fun l => θ l + ((Pi.single i s : Fin n → ℝ) l : ℂ)) u) 0
+        / (2 * π))
 
-/-- The real partial derivative in the slow variable `j`, at real points (only real points are
-visited). -/
+/-- **The mode set** of the generators: `S = sub-box ∖ {0}` (C3). The masks keep mode `0` in
+`(1 − Π_S)` (a centre-slot block beside `tfTailOk`). Statement: given the masked pins `xT`
+(= `x` off `S`, `0` on `S`) and `xS` (= `x` on `S`), the models of `(1 − Π_S) f` and `Π_S f`. -/
+def mask_stmt : Prop :=
+  ∀ (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (q : ℕ) (win S : Finset (Fin n → ℤ))
+    (x xT xS : ℕ → PC) (ρ : (Fin n → ℤ) → ℝ) (τ : ℝ) (f : (Fin n → ℂ) → (Fin d → ℂ) → ℂ),
+    (0 : Fin n → ℤ) ∉ S → S ⊆ win →
+    (∀ t < M, ∀ k, coefR (pinFun jb xT t) k = if k ∈ S then 0 else coefR (pinFun jb x t) k) →
+    (∀ t < M, ∀ k, coefR (pinFun jb xS t) k = if k ∈ S then coefR (pinFun jb x t) k else 0) →
+    TFPinM jb M mons x q win ρ τ f →
+    TFPinM jb M mons xT q win (fun k => if k ∈ S then 0 else ρ k) τ
+        (fun θ u => f θ u - ∑ k ∈ S, KAM.torusCoeff (fun t => f (rθ t) u) k * KAM.character k θ) ∧
+      TFPinM jb M mons xS q win (fun k => if k ∈ S then ρ k else 0) 0
+        (fun θ u => ∑ k ∈ S, KAM.torusCoeff (fun t => f (rθ t) u) k * KAM.character k θ)
+
+/-- **The inverse** (C1): candidate pins `xY`, the residual `E = 1 − g y` modelled (by the
+blocks), `N` explicit Neumann majorants `ν₁ = |E|`, `ν_{m+1} = ν_m ∗ |E|` (`|E| = absAll xE + ρE`
+on `Bx ∪ win`), the unweighted and weighted norms `e₁ < 1`, `e_w < 1`; the uniform remainder
+`‖Y‖₁ e₁^{N+1}/(1 − e₁)` (plus `‖Y‖₁ τE`-type cross terms) on EVERY window mode. -/
+def inv_stmt : Prop :=
+  ∀ (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (q N : ℕ) (Bx win Big : Finset (Fin n → ℤ))
+    (xY xE : ℕ → PC) (ρE ρY : (Fin n → ℤ) → ℝ) (τE τY e₁ ew : ℝ)
+    (g E : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) (νs : ℕ → (Fin n → ℤ) → ℝ),
+    (∀ θ u, E θ u = 1 - g θ u * pinPoly (d := d) n jb M mons xY θ u) →
+    TFPinM jb M mons xE q win ρE τE E →
+    PinSupp jb M xY Bx → PinSupp jb M xE Bx →
+    l1 Bx (absAll jb M xE) + l1 win ρE + τE ≤ e₁ → e₁ < 1 →
+    wl1 q Bx (absAll jb M xE) + wl1 q win ρE + τE ≤ ew → ew < 1 →
+    (∀ k, νs 1 k = absAll jb M xE k + (if k ∈ win then ρE k else 0)) →
+    (∀ m, 1 ≤ m → ∀ k, νs (m + 1) k = mconv (Bx ∪ win) (νs m) (νs 1) k) →
+    (∀ k ∈ win, (∑ m ∈ Finset.Icc 1 N, mconv Bx (absAll jb M xY) (νs m) k) +
+      l1 Bx (absAll jb M xY) * (τE / (1 - e₁) + e₁ ^ (N + 1) / (1 - e₁)) ≤ ρY k) →
+    ((∑ k ∈ Big \ win, modeWt q k * ∑ m ∈ Finset.Icc 1 N, mconv Bx (absAll jb M xY) (νs m) k) +
+      wl1 q Bx (absAll jb M xY) * (τE / (1 - ew) + ew ^ (N + 1) / (1 - ew)) ≤ τY) →
+    TFPinM jb M mons xY q win ρY τY (fun θ u => (g θ u)⁻¹)
+
+/-! ## S4. Forward mode at real points -/
+
+/-- The real partial derivative in the slow variable `j` (only real points are visited). -/
 def dUR (j : Fin d) (F : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) (t : Fin n → ℝ) (v : Fin d → ℝ) : ℂ :=
   deriv (fun s : ℝ => F (rθ t) (ru (v + Pi.single j s))) 0
 
-/-- The real angle derivative `∂/∂λ_i = (2π)⁻¹ ∂/∂θ_i`, at real points. -/
+/-- The real angle derivative `∂/∂λ_i = (2π)⁻¹ ∂/∂θ_i`. -/
 def dLR (i : Fin n) (F : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) (t : Fin n → ℝ) (v : Fin d → ℝ) : ℂ :=
   deriv (fun s : ℝ => F (rθ (t + Pi.single i s)) (ru v)) 0 / (2 * π)
 
-/-- A function on real points, lifted back (its values off real points are irrelevant here). -/
-def liftR (g : (Fin n → ℝ) → (Fin d → ℝ) → ℂ) : (Fin n → ℂ) → (Fin d → ℂ) → ℂ :=
-  fun θ u => g (fun i => (θ i).re) (fun j => (u j).re)
+/-- The regularity premise (R3): `C³` jointly on an open set of real points containing torus ×
+closed cell (the real pull-back of `F`). -/
+def RegC3 (F : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) : Prop :=
+  ∃ O : Set ((Fin n → ℝ) × (Fin d → ℝ)), IsOpen O ∧ (∀ t, ∀ v ∈ realCell d, (t, v) ∈ O) ∧
+    ContDiffOn ℝ 3 (fun p : (Fin n → ℝ) × (Fin d → ℝ) => F (rθ p.1) (ru p.2)) O
 
-/-- **Angle derivative of a majorant model** (exact on the Fourier series; no Cauchy):
-`TFPinM x (ρ, τ) f` at weight `q + 1` gives `TFPinM (ramp x) (|k_i| ρ, τ) (dLR i f)` at weight `q`. -/
-def dLR_stmt (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (q : ℕ) (win : Finset (Fin n → ℤ))
-    (i : Fin n) (ramp : (ℕ → PC) → ℕ → PC) : Prop :=
-  ∀ (x : ℕ → PC) (ρ : (Fin n → ℤ) → ℝ) (τ : ℝ) (f : (Fin n → ℂ) → (Fin d → ℂ) → ℂ),
-    TFPinM jb M mons x (q + 1) win ρ τ f →
-    TFPinM jb M mons (ramp x) q win (fun k => |((k i : ℤ) : ℝ)| * ρ k) τ
-      (liftR (dLR i f))
-
-/-- **Forward mode, product rule** (calculus at real points). -/
+/-- **Forward mode, product rule** (first and second order are calculus at real points). -/
 def dUR_mul_stmt : Prop :=
   ∀ (j : Fin d) (f g : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) (t : Fin n → ℝ) (v : Fin d → ℝ),
-    DifferentiableAt ℝ (fun s : ℝ => f (rθ t) (ru (v + Pi.single j s))) 0 →
-    DifferentiableAt ℝ (fun s : ℝ => g (rθ t) (ru (v + Pi.single j s))) 0 →
-    dUR j (fun θ u => f θ u * g θ u) t v = dUR j f t v * g (rθ t) (ru v) + f (rθ t) (ru v) * dUR j g t v
+    v ∈ realCell d → RegC3 f → RegC3 g →
+    dUR j (fun θ u => f θ u * g θ u) t v =
+      dUR j f t v * g (rθ t) (ru v) + f (rθ t) (ru v) * dUR j g t v
 
-/-! ## S6. The homological solution (core form of kamx-hd11964's `genChi` at real points) -/
+/-! ## S6. The homological solution -/
 
-/-- `χ(θ, v) = Σ_{k ∈ S} P̂_k(v) / (i k·ω(v)) e(k·θ)` at real points, `P̂_k(v)` the real-torus
-coefficient. kamx-hd11964's `genChi S om P` agrees with it at real points (link lemma). -/
+/-- `χ(θ, v) = Σ_{k ∈ S} P̂_k(v) / (i k·ω(v)) e(k·θ)` at real points. -/
 def homSol (S : Finset (Fin n → ℤ)) (om : (Fin d → ℝ) → Fin n → ℝ)
     (P : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) (t : Fin n → ℝ) (v : Fin d → ℝ) : ℂ :=
-  ∑ k ∈ S, torusCoeff (fun s => P (rθ s) (ru v)) k *
-    (Complex.I * ∑ i, ((k i : ℤ) : ℂ) * (om v i : ℂ))⁻¹ * character k (rθ t)
+  ∑ k ∈ S, KAM.torusCoeff (fun s => P (rθ s) (ru v)) k *
+    (Complex.I * ∑ i, ((k i : ℤ) : ℂ) * (om v i : ℂ))⁻¹ * KAM.character k (rθ t)
+
+/-- **K5** (core, this worker): `∂_v` commutes with the torus coefficient for a `C¹` function. -/
+def dUR_torusCoeff_stmt : Prop :=
+  ∀ (j : Fin d) (F : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) (k : Fin n → ℤ) (v : Fin d → ℝ),
+    v ∈ realCell d → RegC3 F →
+    HasDerivAt (fun s : ℝ => KAM.torusCoeff (fun t => F (rθ t) (ru (v + Pi.single j s))) k)
+      (KAM.torusCoeff (fun t => dUR j F t v) k) 0
 
 end HDRung2Draft
