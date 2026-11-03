@@ -189,14 +189,14 @@ certificate's estimated bound), **[m]** float term-by-term (kamx-hd11964).
   Planet c's loss is about 340–490 above slab 0 (1800 at slab 0, where its rate is small).
 - **The margins are estimates.**
   - The forward-mode remainder rule is emulated: per mode, the input's relative remainder × the derivative's own
-    size × . A real forward mode carries its own product-rule remainders and could land within about a
+    size × `(D + 2)`. A real forward mode carries its own product-rule remainders and could land within about a
     factor 2 either way.
-  - Only one cell per slab was run, the worst by float . A cell's certified/float loss for b also depends on its
+  - Only one cell per slab was run, the worst by float `η`. A cell's certified/float loss for b also depends on its
     frame and its b-half-widths, so another cell in slabs 4–5 could be tighter.
 - **For the build decision.** Row 6 at 10² yr holds on every slab, but with only about 1.5–2× room for planet b on
   slabs 4–5. Before the full run, those two slabs need all their cells mirrored (4 + 3 cells), or the b-cells of
   slabs 4–5 halved (an estimated /4–/8 on b's remainder parts).
 - **Run note.** #46 was OOM-killed at 8 GiB during planet b: the mirror kept the slice's models alive. It was fixed
-  ( frees them) and planet b was re-run alone (, 5.9 GB peak). Planet c's figures come
-  from the first run ( records both).
+  (`tf_order2m.py` frees them) and planet b was re-run alone (`--planets=1`, 5.9 GB peak). Planet c's figures come
+  from the first run (`order2mf-c46.json` records both).
 
