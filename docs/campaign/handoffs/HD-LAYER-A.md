@@ -154,3 +154,49 @@ It is the only route with measured headroom. It re-uses every built block (close
 production assembly). The new engine work is the per-mode majorants and forward mode. The per-slab check
 (kamx-hd11964's request) follows.
 
+### The per-slab check at T = 10² yr (kamx-hd11964's request): forward-mode mirror, one cell per slab
+
+The cells:
+- per slab, the float-worst cell of kamx-hd11964's 50-cell table (`cover2-fit-k0.2-d2e-3.json`), with one
+  exception: slab 2 re-uses the measured #28, whose float `η` is within 1% of the slab-worst #27;
+- each run is `tf_order2m.py --fwd-slow`, serial, under `systemd-run --user --scope -p MemoryMax=8G` with
+  `OMP_NUM_THREADS=1`.
+
+The budgets: 2.7·10⁻⁶ at 10² yr, and 2.4·10⁻⁶ after the `F − G` width. Labels: **[mm]** majorant mirror (the
+certificate's estimated bound), **[m]** float term-by-term (kamx-hd11964).
+
+| slab | cell (`e_c` max) | `η_c` [mm] | float `η_c` [m] | margin c (2.7e-6 / 2.4e-6) | `η_b` [mm] | float `η_b` [m] | margin b (2.7e-6 / 2.4e-6) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 0 | #0 (0.25) | 1.89e-07 | 1.03e-10 | 14.3× / 12.7× | 3.10e-07 | 1.80e-10 | 8.7× / 7.7× |
+| 1 | #16 (0.34) | 6.32e-08 | 1.58e-10 | 42.7× / 37.9× | 2.17e-07 | 2.02e-10 | 12.4× / 11.1× |
+| 2 | #28 (0.42) | 9.45e-08 | 2.65e-10 | 28.6× / 25.4× | 2.78e-07 | 2.32e-10 | 9.7× / 8.6× |
+| 3 | #36 (0.50) | 1.61e-07 | 4.79e-10 | 16.8× / 14.9× | 6.20e-07 | 2.98e-10 | 4.4× / 3.9× |
+| 4 | #42 (0.57) | 3.39e-07 | 8.75e-10 | 8.0× / 7.1× | 1.18e-06 | 3.74e-10 | 2.3× / 2.0× |
+| 5 | #46 (0.64) | 7.70e-07 | 1.58e-09 | 3.5× / 3.1× | 1.58e-06 | 4.36e-10 | 1.7× / 1.5× |
+| 6 | #49 (0.66) | 6.75e-07 | 1.98e-09 | 4.0× / 3.6× | 2.31e-07 | 3.84e-10 | 11.7× / 10.4× |
+
+**Reading.**
+- **Every cell passes at 10² yr.** The smallest margins are all on the high slabs:
+
+  | slab, planet | margin (2.7e-6 / 2.4e-6) |
+  |---|---:|
+  | slab 5 (#46), b | **1.7× / 1.5×** |
+  | slab 4 (#42), b | 2.3× / 2.0× |
+  | slab 5 (#46), c | 3.5× / 3.1× |
+
+- **Planet b's loss (certified/float) grows with the slab:** about 1700 (slab 0), 1100–1200 (slabs 1–2), 2100
+  (slab 3), 3200 (slab 4) and 3600 (slab 5), but 600 at the slab-6 disc. kamx-hd11964 extrapolated 600–1200.
+  Planet c's loss is about 340–490 above slab 0 (1800 at slab 0, where its rate is small).
+- **The margins are estimates.**
+  - The forward-mode remainder rule is emulated: per mode, the input's relative remainder × the derivative's own
+    size × . A real forward mode carries its own product-rule remainders and could land within about a
+    factor 2 either way.
+  - Only one cell per slab was run, the worst by float . A cell's certified/float loss for b also depends on its
+    frame and its b-half-widths, so another cell in slabs 4–5 could be tighter.
+- **For the build decision.** Row 6 at 10² yr holds on every slab, but with only about 1.5–2× room for planet b on
+  slabs 4–5. Before the full run, those two slabs need all their cells mirrored (4 + 3 cells), or the b-cells of
+  slabs 4–5 halved (an estimated /4–/8 on b's remainder parts).
+- **Run note.** #46 was OOM-killed at 8 GiB during planet b: the mirror kept the slice's models alive. It was fixed
+  ( frees them) and planet b was re-run alone (, 5.9 GB peak). Planet c's figures come
+  from the first run ( records both).
+

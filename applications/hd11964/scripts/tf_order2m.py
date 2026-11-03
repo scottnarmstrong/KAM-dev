@@ -461,10 +461,13 @@ def main():
     G = Grid(C)
     R = RunM(C, bk, st, rhos, G, s)
     lm = leaf_majorants(G, cell, R1)
-    print("leaf modes with a degree ratio above 0.9: %d" % lm["_flagged"], flush=True)
+    leaf_flagged = lm["_flagged"]
+    print("leaf modes with a degree ratio above 0.9: %d" % leaf_flagged, flush=True)
     f = slice_majorant(R, L, T, R1.cands, lm, nu_z)
     print("slice %.0fs; f: poly l1 %.3g, majorant %.3g, mass %.3g, tail %.3g (scalar r_f %.3g)" % (
         t1 - t0, R.absall(f).sum(), f.maj.sum(), f.mass, f.tail, float(F(f.r0, 2 ** P))), flush=True)
+    del L, T, R1, lm                                     # free the slice's models (only f is used below)
+    G.cache.clear()
     mu = F(cell["mu"])
     O2.KMAX[0], O2.KMAX[1] = K0, K1                    # generator modes beyond the box are dropped (debug sizes only)
     R.tag(f, 0, 0)
@@ -508,7 +511,7 @@ def main():
                 inputs=dict(f_poly_l1=float(R.absall(f).sum()), f_maj=float(f.maj.sum()), f_mass=f.mass,
                             f_tail=f.tail, f_scalar_r=float(F(f.r0, 2 ** P)),
                             chi1_taylor_tail=float(t1m.sum()), chi2_taylor_tail=float(t2m.sum()),
-                            P_maj=float(Pm.maj.sum()), leaf_flagged=lm["_flagged"], chi1_flagged=gfl),
+                            P_maj=float(Pm.maj.sum()), leaf_flagged=leaf_flagged, chi1_flagged=gfl),
                 terms=terms, slice_s=t1 - t0, program_s=t2 - t1, counts=R.count)
     json.dump(summ, open(out_path, "w"), indent=1)
     print(json.dumps(summ, indent=1))

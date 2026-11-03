@@ -1,0 +1,35 @@
+{
+ "c": {
+  "a1": 1.212e-09,
+  "a1_poly": 9.966e-12,
+  "a1_rem": 1.202e-09,
+  "a2": 3.043e-07,
+  "a2_poly": 8.843e-15,
+  "a2_rem": 3.043e-07,
+  "a3": 4.975e-10,
+  "a3_poly": 3.045e-12,
+  "a3_rem": 4.945e-10,
+  "a4": 1.922e-07,
+  "a4_poly": 4.198e-10,
+  "a4_rem": 1.918e-07,
+  "a5": 5.437e-07,
+  "a5_poly": 3.087e-09,
+  "a5_rem": 5.406e-07,
+  "FL": 3.413e-05,
+  "FL_poly": 3.313e-05,
+  "FL_rem": 1.007e-06,
+  "eta": 7.701e-07
+ },
+ "b": {
+  "a1": 3.56e-12,
+  "a2": 3.854e-08,
+  "a3": 2.425e-11,
+  "a4": 5.391e-07,
+  "a5": 2.006e-06,
+  "eta": 1.581e-06,
+  "FL": 0.0002,
+  "a4_poly": 1.617e-10,
+  "a5_poly": 8.554e-10
+ },
+ "note": "cell 46: planet c from the first run (OOM-killed at 8 GiB during planet b: the slice's models were kept alive); planet b from the rerun --planets=1 after the fix (its final summary failed on a stale name; the figures are the printed ones)"
+}
