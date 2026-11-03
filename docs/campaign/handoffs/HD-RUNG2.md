@@ -111,6 +111,25 @@ What the table says:
   entries can be degree-≤ 1 Taylor models with the rest in their majorants: output monomials 7 instead of 84, about
   9× cheaper per product, and an estimated 4–5× on the program. The mirror measures what that costs in `η`.
 
+**The rehearsal candidates** (same tool, `S` = 80 × 20; 8–17 min each, ≤ 7.15 GB):
+
+| cell | `η_c` | `η_b` | `a₄`, `a₅` (c) | `F − Λ` (c / b) | margin 2.4e-6 (c / b) | margin 2.7e-7 (c / b) |
+|---|---:|---:|---|---|---:|---:|
+| #49 | 6.15e-9 | 2.71e-9 | 2.4e-9, 5.9e-9 | 3.21e-5 / 8.56e-5 | 390 / 885 | 44 / 100 |
+| #46 | 1.01e-8 | 4.72e-9 | 4.7e-9, 1.0e-8 | 3.22e-5 / 1.39e-4 | 237 / 509 | 27 / 57 |
+| **#47** (as it is) | 1.04e-8 | 4.89e-9 | 4.9e-9, 1.0e-8 | 3.21e-5 / 1.23e-4 | **232 / 491** | 26 / 55 |
+| s22 (#47 halved, worst) | 8.01e-9 | 2.93e-9 | 3.6e-9, 8.2e-9 | 3.14e-5 / 1.02e-4 | 300 / 818 | 34 / 92 |
+
+**Consequences (for the owner, through the orchestrator):**
+- **#47 needs no halving under real forward mode.** Its 1.93× was an artefact of the emulation. The owner's scope
+  asks for "#47 halved"; I keep it in the plan until the owner rules. Recommendation: drop the halving, and with
+  it K8.
+- **The rehearsal cells.** The owner allowed "#46 or #47's worst sub-cell". I take **#46** (with #49). It needs no
+  sub-cell plumbing, and it is the tighter of the two (237× against s22's 300×).
+- **The 10³-yr rung.** Every candidate is ≥ 26× under 2.7e-7 [mm]. On these cells the rate fits the 10³-yr
+  budget, but the `F − G` widths and the remaining cells decide the full cover. That is a question for the owner
+  and kamx-hd11964.
+
 **HD-SLAB45 note (C3).** The emulated mirrors (`tf_order2m.py`, `tf_order2float.py`) zeroed mode 0 in `(1 − Π_S)`.
 This affects their `G₂` (its majorant and `w₂`) and `r₂`. Their figures are superseded for design by M0b; the bug
 is kept in those tools, marked here.
