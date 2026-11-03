@@ -113,6 +113,7 @@ public import KAM.CertificateSharp.PackedTF.Kepler
 public import KAM.CertificateSharp.PackedTF.KeplerExp
 public import KAM.CertificateSharp.PackedTF.Major
 public import KAM.CertificateSharp.PackedTF.MajorMul
+public import KAM.CertificateSharp.PackedTF.MajorPin
 public import KAM.CertificateSharp.PackedTF.Mask
 public import KAM.CertificateSharp.PackedTF.Model
 public import KAM.CertificateSharp.PackedTF.ModelS
@@ -123,6 +124,7 @@ public import KAM.CertificateSharp.PackedTF.Production
 public import KAM.CertificateSharp.PackedTF.Ramp
 public import KAM.CertificateSharp.PackedTF.RampM
 public import KAM.CertificateSharp.PackedTF.Tests
+public import KAM.CertificateSharp.PackedTF.TrigPoly
 public import KAM.CertificateSharp.PackedTF.Wiener
 public import KAM.CertificateSharp.PackedTF.WienerDeriv
 public import KAM.CertificateSharp.Sharp
