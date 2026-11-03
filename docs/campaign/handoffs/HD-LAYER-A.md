@@ -200,3 +200,174 @@ certificate's estimated bound), **[m]** float term-by-term (kamx-hd11964).
   (`tf_order2m.py` frees them) and planet b was re-run alone (`--planets=1`, 5.9 GB peak). Planet c's figures come
   from the first run (`order2mf-c46.json` records both).
 
+
+## HD-SLAB45 (orchestrator, 3 November 2026): all cells of slabs 4–5 at T = 10² yr, as they are and with planet b halved
+
+The run:
+- Python only, no Lean. Every run used `systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0` with
+  `OMP_NUM_THREADS=1`, one at a time.
+- Order 2, design A plus emulated forward-mode slow derivatives, in the `F − G` form (row 6).
+- Budgets: 2.7·10⁻⁶ at 10² yr, and 2.4·10⁻⁶ after the `F − G` width.
+- Labels as in METHOD-SCOPE: **[m]** measured, **[mm]** majorant mirror (an estimate of a certificate's bound),
+  **[e]** estimated.
+
+### Answer
+
+- **Cells as they are (#42–#48).**
+  - Against 2.7·10⁻⁶, every cell reaches margin ≥ 2.
+  - Against 2.4·10⁻⁶, every cell but one does. #47 has **2.17× / 1.93×**, limited by planet b (`η_b = 1.25·10⁻⁶`)
+    [mm, float mirror].
+  - The other slab-5 cells and slab 4's #43/#44 have about 3.0×; #42/#45 have 6.1×.
+- **Planet b halved (28 sub-cells).** Every sub-cell reaches **≥ 9.8×** against 2.4·10⁻⁶ [mm, float].
+  - Halving b's `(u_r, u_t)` cuts `η_b` by 7–20× and `η_c` by 1.7–2.5×.
+  - Every worst sub-cell is limited by planet c.
+- **The figures above assume the packed rounding is negligible** (the float mirror below).
+  - The bit-exact mirror is P = 64 with scalar rounding radii, and it over-counts them. It puts `η` 1.9–3.0× higher
+    on #42 and #46 [mm]: margins 2.3× / 2.0× (#42) and 1.7× / 1.5× (#46).
+  - A literal P = 64 build would lie between the two mirrors. It would put several unhalved slab-4/5 cells under 2×
+    [e].
+  - **Halving holds under the bit-exact mirror too.** On s22 (#47's float-worst sub-cell; 2 h, 6.5 GB max RSS),
+    the bit-exact mirror gives `η_c = 5.65·10⁻⁷` and `η_b = 1.09·10⁻⁷`, so **4.8× / 4.2×** [mm].
+  - The other sub-cells have float `η` ≤ s22's, so they are estimated at ≥ 4× under the bit-exact mirror as well
+    [e].
+- **What halving costs.** Each halved cell becomes 4 cells.
+  - Halving all of slabs 4–5: +21 cells (7 → 28).
+  - Halving only #47: +3 cells.
+  - A sub-cell keeps its parent's Fourier box (set per slab by `e_c`), so its kernel cost is the parent's: 35–60
+    CPU-h [e] (METHOD-SCOPE).
+  - So +21 cells cost **0.7k–1.3k CPU-h** [e], and the cover grows from 50 to 71 cells (1.8k–3k → 2.5k–4.3k CPU-h
+    [e]). Halving only #47 costs **105–180 CPU-h** [e].
+  - The producers are cheap [m]: per cell, chart 15 s, generators 4.9–7.2 CPU-min, float mirror 37 s. This run
+    (33 cells) took 3.3 CPU-h of generators and 0.34 CPU-h of mirror, 4 h 13 min wall.
+- **Recommendation (engine).** Handle the rounding before halving anything; see the options below the tables.
+  - With the rounding handled, slabs 4–5 need no halving against 2.7·10⁻⁶.
+  - Against 2.4·10⁻⁶, only #47 needs it (+3 cells), or 1.93× is accepted.
+  - Halving all of slabs 4–5 buys about 10× margin for +21 cells.
+  - If P = 64 stays as it is, halving all of slabs 4–5 is the measured route to margin ≥ 2 (s22: 4.2×, bit-exact).
+
+### The cells
+
+- **Slab cells.** #42–#45 (slab 4: chart box `K = 122 × 26`, grid 368 × 80) and #46–#48 (slab 5: `K = 165 × 21`,
+  grid 496 × 64), from the fitted cover `cover2-plan-k0.2-d2e-3.json`. #42 and #46 are the per-slab runs above.
+- **Sub-cells** (`slab45/subplan45.json`). Each cell is split into 4 by halving planet b's `(u_r, u_t)` in the cell's
+  frame `(a, b)`:
+  - centres `c₄' = c₄ + a h₄ σ_r/2 − b h₅ σ_t/2` and `c₅' = c₅ + b h₄ σ_r/2 + a h₅ σ_t/2`;
+  - half-widths `h₄/2, h₅/2`;
+  - sub-cell `s(4(p − 42) + q)`, with `q` running over `(σ_r, σ_t) = (−,−), (−,+), (+,−), (+,+)`.
+- **Generators.** Each sub-cell has its own generators, made by kamx-hd11964's `prod2_hp.py`: a read-only copy of
+  `hd11964-p2` at `d68b4609e` (the file hashes match). The mirror checks that the generator's cell equals the
+  chart's; this held for all 28.
+
+### The tables (float mirror, `--fwd-slow`)
+
+| cell | slab | `η_c` | `η_b` | margin (2.7e-6 / 2.4e-6) | its 4 sub-cells, `η_c / η_b` (×10⁻⁸) | worst sub-cell, margin | `η` gain from halving (b, c) |
+|---|---|---:|---:|---:|---|---:|---:|
+| #42 | 4 | 1.51e-07 | 3.91e-07 | 6.91 / 6.14 | 8.0 / 2.8, 8.6 / 5.8, 8.6 / 2.3, 8.8 / 3.4 | 30.6 / 27.2 (s3, c) | 7, 1.7 |
+| #43 | 4 | 2.35e-07 | 8.06e-07 | 3.35 / 2.98 | 8.5 / 5.8, 9.2 / 7.7, 9.1 / 4.5, 9.6 / 6.8 | 28.1 / 25.0 (s7, c) | 10, 2.4 |
+| #44 | 4 | 2.35e-07 | 8.06e-07 | 3.35 / 2.98 | 9.2 / 7.7, 8.5 / 5.8, 9.6 / 6.8, 9.1 / 4.5 | 28.1 / 25.0 (s10, c) | 10, 2.4 |
+| #45 | 4 | 1.51e-07 | 3.91e-07 | 6.91 / 6.14 | 8.6 / 5.8, 8.0 / 2.8, 8.8 / 3.4, 8.6 / 2.3 | 30.6 / 27.2 (s14, c) | 7, 1.7 |
+| #46 | 5 | 3.97e-07 | 8.11e-07 | 3.33 / 2.96 | 21.8 / 4.4, 23.1 / 6.3, 22.9 / 3.0, 23.7 / 5.0 | 11.4 / 10.1 (s19, c) | 13, 1.7 |
+| **#47** | 5 | 6.13e-07 | **1.25e-06** | 2.17 / **1.93** | 23.1 / 6.3, 23.1 / 6.3, 24.4 / 6.3, 24.4 / 6.3 | 11.1 / 9.8 (s23, c) | 20, 2.5 |
+| #48 | 5 | 3.97e-07 | 8.11e-07 | 3.33 / 2.96 | 23.1 / 6.3, 21.8 / 4.4, 23.7 / 5.0, 22.9 / 3.0 | 11.4 / 10.1 (s26, c) | 13, 1.7 |
+
+Notes on the tables:
+- Every slab is mirror-symmetric: #42 = #45, #43 = #44, #46 = #48, with the sub-cells permuted accordingly. This
+  matches kamx-hd11964's float table.
+- `a₄ = {D_iχ₂, P}` and `a₅ = {{D_iχ₁, χ₁}, P}` carry `η`, in their remainder parts. For #47 b: `a₄` 6.05e-7,
+  `a₅` 1.28e-6, both polynomial parts ≤ 5.5e-10.
+- In the sub-cells these drop to 3.2e-8 and 6.1e-8.
+
+### The float mirror, and why it differs from the bit-exact mirror
+
+**The tool.** `applications/hd11964/scripts/tf_order2float.py` (new) is the float64 twin of `tf_order2m.py`.
+- Same program, same blocks, same majorant rules, same forward-mode emulation.
+- The polynomial parts are float Fourier arrays instead of packed nodes, and products are FFT convolutions.
+- A cell takes 20–90 s instead of 1.5–2 h.
+
+**The per-slab cells, both mirrors.** `η_c / η_b`:
+
+| cell | float | bit-exact (P = 64) | ratio | where they differ |
+|---|---|---|---:|---|
+| #0 | 1.44e-7 / 1.57e-7 | 1.89e-7 / 3.10e-7 | 1.3 / 2.0 | `a₂` of c; `a₄`, `a₅` of b |
+| #16 | 1.50e-8 / 9.46e-8 | 6.32e-8 / 2.17e-7 | 4.2 / 2.3 | `a₂` of c; `a₄`, `a₅` of b |
+| #28 | 2.87e-8 / 1.32e-7 | 9.45e-8 / 2.78e-7 | 3.3 / 2.1 | the same |
+| #36 | 5.96e-8 / 1.70e-7 | 1.61e-7 / 6.20e-7 | 2.7 / 3.6 | the same |
+| #42 | 1.51e-7 / 3.91e-7 | 3.39e-7 / 1.18e-6 | 2.2 / 3.0 | the same |
+| #46 | 3.97e-7 / 8.11e-7 | 7.70e-7 / 1.58e-6 | 1.9 / 1.9 | the same |
+| #49 | 1.54e-7 / 1.57e-7 | 6.75e-7 / 2.31e-7 | 4.4 / 1.5 | `a₂` (c: 5.05e-7 against 2.5e-9; b: 5.8e-8) |
+| s22 (#47 halved) | 2.44e-7 / 6.26e-8 | 5.65e-7 / 1.09e-7 | 2.3 / 1.7 | `a₂` only (c: 3.1e-7; b: 3.9e-8); `a₄`, `a₅` within 1.0–1.2× |
+
+**The cause: the packed rounding radii, which the float mirror does not carry.**
+1. **The rules agree.** On a small box, with the leaves' scalar mass matched, the two mirrors agree term by term
+   within 1.00–1.29× (c) and 1.00–1.18× (b) [mm].
+   - The box: #42's cell and generators, chart box 40 × 10, S = 26 × 6.
+   - The leaves' mass there is 3.6·10⁻⁵, the Fourier tail at that box (`--f-mass`).
+   - `η`: 1.21× (c), 1.07× (b).
+2. **Not the box truncation.** With `--scalar-reduce` (a product's out-of-box part kept as a scalar radius, as on
+   the packed nodes), nothing changes to three digits, on all 33 cells and on #49.
+3. **Not the leaves' rounding.** With `--f-mass` (the bit-exact pair function's mass, 2–10·10⁻¹⁴, injected),
+   nothing changes on #0, #36, #42, #46 or #49.
+4. **The packed rounding.** It is absolute: fixed point at 2⁻⁶⁴, per coefficient.
+   - In each bracket product it is multiplied by the bracket constant. For #42's `(ξ_c, η_c)` pair that is
+     `1/(f² h_ξ h_η)` ≈ 3·10⁴.
+   - It is carried as a scalar, so it passes whole through the `(1 − Π_S)` tail (into `T₂`) and is multiplied by
+     2K at every ramp and by 1/(1 − s) at every slow derivative.
+   - `--round=64` emulates it, crudely: 2⁻⁶⁴ per nonzero coefficient, with a base radius 8–25× the packed one (the
+     pair function's mass is 6–8·10⁻¹³, against 3–10·10⁻¹⁴).
+     It turns #49's `a₂` (c) from 2.5e-9 into 2.1e-5 [mm]. That is the same term, and the same direction, as the
+     bit-exact excess.
+   - It does **not** reproduce the excess in planet b's `a₄` and `a₅`. On #42 it gives 2.3e-7 and 6.1e-7, against
+     the bit-exact 5.5e-7 and 1.2e-6 (float: 2.2e-7 and 3.5e-7).
+5. **The bit-exact mirror also over-counts** (a defect of my tool, which errs conservative). `RunM.pin`, `add2` and
+   `scaleq` add the output's node radii to masses that already contain them, and this compounds along the program.
+   It is the likely source of the b excess in `a₄` and `a₅`. **Not verified.** A corrected bit-exact run (1.5–2 h
+   per cell) would settle it.
+6. **The weights are not a lever.** Summing the final majorant with the weights 1.007^|k| (`--weighted-rem`), instead
+   of unweighted (the bound on real angles), raises `η` by only 8–19% (#42: c 1.13×, b 1.08×; #46: c 1.19×, b
+   1.11×) [mm].
+
+**So the float mirror is design A with negligible rounding**, and the bit-exact mirror is design A at P = 64 with
+scalar radii, over-counted. The true P = 64 figure lies between the two. For `a₂` it is near the bit-exact one; for
+b's `a₄` and `a₅` it is probably nearer the float one [e].
+
+**Correction.** Earlier in this task I attributed the gap to the float mirror keeping reduce errors per mode
+("`a₂` differs because the float mirror keeps reduce errors per mode"), and the tool's first docstring said
+"validated". Item 2 refutes that attribution, and this paragraph replaces it.
+
+**Options to make the rounding negligible** [e]:
+- **Fold the bracket constants into the derivative models** before the products: scale `dU` and the ramps by
+  `1/(f h_j)`, so the absolute rounding is not multiplied by up to 3·10⁴. This needs about 15 more digit bits of
+  headroom.
+- **Raise P to 96** (256-bit slots).
+  - #49's window is 725 × 85 × 256 = 15.8 Mbit, under the 2²⁴-bit numeral cap.
+  - P = 128 (288-bit slots, 17.7 Mbit) would break the cap at #49.
+  - About +15–25% per product [e].
+  - A P = 128 bit-exact run of the small box failed the default book's `boxOk` and `j_red_w` checks. A different
+    P needs a re-derived book.
+- **Per-mode rounding arrays** would remove only the 2K factor of the ramps, not the bracket constants.
+
+### Caveats
+
+- **The forward mode is emulated** (METHOD-SCOPE): about a factor 2 either way. A margin of 2 is about the
+  emulation's own uncertainty.
+- **χ₁'s Taylor tail per mode** uses the degree-4/degree-3 ratio, capped at 0.9. On every cell, 5,800–6,150 modes
+  exceed 0.9, as on the per-slab cells. A certificate needs a rigorous per-mode tail there (kamx-hd11964's `χ*`
+  lemma).
+- **Memory.** The generator peaks at 7.7 GB max RSS under the 8 GB cap. Max RSS overstates the cgroup charge, and
+  nothing was killed.
+
+### Files (HD-SLAB45)
+
+- `applications/hd11964/scripts/tf_order2float.py`: the float mirror (new). Its diagnostics are `--scalar-reduce`,
+  `--weighted-rem`, `--f-mass=X` and `--round=P`; the defaults are unchanged by them.
+- `docs/campaign/studies/HD-LAYER-PIECES/slab45/`:
+  - `ff-c4*.json` and `ff-s*.json`: the 5 + 28 runs;
+  - `ff-perslab-c*.json`: the 7 per-slab cells, in the float mirror;
+  - `slab45-table.json`: the tables;
+  - `subplan45.json`: the sub-cell plan;
+  - `diag/`: `sr-*` (scalar reduce), `wr-*` (weighted), `fm-*` (f mass), `r64-*` (rounding), `k-*` (the small
+    box), `mf-s22` (bit-exact);
+  - `runs/`: the run scripts and the table script;
+  - `inputs.sha256`: the charts and generators, which are under `~/kam-data/hd11964/hd-layer/` and not in git.
+- **Reproducibility.** After the diagnostic flags were added, a default re-run of #43 gave terms identical to the
+  chain's (`diag/repro-c43.json`).
