@@ -63,8 +63,8 @@ Every item is applied in the pipeline (`scripts/release/sync_public.py`, `prepar
      different, 0 extra, 0 missing;
   3. **second fresh-clone build: PASS** (`~/kam-data/lg00-repo-check2/`, scratch commit `8d8d247`, then `15b38db` =
      the final tree, README figures only; `lake exe cache get`, `kam` from GitHub at `617c5ddb`; two Lean processes
-     at a time, 4 GiB each, new ones only while anon < 18 GB, `LG00.JetBridge` alone at 7152M): 18:57–00:59 UTC,
-     **1,772 of 1,772 modules, 0 failed**, the ledger exactly the import closure of `LG00` and `LG00Audit`. CPU:
+     at a time, 4 GiB each, new ones only while anon < 18 GB, `LG00.JetBridge` alone at 7152M): 18:57–00:34 UTC,
+     **1,772 of 1,772 modules, 0 failed**, no extra build, the ledger exactly the import closure of `LG00` and `LG00Audit`. CPU:
      default 4.28 h, `LG00Audit` 2.99 h (load average ≈ 35 on 16 cores from another user's jobs, against 3.15 h and
      2.76 h in the first clone); peaks `LG00.JetBridge` 5.66 GiB, others ≤ 3.47 GiB (91 above 2 GiB), `LG00Audit`'s
      ≤ 1.15 GiB; disk `.lake/packages` 8.6 GB, `.lake/build` 8.1 GB. `lake build --no-build` and `--no-build LG00
