@@ -1,0 +1,199 @@
+{
+ "schema_version": 1,
+ "scope": "The HD 11964 application package (applications/hd11964): owner-approved statements and parameters, pinned. It is not the core manifest (manifest/frozen-anchors.json), whose frozen anchors pin the core definitions marked `frozen` in the closures. Checked by scripts/check_manifest.py.",
+ "anchors": [
+  {
+   "id": "hd11964.noCrossing100.v1",
+   "kind": "statement",
+   "export": "HD11964.Rung2.NoCrossing100",
+   "path": "applications/hd11964/HD11964/Rung2.lean",
+   "pinned_revision": "368acc04d",
+   "state": "APPROVED_UNPROVED",
+   "proof_target": "theorem HD11964.Rung2.no_crossing_100yr : HD11964.Rung2.NoCrossing100 — lands only when proved, with no sorry anywhere",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-11-03",
+    "approval_quote": "OWNER DECISION (Scott, ~14:25 UTC 3 Nov): NoCrossing100 APPROVED AS DRAFTED (T = 3371/5, separations existential, no drift conjunct); the F − G targets and η budgets as proposed.",
+    "approval_ref": "orchestrator relay to kamx-hd11964, 3 November 2026; statement draft docs/campaign/handoffs/HD11964-RUNG2.md §1 at 368acc04d",
+    "audit": "independent statement audit started on 368acc04d (orchestrator, 3 November 2026)"
+   },
+   "closure": [
+    {
+     "export": "HD11964.Rung2.horizon",
+     "path": "applications/hd11964/HD11964/Rung2.lean",
+     "abi_sha256": "49e9fcc34835d0970756e0a6381ff263ccc1b893b11a20674b8512e096ccc269",
+     "bytes_sha256": "b79c8a216a4834383d465fb875bc95ddbc246e58c70a79385e8af7430b1b1b17"
+    },
+    {
+     "export": "HD11964.cBar",
+     "path": "applications/hd11964/HD11964/Threshold.lean",
+     "abi_sha256": "105bfc7f16c2c13ccdbe8fa6bf26bb84e2ee5dfc061dff4bd2f35624349d4094",
+     "bytes_sha256": "380df18647ff682156645df4e42a85641a5e78fdca3434fee73265a0b72343b7"
+    },
+    {
+     "export": "HD11964.lamHi",
+     "path": "applications/hd11964/HD11964/Threshold.lean",
+     "abi_sha256": "89eb23af2931f33ccf7d5af62f731b7afe126c54fc798349fc794bf851c0c112",
+     "bytes_sha256": "3d5a2adc50464b385fd04b0a25ca0a230de8ee738c5c8cad55d33f83c9a94b7a"
+    },
+    {
+     "export": "HD11964.lamLo",
+     "path": "applications/hd11964/HD11964/Threshold.lean",
+     "abi_sha256": "f05c3f718bcb42248603c80738559d24a1820514187e7340978d72f71eff7563",
+     "bytes_sha256": "f624226c87b405cbb4c21fdf66a0b8fe73198e0776f6684939c4bd6074084a4c"
+    },
+    {
+     "export": "HD11964.mu",
+     "path": "applications/hd11964/HD11964/Threshold.lean",
+     "abi_sha256": "a9da002574565670cd02b98a4c711f88e8bc8b5e8faa88b92b8e1f96a866d63c",
+     "bytes_sha256": "24a3864bf883001eba0f40ccd1d7158ef01882f470a0d2e04ba535f1fd735495"
+    },
+    {
+     "export": "HD11964.nu",
+     "path": "applications/hd11964/HD11964/Threshold.lean",
+     "abi_sha256": "dbac66e329223c7fd2456ed42e0ec503a65de7f8b1ad7cbb85c9e4418ffcdc49",
+     "bytes_sha256": "e30a93d6400f316d26e216e5051ab7b64ed54019349cce368c90efff8a43cdec"
+    },
+    {
+     "export": "KAM.Planetary.IsMovingSolutionOn",
+     "abi_sha256": "b09b6a924851b13c3ab5d708da0cd1cbeff1a2088abc7803ffaa956c257b3708",
+     "frozen": true
+    },
+    {
+     "export": "KAM.Planetary.MovingUniqueOn",
+     "abi_sha256": "d7cd7186c2539239b187c02b6e2523a88981cb2e7c3c158ace598e407b45089e",
+     "frozen": true
+    },
+    {
+     "export": "KAM.Planetary.Phase",
+     "abi_sha256": "0b8db62a1a83c34b9c3562bd1bb6043b1db7174c9222df403355844422056af8",
+     "frozen": true
+    },
+    {
+     "export": "KAM.Planetary.StrongAMD.AdjIdx",
+     "abi_sha256": "b5f634e0a44da0960607f622f84d116b7dd00f4f67d0b6a33981693330d37301",
+     "frozen": true
+    },
+    {
+     "export": "KAM.Planetary.StrongAMD.AdjIdx.upperIdx",
+     "abi_sha256": "d0e461d2d5c54b8bff9e3430b24cc47d88ccc2b58a3900301eca01219b00e531",
+     "frozen": true
+    },
+    {
+     "export": "KAM.Planetary.StrongAMD.IsPhysicalState",
+     "abi_sha256": "a314628dcc1425e4d414238a37c2a5f7c6e75639a9ae56e3921beb5ca7afd205",
+     "frozen": false
+    },
+    {
+     "export": "KAM.Planetary.StrongAMD.strongAMD",
+     "abi_sha256": "302f70fe20850c0973d1ef0d3af71b6405869abf58fce9ff70e41ea440313c00",
+     "frozen": true
+    },
+    {
+     "export": "KAM.Planetary.bodyVector",
+     "abi_sha256": "09f09ead30448301bb78763192f9a9c6ca3edcf4d3d2a771d616c548347661b4",
+     "frozen": true
+    },
+    {
+     "export": "KAM.Planetary.keplerAction",
+     "abi_sha256": "bb4ff50c2f5da52bcb864343bc951d280ef83bd68edbe387811453a1e42f10da",
+     "frozen": true
+    },
+    {
+     "export": "KAM.Planetary.keplerAxis",
+     "abi_sha256": "8b55c0149ea62631a5254e243408a8d995b7e8f4808a16a0a580ed961a24913f",
+     "frozen": true
+    },
+    {
+     "export": "KAM.Planetary.keplerEccVector",
+     "abi_sha256": "754654458593f4c80d7e127afc0bd14f866161831a7400aeec7e374efcb4d7a3",
+     "frozen": true
+    },
+    {
+     "export": "KAM.Planetary.planeLength",
+     "abi_sha256": "385b5a3f2a85cef8e532266e97df0d7f79ac00c08d2c9b635dafa0f3c3ccc6f9",
+     "frozen": true
+    },
+    {
+     "export": "KAM.Planetary.totalMomentum",
+     "abi_sha256": "176b9c28336577a54e1e706d18da24caf3646966e591da4333bfde457dcd66ee",
+     "frozen": true
+    }
+   ],
+   "statement": {
+    "bytes_sha256": "32ffd351f99071911acaf9491f43db3d08166726b0035821e7eef17744200273",
+    "lines": [
+     214,
+     230
+    ]
+   },
+   "abi_sha256": "6fb16a978d22b84abeb227035ddc5a5eb647d12be5f3297a8b3577f7725040df"
+  },
+  {
+   "id": "hd11964.rung2.loT.v1",
+   "kind": "parameter",
+   "export": "HD11964.Rung2.loT",
+   "path": "applications/hd11964/HD11964/Rung2.lean",
+   "pinned_revision": "368acc04d",
+   "state": "APPROVED",
+   "note": "target lower ends of F_i − G_i on R(d + ε): (−1/40000, −1/20000)",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-11-03",
+    "approval_quote": "the F − G targets and η budgets as proposed."
+   },
+   "statement": {
+    "bytes_sha256": "d4c0c954a17eccdb39909b38d165f92f422406f3f33a8a62c82d5a2ec1f2628c",
+    "lines": [
+     103,
+     103
+    ]
+   },
+   "abi_sha256": "b784d0ef7b3d62ccd6ca759b844c00efcb9ae628518327f13a22da779aece6f6"
+  },
+  {
+   "id": "hd11964.rung2.hiT.v1",
+   "kind": "parameter",
+   "export": "HD11964.Rung2.hiT",
+   "path": "applications/hd11964/HD11964/Rung2.lean",
+   "pinned_revision": "368acc04d",
+   "state": "APPROVED",
+   "note": "target upper ends of F_i − G_i on R(d + ε): (1/40000, 1/20000)",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-11-03",
+    "approval_quote": "the F − G targets and η budgets as proposed."
+   },
+   "statement": {
+    "bytes_sha256": "31ac6e42d52969c815da7a70ee915368493d073446a226a09a6abc98f129faaa",
+    "lines": [
+     106,
+     106
+    ]
+   },
+   "abi_sha256": "35b1d676dd99ec0f5292431b802f5d0add843eb3a32500c301611d2efddb652c"
+  },
+  {
+   "id": "hd11964.rung2.etaMax.v1",
+   "kind": "parameter",
+   "export": "HD11964.Rung2.etaMax",
+   "path": "applications/hd11964/HD11964/Rung2.lean",
+   "pinned_revision": "368acc04d",
+   "state": "APPROVED",
+   "note": "the bracket bounds the targets leave: η_c ≤ 2.48e-6, η_b ≤ 2.41e-6 (data_ok_of_le)",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-11-03",
+    "approval_quote": "the F − G targets and η budgets as proposed."
+   },
+   "statement": {
+    "bytes_sha256": "645b9343851cdf3d6f50d2afaa453cbab81493ec5edeef9b1fe3af6f0861482c",
+    "lines": [
+     109,
+     109
+    ]
+   },
+   "abi_sha256": "da2d41bae1e8385a7558dc1d4039b24198218416f5a937683d094e7160bacc7e"
+  }
+ ]
+}
