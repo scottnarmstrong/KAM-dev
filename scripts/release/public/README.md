@@ -108,12 +108,13 @@ lake build LG00Audit
 lake env lean scripts/AxiomsAudit.lean
 ```
 
-Measured in a fresh clone, with Mathlib from its cache: `lake build` compiles 1,220 modules (436 of KAM-dev, 784 of
-this package) in about 3.2 CPU-hours, and `lake build LG00Audit` 552 more in about 2.8 CPU-hours. The build needs
-about 17 GB of disk: about 8.5 GB of dependencies with Mathlib's cache and about 8 GB of build outputs. We built each
-module under a 4 GB memory cap, and `LG00.JetBridge`, which needs about 6 GB (5.7 GB measured), under 7 GB; 91
-modules, most of them jet chains, need more than 2 GB, and those of `LG00Audit` at most 0.9 GB. Lake builds
-independent modules in parallel, so a parallel build can need several of these amounts at once.
+Measured twice in a fresh clone, with Mathlib from its cache: `lake build` compiles 1,220 modules (436 of KAM-dev,
+784 of this package) in 3.2 to 4.3 CPU-hours (the second time on a heavily loaded machine), and `lake build
+LG00Audit` 552 more in 2.8 to 3.0 CPU-hours. The build needs about 17 GB of disk: 8.6 GB of dependencies with
+Mathlib's cache and 8.1 GB of build outputs. We built each module under a 4 GiB memory cap, and `LG00.JetBridge`,
+which needs about 6 GB (5.66 GiB measured), under 7 GiB; 91 modules, most of them jet chains, need more than 2 GiB,
+and those of `LG00Audit` at most 1.2 GiB. Lake builds independent modules in parallel, so a parallel build can need
+several of these amounts at once.
 
 ## Repository layout
 

@@ -1,0 +1,10 @@
+=== start 18:57:29
+84 modules, 0 already passed
+DONE: 84 passed, 0 failed []
+85 modules, 84 already passed
+DONE: 85 passed, 0 failed []
+1219 modules, 85 already passed
+DONE: 1219 passed, 0 failed []
+1771 modules, 1219 already passed
+DONE: 1771 passed, 0 failed []
+EXIT 0

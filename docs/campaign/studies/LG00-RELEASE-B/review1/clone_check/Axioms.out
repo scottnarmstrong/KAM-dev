@@ -1,0 +1,3 @@
+'LG00.Confinement.lg00_confinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LG00.TP.lg00_kamTorus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LG00.TPP.lg00_kamTorus' depends on axioms: [propext, Classical.choice, Quot.sound]

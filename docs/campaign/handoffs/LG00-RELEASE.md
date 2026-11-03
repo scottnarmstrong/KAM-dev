@@ -7,10 +7,72 @@ worktrees (`v2-packed-gen-int/.lake/lg00p`, `v2-packed-gen/.lake/lg00-packed`, `
 manifest. Worker kamx-pk-gen (with kamx-conf). Branch `lg00-release` (local, never pushed), worktree
 `/home/scott/KAM-dev-worktrees/lg00-release`; `lg00-app` itself is not written.
 
-Status (2026-11-02 18:10 UTC): **the public repository READY** in `/home/scott/LG00-confinement` (no commit, nothing
-on GitHub): its fresh-clone build check and generator check pass (below). The option-B release BUILT on branch
+Status (2026-11-03 01:05 UTC): **the public repository READY-2** in `/home/scott/LG00-confinement` (no commit; the
+orchestrator pushed a private preview of the pre-review tree, `scottnarmstrong/LG00-confinement` `75112b43`, at
+Scott's request; the history is to be replaced by one release commit before publication): REVIEW-LG00-PUBLIC-1's
+changes applied in the pipeline, and its generator check (code and comments) and second fresh-clone build pass
+(below). The option-B release BUILT on branch
 `lg00-release-b`; the B′ release (baseline) BUILT on `lg00-release`. Next: review, then Scott's sign-off (the
 release commit, the GitHub name, publication).
+
+## REVIEW-LG00-PUBLIC-1 (READY WITH CHANGES): the changes (`/home/scott/kam-tools/audits/REVIEW-LG00-PUBLIC-1.md`)
+
+Every item is applied in the pipeline (`scripts/release/sync_public.py`, `prepare_generator.py`, the furniture in
+`scripts/release/public/`), none by editing the public tree; commit `a1fc248e7`.
+- **Furniture.** README R1–R13 (the result paragraph per R2, a Scope paragraph, the credit sentence, the pin hash and
+  its tree link, "What is trusted", the clone URL, disk and memory caps, `generator/` limited to its 432 modules, the
+  DOI, the funding sentence "Funded by the European Research Council (ERC), grant agreement No. 101200828.");
+  `CITATION.cff` C1–C3 (`repository-code`, an abstract ending with the funding sentence, keywords, the reference's
+  DOI); `docs/STATEMENT.md` S1–S3 (Sect. 2.2; a table of the KAM-dev definitions at `617c5ddb`, line numbers checked;
+  the `open` line; "open and closed in ℝ and contains 0"; the Diophantine note, corrected: `γ = 9/40`, `7/100` are the
+  directions' constants (`LG00/Frequency.lean`), `lg00_diophantine` uses each certificate's own `γ`);
+  `docs/ERRATA-AND-DEVIATIONS.md` E1–E6 (source with DOI, locations by section/equation/table, checked against the
+  pinned text: Table 3 and (11) in Sect. 2.2, (19) in Sect. 3.1, Table 4 in Sect. 3.3, the continuity argument in
+  Sects. 1 and 4.3; E2, E3 `≈`, E4 softened; **deviation 3, the proof route** (new); the exact-rational reading of the
+  printed data as a **convention**, not a deviation; an "Outside scope" section); counts 0 errata, 3 deviations.
+  `generator/README.md` G2, G4.
+- **Lean comments** (scrub rules, all on comment text; the sync asserts the code outside comments unchanged, file by
+  file): L1–L14 as rules on the private text, whole sentences first and words last (`(B2)`, `(B3b)`, `landed`,
+  ` at LG00's own constants`); a rule-order fix (the chains' "own wanted nodes"); a lower-case heading left by a
+  removal is capitalized; found in a read of all 43 hand-written module docstrings and a sample of every generated
+  kind: "from real-torus … check" (an article lost with a worker's name), a dangling `LG00/Physical/Orbits.lean` and
+  "the physical corollary" (not shipped), "LG00's own certificates". **The reflow was fixed**: a replacement that made
+  one item of a numbered list too long merged the list (`Main.lean`'s three conjuncts became one paragraph) and broke
+  code spans; it now re-wraps only the over-long items, keeps numbered and bulleted items with their hanging indent,
+  and never breaks a code span.
+- **Generator.** `gen_packed.py` G1 (docstring for this repository; the default module root is now `<P>.<T>.PK`,
+  `<P>.PKFormat`, so no `LG00Packed` remains) and G3 (the frame check's wording; `(B2)`, `(B3b)`, `landed` removed
+  from the emitted strings); `jet_prod_gen.py` without the "built once, above 4 GiB" note; `assemble.py` emits the
+  published docstrings (certificates, T38 split notes, `Main`'s proof paragraph, `Packed`, the root, `LG00Audit`)
+  instead of stubs; `check.py` now also compares the comments, word for word (wrapping aside), and fails on any
+  difference.
+- **Lint** (`FORBIDDEN`, shared by `prepare_generator.py`): the review's terms as phrases (`(B2)`, `B3b`, `A gate`,
+  `SO-CSPLIT`, `landed`, `design section`, `ConfCommon.lean`, `conf_common`, `LG00Packed`, `applications/`,
+  `the release`, `release's`, `LG00's audited`, `committed statement`, `bridge's name`, `own constants`,
+  `scratch package`, `one-ulp attack`, `p. N`, `revision N`, `application package`, `item O4`, `mechanism M0`,
+  `LG00-T2`, `pilot`): the code names `checkConfCommon` and the modules `….Data.B2` are not prose. The lint reads each
+  file whole first (the line-by-line pass over 740 MB had become slow). Result: 0 findings.
+- **For the errata ledger:** deviation 3 (D-CONF-3, proof route: tori certified on the exact energy level, not
+  obtained by continuity of the energy along `Γ′`, `Γ″`); the convention "printed decimals read as exact rationals".
+  No new erratum.
+- **Re-verification** (receipts `docs/campaign/studies/LG00-RELEASE-B/review1/`):
+  1. the sync's assertion that the code outside comments is unchanged held for every file; the extended lint: **0**;
+  2. **generator check: PASS** (`check.py` in `/home/scott/LG00-confinement`, `KAM_DEV` = the new clone's `kam`;
+     the mirrors reused from the 11:56 run, same inputs and pinned script; chains, packed modules and assembly
+     emitted from scratch): **432 regenerated, 432 identical in code, 432 identical in comments word for word**, 0
+     different, 0 extra, 0 missing;
+  3. **second fresh-clone build: PASS** (`~/kam-data/lg00-repo-check2/`, scratch commit `8d8d247`, then `15b38db` =
+     the final tree, README figures only; `lake exe cache get`, `kam` from GitHub at `617c5ddb`; two Lean processes
+     at a time, 4 GiB each, new ones only while anon < 18 GB, `LG00.JetBridge` alone at 7152M): 18:57–00:59 UTC,
+     **1,772 of 1,772 modules, 0 failed**, the ledger exactly the import closure of `LG00` and `LG00Audit`. CPU:
+     default 4.28 h, `LG00Audit` 2.99 h (load average ≈ 35 on 16 cores from another user's jobs, against 3.15 h and
+     2.76 h in the first clone); peaks `LG00.JetBridge` 5.66 GiB, others ≤ 3.47 GiB (91 above 2 GiB), `LG00Audit`'s
+     ≤ 1.15 GiB; disk `.lake/packages` 8.6 GB, `.lake/build` 8.1 GB. `lake build --no-build` and `--no-build LG00
+     LG00Audit`: all targets up to date; `scripts/Axioms.lean` (3 theorems) and `scripts/AxiomsAudit.lean` (7):
+     `[propext, Classical.choice, Quot.sound]`;
+  4. the Lean blocks of the README and `docs/STATEMENT.md` verbatim (each followed by `:=`); every relative link
+     resolves; the external links (KAM-dev at the pin, elan, the DOI) answer 200; no `\operatorname`-type macro;
+     every `.lean` file but `lakefile.lean` a module; no forbidden keyword in code.
 
 ## AUDIT-LG00-RELEASE-B-1 (PASS WITH CHANGES): the changes
 

@@ -1,0 +1,4 @@
+modules: 1772 (default 1220 = 436 KAM-dev + 784 package; LG00Audit 552)
+CPU: default 15394 s (4.28 h), LG00Audit 10763 s (2.99 h), total 7.27 h
+peaks (GiB): LG00.JetBridge 5.66, LG00Chains.TP.Jet.Low.G10 3.47, LG00Chains.TPP.Jet.Low.G10 3.46, LG00.TP.Balls.T38b 3.37
+second largest: 3.47 GiB; >2 GiB: 91 (chains 68); LG00Audit max 1.15 GiB

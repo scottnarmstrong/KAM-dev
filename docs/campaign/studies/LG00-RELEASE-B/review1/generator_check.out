@@ -1,0 +1,9 @@
+=== start 18:58:18
+mirrors: done
+chains: done
+packed modules: done
+assembly: done
+regenerated 432 modules: 432 identical in code, 0 different, 0 not in the repository; 0 repository modules not regenerated
+comments: 432 of the 432 identical in code are identical word for word, 0 differ
+EXIT 0
+# mirrors reused from the generator check of 2026-11-02 11:56 (same inputs, same pinned jet_low_gen.py); chains, packed modules and assembly emitted from scratch into a fresh out/

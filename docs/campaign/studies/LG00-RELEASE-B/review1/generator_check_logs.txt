@@ -1,0 +1,22 @@
+== chains_TP_Full.log
+{"blocks": 175, "kinds": {"actions": 5, "tstart": 4, "tstep": 28, "texp": 4, "pows": 12, "chars": 24, "seg": 94, "sqrt": 2, "inv": 2}, "ledger_nodes": 706, "parts": 18, "max_seg_io": 13, "b": 141}
+== chains_TP_Low.log
+{"blocks": 77, "kinds": {"actions": 1, "expo": 4, "powsX": 4, "chars": 6, "seg": 58, "sqrt": 2, "inv": 2}, "ledger_nodes": 1129, "parts": 29, "max_seg_io": 40, "b": 141}
+== chains_TPP_Full.log
+{"blocks": 175, "kinds": {"actions": 5, "tstart": 4, "tstep": 28, "texp": 4, "pows": 12, "chars": 24, "seg": 94, "sqrt": 2, "inv": 2}, "ledger_nodes": 706, "parts": 18, "max_seg_io": 13, "b": 141}
+== chains_TPP_Low.log
+{"blocks": 77, "kinds": {"actions": 1, "expo": 4, "powsX": 4, "chars": 6, "seg": 58, "sqrt": 2, "inv": 2}, "ledger_nodes": 1129, "parts": 29, "max_seg_io": 40, "b": 141}
+== packed_TP.log
+  "margin": 0.0013204098327500038
+ },
+ "torsion_width": 392
+}
+module list: /home/scott/kam-data/lg00-repo-check2/gen/out/modules_TP.json
+== packed_TPP.log
+  "margin": 0.0013243842180245557
+ },
+ "torsion_width": 392
+}
+module list: /home/scott/kam-data/lg00-repo-check2/gen/out/modules_TPP.json
+== assemble.log
+assembled into /home/scott/kam-data/lg00-repo-check2/gen/out
