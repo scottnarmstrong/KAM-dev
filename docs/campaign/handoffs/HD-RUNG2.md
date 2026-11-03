@@ -434,6 +434,19 @@ form of `hcell`, but its glue is new (K7: an `F − G` range glue on `ReducedRan
     (`s20`–`s23`).
   - The plan cells come from a read-only copy of `hd11964-p2` at `d68b4609e`
     (`applications/hd11964/validation/cover2-plan-k0.2-d2e-3.json`).
+- **M1, built so far** (`KAM/CertificateSharp/PackedTF/`; standard axioms; lines ≤ 100):
+  - `Wiener`: `IsWeight`, `polyWt`, the weighted convolution estimates, `fourierSum_mul_real`;
+  - `WienerDeriv`: `hasDerivAt_fourierSum_line`, the termwise angle derivative;
+  - `Major`: `rθ`, `ru`, `realCell`, `WinArr`, `FMaj` (v4) with `congr`, `mono`, `add`, `smul`, `bound`;
+  - `MajorMul`: `mconv`, `wl1`, `FMaj.mul`, the product of remainders;
+  - `TrigPoly`: `IsTrig`, orthogonality, `isTrig_pcFun`;
+  - `MajorPin`: `FMaj.ofTrig`, `pinFun`, `pinCoef`, `absAll`, `PinSupp`, `isTrig_pinFun`, `FMaj.ofPin`.
+  Next in M1:
+  - `TFPinM` and `TFPinM.mul` from `MulSpec`, with the `tfPoly` table split restated from `TFRep.mul`'s proof;
+  - masks;
+  - `TFPinM.dLR`;
+  - `.bound`;
+  - then level 2 (packed absolute values, majorant convolutions, the dominance check).
 - **Next.**
   1. M0b on #46, #47 and s22 (running), then `--deg2=1` at full size on #49 and the rehearsal cell. Choose the
      rehearsal cell (s22 or #46) and `deg2`.
