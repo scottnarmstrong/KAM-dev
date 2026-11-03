@@ -23,6 +23,7 @@ public import HD11964.ParamIntegral
 public import HD11964.NoCrossing
 public import HD11964.NoCrossingObs
 public import HD11964.ReducedRange
+public import HD11964.Rung2
 public import HD11964.TailAniso
 public import HD11964.TailBound
 public import HD11964.TailSum
@@ -56,5 +57,6 @@ representatives in `holoDomHD` (`HD11964.HoloGlue`).
 
 The reduced-mass bridge (scoping note §4): the reduced Delaunay actions and the analytic range of
 `G - Λ` on `R(r)` (`HD11964.ReducedRange`), and no orbit crossing with the first exit driven by
-them (`HD11964.NoCrossingObs`).
+them (`HD11964.NoCrossingObs`). The rung `T = 10²` yr with the reduced-mass observable: the drift
+data, the headline statement and its reduction to the layer's per-cell outputs (`HD11964.Rung2`).
 -/
