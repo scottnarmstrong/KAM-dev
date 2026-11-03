@@ -369,3 +369,33 @@ form of `hcell`, but its glue is new (K7: an `F − G` range glue on `ReducedRan
   about 97 products. M0b counts the real program.
 - At one Lean process at a time, the 2-cell rehearsal may take **weeks** of serial kernel time. That is for the
   owner to weigh once M0b's count is in.
+
+## Resume (state, paths, next steps)
+
+- **Branch `hd-layer`.**
+  - The statements are in this file and in `docs/campaign/studies/HD-RUNG2/Rung2Draft.lean.txt` (v3). Type-check
+    a scratch copy with `lake env lean` under `systemd-run --user --scope -p MemoryMax=4G`.
+  - No Lean module is built yet.
+- **Mirrors and producers** (`applications/hd11964/scripts/`):
+  - `tf_fwd.py` (M0b, real forward mode, `--deg2=K`, `--debug`);
+  - `tf_cell.py --DJ=6 --R0=1` (the charts it needs; #49 takes 3 min);
+  - `tf_order2float.py` (the emulated mirror; `--fold`, `--round`, `--scalar-reduce`, `--weighted-rem`,
+    `--f-mass`; carries the C3 mode-0 bug).
+- **Data.**
+  - `~/kam-data/hd11964/hd-rung2/m0b/`: charts `chart6-*.json`, results `fwd-*.json` and `.log`.
+  - `~/kam-data/hd11964/hd-rung2/m0c/`: the P = 96 tree `prod-c28-p96/`, its logs.
+  - Every run is under `systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0`, with `OMP_NUM_THREADS=1`
+    and `XDG_RUNTIME_DIR=/run/user/1004 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1004/bus`.
+- **Plans.**
+  - The sub-cell plan for #47 halved: `docs/campaign/studies/HD-LAYER-PIECES/slab45/subplan45.json`
+    (`s20`–`s23`).
+  - The plan cells come from a read-only copy of `hd11964-p2` at `d68b4609e`
+    (`applications/hd11964/validation/cover2-plan-k0.2-d2e-3.json`).
+- **Next.**
+  1. M0b on #46, #47 and s22 (running), then `--deg2=1` at full size on #49 and the rehearsal cell. Choose the
+     rehearsal cell (s22 or #46) and `deg2`.
+  2. A focused re-audit of v3 (`FMaj` with `σ`, `MulSpec`, `inv_stmt`).
+  3. M1, the Lean core (`Major.lean` and friends). Reuse `KAM.Strip.FourierBasic`/`FourierSeries`/
+     `FourierDerivative` (`torusAverage_character`, `hasSum_torusCoeff_mul_character`,
+     `summable_coeff_mul_character`, `torusCoeff_finset_sum_mul`, `torusCoeff_fderiv_real`).
+- **Waiting on kamx-hd11964, through the orchestrator:** K1–K5, K7, K8, K-reg, K-lib.
