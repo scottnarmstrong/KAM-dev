@@ -17,7 +17,7 @@ Design (HD-RUNG2.md, D1-D8, AUDIT-HD-RUNG2-M0a):
 
 The product counts are recorded by kind: `full` (box x box), `thc` (with a theta-constant factor), so that the
 kernel cost can be estimated from the rehearsal's unit costs.
-Usage: python3 -I tf_fwd.py CHART6.json OUT.json [--Kc=80] [--Kb=20] [--neumann=8] [--planets=0,1]
+Usage: python3 -I tf_fwd.py CHART6.json OUT.json [--Kc=80] [--Kb=20] [--neumann=8] [--deg2=3] [--planets=0,1]
 Run under the 8 GB cap with OMP_NUM_THREADS=1. Apache-2.0.
 """
 import json
@@ -40,11 +40,23 @@ CMAP, BMAP = TS.CMAP, TS.BMAP
 opt = TS.opt
 NV = 6
 NEUMANN = int(opt("neumann", "8"))
+DEG2 = int(opt("deg2", "3"))          # Taylor degree of the second-derivative entries (the rest into the majorant)
 PAIRS2 = [p for p in combinations_with_replacement(range(NV), 2)]   # 21 second-derivative keys (i <= j)
 
 
 def key2(i, j):
     return (i, j) if i <= j else (j, i)
+
+
+def trunc_deg(G, X, K):
+    """A model at Taylor degree <= K: the monomials above K move into the per-mode majorant (|.| summed)."""
+    if K >= D or X is None:
+        return X
+    hi = [m for m in range(M) if DEG[m] > K]
+    extra = G.to_window(np.abs(X.A[hi]).sum(axis=0))
+    A = X.A.copy()
+    A[hi] = 0
+    return FF.FTF(X.name, A, X.maj + extra, X.mass, X.tail)
 
 
 # -------------------------------------------------------------------------------------------------- the runner
@@ -215,6 +227,8 @@ def leaf_bundles(G, cell, order=2):
                     for mon, arr in deriv_jet(jet, al).items():
                         dj[mon] = dj.get(mon, 0) + fct * arr
                 mdl, fl = jet_model(G, dj, pl, DJ - len(key))
+                if len(key) == 2:
+                    mdl = trunc_deg(G, mdl, DEG2)
                 flagged += fl
                 bund[key] = mdl if key not in bund else FF.FTF("", bund[key].A + mdl.A, bund[key].maj + mdl.maj)
         out[nm] = bund
@@ -243,12 +257,12 @@ class Bund:
     def mul(self, A, B, order, kind="full"):
         R = self.R
 
-        def acc(terms):
+        def acc(terms, k2=None):
             t = None
             for x, y, c in terms:
                 if x is None or y is None:
                     continue
-                p = R.mul(x, y, kind)
+                p = R.mul(x, y, kind if k2 is None or DEG2 >= D else "%s_o2" % kind)
                 if c != 1:
                     p = R.scaleq(p, c, "")
                 t = p if t is None else R.add2(t, p, "")
@@ -265,9 +279,9 @@ class Bund:
                          (A.get((i,)), B.get((j,)), 1)]
                 if i != j:
                     terms.append((A.get((j,)), B.get((i,)), 1))
-                v = acc(terms)
+                v = acc(terms, "o2")
                 if v is not None:
-                    out[(i, j)] = v
+                    out[(i, j)] = trunc_deg(R.G, v, DEG2)
         return {k: v for k, v in out.items() if v is not None}
 
     def ramp(self, A, axis):
@@ -358,21 +372,23 @@ def pair_bundle(R, Bd, G, cell, L, order):
                 Sj = R.scaleq(R.mul(y_tf, r2[(j,)]), 0.5, "")       # dS = Y dr2 / 2
                 Sb[(j,)] = Sj
                 Yb[(j,)] = R.scaleq(R.mul(Y2, Sj), -1, "")          # dY = -Y^2 dS
+    K2 = "full_o2" if DEG2 < D else "full"
     if order >= 2:
         for (i, j) in PAIRS2:
             t = None
             if key2(i, j) in r2:
-                t = R.scaleq(R.mul(y_tf, r2[key2(i, j)]), 0.5, "")
+                t = R.scaleq(R.mul(y_tf, r2[key2(i, j)], K2), 0.5, "")
             if (i,) in Yb and (j,) in r2:
-                u = R.scaleq(R.mul(Yb[(i,)], r2[(j,)]), 0.5, "")
+                u = R.scaleq(R.mul(Yb[(i,)], r2[(j,)], K2), 0.5, "")
                 t = u if t is None else R.add2(t, u, "")
             if t is not None:
                 Sb[(i, j)] = t
                 # d2Y = -(2 Y dY_j dS_i + Y^2 d2S)
-                w = R.scaleq(R.mul(Y2, t), -1, "")
+                w = R.scaleq(R.mul(Y2, t, K2), -1, "")
                 if (j,) in Yb and (i,) in Sb:
-                    w = R.add2(w, R.scaleq(R.mul(R.mul(y_tf, Yb[(j,)]), Sb[(i,)]), -2, ""), "")
-                Yb[(i, j)] = w
+                    w = R.add2(w, R.scaleq(R.mul(R.mul(y_tf, Yb[(j,)], K2), Sb[(i,)], K2), -2, ""), "")
+                Sb[(i, j)] = trunc_deg(G, Sb[(i, j)], DEG2)
+                Yb[(i, j)] = trunc_deg(G, w, DEG2)
     nu = float(F(cell["nu"][0]))
     f = Bd.add(kin, Yb, 0.5, -nu)
     return f, info
@@ -496,6 +512,7 @@ def chi_bundle(R, Bd, G, rhsB, om, kw, inS, Kc, Kb, order):
                 continue
             rr = r if corr is None else (R.scaleq(corr, -1, "") if r is None else R.add2(r, R.scaleq(corr, -1, ""), ""))
             out[(i, j)], _ = homological(R, G, rr, om, kw, inS, Kc, Kb)
+            out[(i, j)] = trunc_deg(G, out[(i, j)], DEG2)
     return out, info
 
 
@@ -532,16 +549,20 @@ def main():
     show(R, "P", P)
     t1 = time.time()
     print("pair bundle %.0fs, %d entries; %s" % (t1 - t0, len(P), info), flush=True)
+    stages = {"pair": dict(R.kinds)}
     om = omega_bundle(G, cell, 2)
     kw, inS = kdotomega_min(cell, G, Kc, Kb)
     chi1, cinfo = chi_bundle(R, Bd, G, P, om, kw, inS, Kc, Kb, 2)
+    stages["chi1"] = dict(R.kinds)
     show(R, "chi1", chi1)
     print("  chi info", cinfo, flush=True)
     r1 = Bd.mask(P, Kc, Kb, "out")
     A2 = Bd.add(P, r1, 0.5, 0.5)
     G2 = Bd.bracket(A2, chi1, 1)
     del A2
+    stages["G2"] = dict(R.kinds)
     chi2, _ = chi_bundle(R, Bd, G, G2, om, kw, inS, Kc, Kb, 1)
+    stages["chi2"] = dict(R.kinds)
     r2 = Bd.mask(Bd.trunc(G2, 0), Kc, Kb, "out")
     show(R, "G2", G2)
     show(R, "chi2", chi2)
@@ -566,10 +587,11 @@ def main():
             rr[key], rr[key + "_poly"], rr[key + "_rem"] = b, poly, b - poly
         rr["eta"] = rr["a1"] + rr["a2"] + rr["a3"] + rr["a4"] + rr["a5"] / 2
         res[nm] = rr
+        stages["planet_" + nm] = dict(R.kinds)
         print(nm, json.dumps({k: float("%.4g" % v) for k, v in rr.items()}), flush=True)
     t3 = time.time()
-    summ = dict(cell=cell.get("plan_cell"), K=[K0, K1], S=[Kc, Kb], neumann=NEUMANN, inv=info, chi=cinfo,
-                leaf_flagged=lflag, terms=res, products=R.kinds, seconds=dict(pair=t1 - t0, chi=t2 - t1,
+    summ = dict(cell=cell.get("plan_cell"), K=[K0, K1], S=[Kc, Kb], neumann=NEUMANN, deg2=DEG2, inv=info, chi=cinfo,
+                leaf_flagged=lflag, terms=res, products=R.kinds, stages=stages, seconds=dict(pair=t1 - t0, chi=t2 - t1,
                                                                                     terms=t3 - t2))
     json.dump(summ, open(out_path, "w"), indent=1)
     print("products", R.kinds, "done %.0fs" % (t3 - t0), flush=True)

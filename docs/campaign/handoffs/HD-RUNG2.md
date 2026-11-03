@@ -130,6 +130,20 @@ What the table says:
   budget, but the `F − G` widths and the remaining cells decide the full cover. That is a question for the owner
   and kamx-hd11964.
 
+**Second-derivative entries at Taylor degree 1** (`--deg2=1`, full size): η grows **3.2–4.0×**.
+
+| cell | `η` (deg2 = 3 → 1) | margin 2.4e-6 | margin 2.7e-7 |
+|---|---|---:|---:|
+| #49 c / b | 6.1e-9 → 2.4e-8 / 2.7e-9 → 8.7e-9 | 99 / 277 | 11 / 31 |
+| #46 c / b | 1.0e-8 → 3.6e-8 / 4.7e-9 → 1.6e-8 | 66 / 153 | 7 / 17 |
+
+- **The cost** [e]. 345 of the 784 box products output second-derivative entries. At degree 1 these have 7 output
+  coefficients (instead of 84) and about 13 pairs (instead of 455), so they are about 12× cheaper. With the
+  χ-products on the S-box, the rehearsal's program is about 300 product-equivalents: **about 50–60 CPU-h per cell
+  at #49**.
+- **The choice for the 10² yr rehearsal: `deg2 = 1`.** The degree is a producer parameter; the Lean layer is
+  generic in the monomial list. A 10³-yr run would use `deg2 = 3`.
+
 **HD-SLAB45 note (C3).** The emulated mirrors (`tf_order2m.py`, `tf_order2float.py`) zeroed mode 0 in `(1 − Π_S)`.
 This affects their `G₂` (its majorant and `w₂`) and `r₂`. Their figures are superseded for design by M0b; the bug
 is kept in those tools, marked here.
