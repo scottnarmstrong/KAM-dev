@@ -21,6 +21,8 @@ Diagnostics (the defaults are unchanged by them):
 - `--f-mass=X`: the pair function's scalar mass set to X (the packed radii that `tf_order2m.py` reports for f).
 - `--round=P`: emulated packed rounding (crude). Every product, slow derivative, rescale and scaling adds 2^-P per
   nonzero real or imaginary coefficient (weighted 1.007^|k|) to the scalar `mass`.
+- `--fold`: the bracket constants folded into the derivative factors (`u_j` scaled by `1/(f h_j)` before the
+  products; HD-RUNG2 D5). With `--round` it measures whether folding makes the rounding negligible.
 
 Models: `A` (M, 2K0+1, 2K1+1) complex (the coefficient of u^m, mode (k_c, k_b) at [m, k_c+K0, k_b+K1]), a majorant
 `maj` on the window (4K0+1, 4K1+1), `mass` and `tail` scalars (as `tf_order2m.py`). The bound adds the weighted l1
@@ -50,6 +52,12 @@ FWD_SLOW = "--fwd-slow" in sys.argv
 SCALAR_REDUCE = "--scalar-reduce" in sys.argv      # the out-of-box part as a scalar radius (as tf_order2m.py)
 WEIGHTED_REM = "--weighted-rem" in sys.argv        # the final majorant summed with the weights 1.007^|k|
 RND = 2.0 ** -int(opt("round", "0")) if opt("round", None) else 0.0   # emulated packed rounding (2^-P absolute)
+FOLD = "--fold" in sys.argv                         # the chart scales 1/(f h_j) on the derivative factors (HD-RUNG2 D5)
+
+
+class CL(list):
+    """The bracket constants of a level, with the per-coordinate factors `fj` (for `--fold`)."""
+    fj = None
 NV = 6
 
 
@@ -246,11 +254,19 @@ class RunF:
 
     def bracket(self, a, b, cs, name):
         pairs = (("lc", "u0", cs[0]), ("lb", "u1", cs[1]), ("u2", "u3", cs[2]), ("u4", "u5", cs[3]))
+        fj = getattr(cs, "fj", None)
+        if FOLD and fj is not None:
+            # the chart scales folded into the derivative factors before the products (HD-RUNG2 D5)
+            a = {k_: (self.scaleq(v_, fj[int(k_[1])], "") if k_[0] == "u" else v_) for k_, v_ in a.items()}
+            b = {k_: (self.scaleq(v_, fj[int(k_[1])], "") if k_[0] == "u" else v_) for k_, v_ in b.items()}
+            pairs = tuple((p_, q_, 1) for p_, q_, _ in pairs)
         acc = None
         for p, q, c in pairs:
             t1 = self.mul2(a[p], b[q], "")
             t2 = self.mul2(a[q], b[p], "")
-            d = self.scaleq(self.add2(t1, self.neg(t2, ""), ""), c, "")
+            d = self.add2(t1, self.neg(t2, ""), "")
+            if c != 1:
+                d = self.scaleq(d, c, "")
             acc = d if acc is None else self.add2(acc, d, "")
         acc.name = name
         return acc
@@ -426,12 +442,15 @@ def main():
 
     def consts(level):
         f_ = R0 * s ** (level - 1)
-        return [1 / (f_ * hc[0]), 1 / (f_ * hc[1]), 1 / (f_ * f_ * hc[2] * hc[3]), 1 / (f_ * f_ * hc[4] * hc[5])]
+        out = CL([1 / (f_ * hc[0]), 1 / (f_ * hc[1]), 1 / (f_ * f_ * hc[2] * hc[3]), 1 / (f_ * f_ * hc[4] * hc[5])])
+        out.fj = [1 / (f_ * hc[j]) for j in range(6)]
+        return out
 
     terms = O2M.program(R, Pm, X1, X2, t2m, consts, s, Kc, Kb, planets, omega)
     t2 = time.time()
     summ = dict(cell=cell.get("plan_cell"), K=[K0, K1], s=str(s), fwd_slow=FWD_SLOW, omega=omega, info=info,
                 scalar_reduce=SCALAR_REDUCE, weighted_rem=WEIGHTED_REM, f_mass=f.mass, round=opt("round", None),
+                fold=FOLD,
                 f_l1=float(R.absall(f).sum()), f_maj=float(f.maj.sum()), P_maj=float(Pm.maj.sum()),
                 chi1_flagged=gfl, terms=terms, pair_s=t1 - t0, program_s=t2 - t1, counts=R.count)
     json.dump(summ, open(out_path, "w"), indent=1)

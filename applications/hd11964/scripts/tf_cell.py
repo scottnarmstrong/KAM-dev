@@ -31,6 +31,8 @@ import hd11964_model as HM  # noqa: E402
 PREC = 224
 FB = 200          # fixed-point scale of the output coefficients
 DJ = 4            # jet degree per planet (3 for the models, 4 for the remainder estimate)
+if any(x.startswith("--DJ=") for x in sys.argv):   # HD-RUNG2: forward mode needs 3 + order + 1
+    DJ = int(next(x for x in sys.argv if x.startswith("--DJ=")).split("=", 1)[1])
 
 
 def opt(name, default):

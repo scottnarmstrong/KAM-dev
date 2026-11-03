@@ -34,16 +34,19 @@ def realCell (d : ℕ) : Set (Fin d → ℝ) := {v | ∀ j, |v j| ≤ 1}
 /-- The mode weight `(1 + |k|₁)^q`. -/
 def modeWt (q : ℕ) (k : Fin n → ℤ) : ℝ := (1 + ∑ i, |((k i : ℤ) : ℝ)|) ^ q
 
-/-- **Fourier majorant at real points** (unchanged from v1). -/
-def FMaj (n d q : ℕ) (win : Finset (Fin n → ℤ)) (ρ : (Fin n → ℤ) → ℝ) (τ : ℝ)
+/-- **Fourier majorant at real points (v3).** At every real cell point `v`, `R(·, v)` is the
+absolutely convergent series `Σ_k (a_k(v) + b_k(v)) e(k·θ)` at real `θ`: a per-mode part `a`,
+supported on the window with `‖a_k(v)‖ ≤ ρ k`, and an `ℓ¹` part `b` without mode information,
+`Σ_k (1 + |k|₁)^q ‖b_k(v)‖ ≤ σ` (it absorbs the off-window tail). Nothing is ever spread per mode. -/
+def FMaj (n d q : ℕ) (win : Finset (Fin n → ℤ)) (ρ : (Fin n → ℤ) → ℝ) (σ : ℝ)
     (R : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) : Prop :=
-  ∃ c : (Fin n → ℤ) → (Fin d → ℝ) → ℂ,
-    (∀ v ∈ realCell d, Summable fun k => ‖c k v‖ * modeWt q k) ∧
+  ∃ a b : (Fin n → ℤ) → (Fin d → ℝ) → ℂ,
+    (∀ v ∈ realCell d, ∀ k ∉ win, a k v = 0) ∧
+    (∀ v ∈ realCell d, Summable fun k => ‖b k v‖ * modeWt q k) ∧
     (∀ t : Fin n → ℝ, ∀ v ∈ realCell d,
-      R (rθ t) (ru v) = ∑' k, c k v * KAM.character k (rθ t)) ∧
-    (∀ k ∈ win, ∀ v ∈ realCell d, ‖c k v‖ ≤ ρ k) ∧
-    (∀ v ∈ realCell d,
-      ∑' k, (↑win : Set (Fin n → ℤ))ᶜ.indicator (fun k => ‖c k v‖ * modeWt q k) k ≤ τ)
+      R (rθ t) (ru v) = ∑' k, (a k v + b k v) * KAM.character k (rθ t)) ∧
+    (∀ k ∈ win, ∀ v ∈ realCell d, ‖a k v‖ ≤ ρ k) ∧
+    (∀ v ∈ realCell d, ∑' k, ‖b k v‖ * modeWt q k ≤ σ)
 
 /-! ## S2. Pinned majorant models and their arrays -/
 
@@ -110,9 +113,7 @@ structure MulSpec (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (D q : ℕ) (
     ∀ p ∈ tl, D < monoDeg d (mons p.1) + monoDeg d (mons p.2)
   supp : PinSupp jb M xA Bx ∧ PinSupp jb M xB Bx ∧ PinSupp jb M xC Bx
   big : win ⊆ Big ∧ ∀ k ∈ Bx ∪ win, ∀ l ∈ Bx ∪ win, k + l ∈ Big
-  win_le : ∀ k ∈ win, mulPerMode (d := d) jb M mons D pg Bx win xA xB xC ρA ρB k +
-    (l1 Bx (absAll jb M xA) * τB + τA * l1 Bx (absAll jb M xB) + l1 win ρA * τB +
-      τA * l1 win ρB + τA * τB) ≤ ρC k
+  win_le : ∀ k ∈ win, mulPerMode (d := d) jb M mons D pg Bx win xA xB xC ρA ρB k ≤ ρC k
   tail_le : (∑ k ∈ Big \ win, modeWt q k *
       mulPerMode (d := d) jb M mons D pg Bx win xA xB xC ρA ρB k) +
     (wl1 q Bx (absAll jb M xA) * τB + τA * wl1 q Bx (absAll jb M xB) + wl1 q win ρA * τB +
@@ -157,26 +158,26 @@ def mask_stmt : Prop :=
       TFPinM jb M mons xS q win (fun k => if k ∈ S then ρ k else 0) 0
         (fun θ u => ∑ k ∈ S, KAM.torusCoeff (fun t => f (rθ t) u) k * KAM.character k θ)
 
-/-- **The inverse** (C1): candidate pins `xY`, the residual `E = 1 − g y` modelled (by the
-blocks), `N` explicit Neumann majorants `ν₁ = |E|`, `ν_{m+1} = ν_m ∗ |E|` (`|E| = absAll xE + ρE`
-on `Bx ∪ win`), the unweighted and weighted norms `e₁ < 1`, `e_w < 1`; the uniform remainder
-`‖Y‖₁ e₁^{N+1}/(1 − e₁)` (plus `‖Y‖₁ τE`-type cross terms) on EVERY window mode. -/
+/-- **The inverse** (C1, v3): candidate pins `xY`, the residual `E = 1 − g y` modelled (by the
+blocks) with per-mode part `ρE` and `ℓ¹` part `σE`; `N` explicit Neumann majorants of the per-mode
+part, `ν₁ = |E|ₐ = absAll xE + ρE`, `ν_{m+1} = ν_m ∗ ν₁`; every other term of `y Σ_n E^n` (any
+factor from `σE`, or `n > N`) goes into `σY` through the weighted norm `e_w = ‖E‖_w < 1`:
+`‖Y‖_w (σE / (1 − e_w)² + e_w^{N+1} / (1 − e_w))`. -/
 def inv_stmt : Prop :=
   ∀ (jb : JBook) (M : ℕ) (mons : ℕ → List ℕ) (q N : ℕ) (Bx win Big : Finset (Fin n → ℤ))
-    (xY xE : ℕ → PC) (ρE ρY : (Fin n → ℤ) → ℝ) (τE τY e₁ ew : ℝ)
+    (xY xE : ℕ → PC) (ρE ρY : (Fin n → ℤ) → ℝ) (σE σY ew : ℝ)
     (g E : (Fin n → ℂ) → (Fin d → ℂ) → ℂ) (νs : ℕ → (Fin n → ℤ) → ℝ),
     (∀ θ u, E θ u = 1 - g θ u * pinPoly (d := d) n jb M mons xY θ u) →
-    TFPinM jb M mons xE q win ρE τE E →
-    PinSupp jb M xY Bx → PinSupp jb M xE Bx →
-    l1 Bx (absAll jb M xE) + l1 win ρE + τE ≤ e₁ → e₁ < 1 →
-    wl1 q Bx (absAll jb M xE) + wl1 q win ρE + τE ≤ ew → ew < 1 →
+    TFPinM jb M mons xE q win ρE σE E →
+    PinSupp jb M xY Bx → PinSupp jb M xE Bx → win ⊆ Big →
+    (∀ k ∈ Bx ∪ win, ∀ l ∈ Bx ∪ win, k + l ∈ Big) →
+    wl1 q Bx (absAll jb M xE) + wl1 q win ρE + σE ≤ ew → ew < 1 →
     (∀ k, νs 1 k = absAll jb M xE k + (if k ∈ win then ρE k else 0)) →
     (∀ m, 1 ≤ m → ∀ k, νs (m + 1) k = mconv (Bx ∪ win) (νs m) (νs 1) k) →
-    (∀ k ∈ win, (∑ m ∈ Finset.Icc 1 N, mconv Bx (absAll jb M xY) (νs m) k) +
-      l1 Bx (absAll jb M xY) * (τE / (1 - e₁) + e₁ ^ (N + 1) / (1 - e₁)) ≤ ρY k) →
+    (∀ k ∈ win, ∑ m ∈ Finset.Icc 1 N, mconv Bx (absAll jb M xY) (νs m) k ≤ ρY k) →
     ((∑ k ∈ Big \ win, modeWt q k * ∑ m ∈ Finset.Icc 1 N, mconv Bx (absAll jb M xY) (νs m) k) +
-      wl1 q Bx (absAll jb M xY) * (τE / (1 - ew) + ew ^ (N + 1) / (1 - ew)) ≤ τY) →
-    TFPinM jb M mons xY q win ρY τY (fun θ u => (g θ u)⁻¹)
+      wl1 q Bx (absAll jb M xY) * (σE / (1 - ew) ^ 2 + ew ^ (N + 1) / (1 - ew)) ≤ σY) →
+    TFPinM jb M mons xY q win ρY σY (fun θ u => (g θ u)⁻¹)
 
 /-! ## S4. Forward mode at real points -/
 

@@ -20,8 +20,8 @@ Worker kamx-hd-layer, branch `hd-layer`, from 3 November 2026.
   - The full 53-cell run is a separate decision.
 - **Print** `HD-RUNG2 LEAN DONE <sha>` at the rehearsal.
 
-**Status: M0a audited (AUDIT-HD-RUNG2-M0a: approve with changes) and revised (v2); M0c done (folding chosen);
-M0b (the real forward-mode mirror) next.** No Lean module is built yet. The v2 draft type-checks as `Prop`s
+**Status: M0a audited (approve with changes), revised (v2), and S1 refined (v3, below); M0c done (folding);
+M0b running: #49 measured (η 6.1e-9 / 2.7e-9), the rehearsal candidates next.** No Lean module is built yet. The v2 draft type-checks as `Prop`s
 (`docs/campaign/studies/HD-RUNG2/Rung2Draft.lean.txt`, `lake env lean` exit 0).
 
 ## AUDIT-HD-RUNG2-M0a and the v2 changes
@@ -43,6 +43,77 @@ what v2 does about it. Where the audit text and v2 differ, v2 is in the draft.
 | **R6** interface gaps | **K8** (`CoversReps` for #47's sub-cells) added. K3/K4 state that `homSol` is real at real points. K5 covers the masks and second order. |
 | **R7** rules | The per-cell production theorems are an **opt-in application library inside `applications/hd11964`** (rule 8; to be agreed with kamx-hd11964). S7's hypotheses are only `= true` kernel checks and discharged K-lemmas. **The "about 15 more digit bits" for folding is withdrawn:** folded derivative models are chart-coordinate derivatives of size O(1)–O(10). M0b measures the largest coefficient. |
 | N1–N6 | N1: v2 opens only `KAM.CertificateSharp.*`, so `KAM.character` is qualified. N2: core `cellMap`. N3, N5, N6: adopted. N4: `ν'` gets an enclosure, and the chart leaves stay at `ν`. |
+
+## v3 of S1 (found while building M0b): the `ℓ¹` part `σ`
+
+v2's C1 fix spread an `ℓ¹` term (the Neumann remainder, the witnesses' scalar parts, the cross terms with tails)
+uniformly over the window. That multiplies it by 35k–60k window modes at every step. The first M0b run showed it:
+`η ≈ 4·10⁵` on the small box.
+
+**v3 `FMaj`** (`Rung2Draft.lean.txt`, type-checked):
+- `R(·, v) = Σ_k (a_k(v) + b_k(v)) e(k·θ)`.
+- The per-mode part `a` is supported on the window, with `‖a_k(v)‖ ≤ ρ k`.
+- The `ℓ¹` part `b` has `Σ_k (1 + |k|₁)^q ‖b_k(v)‖ ≤ σ`, with no mode information. It absorbs the off-window
+  tail, so `τ` is gone.
+
+**The blocks.**
+- Products: the cross terms go into `σ` through the submultiplicative weighted norm (`MulSpec.win_le` has no
+  cross terms now).
+- `.inv`: the Neumann majorants act on the per-mode part; every term with a factor from `σE`, or of order
+  `> N`, gives `‖Y‖_w (σE/(1 − e_w)² + e_w^{N+1}/(1 − e_w))`.
+- The witnesses: `σχ = σE / min_S |k·ω|`.
+- `(1 − Π_S)` and `Π_S` keep `σ`.
+- The angle derivative drops the weight order of `σ`.
+- `.bound` is `Σ_win ρ + σ`.
+
+This supersedes v2's "uniform remainder on every window mode" (C1); C1's substance stands.
+
+## M0b (measured, float mirror): real forward mode
+
+`applications/hd11964/scripts/tf_fwd.py`:
+- the leaves' bundles to second order from degree-6 jets (`tf_cell.py --DJ=6 --R0=1`), folded into chart
+  coordinates;
+- the pair function by the bundle algebra (`dS = Y dr₂/2`, `dY = −Y² dS`, and their second derivatives), with
+  Newton candidates and `inv` with `N = 8`;
+- `ω` θ-constant;
+- `χ₁` (to order 2) and `χ₂` (to order 1) by homological witnesses: the candidate by per-mode Taylor division,
+  `E = Π_S rhs − (ω·D)χc`, `|E|_k / min |k·ω|`;
+- their derivatives from the differentiated homological equation;
+- `r₁`, `r₂` with the mode-0-keeping mask (C3);
+- the brackets in chart coordinates, with no constants (folding);
+- `T₁`–`T₅`, `F − Λ`;
+- every product counted.
+
+**#49** (box 363 × 43, `S` = 80 × 20; 886 s, 7.15 GB max RSS under the 8 GB cap):
+
+| planet | `a₁` | `a₂` | `a₃` | `a₄` (poly / rem) | `a₅` (poly / rem) | **`η`** | `F − Λ` (poly / rem) |
+|---|---:|---:|---:|---|---|---:|---|
+| c | 6.3e-10 | 1.2e-10 | 9.9e-11 | 3.2e-10 / 2.0e-9 | 2.8e-9 / 3.1e-9 | **6.15e-9** | 3.200e-5 / 5.7e-8 |
+| b | 3.3e-12 | 1.4e-12 | 3.9e-13 | 1.4e-9 / 7.5e-10 | 5.8e-10 / 6.0e-10 | **2.71e-9** | 8.528e-5 / 3.0e-7 |
+
+What the table says:
+- **Against the emulated forward mode** (HD-SLAB45, #49: 1.54e-7 / 1.57e-7), η is **25× / 58× smaller**. The
+  remainders are now about the size of the polynomial parts. kamx-hd11964's float term-by-term `η_c` is 1.98e-9.
+- **Margins at 10² yr** (2.4e-6): **390× / 890×**.
+- **Against 2.7e-7** (the 10³-yr budget): **44× / 100×** on #49 [mm]. Whether the 10³-yr rung becomes feasible
+  on the current cover is the owner's question, once the remaining cells are mirrored.
+- **The emulation was pessimistic.** Its `(D + 2)·rel·|∂A|` rule overstated the derivative remainders by one to
+  two orders.
+
+**Cost.**
+- The program is **784 box × box products and 90 θ-constant products**, against 72 products in the rehearsed
+  program.
+- Order-2 bundle products dominate: one is 1 + 12 + 84 products.
+- From the rehearsal's #49 unit costs (13.9 CPU-h for the 72-product program, linear blocks included):
+  **about 150–180 CPU-h per cell [e]**, so about 300–350 CPU-h for the 2-cell rehearsal, roughly two weeks at one
+  Lean process at a time.
+- **Reduction to test next (M0b):** most products output second-derivative entries. With these margins those
+  entries can be degree-≤ 1 Taylor models with the rest in their majorants: output monomials 7 instead of 84, about
+  9× cheaper per product, and an estimated 4–5× on the program. The mirror measures what that costs in `η`.
+
+**HD-SLAB45 note (C3).** The emulated mirrors (`tf_order2m.py`, `tf_order2float.py`) zeroed mode 0 in `(1 − Π_S)`.
+This affects their `G₂` (its majorant and `w₂`) and `r₂`. Their figures are superseded for design by M0b; the bug
+is kept in those tools, marked here.
 
 ## M0c (measured): the rounding fix is **folding**
 

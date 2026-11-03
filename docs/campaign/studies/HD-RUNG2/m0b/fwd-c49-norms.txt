@@ -1,0 +1,71 @@
+  P        ()       poly 3.764e-04 maj 3.571e-07 mass 1.811e-20 tail 1.335e-20
+  P        (0,)     poly 1.135e-02 maj 3.495e-05 mass 5.244e-19 tail 2.057e-18
+  P        (1,)     poly 2.108e-04 maj 4.136e-07 mass 1.038e-19 tail 2.102e-19
+  P        (2,)     poly 3.227e-03 maj 1.213e-05 mass 8.581e-20 tail 3.920e-19
+  P        (3,)     poly 5.089e-03 maj 2.559e-05 mass 9.908e-20 tail 5.326e-19
+  P        (4,)     poly 3.085e-04 maj 8.040e-07 mass 8.994e-20 tail 3.308e-19
+  P        (5,)     poly 3.093e-04 maj 7.967e-07 mass 8.391e-20 tail 3.217e-19
+  P        (0, 0)   poly 6.632e-01 maj 6.209e-03 mass 2.772e-17 tail 1.753e-16
+  P        (0, 1)   poly 4.076e-03 maj 2.078e-05 mass 4.450e-18 tail 2.167e-17
+  P        (0, 2)   poly 1.818e-01 maj 2.302e-03 mass 5.642e-18 tail 3.969e-17
+  P        (0, 3)   poly 3.258e-01 maj 5.127e-03 mass 6.085e-18 tail 5.641e-17
+  P        (0, 4)   poly 5.672e-03 maj 3.481e-05 mass 4.072e-18 tail 2.366e-17
+  P        (0, 5)   poly 5.716e-03 maj 3.436e-05 mass 3.714e-18 tail 2.254e-17
+  P        (1, 1)   poly 2.545e-04 maj 2.043e-06 mass 8.574e-19 tail 2.719e-18
+  P        (1, 2)   poly 1.245e-03 maj 5.499e-06 mass 6.410e-19 tail 3.223e-18
+  P        (1, 3)   poly 2.038e-03 maj 1.029e-05 mass 7.386e-19 tail 3.932e-18
+  P        (1, 4)   poly 3.511e-04 maj 2.903e-06 mass 7.248e-19 tail 3.378e-18
+  P        (1, 5)   poly 3.521e-04 maj 2.848e-06 mass 6.834e-19 tail 3.272e-18
+  P        (2, 2)   poly 6.387e-02 maj 8.074e-04 mass 1.186e-18 tail 9.891e-18
+  P        (2, 3)   poly 1.103e-01 maj 1.869e-03 mass 1.264e-18 tail 1.587e-17
+  P        (2, 4)   poly 1.807e-03 maj 1.054e-05 mass 6.619e-19 tail 4.093e-18
+  P        (2, 5)   poly 1.813e-03 maj 1.045e-05 mass 6.034e-19 tail 3.895e-18
+  P        (3, 3)   poly 2.346e-01 maj 3.842e-03 mass 2.069e-18 tail 2.972e-17
+  P        (3, 4)   poly 2.971e-03 maj 2.030e-05 mass 7.429e-19 tail 4.928e-18
+  P        (3, 5)   poly 2.981e-03 maj 2.030e-05 mass 7.324e-19 tail 4.788e-18
+  P        (4, 4)   poly 7.919e-04 maj 5.729e-06 mass 6.247e-19 tail 3.896e-18
+  P        (4, 5)   poly 5.849e-04 maj 5.470e-06 mass 6.015e-19 tail 3.888e-18
+  P        (5, 5)   poly 8.117e-04 maj 5.621e-06 mass 5.554e-19 tail 3.601e-18
+  chi1     ()       poly 8.388e-05 maj 1.001e-07 mass 1.090e-19 tail 0.000e+00
+  chi1     (0,)     poly 7.148e-04 maj 2.662e-06 mass 1.207e-13 tail 0.000e+00
+  chi1     (1,)     poly 2.953e-05 maj 4.693e-07 mass 8.447e-18 tail 0.000e+00
+  chi1     (2,)     poly 1.478e-04 maj 2.760e-07 mass 5.589e-19 tail 0.000e+00
+  chi1     (3,)     poly 1.777e-04 maj 4.204e-07 mass 6.891e-19 tail 0.000e+00
+  chi1     (4,)     poly 6.803e-04 maj 6.646e-07 mass 5.252e-19 tail 0.000e+00
+  chi1     (5,)     poly 6.802e-04 maj 6.577e-07 mass 4.904e-19 tail 0.000e+00
+  chi1     (0, 0)   poly 1.317e-02 maj 5.331e-04 mass 2.675e-07 tail 0.000e+00
+  chi1     (0, 1)   poly 4.492e-04 maj 8.388e-06 mass 1.805e-11 tail 0.000e+00
+  chi1     (0, 2)   poly 3.716e-03 maj 4.283e-05 mass 6.192e-13 tail 0.000e+00
+  chi1     (0, 3)   poly 3.857e-03 maj 7.642e-05 mass 7.634e-13 tail 0.000e+00
+  chi1     (0, 4)   poly 6.387e-04 maj 9.360e-06 mass 5.817e-13 tail 0.000e+00
+  chi1     (0, 5)   poly 6.717e-04 maj 9.014e-06 mass 5.432e-13 tail 0.000e+00
+  chi1     (1, 1)   poly 8.058e-05 maj 3.620e-06 mass 1.239e-15 tail 0.000e+00
+  chi1     (1, 2)   poly 7.398e-05 maj 9.839e-07 mass 4.396e-17 tail 0.000e+00
+  chi1     (1, 3)   poly 8.531e-05 maj 1.029e-06 mass 5.392e-17 tail 0.000e+00
+  chi1     (1, 4)   poly 1.936e-04 maj 3.745e-06 mass 4.198e-17 tail 0.000e+00
+  chi1     (1, 5)   poly 1.949e-04 maj 3.689e-06 mass 3.924e-17 tail 0.000e+00
+  chi1     (2, 2)   poly 1.244e-03 maj 7.843e-06 mass 8.904e-18 tail 0.000e+00
+  chi1     (2, 3)   poly 1.340e-03 maj 1.559e-05 mass 1.173e-17 tail 0.000e+00
+  chi1     (2, 4)   poly 1.036e-04 maj 1.012e-06 mass 3.873e-18 tail 0.000e+00
+  chi1     (2, 5)   poly 1.093e-04 maj 9.501e-07 mass 3.536e-18 tail 0.000e+00
+  chi1     (3, 3)   poly 3.384e-03 maj 3.151e-05 mass 2.227e-17 tail 0.000e+00
+  chi1     (3, 4)   poly 1.227e-04 maj 1.071e-06 mass 4.397e-18 tail 0.000e+00
+  chi1     (3, 5)   poly 1.229e-04 maj 1.091e-06 mass 4.333e-18 tail 0.000e+00
+  chi1     (4, 4)   poly 7.447e-04 maj 3.770e-06 mass 3.618e-18 tail 0.000e+00
+  chi1     (4, 5)   poly 5.972e-04 maj 3.807e-06 mass 3.481e-18 tail 0.000e+00
+  chi1     (5, 5)   poly 7.560e-04 maj 3.685e-06 mass 3.219e-18 tail 0.000e+00
+  chi info {'E_l1': 4.799222952267001e-07, 'kmin': 0.1744463285877434}
+  G2       ()       poly 1.126e-07 maj 1.173e-08 mass 6.335e-17 tail 2.573e-20
+  G2       (0,)     poly 2.994e-06 maj 2.138e-06 mass 1.401e-10 tail 1.945e-18
+  G2       (1,)     poly 1.182e-07 maj 2.350e-08 mass 9.479e-15 tail 1.840e-19
+  G2       (2,)     poly 1.042e-06 maj 6.493e-07 mass 1.829e-15 tail 4.436e-19
+  G2       (3,)     poly 1.699e-06 maj 1.299e-06 mass 2.880e-15 tail 5.916e-19
+  G2       (4,)     poly 1.047e-07 maj 3.547e-08 mass 3.451e-16 tail 2.622e-19
+  G2       (5,)     poly 9.976e-08 maj 3.548e-08 mass 3.250e-16 tail 2.564e-19
+  chi2     ()       poly 2.752e-08 maj 1.339e-09 mass 3.631e-16 tail 0.000e+00
+  chi2     (0,)     poly 4.483e-07 maj 1.430e-07 mass 1.205e-09 tail 0.000e+00
+  chi2     (1,)     poly 1.408e-08 maj 6.750e-09 mass 8.048e-14 tail 0.000e+00
+  chi2     (2,)     poly 1.921e-07 maj 2.522e-08 mass 1.049e-14 tail 0.000e+00
+  chi2     (3,)     poly 3.819e-07 maj 4.617e-08 mass 1.651e-14 tail 0.000e+00
+  chi2     (4,)     poly 4.717e-08 maj 8.421e-09 mass 1.978e-15 tail 0.000e+00
+  chi2     (5,)     poly 4.673e-08 maj 8.379e-09 mass 1.863e-15 tail 0.000e+00
