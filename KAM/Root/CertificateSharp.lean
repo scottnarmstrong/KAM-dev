@@ -112,6 +112,7 @@ public import KAM.CertificateSharp.PackedTF.Fast
 public import KAM.CertificateSharp.PackedTF.Kepler
 public import KAM.CertificateSharp.PackedTF.KeplerExp
 public import KAM.CertificateSharp.PackedTF.Major
+public import KAM.CertificateSharp.PackedTF.MajorMul
 public import KAM.CertificateSharp.PackedTF.Mask
 public import KAM.CertificateSharp.PackedTF.Model
 public import KAM.CertificateSharp.PackedTF.ModelS
