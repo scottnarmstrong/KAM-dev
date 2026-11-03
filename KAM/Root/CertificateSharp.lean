@@ -122,6 +122,7 @@ public import KAM.CertificateSharp.PackedTF.Ramp
 public import KAM.CertificateSharp.PackedTF.RampM
 public import KAM.CertificateSharp.PackedTF.Tests
 public import KAM.CertificateSharp.PackedTF.Wiener
+public import KAM.CertificateSharp.PackedTF.WienerDeriv
 public import KAM.CertificateSharp.Sharp
 public import KAM.CertificateSharp.SharpEngine
 public import KAM.CertificateSharp.Sound
