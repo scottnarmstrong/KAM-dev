@@ -1,0 +1,61 @@
+/-
+Copyright (c) 2026. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+public import SJSUFull.Analysis.Recorded
+public import SJSUFull.Arithmetic.PlanarSummary
+import Mathlib.Tactic.NormNum
+
+/-!
+Connect the literal planar log reduction to the trajectory theorem.
+The local hypotheses include coverage of the actual steps by the recorded
+norm bounds. This module does not compute the underlying polynomial steps.
+-/
+public section
+noncomputable section
+namespace SJSUAnalysis.PlanarRecords
+open PlanarSummary
+
+@[expose] def fmt : RecordFormat Summary Row :=
+  ⟨appendRow, Summary.weighted, Row.frame, Row.inverse, fun _ _ ↦ rfl⟩
+
+@[expose] def start (s : Summary) :=
+  recordC s.peakStart * ((1/10^21:ℝ) + 1/2^160)
+
+@[expose] def fits (s : Summary) : Prop :=
+  Costs 4000000 12000000 (2/10^32) (2/10^16) 1 (2*(1/2^160)) (24/2^96)
+    (start s) (recordZ s.weighted)
+
+theorem fitsForward : fits forwardSummary := by
+  constructor <;> norm_num [start,forwardSummary,recordC,recordZ,summed,otherTerms]
+
+theorem fitsBackward : fits backwardSummary := by
+  constructor <;> norm_num [start,backwardSummary,recordC,recordZ,summed,otherTerms]
+
+/-- The outstanding numerical hypotheses, parameterized by the supplied rows. -/
+@[expose] def Evidence (rows : List Row) (s : Summary) (κ : ℝ) (m : Fin 3 → ℝ)
+    (z : State 2) (v : ℕ → Vertex (Configuration 2)) : Prop :=
+  ∃ (j : ℕ → PathData 2) (B C : ℕ → ℝ),
+    RecordedPass fmt rows s.peakStart κ m z 4000000 v j planarTolerance B C
+      12000000 (24/2^96) (1/2^160)
+
+theorem enclosure {κ : ℝ} {c m : Fin 3 → ℝ} {z x₀ : State 2}
+    {v v' : ℕ → Vertex (Configuration 2)}
+    (hm : MassTest κ c m planarTolerance)
+    (hp : Evidence forwardRows forwardSummary κ m z v)
+    (hn : Evidence backwardRows backwardSummary κ m (flip z) v')
+    (hx : ‖x₀-z‖ ≤ 1/10^21) :
+    Enclosed κ c x₀ 1000000 4000000 v v' := by
+  obtain ⟨_,_,_,hp⟩ := hp
+  obtain ⟨_,_,_,hn⟩ := hn
+  have pm := hp.measured (empty := empty) (final := forwardSummary) (ρ := 1/10^21) rfl
+    forwardReduction fitsForward (by norm_num) (by norm_num)
+  have nm := hn.measured (empty := empty) (final := backwardSummary) (ρ := 1/10^21) rfl
+    backwardReduction fitsBackward (by norm_num) (by norm_num)
+  rw [show (1000000:ℝ) = years 4000000 by norm_num [years]]
+  exact pm.both nm (by decide) planarAdmissible hm (planarRegime hm.gravity hm.exact)
+    (by norm_num) hx
+
+end SJSUAnalysis.PlanarRecords
+end

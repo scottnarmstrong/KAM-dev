@@ -1,6 +1,6 @@
 # Following the full SJSU orbit in a moving basis
 
-Research note, 20 December 2026. Project baseline `b6af80d73`. This note reports experiments in a separate workspace. The implementation and traces are outside KAM-dev. This note changes no theorem, frozen statement or trust policy.
+Research note, 20 December 2026. Project baseline `b6af80d73`. The [opt-in Lean application](../../applications/sjsu/validated/README.md) contains proofs and worked examples. The external trajectory checker and long traces are outside KAM-dev. The project's frozen statements and trust policy are unchanged.
 
 ## Why reconsider direct integration?
 
@@ -14,7 +14,7 @@ The question becomes quantitative. Can one initial basis keep both the transport
 
 For each orbit the target is existence, uniqueness, disjoint radial annuli and bounds on the instantaneous heliocentric osculating semimajor axes and eccentricities, at **every real time** in the stated interval. The Sun moves. Jupiter, Saturn and Uranus interact with it and with one another. The masses are fixed. The calculation does not address the other planets, relativistic corrections, observational uncertainty, quasiperiodicity or asymptotic stability.
 
-A separate Lean development proves the analytic implication from finite local tests for the linear method. This includes a translation to the project's moving-Sun equations, osculating elements and barycentric formulation. The end-to-end planar Lean proof covers one quarter year each way, with a starting radius of $10^{-22}$ in physical Cartesian coordinates. The long checks still depend on external code and its arithmetic. The wide-cube argument has additional external interval calculations. None of these full-system runs is a sealed Lean result or a native Lean certificate under [D77](../DECISIONS.md).
+The [Lean statements](../../applications/sjsu/validated/SJSUFull/Bridge/FullSJSU.lean) prove the analytic implication from finite local tests for the linear method. This includes a translation to the project's moving-Sun equations, osculating elements and barycentric formulation. The end-to-end planar Lean proof covers one quarter year each way, with a starting radius of $10^{-22}$ in physical Cartesian coordinates. For one million years, Lean also checks the reduction of the 400 block summaries in each direction. Proving that every step supplies the required data still depends on external code and its arithmetic. The wide-cube argument has additional external interval calculations. None of these full-system runs is a sealed Lean result or a native Lean certificate under [D77](../DECISIONS.md).
 
 The published [secular result](../results/SJSU.md) remains a different statement. It confines a box in six secular variables for five billion years for an explicit averaged polynomial. Its eccentricity proxy uses the reference actions. The following calculations use the physical relative velocities.
 
@@ -65,7 +65,7 @@ $$
 
 Here $K$ is the state dimension and $u,\sigma$ are the grids for the state and the variation. The last two terms cover rounding at the joins. For the spatial case use $2\ell_B(r)^2$ in place of $\ell_B(r)^2$. Crucially, the **leading term is just $r$**. Even a modest constant greater than one there would spoil a four-million-step bound.
 
-The increment $\Delta_j(r)$ is a quadratic polynomial with nonnegative coefficients. Take $R$ bounding $\lVert F_0^{-1}\rVert(\rho+u)$ for physical radius $\rho$. Set $\beta_j=\Delta_j(R)/R$ and test $\sum_j\beta_j\le0.9$ and $\ell_6(10R)<0.01$, with $B\le6$. For $d_j=1-\sum_{k<j}\beta_k$ one has
+The increment $\Delta_j(r)$ is a quadratic polynomial with nonnegative coefficients. Take $R$ bounding $\lVert F_0^{-1}\rVert(\rho+u)$ for physical radius $\rho$. Set $\beta_j=\Delta_j(R)/R$ and test $\sum_j\beta_j\le0.9$ and $\ell_6(10R)<0.01$, with $B\le6$. For $d_j=1-\sum_{k\lt j}\beta_k$ one has
 
 $$
 \frac{R}{d_j}+\Delta_j(R/d_j)
@@ -125,7 +125,7 @@ The physical columns give a Jupiter–Saturn distance above 3.427 AU. The last t
 
 There is a concrete conditional calculation. Suppose that a single appropriately scaled basis on a time interval of length $T$ years has $B=O(1)$ and $C=O(T)$. The quadratic cost over $O(T)$ steps is $O(T^2 R^2)$. Keeping this small compared with $R$ suggests $R=O(T^{-2})$ and physical starting radius $O(T^{-3})$. The corresponding state and variation defect targets scale as $T^{-4}$ and $T^{-2}$. These are sufficient scales for this particular estimate.
 
-A prototype with 224 state and 104 variation fractional bits, degrees 94 and 57, targets $E=2\cdot10^{-44}$ and $D=2\cdot10^{-22}$. A separate uniform scalar comparison, with a measured comparison ratio below 0.996 and a maximum growth factor of 101, works for a billion years with $B\le6$, $C\le1.2\cdot10^{10}$ and a planar physical radius of $10^{-31}$. Only the first 2,500 years each way have been run at this precision. Those runs use rescaled million-year frames to test the arithmetic near the initial time. Extrapolating those timings gives roughly 3,500 CPU hours for one pass in both directions. Generating the trajectory is sequential within each direction. Once the starting records exist, individual blocks can be checked independently and their shared endpoints compared exactly.
+A prototype with 224 state and 104 variation fractional bits, degrees 94 and 57, targets $E=2\cdot10^{-44}$ and $D=2\cdot10^{-22}$. A separate uniform scalar comparison, with a rationally checked ratio below 0.996 and a maximum growth factor of 101, works for a billion years with $B\le6$, $C\le1.2\cdot10^{10}$ and a planar physical radius of $10^{-31}$. Only the first 2,500 years each way have been run at this precision. Those runs use rescaled million-year frames to test the arithmetic near the initial time. Extrapolating those timings gives roughly 3,500 CPU hours for one pass in both directions. Generating the trajectory is sequential within each direction. Once the starting records exist, individual blocks can be checked independently and their shared endpoints compared exactly.
 
 A separate, unvalidated one-year-step fourth-order splitting pilot reached a billion years in each direction. Refitting one basis to the sampled history gave $BC/T$ of about 32 forward and 33 backward. These are sparse samples of a floating calculation. The relative error in the invariant skew form grew to 0.455 and 0.346, respectively. Reducing the step to half a year in a shorter trial changed the sampled conditioning. These figures support testing the approach at intermediate horizons. They do not establish the needed bounds at a billion years.
 
