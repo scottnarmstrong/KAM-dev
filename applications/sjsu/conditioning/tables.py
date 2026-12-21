@@ -50,7 +50,8 @@ def main():
         for ch in d['checks']:
             print(tag + '| %s | every step | %.4f | %.4f | %.2f |' % (
                 flow(ch), ch['B'], ch['C'] / d['years'], ch['BC_over_T']))
-        for ch in d.get('checks_unfinished', []) if not d['checks'] else []:
+        finished = {(c['scheme'], c['h']) for c in d['checks']}
+        for ch in [c for c in d.get('checks_unfinished', []) if (c['scheme'], c['h']) not in finished]:
             print(tag + '| %s | every step of the first %.0f million years | %.4f | %.4f | %.2f |' % (
                 flow(ch), ch['years_covered'] / 1e6, ch['B'], ch['C'] / d['years'], ch['BC_over_T']))
         s = d['fit']['sampled']

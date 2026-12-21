@@ -118,7 +118,7 @@ def main():
     print('|---|---|---:|---:|---:|---|---|---|---:|---|---:|---:|')
     for d in bases:
         k = d['log10_years']
-        checks = d['checks'] or d.get('checks_unfinished', [])  # an interrupted check covers part of the run
+        checks = d['checks'] + d.get('checks_unfinished', [])   # an interrupted check covers part of the run
         if k not in CASES or not checks:
             continue
         fine = [c for c in checks if c['h'] <= 0.5]            # every step, accurate flows only
