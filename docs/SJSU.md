@@ -1,6 +1,6 @@
 # SJSU HQ · Sun, Jupiter, Saturn and Uranus
 
-**Updated 21 Dec 2026 at 20:22 UTC** · [Update history](https://github.com/scottnarmstrong/KAM-dev/commits/main/docs/SJSU.md) · [Research note](explorations/sjsu-full-validated-integration.md) · [Lean application](../applications/sjsu/validated/README.md) · [Native proofs and cluster guide](../applications/sjsu/native/README.md) · [Campaign HQ](../README.md)
+**Updated 21 Dec 2026 at 20:35 UTC** · [Update history](https://github.com/scottnarmstrong/KAM-dev/commits/main/docs/SJSU.md) · [Research note](explorations/sjsu-full-validated-integration.md) · [Lean application](../applications/sjsu/validated/README.md) · [Native proofs and cluster guide](../applications/sjsu/native/README.md) · [Campaign HQ](../README.md)
 
 **Can the four bodies stay in separated orbits for a million years each way?**
 For specified initial data and fixed masses, an external calculation has passed all the local tests over that interval in both the planar and spatial models. The saved planar records now also pass the global checks from **−8,025,000 to +10,000,000 years** at a smaller starting radius. The Lean replay is checking the first million years each way. The next cluster targets are **10 million and 100 million years**. For one billion years the [latest paired measurements](#what-rust-changes-at-one-billion-years) suggest **36,600 CPU-hours** for the linear proof blocks, or **48,100** with a particular checkpoint preparation schedule. This assumes every test passes.
@@ -136,6 +136,21 @@ The [checkpoint tools](../applications/sjsu/native/checkpoints/README.md) can re
 
 A cluster can check different blocks concurrently once the checkpoints are available. A trial over 100,000 years in each direction corrected 40 proposed blocks in two passes and passed the endpoint tolerances. The number of passes needed over much longer intervals is still unknown.
 
+### Current cluster estimates
+
+The [latest matched trials](../applications/sjsu/native/bench/README.md#matched-trials-at-four-durations) use the Rust/C proposal generator and Lean's batched arithmetic. At every setting we checked **only 2,500 years each way** near the epoch. Identical proposals also passed the symmetric checker with the same six conclusions and assumption lists. The saving is relative to that comparison, which already includes Rust.
+
+| Target each way | Physical radius | Blocks both ways | Saving | CPU h both ways | Wall h on 4,096 workers |
+|---|---:|---:|---:|---:|---:|
+| 10 million years | $10^{-25}$ | 8,000 | 23.7% | **336** | 0.12 |
+| 100 million years | $10^{-28}$ | 80,000 | 26.8% | **3,687** | 1.32 |
+| 1 billion years | $10^{-31}$ | 800,000 | 20.0% | **36,638** | 12.82 |
+| 10 billion years | $10^{-34}$ | 8,000,000 | 7.0% | **735,666** | 256.69 |
+
+The [allocation model](../applications/sjsu/native/allocation/README.md) assumes one thread per worker at 70% of measured speed. Each worker handles up to 2, 20, 196 or 1,954 blocks. These estimates include generating polynomials and checking the proof of each block. They exclude finding and correcting the checkpoint tables, transfers, startup, queues, failed attempts, joining the proofs and auditing the result. They assume the linear test passes throughout. A cluster trial should measure the full cost of a small number of blocks before requesting a large allocation.
+
+### Earlier timing comparisons
+
 **Compiled Lean replay in both directions.** We compared complete 2,500-year block proofs using the standard axioms plus `native_decide`. We tested the first block in each direction for the 10-million, one-billion and ten-billion-year settings, and the first two in each direction for the 100-million-year settings. Both methods proved the same six conclusions for each short interval, with identical lists of assumptions. The [calculator and measured inputs](../applications/sjsu/native/bench/README.md) let you change the worker count, array size or speed.
 
 | Target each way | Blocks | Lean only, CPU h | With C/GMP, CPU h | 256 cores with C | 1,024 cores with C |
@@ -156,7 +171,7 @@ At Jaume's suggestion we also tried a separate C/GMP program. It proposes coeffi
 | 10 million years | 248.67 | 213.38 | 14.2% | 474 |
 | 100 million years | 284.30 | 243.98 | 14.2% | 5,422 |
 
-The [driver option](../applications/sjsu/native/README.md#faster-interval-tests) works for all four longer settings. The ten-billion-year projection still uses the original tests. The fixed million-year schedule uses its own checker.
+The [driver option](../applications/sjsu/native/README.md#faster-interval-tests) works for all four longer settings. The fixed million-year schedule uses its own checker.
 
 ### What Rust changes at one billion years
 
@@ -187,7 +202,7 @@ The actual number of corrections is open. The estimate leaves out the initial pi
 
 **Ten billion years is an exploratory target.** The [new Lean checker](../applications/sjsu/validated/SJSUFull/TenGyr/Result.lean) keeps the 160-bit state and 96-bit frame grids. It increases precision for the inverse-cube forces and tightens the residual and join tests. At physical radius $10^{-34}$, the normalized error charge is at most 0.839830 against a budget of 0.9. This requires all 40 billion quarter-year tests in each direction and a proposed inverse norm of at most $10^{11}$. The [earlier bound of 0.854776](../applications/sjsu/validated/SJSUFull/Long/HighTrace.lean) concerns a different set of tolerances.
 
-The two new proofs at these settings cover **±2,500 years**. They took 458 and 413 CPU seconds with C proposals. We know little yet about how those costs or the conditioning will change at late times. Both the mathematics and the timing refer to a fixed-mass Newtonian model.
+At these settings the two proofs cover **±2,500 years**. They took 458 and 413 CPU seconds with the original C-assisted method and 314 and 348 CPU seconds with Rust/C proposals and the batched checker. We know little yet about how those costs or the conditioning will change at late times. Both the mathematics and the timing refer to a fixed-mass Newtonian model.
 
 **Why the checkpoint tolerance matters.** The 224/104-bit prototype passed 10,000 individual steps and failed its original terminal comparison. The matrix discrepancy was $5.16\cdot10^{-22}$, about 9.75 times that limit. The same trial passed a separate test that allows a larger discrepancy once every 10,000 steps. The proof must charge each such boundary.
 
@@ -197,6 +212,7 @@ The first pair used 5.53 GB of local scratch space. Lean rebuilt the three final
 
 ## Milestones
 
+- **21 Dec 2026, 20:33 UTC** · Verified [matched proof timings at all four long durations](../applications/sjsu/native/bench/README.md#matched-trials-at-four-durations). The new projections for the first two targets are 336 and 3,687 CPU hours for both directions.
 - **21 Dec 2026, 20:22 UTC** · Joined ±800,000 years using 640 compiled decisions. There are now 4,800,002 starting dates for intervals of ±100,000 years. The larger correlated starting region uses 641 compiled decisions.
 - **21 Dec 2026, 19:48 UTC** · [Proved what a quadratic calculation would need](https://github.com/scottnarmstrong/KAM-dev/commit/3c7e5bfc9e8d58664901298f8f22e0447ee6d283) to reach larger boxes over 10 million, 100 million and one billion years. The trajectory and curvature tests remain open.
 - **21 Dec 2026, 19:43 UTC** · [Proved that the batched arithmetic gives the same answer](https://github.com/scottnarmstrong/KAM-dev/commit/f85ef3386c003955a1fcf8e366fc81724b517790) and measured a 20.0% saving with Rust/C proposals at the billion-year settings.
