@@ -1,6 +1,6 @@
 # SJSU HQ · Sun, Jupiter, Saturn and Uranus
 
-**Updated 21 Dec 2026 at 19:06 UTC** · [Update history](https://github.com/scottnarmstrong/KAM-dev/commits/main/docs/SJSU.md) · [Research note](explorations/sjsu-full-validated-integration.md) · [Lean application](../applications/sjsu/validated/README.md) · [Native proofs and cluster guide](../applications/sjsu/native/README.md) · [Campaign HQ](../README.md)
+**Updated 21 Dec 2026 at 19:41 UTC** · [Update history](https://github.com/scottnarmstrong/KAM-dev/commits/main/docs/SJSU.md) · [Research note](explorations/sjsu-full-validated-integration.md) · [Lean application](../applications/sjsu/validated/README.md) · [Native proofs and cluster guide](../applications/sjsu/native/README.md) · [Campaign HQ](../README.md)
 
 **Can the four bodies stay in separated orbits for a million years each way?**
 For specified initial data and fixed masses, an external calculation has passed all the local tests over that interval in both the planar and spatial models. The saved planar records now also pass the global checks from **−8,025,000 to +10,000,000 years** at a smaller starting radius. The Lean replay is checking the first million years each way. The next cluster targets are **10 million and 100 million years**. For one billion years the [first timing comparisons](#what-rust-changes-at-one-billion-years) point to roughly **52,000 CPU-hours** for proof blocks, provided all the tests succeed.
@@ -9,7 +9,7 @@ The [sealed five-billion-year theorem](results/SJSU.md) concerns a different sys
 
 ## The million-year run
 
-**70% of the two-sided interval assembled in Lean with compiler trust** · 560 of 800 blocks · **±700,000 years**
+**75% of the two-sided interval assembled in Lean with compiler trust** · 600 of 800 blocks · **±750,000 years**
 
 Each block covers 2,500 years. Each direction needs 400 blocks. We count a block here only once the proof has been joined to its neighbors all the way back to the epoch. This is a dated progress report, so additional isolated checks may have finished.
 
@@ -18,7 +18,7 @@ Each block covers 2,500 years. Each direction needs 400 blocks. We count a block
 | [Planar example built into the repository](../applications/sjsu/validated/SJSUFull/Bridge/FullSJSU.lean#L27-L38) | ±¼ year | Lean kernel, standard axioms |
 | Local planar proof using [generated integer calculations](../applications/sjsu/validated/Generate.lean) | ±2,500 years | Lean kernel, standard axioms |
 | [First pair of public native proofs](../applications/sjsu/native/SJSUNative/Through2500.lean) | ±2,500 years | Standard axioms plus 2 compiled decisions |
-| Local planar proof of `SJSUSchedule.Million.test 280 = true` | ±700,000 years | Standard axioms plus 560 compiled decisions |
+| Local planar proof of `SJSUSchedule.Million.test 300 = true` | ±750,000 years | Standard axioms plus 600 compiled decisions |
 | Planar and inclined four-body calculations | ±1,000,000 years | External arithmetic, with [conditional Lean theorems](../applications/sjsu/validated/SJSUFull/Bridge/FullSJSU.lean#L40-L90) |
 | Longer planar calculation at physical radius $2\cdot10^{-24}$ | −8,025,000 to +10,000,000 years | External local checks and rational error bounds |
 | [Sealed secular theorem](results/SJSU.md) | ±5,000,000,000 years | Lean kernel, standard axioms, averaged model |
@@ -31,7 +31,7 @@ Each block covers 2,500 years. Each direction needs 400 blocks. We count a block
 
 **Replacing compiled checks.** We substituted the two kernel blocks into the earlier ±100,000-year proof. Lean verified the joins to the rest of that calculation. The number of compiler assumptions fell from 80 to 78, and the same trajectory bounds followed. This shows how to reduce the trust needed for a long proof in stages.
 
-**Changing the starting date.** The ±700,000-year proof gives 4,000,002 choices of date. Choose any quarter-year on either side of the epoch between 100,000 and 600,000 years away. Start within $2\cdot10^{-22}$ per physical coordinate of the exact central orbit on that date. The same four-body bounds hold for another 100,000 years each way. The proof uses the same 560 compiled decisions.
+**Changing the starting date.** The ±750,000-year proof gives 4,400,002 choices of date. Choose any quarter-year on either side of the epoch between 100,000 and 650,000 years away. Start within $2\cdot10^{-22}$ per physical coordinate of the exact central orbit on that date. The same four-body bounds hold for another 100,000 years each way. The proof uses the same 600 compiled decisions.
 
 ## What stability means here
 
@@ -60,7 +60,7 @@ Physical coordinates are positions in AU and velocities in AU/year. Canonical co
 
 The [new correlated region](../applications/sjsu/native/region/README.md) contains the original $10^{-21}$ physical cube. It also contains a parallelotope with **over $10^{47}$ times that volume**. It is still extremely thin in some directions. For [one allowed displacement](../applications/sjsu/validated/SJSUFull/Directions/Width.lean), Saturn's second position coordinate moves by over $7.5\cdot10^{-15}$ AU and the other coordinates move with it.
 
-The [determinant](../applications/sjsu/validated/SJSUFull/Directions/Determinant.lean) and [volume comparison](../applications/sjsu/validated/SJSUFull/Directions/Volume.lean) use standard Lean axioms. The [orbit proof](../applications/sjsu/validated/SJSUFull/Directions/Conclusion.lean) reuses the whole trace and checks the fit of those displacements to both starting frames. The joined result for this region currently covers **±700,000 years** with **561 compiled decisions**. The one extra decision covers both frames. This result is separate from the quadratic calculation in the table.
+The [determinant](../applications/sjsu/validated/SJSUFull/Directions/Determinant.lean) and [volume comparison](../applications/sjsu/validated/SJSUFull/Directions/Volume.lean) use standard Lean axioms. The [orbit proof](../applications/sjsu/validated/SJSUFull/Directions/Conclusion.lean) reuses the whole trace and checks the fit of those displacements to both starting frames. The joined result for this region currently covers **±750,000 years** with **601 compiled decisions**. The one extra decision covers both frames. This result is separate from the quadratic calculation in the table.
 
 ## What is formalized in Lean
 
@@ -72,7 +72,7 @@ SJSUSchedule.Million.test 400 = true
 
 1. [Input](../applications/sjsu/validated/SJSUFull/Schedule/Input.lean) fixes the two numerical tables. They propose a state and a basis at each boundary. No accuracy is assumed.
 2. [The equivalence `iff_blocks`](../applications/sjsu/validated/SJSUFull/Schedule/Confinement.lean#L23-L35) reduces this equality to 800 independent tests. Each checks 10,000 quarter-year intervals and the join to the next prescribed state.
-3. [The orbit theorems](../applications/sjsu/validated/SJSUFull/Schedule/Confinement.lean#L36-L61) convert successful tests into confinement for the center and small initial boxes, with a no-crossing conclusion. These implications use only the standard axioms. The local run above has established the equality through 280 blocks per direction.
+3. [The orbit theorems](../applications/sjsu/validated/SJSUFull/Schedule/Confinement.lean#L36-L61) convert successful tests into confinement for the center and small initial boxes, with a no-crossing conclusion. These implications use only the standard axioms. The local run above has established the equality through 300 blocks per direction.
 4. [The quadratic argument](../applications/sjsu/validated/SJSUFull/Quadratic/Application.lean) and [the spatial result](../applications/sjsu/validated/SJSUFull/Bridge/FullSJSU.lean#L78-L90) have their own numerical premises. A successful planar linear run does not discharge either of them.
 
 For the proof statements and the reproduction commands, start with the [application guide](../applications/sjsu/validated/README.md). [Audit.lean](../applications/sjsu/validated/Audit.lean) lists the declarations whose axioms are inspected. Jaume's [native checking experiment on the secular model](../README.md#L245-L266) motivated the separation between a kernel proof of the method and faster evaluation of the arithmetic.
@@ -104,6 +104,8 @@ Choosing the initial directions for the entire time interval is crucial. In the 
 **Seven of the 8,000 block positions have been checked in Lean with compiler trust.** The first block in each direction proves ±2,500 years with this checker. The second forward block also passed. Two more checks cover years 9,882,500–9,885,000 and 9,997,500–10,000,000 starting at the proposed checkpoints. In a [restart test](../applications/sjsu/native/checkpoints/README.md#parallel-continuation-of-a-saved-prefix) Lean also joined two newly proposed backward blocks from −8,020,000 to −8,025,000. These took 235 and 227 CPU seconds. The replacement suffix has its own ending frame. Using either late result in a proof from the epoch requires all the intervening checks with compatible checkpoints.
 
 **The longer targets now have two-sided integer tests.** [The longer Lean implications](../applications/sjsu/validated/SJSUFull/Giga/Result.lean) reduce 100 million years at physical radius $10^{-28}$ to 80,000 blocks, and one billion years at $10^{-31}$ to 800,000 blocks. The two implications use only the standard axioms. The numerical premises remain open. The billion-year checker passed the first block in both directions. The joined proof for **±2,500 years** used two compiled decisions. The 100-million-year checker has a joined proof of **±5,000 years** using four compiled decisions. It also passed isolated blocks starting at proposed states at 85,000,000 and 99,975,000 years. They took 387 and 342 CPU seconds. Both still need a chain of proofs from the epoch.
+
+**If the proposed inverse exceeds 11 billion**, a [second Lean theorem](../applications/sjsu/validated/SJSUFull/Reserve/Result.lean) allows up to **26 billion** at physical radius $10^{-32}$. The normalized error bound falls from 0.883548 to 0.861096. Both are below the limit of 0.9. Reducing the initial radius helps because the nonlinear remainder is quadratic. All residual tests and the upper bound of 6 for the frame stay in force. [A short recovery test](../applications/sjsu/native/reserve/README.md) reused the original forward proof when the backward direction needed the higher limit. This saves recomputation only if the checkpoints and all other settings stay fixed.
 
 At 300 million years the pilot used 15,601 sample dates to evaluate the refitted frame. A separate accuracy check compares a matrix that the exact variational flow preserves, the symplectic form, with its value at the epoch. The largest scaled discrepancy in this pilot's original frame grew from 0.00155 through 100 million years to 0.0324 through 300 million and 0.0486 through 387 million. This diagnostic gives no rigorous bound on the orbit error.
 
@@ -171,6 +173,9 @@ The first pair used 5.53 GB of local scratch space. Lean rebuilt the three final
 
 ## Milestones
 
+- **21 Dec 2026, 19:41 UTC** · Joined ±750,000 years using 600 compiled decisions. The same proof allows 4,400,002 starting dates for intervals of ±100,000 years. The larger correlated starting region uses 601 compiled decisions.
+- **21 Dec 2026, 19:16 UTC** · Added [parallel restart from sparse pilot data](../applications/sjsu/native/checkpoints/README.md#parallel-restart-from-sparse-pilot-data). The first two test jobs recovered the saved samples at their endpoints.
+- **21 Dec 2026, 19:08 UTC** · [Proved a second inverse bound](https://github.com/scottnarmstrong/KAM-dev/commit/855e5a6e14291543a8f7266431095eff7f2e95ff) at the billion-year settings, with a way to reuse completed blocks at a smaller starting radius.
 - **21 Dec 2026, 19:06 UTC** · Joined ±700,000 years using 560 compiled decisions and the larger correlated starting region using 561. [Compared Rust, C and direct Lean](../applications/sjsu/native/bench/README.md#one-billion-years-with-rust) on the first block each way at the one-billion-year settings. Added a [driver for one Slurm allocation](../applications/sjsu/native/allocation/README.md).
 - **21 Dec 2026, 18:22 UTC** · Joined ±650,000 years with 520 compiler assumptions, and the larger correlated starting region with 521. [Added equivalent, faster Lean tests](https://github.com/scottnarmstrong/KAM-dev/commit/c347f502e887a72d3a8412fca899a32d0b997757) for the cluster designs.
 - **21 Dec 2026, 17:41 UTC** · [Proved a larger region of correlated initial changes](https://github.com/scottnarmstrong/KAM-dev/commit/9a6066b31d9023c6c7ead86928a1e154cc53bf30). Applied the proof to ±600,000 years using 481 compiled decisions.
