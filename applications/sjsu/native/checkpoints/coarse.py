@@ -35,7 +35,14 @@ def restart_line(offset, raw):
     return " ".join(["SNAP", str(offset), *state, *frame]) + "\n"
 
 
-def rough(tools, directory, side, epoch, count, span, chunk, offset=0):
+def epoch_input(epoch, side):
+    raw = signed_seed(epoch, side)[12:]
+    need(all(x % (1 << 36) == 0 for x in raw), "pilot expects 60-bit initial frame")
+    return " ".join(str(a >> 36) for a in raw)+"\n"
+
+
+def rough(tools, directory, side, epoch, count, span, chunk, offset=0, *, saved_only=False,
+          raw_lines=False):
     """Emit the sample at each block start and one at the end. Preserve rounding carries."""
     sign = 1 if side == "F" else -1
     last = None
@@ -46,13 +53,13 @@ def rough(tools, directory, side, epoch, count, span, chunk, offset=0):
         if offset:
             restart.write_text(restart_line(offset, raw), encoding="ascii")
         else:
-            need(all(x % (1 << 36) == 0 for x in raw[12:]), "pilot expects 60-bit initial frame")
-            restart.write_text(" ".join(str(a >> 36) for a in raw[12:])+"\n")
+            restart.write_text(epoch_input(epoch, side), encoding="ascii")
         for i in range(0, count, chunk):
             n = min(chunk, count-i)
             d = directory/f"from-{i:06d}"
             key = dict(first=i, count=n, side=side, span=span, initial=sha(restart), tools=tools.key)
             if not d.exists():
+                need(not saved_only, "missing pilot job " + str(i//chunk))
                 stage = base/"new"
                 stage.mkdir()
                 cmd = [tools.pilot, str(sign), str(offset+i*span), str(n*span), str(span), restart]
@@ -71,13 +78,15 @@ def rough(tools, directory, side, epoch, count, span, chunk, offset=0):
             need(lines[-1].split()[:2] == ["END", str(end)], "wrong terminal time")
             need(last is None or last == lines[1], "pilot continuation mismatch")
             for j in range(1 if i else 0, n+1):
-                yield i+j, snap(lines[1+j], start+j*span)
+                line = lines[1+j]
+                parsed = snap(line, start+j*span)
+                yield i+j, line if raw_lines else parsed
             last = lines[-2]
             restart.write_text(last+"\n", encoding="ascii")
 
 
 def fit(e, tools, root, side, length, count, span=2500, chunk=400, cycles=4,
-        spacing=3, sample_limit=16000, inverse_ratio=8.0, scale=14):
+        spacing=3, sample_limit=16000, inverse_ratio=8.0, scale=14, *, saved=None):
     for env in ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"]:
         os.environ[env] = "1"
     import balance
@@ -94,13 +103,16 @@ def fit(e, tools, root, side, length, count, span=2500, chunk=400, cycles=4,
     spec = dict(side=side, length=length, count=count, span=span, chunk=chunk, cycles=cycles,
                 spacing=spacing, limit=sample_limit, ratio=inverse_ratio, scale=scale,
                 engine=e.key, tools=tools.key, source=source)
+    if saved is not None:
+        spec["pilot_restart"] = saved.key
     if root.exists():
         need(get(root/"settings.json") == spec, "changed pilot settings")
     else:
         root.mkdir(parents=True)
         put(root/"settings.json", spec)
-    samples = root/"coarse"
-    samples.mkdir(exist_ok=True)
+    samples = root/"coarse" if saved is None else saved.parts
+    if saved is None:
+        samples.mkdir(exist_ok=True)
     dates = sorted(set(range(0, count, max(1, (count+sample_limit-2)//(sample_limit-1)))) | {count})
     chosen = set(dates)
     frames = np.empty((len(dates), 12, 12), dtype=np.float64)
@@ -110,7 +122,8 @@ def fit(e, tools, root, side, length, count, span=2500, chunk=400, cycles=4,
         stage = Path(tmp)/"rough"
         stage.mkdir()
         with (stage/"starts.bin").open("xb") as f:
-            for i, (z, frame) in rough(tools, samples, side, seed, count, span, chunk):
+            records = rough(tools, samples, side, seed, count, span, chunk, saved_only=saved is not None)
+            for i, (z, frame) in records:
                 if i in chosen:
                     need(i == dates[j], "wrong sample order")
                     frames[j] = np.asarray(frame).reshape(12, 12)

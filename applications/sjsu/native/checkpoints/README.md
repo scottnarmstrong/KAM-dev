@@ -16,6 +16,7 @@ Set `GMP_CFLAGS` and `GMP_LIBS` if needed. The test uses three one-year pieces p
 ## Choose a starting point
 
 - **Saved prefix.** Continue a [binary table](../README.md#checkpoint-format) serially using [resume.py](resume.py). For parallel workers, [continue the same table with corrections](#parallel-continuation-of-a-saved-prefix). An existing complete table can go straight to the [row check](#inspect-the-data).
+- **Saved pilot snapshots.** [Restore denser samples in parallel](#parallel-restart-from-sparse-pilot-data) to fit a basis before the corrections. A pilot snapshot stores less precision in the orbital state than a proof checkpoint.
 - **New long calculation.** Run a [coarse pilot and fit](#pilot-and-parallel-corrections) in each direction and then correct pieces concurrently. The number of passes needed at large durations is unknown.
 
 ### Serial continuation
@@ -59,6 +60,44 @@ The optional test below performs real proposal work on two new blocks per side, 
 
 ```sh
 python3 -I checkpoints/test.py --engine "$work/engine" --tools "$work/propose" --finish-suffix
+```
+
+## Parallel restart from sparse pilot data
+
+A pilot can save every tenth row and keep the rounding carries for its frame. Workers can then fill in the nine intermediate rows independently. This helps if a long serial pilot is already available. It cannot remove the first serial pass from a new calculation.
+
+The input begins with `SJSU-PILOT 1 F 100000000 25000` for a 100-million-year forward pilot sampled every 25,000 years. Use `B` for backward. Each subsequent line is a complete `SNAP` record from [the pilot](pilot.cpp), including the frame and its rounding carries, from year zero through the stated duration. Time labels count positive elapsed years in either direction. Keep the original signs. Provide the initial basis selected by [the demo](../demo.py). The stride must divide the duration and be a multiple of the requested output spacing, normally 2,500 years.
+
+To select rows from an existing serial `coarse.py` run, set `serial` to its output directory and choose a new path for `snapshots`. Skip this step if you have the text file. Export checks the recorded chunks and never launches a new integration.
+
+```sh
+snapshots="$work/forward.snap"
+python3 -I checkpoints/resample.py export --engine "$work/engine" --tools "$work/propose" \
+    --serial "$serial" --stride 25000 --out "$snapshots"
+```
+
+On the cluster, prepare a cache and a script for an existing Slurm allocation. For the header above there are 4,000 independent jobs. Each job advances the **entire gap** in one process and reads the resulting sample file into memory. Size the stride and output spacing before using another header. The example uses 25,000 years and 11 rows per job. A rank processes every 256th job in the example. Both ends of every job must reproduce the input bytes. A different floating-point environment may prevent the restart. Preparation and printing the script do no integration.
+
+```sh
+p=checkpoints/resample.py
+cache="$work/snap-F"
+d="$work/fit-F"
+python3 -I "$p" prepare --engine "$work/engine" --tools "$work/propose" \
+    --cache "$cache" --input "$snapshots" --side F --million-years 100
+python3 -I "$p" script --cache "$cache" --workers 256 > "$work/restart-F.sh"
+```
+
+The next commands perform the work. Run the first inside the allocation. Repeating it validates and skips saved chunks. To retry one task, use `python3 -I "$p" job --cache "$cache" --id 0` with the task's zero-based index. Fit checks every record and refuses an incomplete set. It produces the same files for [correction passes](#pilot-and-parallel-corrections) as `coarse.py`. Use the same `d` for `arrays.py` and choose a separate directory for the other direction.
+
+```sh
+bash "$work/restart-F.sh"
+python3 -I "$p" fit --cache "$cache" --out "$d"
+```
+
+**What was tested.** In six-year examples on both sides, the serial and restarted paths yield identical sample rows, fitted starting matrices and proposed states. The test below also rejects corrupt data, missing jobs and incompatible inputs. Separately, the first and last 25,000-year intervals of a saved 100-million-year forward pilot reproduced both boundary snapshots. All intermediate jobs are still needed. This comparison checks restart behavior only. Every orbit and frame proposal still needs correction and Lean verification.
+
+```sh
+python3 -I checkpoints/test_resample.py --tools "$work/propose" --engine "$work/engine"
 ```
 
 ## Pilot and parallel corrections
