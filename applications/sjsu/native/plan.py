@@ -115,6 +115,7 @@ class Shape:
     unit: int = BLOCK
     fan: int = 16
     method: str = "direct"
+    symmetric: bool = False
 
     def __post_init__(self):
         for x in [self.length, self.unit, self.count, self.fan]:
@@ -126,7 +127,9 @@ class Shape:
              "duration must fit the selected theorem")
         need(2 <= self.fan <= 64, "proof tree fanout must be between 2 and 64")
         need(self.method in ("direct", "c", "auto", "alternate"), "proposal method")
+        need(type(self.symmetric) is bool, "expected a Boolean arithmetic selection")
         if self.length == 1:
+            need(not self.symmetric, "the fixed million-year schedule uses its own tests")
             need(self.unit == BLOCK and self.method == "direct", "use the embedded million-year plan")
 
     @property
@@ -250,7 +253,8 @@ class Plan:
         else:
             x, y = [self.row(p.side, i) for i in [p.left, p.right]]
             if p.leaf:
-                data = render.leaf(s.length, p.side, s.unit*p.left, s.unit*p.right, x, y, method)
+                data = render.leaf(s.length, p.side, s.unit*p.left, s.unit*p.right,
+                                   x, y, method, symmetric=s.symmetric)
             else:
                 data = render.node(s.length, p.side, [s.unit*i for i in cuts], x, y)
         return *data, ["valid"]

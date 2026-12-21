@@ -12,6 +12,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import blocks
+import symmetric
 from engine import need
 from plan import Shape
 from slurm import batches
@@ -62,7 +63,12 @@ def estimate(years, method, seconds, **kw):
     if seconds is not None:
         source = "user-supplied CPU seconds per block"
     else:
-        rows = blocks.calibration()[str(years)][method]["leaves"]
+        if method == "c-symmetric":
+            data = symmetric.calibration()
+            need(str(years) in data, "no symmetric calibration here, pass --seconds-per-block")
+            rows = data[str(years)]["symmetric"]["leaves"]
+        else:
+            rows = blocks.calibration()[str(years)][method]["leaves"]
         seconds = statistics.mean(x["cpu"] for x in rows)
         source = f"{method} mean, {len(rows)} complete blocks near the epoch"
     return dict(basis=source, **project(years, seconds, **kw))
@@ -71,7 +77,7 @@ def estimate(years, method, seconds, **kw):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--million-years", type=int, required=True, choices=sorted(blocks.SIZES))
-    parser.add_argument("--method", choices=blocks.METHODS, default="direct")
+    parser.add_argument("--method", choices=(*blocks.METHODS, "c-symmetric"), default="direct")
     parser.add_argument("--seconds-per-block", type=float, help="override the measured mean")
     parser.add_argument("--workers", type=int, default=256, help="available single-core workers")
     parser.add_argument("--efficiency", type=float, default=.70, help="fraction of ideal worker speed")

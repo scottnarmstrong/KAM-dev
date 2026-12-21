@@ -42,7 +42,7 @@ open SJSUTaylor SJSUReplay SJSUFeed
 """ + tick("left", x) + tick("right", y)
 
 
-def leaf(length, side, lo, hi, x, y, method):
+def leaf(length, side, lo, hi, x, y, method, *, symmetric=False):
     tag = label(side, lo, hi)
     need(hi <= length * 4000000 and (hi-1)//10000 == lo//10000, "span crosses a block")
     r, trial, _, _ = SETTINGS[length]
@@ -52,20 +52,28 @@ def leaf(length, side, lo, hi, x, y, method):
     imports = "public import SJSUNative.DirectPath\npublic meta import SJSUNative.DirectPath\n"
     if length == 10000:
         imports += "public import SJSUFull.TenGyr.Rules\npublic meta import SJSUFull.TenGyr.Rules\n"
+    tested = r
+    proof = ""
+    if symmetric:
+        # Keep the exported Segment in the original rules. Only the Boolean changes.
+        imports += "import SJSUFull.Symmetric.Equivalence\nmeta import SJSUFull.Symmetric.Tests\n"
+        name = {10: "ten", 100: "long", 1000: "long", 10000: "tenGyr"}[length]
+        tested = r.replace(name, "SJSUFeed.Symmetric." + name)
+        proof = f"by\n  rw [← SJSUFeed.Symmetric.{name}_eq]\n  exact "
     s = header(tag, imports, x, y)
     if method == "c":
         s += 'private def hint : String := include_str "../proposal.txt"\n\n'
-        p = f"{r}.check {line} hint.toUTF8"
+        p = f"{tested}.check {line} hint.toUTF8"
         sound = "Rules.sound"
     else:
-        p = f"SJSUCluster.check {r} {trial} {line}"
+        p = f"SJSUCluster.check {tested} {trial} {line}"
         sound = "SJSUCluster.sound"
     s += f"""private theorem passed :
     {p} = true := by
   native_decide
 
 theorem valid : {r}.Segment {rev} {lo} {hi} left right :=
-  {sound} passed
+  {proof}{sound} passed
 
 #print axioms valid
 end {tag}

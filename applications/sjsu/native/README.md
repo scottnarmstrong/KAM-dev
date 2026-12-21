@@ -115,6 +115,22 @@ The optional test runs an entire mixed proof through ±1.5 years, checks repeata
 
 In four complete blocks at the 100-million-year settings the proposal file occupied 781–783 MB per worker. We observed up to 2.35 GB of local scratch use and about 2.7 GiB of resident memory during the block jobs. The default direct method avoids this transfer. Measure the requirements of both methods and the final assembly at your site.
 
+## Faster interval tests
+
+For lengths `10`, `100`, `1000` and `10000`, add `--symmetric` to `sjsu.py prepare` for a **new plan**. The option works with all proposal methods. It keeps the original segment statements and the same endpoints. The fixed million-year schedule has a separate checker.
+
+The [equivalence proof](../validated/README.md#equivalent-interval-tests) allows Lean to reuse symmetric matrix entries and skip digits known to be zero. The driver rewrites the interval tests back to the original rules before exporting each proof. The number of compiler assumptions is unchanged.
+
+With the C-enabled engine above, try both proposal methods and the new arithmetic on a mixed example of 1.5 years each way.
+
+```sh
+python3 -I test.py --engine "$work/fast" --million-years 100 --symmetric
+python3 -I bench/symmetric.py
+python3 -I bench/budget.py --million-years 100 --method c-symmetric --workers 1024
+```
+
+The [paired benchmark](bench/README.md#symmetric-interval-tests) uses identical input tables and proposals. `c-symmetric` is the calculator's name for a plan prepared with `--method c --symmetric`.
+
 ## Repeat the short timing comparison
 
 [The benchmark starts](bench/cases.json) include proposed states from two late blocks for each of the 10-million-year and 100-million-year settings. None of the late states is assumed to belong to the exact solution. A comparison checks identical endpoints in both methods and verifies the same Lean segment theorem and compiler assumptions. The order alternates to reduce bias. The timings cover four short samples per design. They exclude the one-time build of the shared library.

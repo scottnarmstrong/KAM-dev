@@ -43,6 +43,30 @@ These timings come from a shared machine with an AMD Ryzen 7 7700 and one thread
 
 During the four full C-assisted jobs at the 100-million-year settings the proposal occupied 781–783 MB per worker. The largest observed scratch footprint for a block was about 2.35 GB. The largest block process measured about 2.7 GiB of resident memory. These are observations, with scratch sampled once per second. Allocate headroom, use node-local scratch, and measure at your site. The last join at a large horizon will have a much longer list of assumptions.
 
+## Symmetric interval tests
+
+The [equivalent arithmetic](../../validated/README.md#equivalent-interval-tests) is optional. The paired test uses C/GMP proposals on **the first 2,500-year block each way** for each setting. It alternates which test runs first, then checks the input tables, serialized proposals, Lean segment statements, final proof source and entire axiom reports for equality. It measures generator CPU time and Lean CPU time, including startup, separately. The table sums these two components. It excludes the final join.
+
+| Settings | Original CPU s/block | Symmetric CPU s/block | Saving in this pair | Projected symmetric CPU h both ways |
+|---|---:|---:|---:|---:|
+| 10 million years | 248.67 | 213.38 | 14.2% | 474 |
+| 100 million years | 284.30 | 243.98 | 14.2% | 5,422 |
+
+The [saved comparisons](symmetric.json) include both pairs of timings. The baseline was timed again. Speeds varied on this shared machine and the earlier 100-million-year estimate used two blocks per direction. Compare within each pair. The two samples provide no measurements of late times, retries, or many-node performance. The billion-year and ten-billion-year tests have an equivalence proof but no full-block timing here.
+
+From `applications/sjsu/native`, these commands read the saved records without running Lean.
+
+```sh
+python3 -I bench/symmetric.py
+python3 -I bench/budget.py --million-years 10 --method c-symmetric --workers 256
+python3 -I bench/budget.py --million-years 100 --method c-symmetric --workers 1024
+```
+
+To repeat a comparison on your site, build a [C-enabled engine](../README.md#optional-cgmp-proposals) and choose a new scratch directory. The following command runs **four actual block proofs** and both joins. For the other design, use `--run 10`.
+
+```sh
+python3 -I bench/symmetric.py --engine "$work/fast" --out "$work/paired" --run 100
+```
 ## Repeat a small calibration
 
 [Build the engine with C support](../README.md#optional-cgmp-proposals) and assign `work` to a new scratch directory outside the checkout. The following **runs real proof jobs** and can take tens of minutes.

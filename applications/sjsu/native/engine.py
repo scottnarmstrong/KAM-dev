@@ -98,6 +98,7 @@ def modules(app, out):
     add("SJSUNative.DirectPath")
     add("SJSUFull.Feed.Direct")
     add("SJSUFull.TenGyr.Rules")
+    add("SJSUFull.Symmetric.Tests")
     add("SJSUFull.Schedule.Input")
     return order
 

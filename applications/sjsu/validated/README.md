@@ -230,6 +230,14 @@ The assumptions include the central physical orbit and its element bands, $Q=1$,
 
 All proofs in this package, including the implications for executable tests, use at most the three standard axioms. The [research note](../../../docs/explorations/sjsu-full-validated-integration.md) reports a separate native experiment. [D78](../../../docs/DECISIONS.md#L679-L691) places compiled proofs in a separate opt-in library in KAM-dev.
 
+## Equivalent interval tests
+
+The long calculations spend much of their time multiplying integer encodings of polynomials. For one symmetric force derivative with entries $a,b,c$, set $t=b(x+y)$. Its action on $(x,y)$ is $((a-b)x+t,(c-b)y+t)$. This uses three products, and the same three matrix entries serve all the columns of the frame. The [matrix calculation](SJSUFull/Symmetric/Matrix.lean) also evaluates the derivative at a boundary without constructing a separate list.
+
+For the residual bound, a [signed digit estimate](SJSUFull/Symmetric/Radix.lean) sometimes proves that the upper digits of the integer are zero. The test can then stop summing early. Otherwise it uses the full length.
+
+The [equalities of the two rules](SJSUFull/Symmetric/Equivalence.lean) hold for **every** input, including a rejected proposal. `SJSUFeed.Symmetric.ten_eq`, `long_eq` and `tenGyr_eq` use just the standard axioms. The [native driver](../native/README.md#faster-interval-tests) can use these equalities for any of the four long designs. Every successful numerical block still carries its own compiler assumption.
+
 ## Build and audit
 
 Use the repository's Lean 4.35.0 toolchain, Git and Python 3.10 or later. The local Lake manifest pins Mathlib and the other transitive dependencies to the same revisions as the parent package. From this directory, populate the Mathlib cache once if needed, then run the serial checker.

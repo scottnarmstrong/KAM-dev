@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blocks
 import budget
 import preparation
+import symmetric
 from engine import need
 from plan import Shape
 
@@ -94,8 +95,29 @@ def test_records():
             need(math.isclose(est["cpu_hours"], hrs), "wrong CPU extrapolation")
 
 
+def test_symmetric():
+    data = symmetric.calibration()
+    for n in (10, 100):
+        orig = data[str(n)]
+        for field in ("root", "reports", "leaves"):
+            changed = copy.deepcopy(orig)
+            changed["symmetric"][field] = []
+            rejected(lambda: symmetric.check(n, changed))
+        for field in ("generator", "lean", "witness"):
+            changed = copy.deepcopy(orig)
+            changed["symmetric"]["leaves"][0][field] = 0
+            rejected(lambda: symmetric.check(n, changed))
+        est = budget.estimate(n, "c-symmetric", None)
+        seconds = sum(t["cpu"] for t in orig["symmetric"]["leaves"])
+        need(math.isclose(est["cpu_hours"], seconds*400*n/3600), "symmetric projection")
+    for n in (1000, 10000):
+        rejected(lambda: budget.estimate(n, "c-symmetric", None))
+        need(budget.estimate(n, "c-symmetric", 90)["cpu_hours"] == 20*n, "override")
+
+
 if __name__ == "__main__":
     test_arithmetic()
     test_setup()
     test_records()
+    test_symmetric()
     print("PASS array arithmetic, measured samples, timing and rejection cases")
