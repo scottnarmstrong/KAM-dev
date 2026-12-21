@@ -1427,6 +1427,32 @@ def with_sjsu_link(status):
             'Latest full four-body results, Lean proofs and next targets.')
 
 
+def section_sjsu_native():
+    """State the two computational trust levels alongside the sealed secular result."""
+    return """**Compiled SJSU certificates.** [D78](docs/DECISIONS.md#L679-L691) places `native_decide` proofs in
+an opt-in library in this repository. [SJSU HQ](docs/SJSU.md#the-million-year-run) tracks the full Newtonian four-body proofs,
+their numerical inputs and the duration reached at each trust level. The sealed result above is unchanged.
+
+Jaume's [experiment on the secular model](https://github.com/lemma-farm/KAM-dev/tree/codex/sjsu-native-certificate-20261107)
+reported about 25 minutes on one machine for the same statement, against roughly 10 hours of kernel checking here.
+The `numerical_certificate` interface specifies a rotation, a periodic torus shift, three near-integrals and
+bounds on drift, faces and derivatives. Its soundness proof uses the standard axioms. The finite arithmetic
+can then be checked separately by compiled code. The timings refer to that secular experiment alone.
+
+The independent [full-system calculation](docs/explorations/sjsu-full-validated-integration.md) applies the same
+division of work to direct integration of Newton's equations. The [implications](applications/sjsu/validated/README.md)
+use the standard axioms. A proof by `native_decide` also trusts the Lean and C compilers and the runtime's
+large-integer arithmetic. Each compiled decision can contribute its own compiler assumption. These proofs
+are excluded from the sealed count."""
+
+
+def section_sjsu_decisions():
+    return """- **D77** Native-checked certificates use separately labelled opt-in libraries. Core modules and sealed
+  proofs cannot import them. They never contribute to the sealed count. *(Scott, 2026-11-08)*
+- **[D78](docs/DECISIONS.md#L679-L691)** Keep SJSU native proofs and the cluster driver in this repository,
+  under `applications/sjsu/native/`. This supersedes D77's placement decision. *(Scott, 2026-12-21)*"""
+
+
 def section_progress(rows):
     pct, groups, total, done = completion(rows)
     orig, so1, so2, _ = completion_split(rows)
@@ -1589,6 +1615,8 @@ rows = statement_rows()
 size_text, est = section_size(rows)
 sections = {
     'updated': with_sjsu_link(section_updated(rows, est)),
+    'sjsu-native': section_sjsu_native(),
+    'sjsu-decisions': section_sjsu_decisions(),
     'progress': section_progress(rows),
     'size': size_text,
     'glance': section_glance(rows),

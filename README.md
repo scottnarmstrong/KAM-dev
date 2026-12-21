@@ -242,28 +242,23 @@ with only the standard axioms.
     [`KAM.EffectiveStability.sjsu_secular_confinement`](KAM/Frozen/EffectiveStability/SJSU/SecularConfinement.lean#L42) ·
     [what is proved](docs/results/SJSU.md)
 
-**A faster, differently trusted route: native-checked certificates (experimental, not on `main`).** A second
-implementation of the SJSU certificate, by Jaume, on branch
-[`codex/sjsu-native-certificate-20261107`](https://github.com/lemma-farm/KAM-dev/tree/codex/sjsu-native-certificate-20261107)
-of `lemma-farm/KAM-dev`, proves the same theorem with exactly the same Lean statement in about 25 minutes on one
-machine, against roughly 10 hours of kernel checking here. It has two parts:
+<!-- AUTO:sjsu-native -->
+**Compiled SJSU certificates.** [D78](docs/DECISIONS.md#L679-L691) places `native_decide` proofs in
+an opt-in library in this repository. [SJSU HQ](docs/SJSU.md#the-million-year-run) tracks the full Newtonian four-body proofs,
+their numerical inputs and the duration reached at each trust level. The sealed result above is unchanged.
 
-- **A representation-independent certificate.** `numerical_certificate` lists what any numerical method must supply
-  (a rotation, a periodic torus shift, three near-integrals and explicit bounds on their drift, faces and derivatives),
-  and one soundness theorem, checked by the kernel with the standard axioms, turns any such certificate into the
-  confinement theorem. It does not care which basis or algorithm produced the numbers.
-- **Native checking.** The finite arithmetic that certifies the numbers is run as compiled code (`native_decide`)
-  instead of being reduced inside Lean's kernel. That is far faster, but it adds one axiom: that the Lean compiler, the
-  C compiler and the runtime's big-number arithmetic computed the Boolean check correctly. In plain words, the result
-  is as trustworthy as the kernel *plus* the assumption that the compiled code is not lying. Every sealed theorem in
-  this repository uses only the three standard axioms, so native-checked results are kept as a separate, labelled tier
-  and never count as sealed.
+Jaume's [experiment on the secular model](https://github.com/lemma-farm/KAM-dev/tree/codex/sjsu-native-certificate-20261107)
+reported about 25 minutes on one machine for the same statement, against roughly 10 hours of kernel checking here.
+The `numerical_certificate` interface specifies a rotation, a periodic torus shift, three near-integrals and
+bounds on drift, faces and derivatives. Its soundness proof uses the standard axioms. The finite arithmetic
+can then be checked separately by compiled code. The timings refer to that secular experiment alone.
 
-The speed matters for the next goal, the full Newtonian Sun–Jupiter–Saturn–Uranus problem: its certificates are
-estimated at 10³–10⁷ CPU-hours of kernel checking
-([scoping note](docs/explorations/sjsu-full-problem-scope.md)), and native checking could bring the shorter horizons
-within easy reach. Longer horizons are blocked mainly by mathematics (a rigorously averaged Hamiltonian at higher order
-in the masses, near the 5:2 Jupiter–Saturn resonance), not only by compute.
+The independent [full-system calculation](docs/explorations/sjsu-full-validated-integration.md) applies the same
+division of work to direct integration of Newton's equations. The [implications](applications/sjsu/validated/README.md)
+use the standard axioms. A proof by `native_decide` also trusts the Lean and C compilers and the runtime's
+large-integer arithmetic. Each compiled decision can contribute its own compiler assumption. These proofs
+are excluded from the sealed count.
+<!-- /AUTO:sjsu-native -->
 
 ## Overview
 
@@ -795,9 +790,12 @@ Full text: [`docs/DECISIONS.md`](docs/DECISIONS.md).
 - **D75** T2-CONF's model of record is the complex form of SJSU18-O2; two-sided eccentricity intervals. *(Scott, 2026-11-06)*
 - **D76** Approve the exact T2-CONF statement `sjsu_secular_confinement` and its data `sjsu18O2`; freeze and seal in one
   pass once proved. *(Scott, 2026-11-06)*
-- **D77** Native-checked certificates (`native_decide`) form a separate, quarantined tier: opt-in labelled libraries
-  only, never imported by core, never sealed; the native SJSU certificate stays in its own repository for now.
-  *(Scott, 2026-11-08)*
+<!-- AUTO:sjsu-decisions -->
+- **D77** Native-checked certificates use separately labelled opt-in libraries. Core modules and sealed
+  proofs cannot import them. They never contribute to the sealed count. *(Scott, 2026-11-08)*
+- **[D78](docs/DECISIONS.md#L679-L691)** Keep SJSU native proofs and the cluster driver in this repository,
+  under `applications/sjsu/native/`. This supersedes D77's placement decision. *(Scott, 2026-12-21)*
+<!-- /AUTO:sjsu-decisions -->
 
 ## Owner questions
 
