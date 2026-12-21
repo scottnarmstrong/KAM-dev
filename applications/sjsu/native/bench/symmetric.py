@@ -122,8 +122,9 @@ def calibration():
 
 def grouped():
     data = get(HERE / "batched.json")
-    need(list(data) == ["1000"], "wrong timing group")
-    check(1000, data["1000"], GROUPED)
+    need(set(data) == set(map(str, blocks.SIZES)), "missing or unknown timing group")
+    for n, record in data.items():
+        check(int(n), record, GROUPED)
     return data
 
 

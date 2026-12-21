@@ -133,6 +133,19 @@ The [paired measurements](batched.json) used the same Rust/C generator and the f
 
 **The saving in this pair was 20.0%.** The earlier symmetric run at 234.32 seconds shows how much the timings can vary. The two batched results were 164.30 and 165.44 seconds. Estimates from these two blocks assume the same cost and success throughout the interval. Including the [three-correction scenario](#what-changes-in-checkpoint-preparation) adds about 11,472 CPU-hours for endpoint preparation, bringing the two stages to about 48,110 CPU-hours. This leaves out the pilot, fitting, serial merges, transfers, retries, proof joins and final audit. Neither the correction count nor the parallel speed has been validated at scale. There is no charge here for a quadratic chart.
 
+### Matched trials at four durations
+
+Each row uses the first 2,500 years in each direction and the same Rust/C proposals for both Lean checks. Each comparison verifies the six conclusions, proposal digests and complete lists of assumptions. Every two-sided result uses exactly two compiled decisions. Both timings include generation. The projections count successful blocks in **both** directions and omit joins.
+
+| Years each way | Radius | Symmetric CPU s/block | Batched CPU s/block | Saving | Batched CPU h | Wall h at 4,096 workers |
+|---|---:|---:|---:|---:|---:|---:|
+| 10 million | $10^{-25}$ | 198.17 | 151.16 | 23.7% | 336 | 0.12 |
+| 100 million | $10^{-28}$ | 226.60 | 165.94 | 26.8% | 3,687 | 1.32 |
+| 1 billion | $10^{-31}$ | 206.13 | 164.87 | 20.0% | 36,638 | 12.82 |
+| 10 billion | $10^{-34}$ | 356.16 | 331.05 | 7.0% | 735,666 | 256.69 |
+
+The [allocation calculation](../allocation/estimate.py) assigns one job per block and assumes 70% of the measured speed. Its busiest ranks execute 2, 20, 196 or 1,954 jobs respectively. The 10-billion-year design uses tighter tests for the force. Its two batched proofs took 314.26 and 347.84 seconds, with a separate 3.71-second join. A small difference in timings between two settings can reflect machine load. The only durations proved in these comparisons are the first 2,500 years each way.
+
 From the parent directory, use an engine built with `--with-rust`. Select `--method c --batched` when preparing a plan. The first two commands only read saved numbers. The last command checks four complete blocks and two joins.
 
 ```sh

@@ -25,6 +25,8 @@ The launcher assigns one CPU to each task. Stage zero checks the independent blo
 
 The [estimator](estimate.py) assumes every block passes at the same speed. It models these rounds without the array-size limit. At the original C-assisted mean of 257.94 CPU seconds per block, checking 80,000 blocks costs about 5,732 CPU hours. On 4,096 reserved workers at 70% of measured speed, the block stage would take about 2.05 hours or 8,385 allocated core-hours. An extra hour with idle cores still consumes allocation time. Reserve fewer workers for the later levels when possible. Checkpoints, queues, startup, data transfer, imbalance, retries, joins and audit cost extra. Use `--seconds-per-block` for a local measurement.
 
+For the [paired Rust/C measurements with batched Lean arithmetic](../bench/README.md#matched-trials-at-four-durations), `--method rust-batched` selects the measured mean at each of the four durations. At the 100-million-year settings this projects to 3,687 CPU hours, or 1.32 hours on 4,096 workers under the same assumptions. A real request should allow for later stages and benchmark the site's CPUs.
+
 ## Splitting a run into shorter reservations
 
 Stage bounds include both endpoints. Within one stage, `--start` includes the first job and `--stop` excludes the last. For the 80,000-block example, these commands print three scripts. The first two may run independently. Start the last only after both parts succeed.

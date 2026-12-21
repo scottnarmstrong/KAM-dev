@@ -138,9 +138,10 @@ def test_batched():
         s = budget.estimate(n, "rust-batched", None)
         seconds = sum(t["cpu"] for t in orig["batched"]["leaves"])
         need(math.isclose(s["cpu_hours"], seconds*400*n/3600), "batched projection")
-    for n in set(blocks.SIZES) - set(map(int, data)):
-        rejected(lambda: budget.estimate(n, "rust-batched", None))
-        budget.estimate(n, "rust-batched", 170)
+        custom = budget.estimate(n, "rust-batched", 171)
+        need(math.isclose(custom["cpu_hours"], 171*800*n/3600), "custom batched projection")
+    need(set(map(int, data)) == set(blocks.SIZES), "all four settings")
+    rejected(lambda: budget.estimate(11, "rust-batched", None))
 
 
 def test_billion():
