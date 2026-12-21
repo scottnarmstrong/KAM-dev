@@ -4,7 +4,7 @@ This opt-in library checks finite calculations for the planar, unaveraged Sun–
 
 Each numerical piece has a Lean proof by `native_decide`. It adds one assumption about compiled evaluation, including the Lean and C compilers, runtime and large-integer arithmetic. The [mathematical implications](../validated/README.md) require at most `propext`, `Classical.choice` and `Quot.sound`. Joining pieces introduces no further compiler assumptions. The final audit checks the names of all expected assumptions for every reported conclusion. Neither core nor sealed proofs import this library.
 
-See [the recorded calculation](recorded/README.md) for the final Lean module of a longer run, the exact source and input digests, the axiom reports and commands for an independent replay.
+See [the recorded calculation](recorded/README.md) for the final Lean module of a longer run, the exact source and input digests, the axiom reports and commands for an independent replay. Use the [timing data and calculator](bench/README.md) to estimate the CPU hours and wall time of a proposed run.
 
 ## Start with a short test
 
@@ -102,7 +102,7 @@ python3 -I sjsu.py prepare --engine "$work/fast" --out "$work/mini" \
 
 The optional test runs an entire mixed proof through ±1.5 years, checks repeatability, attempts premature assembly, and tests rejection of altered data. The separate demo plan uses the same dimensions. `--method direct` uses Lean to generate the proposal. `c` requires a C proposal. `alternate` exercises both. `auto` retries a failed C proposal with Lean on the **same endpoints**. C hints stay in local scratch. `audit --regenerate` recomputes and compares their digests.
 
-The short comparisons used approximately 75 kB of proposals per quarter-year step. A 10,000-step string could occupy roughly 750 MB before Lean elaboration. Measure memory and scratch at your site before attempting a long C job. The default direct method avoids this transfer.
+In four complete blocks at the 100-million-year settings the proposal file occupied 781–783 MB per worker. We observed up to 2.35 GB of local scratch use and about 2.7 GiB of resident memory during the block jobs. The default direct method avoids this transfer. Measure the requirements of both methods and the final assembly at your site.
 
 ## Repeat the short timing comparison
 
@@ -113,4 +113,4 @@ python3 -I compare.py --engine "$work/fast" --cases bench/cases.json \
     --steps 128 --out "$work/timings.json"
 ```
 
-The [initial measurements](../../../docs/explorations/sjsu-full-validated-integration.md#can-a-separate-generator-accelerate-a-lean-proof) saved 17.5% and 23.4% including generation. The [cluster estimates](../../../docs/SJSU.md#what-a-cluster-could-do) still use the direct method. The costs of obtaining compatible starting values, failed checks and the final assembly are separate.
+The [initial measurements](../../../docs/explorations/sjsu-full-validated-integration.md#can-a-separate-generator-accelerate-a-lean-proof) saved 17.5% and 23.4% including generation. We then [compared complete 2,500-year blocks](bench/README.md#actual-checks-near-the-epoch) in both directions. The [calculator](bench/budget.py) can use either method or your own timings. Obtaining compatible starting values, failed checks and the final assembly have separate costs.

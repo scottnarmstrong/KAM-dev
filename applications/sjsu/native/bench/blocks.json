@@ -1,0 +1,196 @@
+{
+  "10": {
+    "c": {
+      "joins": 7.530371,
+      "leaves": [
+        {
+          "cpu": 225.861519,
+          "generator": 17.534877,
+          "lean": 208.326642,
+          "name": "SJSUNative.SF0To10000"
+        },
+        {
+          "cpu": 242.00694199999998,
+          "generator": 18.683554,
+          "lean": 223.323388,
+          "name": "SJSUNative.SB0To10000"
+        }
+      ],
+      "reports": {
+        "SJSUNative.Bound10At10000": "1c8e72c83ce060d023d695291a7752b505a2a0e3faf7ea5d4bbc332be101ca2b",
+        "SJSUNative.SB0To10000": "7447563694814273e572687b3dfe12d0a0ac49a306deb9dc343ff239d930a68d",
+        "SJSUNative.SF0To10000": "4c8bd5d9e8619deeaaa877016278216c7eb7117782488efe021dc5f99b4bbfda"
+      },
+      "root": "92ad70b7b0fa126bd51fb3f5c447bbd9a7c06f82cf294a84731ab095ff33cb5a"
+    },
+    "direct": {
+      "joins": 12.336231,
+      "leaves": [
+        {
+          "cpu": 342.678084,
+          "generator": 0,
+          "lean": 342.678084,
+          "name": "SJSUNative.SF0To10000"
+        },
+        {
+          "cpu": 344.417055,
+          "generator": 0,
+          "lean": 344.417055,
+          "name": "SJSUNative.SB0To10000"
+        }
+      ],
+      "reports": {
+        "SJSUNative.Bound10At10000": "1c8e72c83ce060d023d695291a7752b505a2a0e3faf7ea5d4bbc332be101ca2b",
+        "SJSUNative.SB0To10000": "7447563694814273e572687b3dfe12d0a0ac49a306deb9dc343ff239d930a68d",
+        "SJSUNative.SF0To10000": "4c8bd5d9e8619deeaaa877016278216c7eb7117782488efe021dc5f99b4bbfda"
+      },
+      "root": "92ad70b7b0fa126bd51fb3f5c447bbd9a7c06f82cf294a84731ab095ff33cb5a"
+    },
+    "steps": 10000,
+    "table": {
+      "B": "6eab494a5b38d959b1167abadd3f74cecaea5129699de34daf6d2495d09f36a0",
+      "F": "22621c4b2b81cce4053e28314d8960062c4d03e1868df259fa11890a377c4331"
+    },
+    "years_each_way": 2500
+  },
+  "100": {
+    "c": {
+      "joins": 11.438111000000001,
+      "leaves": [
+        {
+          "cpu": 253.574667,
+          "generator": 22.805362,
+          "lean": 230.769305,
+          "name": "SJSUNative.SF0To10000"
+        },
+        {
+          "cpu": 258.22759,
+          "generator": 21.993535,
+          "lean": 236.234055,
+          "name": "SJSUNative.SB0To10000"
+        },
+        {
+          "cpu": 266.426126,
+          "generator": 21.934365,
+          "lean": 244.491761,
+          "name": "SJSUNative.SF10000To20000"
+        },
+        {
+          "cpu": 253.54538499999998,
+          "generator": 21.254845,
+          "lean": 232.29054,
+          "name": "SJSUNative.SB10000To20000"
+        }
+      ],
+      "reports": {
+        "SJSUNative.Bound100At20000": "917c346a133147b7e4b5426d50ee825847676fe19208659a0c2f9cbf0c64ccf1",
+        "SJSUNative.SB0To10000": "7447563694814273e572687b3dfe12d0a0ac49a306deb9dc343ff239d930a68d",
+        "SJSUNative.SB0To20000": "e60555263bbe712e3a17887e46bc00b463ca549eb34c044301267e5f5a8c64ad",
+        "SJSUNative.SB10000To20000": "38d782882d940c3958c6e5502f3785fffacc8a88dedc88efde7fcefc873dc17c",
+        "SJSUNative.SF0To10000": "4c8bd5d9e8619deeaaa877016278216c7eb7117782488efe021dc5f99b4bbfda",
+        "SJSUNative.SF0To20000": "be518f3f757ce340009136d490fbc754560400d6034d67bcbe1138d65c25aedd",
+        "SJSUNative.SF10000To20000": "a1445600f0228031280f6e5e317f86924983b679807c7e35818eddfd798860fd"
+      },
+      "root": "96de9207b11886d6bf37b828f11a6e7400fad6e96a5d94a7f3502e932883ded3"
+    },
+    "direct": {
+      "joins": 11.403167,
+      "leaves": [
+        {
+          "cpu": 420.787998,
+          "generator": 0,
+          "lean": 420.787998,
+          "name": "SJSUNative.SF0To10000"
+        },
+        {
+          "cpu": 383.160194,
+          "generator": 0,
+          "lean": 383.160194,
+          "name": "SJSUNative.SB0To10000"
+        },
+        {
+          "cpu": 369.604289,
+          "generator": 0,
+          "lean": 369.604289,
+          "name": "SJSUNative.SF10000To20000"
+        },
+        {
+          "cpu": 353.724758,
+          "generator": 0,
+          "lean": 353.724758,
+          "name": "SJSUNative.SB10000To20000"
+        }
+      ],
+      "reports": {
+        "SJSUNative.Bound100At20000": "917c346a133147b7e4b5426d50ee825847676fe19208659a0c2f9cbf0c64ccf1",
+        "SJSUNative.SB0To10000": "7447563694814273e572687b3dfe12d0a0ac49a306deb9dc343ff239d930a68d",
+        "SJSUNative.SB0To20000": "e60555263bbe712e3a17887e46bc00b463ca549eb34c044301267e5f5a8c64ad",
+        "SJSUNative.SB10000To20000": "38d782882d940c3958c6e5502f3785fffacc8a88dedc88efde7fcefc873dc17c",
+        "SJSUNative.SF0To10000": "4c8bd5d9e8619deeaaa877016278216c7eb7117782488efe021dc5f99b4bbfda",
+        "SJSUNative.SF0To20000": "be518f3f757ce340009136d490fbc754560400d6034d67bcbe1138d65c25aedd",
+        "SJSUNative.SF10000To20000": "a1445600f0228031280f6e5e317f86924983b679807c7e35818eddfd798860fd"
+      },
+      "root": "96de9207b11886d6bf37b828f11a6e7400fad6e96a5d94a7f3502e932883ded3"
+    },
+    "steps": 10000,
+    "table": {
+      "B": "302ba600f645276db6d74d3044ec68537f575b1f14ec0bfa03f3ed6bfca1bc6b",
+      "F": "556ac1b2da75f7d37f2ad97a50865caa6f7b2ae888054d10dbaa1910a1533ac0"
+    },
+    "years_each_way": 5000
+  },
+  "1000": {
+    "c": {
+      "joins": 10.171553,
+      "leaves": [
+        {
+          "cpu": 252.094809,
+          "generator": 20.374345,
+          "lean": 231.720464,
+          "name": "SJSUNative.SF0To10000"
+        },
+        {
+          "cpu": 270.078793,
+          "generator": 24.529499,
+          "lean": 245.549294,
+          "name": "SJSUNative.SB0To10000"
+        }
+      ],
+      "reports": {
+        "SJSUNative.Bound1000At10000": "a86b7d42ca3bc60d8275834c401327c337405cf1781af452a52fc045d4611417",
+        "SJSUNative.SB0To10000": "7447563694814273e572687b3dfe12d0a0ac49a306deb9dc343ff239d930a68d",
+        "SJSUNative.SF0To10000": "4c8bd5d9e8619deeaaa877016278216c7eb7117782488efe021dc5f99b4bbfda"
+      },
+      "root": "7d46f778b52bfbc0c8893925c75f94ac076be0548fea04dd6163395f995ab820"
+    },
+    "direct": {
+      "joins": 8.828616,
+      "leaves": [
+        {
+          "cpu": 356.020266,
+          "generator": 0,
+          "lean": 356.020266,
+          "name": "SJSUNative.SF0To10000"
+        },
+        {
+          "cpu": 376.33841,
+          "generator": 0,
+          "lean": 376.33841,
+          "name": "SJSUNative.SB0To10000"
+        }
+      ],
+      "reports": {
+        "SJSUNative.Bound1000At10000": "a86b7d42ca3bc60d8275834c401327c337405cf1781af452a52fc045d4611417",
+        "SJSUNative.SB0To10000": "7447563694814273e572687b3dfe12d0a0ac49a306deb9dc343ff239d930a68d",
+        "SJSUNative.SF0To10000": "4c8bd5d9e8619deeaaa877016278216c7eb7117782488efe021dc5f99b4bbfda"
+      },
+      "root": "7d46f778b52bfbc0c8893925c75f94ac076be0548fea04dd6163395f995ab820"
+    },
+    "steps": 10000,
+    "table": {
+      "B": "5dee570fe7ff3673204dfda822cd18ec979e9455b29f8b565d91b62b6a8fe6a9",
+      "F": "07f7f8f79492df5b9420484e2beb5d0ea1f9a9b550a94294019a0dcf16291b34"
+    },
+    "years_each_way": 2500
+  }
+}
