@@ -9,8 +9,11 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import billion
 import blocks
 import budget
+import late
+import march
 import preparation
 import symmetric
 from engine import need
@@ -110,9 +113,100 @@ def test_symmetric():
         est = budget.estimate(n, "c-symmetric", None)
         seconds = sum(t["cpu"] for t in orig["symmetric"]["leaves"])
         need(math.isclose(est["cpu_hours"], seconds*400*n/3600), "symmetric projection")
-    for n in (1000, 10000):
-        rejected(lambda: budget.estimate(n, "c-symmetric", None))
-        need(budget.estimate(n, "c-symmetric", 90)["cpu_hours"] == 20*n, "override")
+    for n, method in [(10000, "c"), (10, "rust"), (100, "direct"), (10000, "rust")]:
+        key = method + "-symmetric"
+        rejected(lambda: budget.estimate(n, key, None))
+        need(budget.estimate(n, key, 90)["cpu_hours"] == 20*n, "override")
+    rejected(lambda: budget.estimate(1000, "unknown", 120))
+
+
+def test_billion():
+    d = billion.calibration()
+    r = billion.summaries(d)
+    need(set(r) == {"direct", "rust", "c"}, "wrong samples")
+    for k in r:
+        seconds = sum(v["cpu"] for v in d[k]["leaves"])
+        price = budget.estimate(1000, k+"-symmetric", None)
+        need(math.isclose(price["cpu_hours"], seconds*400000/3600), "wrong one billion projection")
+        need(math.isclose(r[k]["hours"], price["cpu_hours"]), "calculator disagreement")
+        for field in ("root", "reports", "leaves", "order", "join_cpu"):
+            edit = copy.deepcopy(d)
+            edit[k][field] = 0 if field == "join_cpu" else []
+            rejected(lambda: billion.check(edit))
+        for field in ("name", "cpu", "lean", "generator", "source", "witness"):
+            edit = copy.deepcopy(d)
+            edit[k]["leaves"][0][field] = -1
+            rejected(lambda: billion.check(edit))
+    for field in ("settings", "steps", "years_each_way", "table", "library"):
+        edit = copy.deepcopy(d)
+        edit[field] = 0
+        rejected(lambda: billion.check(edit))
+    for field in ("witness", "source"):
+        edit = copy.deepcopy(d)
+        edit["rust"]["leaves"][1][field] = "0"*64
+        rejected(lambda: billion.check(edit))
+    edit = copy.deepcopy(d)
+    edit["rust"]["leaves"][0]["lean"] = math.inf
+    edit["rust"]["leaves"][0]["cpu"] = math.inf
+    rejected(lambda: billion.check(edit))
+    for k in billion.KINDS:
+        edit = copy.deepcopy(d)
+        del edit[k]
+        rejected(lambda: billion.check(edit))
+
+
+def test_late():
+    orig = late.get(late.HERE / "late.json")
+    s = late.summarize(orig)
+    need(math.isclose(s["saving_matched"],
+         1 - (s["assisted"] + s["rust"])/(s["assisted"] + s["c"])), "generator accounting")
+    for field in ("inputs", "library", "ticks", "rows", "settings"):
+        d = copy.deepcopy(orig)
+        d[field] = [] if field == "rows" else 0
+        rejected(lambda: late.check(d))
+    for field in ("order", "proofs", "report", "witness", "year", "target", "attempts", "size"):
+        d = copy.deepcopy(orig)
+        d["rows"][3][field] = "" if field in ("report", "witness") else 0 if field in (
+            "year", "size") else []
+        rejected(lambda: late.check(d))
+    d = copy.deepcopy(orig)
+    d["rows"][0]["attempts"][0]["first"] = "rust"
+    rejected(lambda: late.check(d))
+    d = copy.deepcopy(orig)
+    d["rows"][2]["target"][0] += 1
+    rejected(lambda: late.check(d))
+    for key in ("direct", "assisted"):
+        d = copy.deepcopy(orig)
+        d["rows"][1]["proofs"][key]["source"] = "0"*64
+        rejected(lambda: late.check(d))
+        d = copy.deepcopy(orig)
+        d["rows"][1]["proofs"][key]["cpu"] = math.nan
+        rejected(lambda: late.check(d))
+
+
+def test_march():
+    m = late.get(late.HERE / "march.json")
+    local = late.get(late.HERE / "late.json")
+    proof = billion.calibration()
+    short = march.scenario(m, local, proof, 1)
+    more = march.scenario(m, local, proof, 3)
+    for k in ("c", "rust"):
+        need(math.isclose(more[k]["proposal_hours"] - short[k]["proposal_hours"],
+                          2*800000*more[k]["frame"]/3600), "wrong pass accounting")
+        need(math.isclose(more[k]["matched_cpu_hours"] - short[k]["matched_cpu_hours"],
+                          2*800000*more[k]["frame"]/3600), "wrong combined projection")
+    for passes in (0, -1, 2.5):
+        rejected(lambda: march.scenario(m, local, proof, passes))
+    for k in ("year", "target", "initial", "mode", "attempts"):
+        changed = copy.deepcopy(m)
+        changed["rows"][1][k] = []
+        rejected(lambda: march.check(changed, local))
+    wrong = copy.deepcopy(m)
+    wrong["rows"][1]["attempts"][0]["c"] = math.inf
+    rejected(lambda: march.check(wrong, local))
+    wrong = copy.deepcopy(m)
+    wrong["ticks"] += 1
+    rejected(lambda: march.check(wrong, local))
 
 
 if __name__ == "__main__":
@@ -120,4 +214,7 @@ if __name__ == "__main__":
     test_setup()
     test_records()
     test_symmetric()
+    test_billion()
+    test_late()
+    test_march()
     print("PASS array arithmetic, measured samples, timing and rejection cases")

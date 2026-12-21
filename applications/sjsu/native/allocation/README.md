@@ -9,11 +9,14 @@ Use [the build and preparation instructions](../README.md#prepare-a-longer-run) 
 ```sh
 python3 -I allocation/test.py
 python3 -I allocation/estimate.py --million-years 100 --method c --workers 4096
+python3 -I allocation/estimate.py --million-years 1000 --method rust-symmetric --workers 4096
 python3 -I allocation/run.py script --out "$run" --workers 4096 --per-node 32 > "$work/steps.sh"
 bash -n "$work/steps.sh"
 ```
 
 The last two commands print a shell script and check its syntax. Review it before running `bash "$work/steps.sh"` **inside an existing allocation**. The script requires `SLURM_JOB_ID`. It never calls `sbatch`. In this example the first stage needs 128 nodes with at least 32 suitable worker slots each. Omit `--per-node` if task placement comes from the allocation and site defaults.
+
+The [billion-year calibration](../bench/README.md#one-billion-years-with-rust) has three options for the same symmetric test, `direct-symmetric`, `c-symmetric` and `rust-symmetric`. The last gives 196 waves on 4,096 workers and 49 on 16,384 workers. At 70% of measured speed, this is about 18.2 or 4.6 hours for the block stage. These projections omit setup, generation of the checkpoint tables, retries, extra I/O, load imbalance, joins and audit. All 800,000 blocks must still pass.
 
 The launcher assigns one CPU to each task. Stage zero checks the independent blocks. Each rank starts at its rank number, then advances by the task count. For 80,000 blocks on 4,096 workers, the busiest ranks check 20 blocks. After each successful step, the next one starts with at most as many tasks as it has jobs. With fanout 16 the remaining stage sizes are 5,000, 314, 20, 2 and 1. Some slots can reuse a previous result. The final rank checks the orbit claims and audits the complete proof tree.
 

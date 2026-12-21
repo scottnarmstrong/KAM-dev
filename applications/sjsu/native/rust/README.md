@@ -21,7 +21,9 @@ The proof engine and the checkpoint tools have independent build switches. `--wi
 
 ## What was measured?
 
-Two experiments answer different questions.
+**Complete billion-year comparison.** On the first 2,500 years each way, Rust saved 25.4% of proposal time. Across the two full blocks, mean CPU time was 0.48% higher with Rust. See the [common Lean checker, CPU times and late samples](../bench/README.md#one-billion-years-with-rust). The change in generation time alone corresponds to about 2.4% of the total at a fixed checker speed.
+
+Two earlier experiments cover the shorter designs.
 
 **Does the new generator produce the same data faster?** We compared C/GMP with the hybrid on [eight saved starts](../bench/cases.json), including late samples. The test generates 128 quarter-year steps per start and alternates the order over four passes. Each pass compares the full output bytes and every endpoint integer. Both also have a full-degree retry test of four steps per start. In a separate [boundary test](test.c) the 47 supported degrees and signed size limits exercise both successful steps and GMP fallback.
 

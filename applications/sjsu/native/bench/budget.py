@@ -11,11 +11,14 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
+import billion
 import blocks
 import symmetric
 from engine import need
 from plan import Shape
 from slurm import batches
+
+METHODS = (*blocks.METHODS, *(k + "-symmetric" for k in billion.KINDS))
 
 
 def batch_rounds(n, group, workers):
@@ -60,13 +63,18 @@ def project(years, per_block, *, workers=256, efficiency=.70, capacity=1000, gro
 
 
 def estimate(years, method, seconds, **kw):
+    need(years in blocks.SIZES and method in METHODS, "unsupported design or method")
     if seconds is not None:
         source = "user-supplied CPU seconds per block"
     else:
-        if method == "c-symmetric":
-            data = symmetric.calibration()
-            need(str(years) in data, "no symmetric calibration here, pass --seconds-per-block")
-            rows = data[str(years)]["symmetric"]["leaves"]
+        if method.endswith("-symmetric"):
+            if years == billion.DESIGN:
+                rows = billion.calibration()[method.removesuffix("-symmetric")]["leaves"]
+            else:
+                data = symmetric.calibration()
+                need(method == "c-symmetric" and str(years) in data,
+                     "no calibration for this method and horizon, pass --seconds-per-block")
+                rows = data[str(years)]["symmetric"]["leaves"]
         else:
             rows = blocks.calibration()[str(years)][method]["leaves"]
         seconds = statistics.mean(x["cpu"] for x in rows)
@@ -77,7 +85,7 @@ def estimate(years, method, seconds, **kw):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--million-years", type=int, required=True, choices=sorted(blocks.SIZES))
-    parser.add_argument("--method", choices=(*blocks.METHODS, "c-symmetric"), default="direct")
+    parser.add_argument("--method", choices=METHODS, default="direct")
     parser.add_argument("--seconds-per-block", type=float, help="override the measured mean")
     parser.add_argument("--workers", type=int, default=256, help="available single-core workers")
     parser.add_argument("--efficiency", type=float, default=.70, help="fraction of ideal worker speed")

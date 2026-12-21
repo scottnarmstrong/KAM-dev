@@ -1,0 +1,238 @@
+{
+  "rows": [
+    {
+      "attempts": [
+        {
+          "c": 0.420988,
+          "first": "c",
+          "rust": 0.312469
+        },
+        {
+          "c": 0.424585,
+          "first": "rust",
+          "rust": 0.326971
+        },
+        {
+          "c": 0.477595,
+          "first": "c",
+          "rust": 0.348207
+        },
+        {
+          "c": 0.455885,
+          "first": "rust",
+          "rust": 0.419283
+        }
+      ],
+      "initial": "3b53328e50f336bd3f3cefc051ed7c1170cb7f9a7b3c5bab2854ad47e6791917",
+      "mode": "derivative",
+      "target": "2a058390903ff86a299545c44eb46397b84840c9190dc42596b0f5ae30ea10bf",
+      "year": 300000000
+    },
+    {
+      "attempts": [
+        {
+          "c": 0.478011,
+          "first": "rust",
+          "rust": 0.316575
+        },
+        {
+          "c": 0.462945,
+          "first": "c",
+          "rust": 0.308221
+        },
+        {
+          "c": 0.407125,
+          "first": "rust",
+          "rust": 0.305674
+        },
+        {
+          "c": 0.408423,
+          "first": "c",
+          "rust": 0.351345
+        }
+      ],
+      "initial": "8afe269902ebabcf2f70a310e722c45f9dce786af329ea750a72e65f94cc6b72",
+      "mode": "frame",
+      "target": "47fbe7c9dd0ef5c0355d18d49302b1333842b64f057b51de5dc1d7dc700e346f",
+      "year": 300000000
+    },
+    {
+      "attempts": [
+        {
+          "c": 0.429029,
+          "first": "rust",
+          "rust": 0.3792
+        },
+        {
+          "c": 0.476454,
+          "first": "c",
+          "rust": 0.313396
+        },
+        {
+          "c": 0.413382,
+          "first": "rust",
+          "rust": 0.307498
+        },
+        {
+          "c": 0.434548,
+          "first": "c",
+          "rust": 0.308003
+        }
+      ],
+      "initial": "e24aa84be345ae66dd768bfd2a287c08575713e3ec8f67670dc9c9a88d8158c8",
+      "mode": "derivative",
+      "target": "72406d0bc9f6bdf349a20b08ff7bde968db4d3c3ec0cff0087f4b0d0aa4a01fb",
+      "year": 372225000
+    },
+    {
+      "attempts": [
+        {
+          "c": 0.429625,
+          "first": "c",
+          "rust": 0.311122
+        },
+        {
+          "c": 0.405197,
+          "first": "rust",
+          "rust": 0.31765
+        },
+        {
+          "c": 0.419688,
+          "first": "c",
+          "rust": 0.319614
+        },
+        {
+          "c": 0.51048,
+          "first": "rust",
+          "rust": 0.314802
+        }
+      ],
+      "initial": "ae591d1e252c581663150cf83cc6f6e5c656fac73688dd0dbfddf26bbd0fd7e7",
+      "mode": "frame",
+      "target": "1b2c8539916304121e4406977042b994443142d7faf3f7cb29fbde4eb670cceb",
+      "year": 372225000
+    },
+    {
+      "attempts": [
+        {
+          "c": 0.460574,
+          "first": "c",
+          "rust": 0.325099
+        },
+        {
+          "c": 0.433423,
+          "first": "rust",
+          "rust": 0.30958
+        },
+        {
+          "c": 0.545308,
+          "first": "c",
+          "rust": 0.311833
+        },
+        {
+          "c": 0.430358,
+          "first": "rust",
+          "rust": 0.325581
+        }
+      ],
+      "initial": "e39e03b6e1bebaa338f8c45ad9e42bcb9528fbcb941629a8baeb6f4ce467fa62",
+      "mode": "derivative",
+      "target": "83db10914812d26a682ad4cb724c2c8a3907f6882dba764a67f204e1ccec2db1",
+      "year": 381950000
+    },
+    {
+      "attempts": [
+        {
+          "c": 0.437516,
+          "first": "rust",
+          "rust": 0.304412
+        },
+        {
+          "c": 0.41958,
+          "first": "c",
+          "rust": 0.329232
+        },
+        {
+          "c": 0.559859,
+          "first": "rust",
+          "rust": 0.342589
+        },
+        {
+          "c": 0.452027,
+          "first": "c",
+          "rust": 0.401669
+        }
+      ],
+      "initial": "93cb23bde4dc0c52a835e105ce4ec5558f85713435e24f24c860e0a4ded19da2",
+      "mode": "frame",
+      "target": "93ea4db8b0e4a66adb4d3105bcbfd839e689571324b6681c0cd5c09984f07426",
+      "year": 381950000
+    },
+    {
+      "attempts": [
+        {
+          "c": 0.412575,
+          "first": "rust",
+          "rust": 0.348168
+        },
+        {
+          "c": 0.408089,
+          "first": "c",
+          "rust": 0.324448
+        },
+        {
+          "c": 0.433679,
+          "first": "rust",
+          "rust": 0.334209
+        },
+        {
+          "c": 0.420928,
+          "first": "c",
+          "rust": 0.305288
+        }
+      ],
+      "initial": "ee15c27b1670a048457187ade2c9078754fe112eeff70096e3b5476904ba491c",
+      "mode": "derivative",
+      "target": "5ed226de8774dc8b720ff402e256b8ab6b95e22da325e29f008c3e835a4a0d61",
+      "year": 387000000
+    },
+    {
+      "attempts": [
+        {
+          "c": 0.427357,
+          "first": "c",
+          "rust": 0.366935
+        },
+        {
+          "c": 0.502581,
+          "first": "rust",
+          "rust": 0.337445
+        },
+        {
+          "c": 0.498246,
+          "first": "c",
+          "rust": 0.350441
+        },
+        {
+          "c": 0.498331,
+          "first": "rust",
+          "rust": 0.303995
+        }
+      ],
+      "initial": "f79381b6a53ca270028a6e149ad3ace3eac0ffc10620a61bdfe12ccb86a48086",
+      "mode": "frame",
+      "target": "1f881955150a4b63bf590c0c072233c81495e4e59469ff46385812eb34cae038",
+      "year": 387000000
+    }
+  ],
+  "sources": {
+    "bench/late-inputs.json": "ee7ebff59cd11d72f2a68ffe3f09a18e55bafff959403dfa887e22abb0fc03d7",
+    "c/offer.c": "fb1b41596e0865443706623212a61a61cd82fddefdc347e0aa10acb89e9102ed",
+    "c/offer.h": "67c23ace9522da92cbffa2fcae7c3023f80d23dd7c962dab2f6e8f59bd033d07",
+    "checkpoints/march.c": "88f5414fde3bdfd9d7e68f5e26935aa54857aa319cf489e057f5c739ebd829e9",
+    "proposal.py": "27db542fc4ce872f12515cd2119186340888f9afdb5d6df088abd3ceef4e2ffb",
+    "rust/bridge.c": "d355197548735ecba110a27b240c5f7c186e4a552bdcf7e6956e549286758a8f",
+    "rust/variation.rs": "23100883cb2e10a31108d6606ba0c52131b6f86fdd68412d457939a98f4c00ed"
+  },
+  "ticks": 256
+}

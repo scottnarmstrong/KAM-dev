@@ -1,0 +1,103 @@
+{
+  "c": {
+    "join_cpu": 9.215097,
+    "leaves": [
+      {
+        "cpu": 233.358701,
+        "generator": 21.903821,
+        "lean": 211.45488,
+        "name": "SJSUNative.SF0To10000",
+        "source": "afbeebf65fb367c6587157cf6cf1345e61dc783e22e8fef028dbda2e236db498",
+        "witness": "47cde0c4a15de26a33429ef5a4420569b308dd32a15a44c74e0292e81b6a83af"
+      },
+      {
+        "cpu": 233.046275,
+        "generator": 23.133126,
+        "lean": 209.913149,
+        "name": "SJSUNative.SB0To10000",
+        "source": "3c5ba82ab68d3b519cf72a99894a887cecaeb41896552af125a57e4f342a73ca",
+        "witness": "b07715a97bb06c7b2f7c850664dbae9ce67aa581bc0220cc67d9860993574040"
+      }
+    ],
+    "order": [
+      "B",
+      "F"
+    ],
+    "reports": {
+      "SJSUNative.Bound1000At10000": "a86b7d42ca3bc60d8275834c401327c337405cf1781af452a52fc045d4611417",
+      "SJSUNative.SB0To10000": "7447563694814273e572687b3dfe12d0a0ac49a306deb9dc343ff239d930a68d",
+      "SJSUNative.SF0To10000": "4c8bd5d9e8619deeaaa877016278216c7eb7117782488efe021dc5f99b4bbfda"
+    },
+    "root": "7d46f778b52bfbc0c8893925c75f94ac076be0548fea04dd6163395f995ab820"
+  },
+  "direct": {
+    "join_cpu": 9.497431,
+    "leaves": [
+      {
+        "cpu": 321.061228,
+        "generator": 0,
+        "lean": 321.061228,
+        "name": "SJSUNative.SF0To10000",
+        "source": "1329a39c86c04f6ed007a61ae469903980923d89b8e68e57e3597796c97dd777",
+        "witness": null
+      },
+      {
+        "cpu": 319.244297,
+        "generator": 0,
+        "lean": 319.244297,
+        "name": "SJSUNative.SB0To10000",
+        "source": "0148d1dcf98c510720a760cdfefdfe6f1da86278c0c5cbbaf8e0c3fcd5a03110",
+        "witness": null
+      }
+    ],
+    "order": [
+      "F",
+      "B"
+    ],
+    "reports": {
+      "SJSUNative.Bound1000At10000": "a86b7d42ca3bc60d8275834c401327c337405cf1781af452a52fc045d4611417",
+      "SJSUNative.SB0To10000": "7447563694814273e572687b3dfe12d0a0ac49a306deb9dc343ff239d930a68d",
+      "SJSUNative.SF0To10000": "4c8bd5d9e8619deeaaa877016278216c7eb7117782488efe021dc5f99b4bbfda"
+    },
+    "root": "7d46f778b52bfbc0c8893925c75f94ac076be0548fea04dd6163395f995ab820"
+  },
+  "library": "9d46ce6b5ab1f35f22a4cf24e943965d7587e54f5b717fd2abec83f67b8526be",
+  "rust": {
+    "join_cpu": 8.623733,
+    "leaves": [
+      {
+        "cpu": 235.40095200000002,
+        "generator": 17.316505,
+        "lean": 218.084447,
+        "name": "SJSUNative.SF0To10000",
+        "source": "afbeebf65fb367c6587157cf6cf1345e61dc783e22e8fef028dbda2e236db498",
+        "witness": "47cde0c4a15de26a33429ef5a4420569b308dd32a15a44c74e0292e81b6a83af"
+      },
+      {
+        "cpu": 233.241003,
+        "generator": 16.297958,
+        "lean": 216.943045,
+        "name": "SJSUNative.SB0To10000",
+        "source": "3c5ba82ab68d3b519cf72a99894a887cecaeb41896552af125a57e4f342a73ca",
+        "witness": "b07715a97bb06c7b2f7c850664dbae9ce67aa581bc0220cc67d9860993574040"
+      }
+    ],
+    "order": [
+      "F",
+      "B"
+    ],
+    "reports": {
+      "SJSUNative.Bound1000At10000": "a86b7d42ca3bc60d8275834c401327c337405cf1781af452a52fc045d4611417",
+      "SJSUNative.SB0To10000": "7447563694814273e572687b3dfe12d0a0ac49a306deb9dc343ff239d930a68d",
+      "SJSUNative.SF0To10000": "4c8bd5d9e8619deeaaa877016278216c7eb7117782488efe021dc5f99b4bbfda"
+    },
+    "root": "7d46f778b52bfbc0c8893925c75f94ac076be0548fea04dd6163395f995ab820"
+  },
+  "settings": 1000,
+  "steps": 10000,
+  "table": {
+    "B": "5dee570fe7ff3673204dfda822cd18ec979e9455b29f8b565d91b62b6a8fe6a9",
+    "F": "07f7f8f79492df5b9420484e2beb5d0ea1f9a9b550a94294019a0dcf16291b34"
+  },
+  "years_each_way": 2500
+}

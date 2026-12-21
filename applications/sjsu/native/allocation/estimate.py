@@ -33,7 +33,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--million-years", type=int, required=True, choices=sorted(blocks.SIZES))
     p.add_argument("--workers", type=int, required=True)
-    p.add_argument("--method", choices=(*blocks.METHODS, "c-symmetric"), default="direct")
+    p.add_argument("--method", choices=budget.METHODS, default="direct")
     p.add_argument("--seconds-per-block", type=float)
     p.add_argument("--efficiency", type=float, default=.7)
     p.add_argument("--fan", type=int, default=16)

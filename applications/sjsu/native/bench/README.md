@@ -1,6 +1,6 @@
 # How much cluster time could SJSU take?
 
-The estimator covers the independent proof jobs in **both time directions**. Each block contains 10,000 quarter-year steps. A successful proof uses the standard Lean axioms plus one compiler assumption per block. The C/GMP program only supplies candidate coefficients. The Lean program decides whether they pass the mathematical tests.
+The estimator covers the independent proof jobs in **both time directions**. Each block contains 10,000 quarter-year steps. A successful proof uses the standard Lean axioms plus one compiler assumption per block. The C/GMP program, optionally accelerated by [Rust](../rust/README.md), supplies candidate coefficients. The Lean program decides whether they pass the mathematical tests.
 
 ## Estimate a run
 
@@ -8,6 +8,8 @@ From `applications/sjsu/native`, run the following with Python 3.10 or later. Th
 
 ```sh
 python3 -I bench/blocks.py
+python3 -I bench/billion.py
+python3 -I bench/late.py
 python3 -I bench/test.py
 python3 -I bench/budget.py --million-years 10 --method c --workers 256
 python3 -I bench/budget.py --million-years 100 --method c --workers 1024 --capacity 1000
@@ -52,7 +54,7 @@ The [equivalent arithmetic](../../validated/README.md#equivalent-interval-tests)
 | 10 million years | 248.67 | 213.38 | 14.2% | 474 |
 | 100 million years | 284.30 | 243.98 | 14.2% | 5,422 |
 
-The [saved comparisons](symmetric.json) include both pairs of timings. The baseline was timed again. Speeds varied on this shared machine and the earlier 100-million-year estimate used two blocks per direction. Compare within each pair. The two samples provide no measurements of late times, retries, or many-node performance. The billion-year and ten-billion-year tests have an equivalence proof but no full-block timing here.
+The [saved comparisons](symmetric.json) include both pairs of timings. The baseline was timed again. Speeds varied on this shared machine and the earlier 100-million-year estimate used two blocks per direction. Compare within each pair. The two samples provide no measurements of late times, retries, or many-node performance. The next comparison uses the symmetric test for all three billion-year trials. The ten-billion-year timing above still uses the original arithmetic.
 
 From `applications/sjsu/native`, these commands read the saved records without running Lean.
 
@@ -67,6 +69,57 @@ To repeat a comparison on your site, build a [C-enabled engine](../README.md#opt
 ```sh
 python3 -I bench/symmetric.py --engine "$work/fast" --out "$work/paired" --run 100
 ```
+
+## One billion years with Rust
+
+**How much does Rust save?** Replacing just the variation recurrence in the C/GMP generator cut proposal CPU time by **25.4%**. The rest of the block runs the same Lean checker. The generation saving amounts to about **2.4% of block time** if the common Lean work takes the same time. The raw comparison was a near tie, with Rust **0.48% slower**. The difference between timings for identical Lean work exceeded the measured saving in generation time.
+
+The [complete measurements](billion.json) cover only the **first 2,500 years each way**. Each trial used the same two boundary tables, compiler, Lean shared library and symmetric residual tests. The order was Rust forward and backward, C backward and forward, then direct Lean forward and backward. The C and Rust arms had matching SHA-256 digests for every proposed coefficient file and Lean source. All three methods produced the same six joined statements and the same reports of axioms, including two compiled decisions for this short interval. The physical radius here is $10^{-31}$.
+
+| Method | Proposal s/block | Lean s/block | Total CPU s/block | Final join, CPU s | Projected CPU h both ways |
+|---|---:|---:|---:|---:|---:|
+| Lean throughout | Included in Lean | 320.15 | 320.15 | 9.50 | 71,145 |
+| C/GMP + Lean | 22.52 | 210.68 | 233.20 | 9.22 | 51,823 |
+| C/GMP with Rust + Lean | 16.81 | 217.51 | 234.32 | 8.62 | 52,071 |
+
+Compared with Lean throughout, using the Rust-assisted generator saved **26.8%** on these two blocks. The difference between the generators is much smaller. Rust saved **5.71 CPU seconds** per block in proposal work, while the subsequent identical Lean computations took 6.83 seconds longer per block in that run. With the common Lean duration fixed at the pooled mean of 214.10 seconds, the 5.71 seconds saved would be **1,269 CPU-hours across 800,000 blocks**. That is a calculation with one factor held fixed. The two measured totals are in the table.
+
+The forward block took 233.36 CPU seconds with C and 235.40 with Rust. The backward block took 233.05 and 233.24 respectively. The earlier 58,019-hour C estimate used the original arithmetic. The new comparison measures both generators with the same symmetric formulas. A change between those experiments cannot be attributed solely to Rust.
+
+### Four later starting states
+
+The [input data](late-inputs.json) come from an exploratory forward orbit. We chose the initial basis on samples through +300 million years. We kept it fixed for 3,480 more samples spaced 25,000 years apart through +387 million. Among those later samples the largest absolute row sum of the frame was 3.81 at +372,225,000 years. The inverse reached 3.76 billion at +381,950,000 years. The respective limits are 6 and 11 billion. These are floating-point diagnostics. In the pilot's original basis, the maximum scaled defect in preservation of the symplectic form grew from 0.0324 through 300 million years to 0.0486 through 387 million. Those values give no bound on trajectory error.
+
+We chose those two extrema and both ends of the interval. Each [local experiment](late.json) uses the proposed state as an exact dyadic input, with **256 steps covering 64 years**. The proof checks a segment from that input. There is no proof connecting it to the epoch or to any other sample.
+
+Each pair of producers returned the same bytes and all 156 endpoint integers. Across four passes in alternating order, mean proposal CPU time for the four segments together fell from 2.296 to 1.768 seconds, a saving of 23.0%. Since the inputs were identical, we ran the assisted proof once per site. It took 26.12 CPU seconds in total. Holding this time fixed, Rust saved 1.9% over C. Direct Lean took 39.62 seconds. Both methods proved the same segment at each site with the same axiom report. These short measurements include startup and are excluded from the full-block projections.
+
+### What changes in checkpoint preparation?
+
+The [checkpoint benchmark](march.py) times the separate endpoint producer on the same four starts. Each trial covers 256 steps. In one group the initial frame is the scaled identity used to estimate the local derivative. In the other group we use the fitted frame. Each group has four passes with the order of the two executables reversed on alternate runs. The [saved results](march.json) require identical endpoints and agreement with the late proof targets in the second group.
+
+| Method | Derivative sweep, s/block | Each correction, s/block | CPU h for one derivative sweep and three corrections | CPU h with proof blocks at common Lean speed |
+|---|---:|---:|---:|---:|
+| C/GMP | 17.28 | 17.86 | 15,749 | 68,331 |
+| C/GMP with Rust | 12.94 | 12.89 | 11,472 | 62,784 |
+
+These are **scenarios**, scaled to 10,000 steps per block and 800,000 blocks across both directions. The last column uses the pooled 214.10 seconds for Lean and the measured cost of generating proof inputs. In this example Rust would save about 5,546 CPU-hours (8.1%) across the proposals and proof blocks. The pass count and convergence remain unknown. The pilot, fitting, serial merging of corrections, retries, extra I/O, proof joins and final audit cost extra.
+
+Use `python3 -I bench/march.py --passes 3` to inspect this scenario or change the correction count. Add `--out "$work/march.json"` to build both producers and repeat the short timings. This program generates proposed checkpoints only.
+
+### Reproduce the comparison
+
+With the prerequisites in the [Rust guide](../rust/README.md), choose fresh scratch space outside KAM-dev. The commands below run the actual proofs. The first benchmark has six complete blocks and three joins. The second runs the short local tests. Allow roughly half an hour or more on one CPU.
+
+```sh
+python3 -I sjsu.py build --engine "$work/c" --with-c
+python3 -I sjsu.py build --engine "$work/rust" --with-rust
+python3 -I bench/billion.py --c-engine "$work/c" --rust-engine "$work/rust" --out "$work/trial"
+python3 -I bench/late.py --c-engine "$work/c" --rust-engine "$work/rust" --out "$work/late.json"
+```
+
+The [full-block benchmark](billion.py) checks for existing proofs on restart. The [local benchmark](late.py) requires a fresh output file. Invoking either program without options reads the checked-in timing records. For a cluster estimate without array limits use [one allocation](../allocation/README.md) with `--method rust-symmetric`. On the actual proof plan use the Rust-enabled engine, `--method c` and `--symmetric`. The estimator names distinguish calibration data.
+
 ## Repeat a small calibration
 
 [Build the engine with C support](../README.md#optional-cgmp-proposals) and assign `work` to a new scratch directory outside the checkout. The following **runs real proof jobs** and can take tens of minutes.
