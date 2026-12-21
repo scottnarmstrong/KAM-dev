@@ -51,3 +51,39 @@ python3 -I allocation/test.py --engine "$work/fast"
 ```
 
 A local shell function replaces `srun` and runs the ranks serially. It starts with a partial stage, checks a mixed direct and C-assisted example of 1.5 years each way and rechecks the completed run. This exercises the Lean proofs and repeated audit. Production Slurm behavior, aggregate filesystem throughput and large final joins still need testing at the intended site.
+
+## Distribute the final audit
+
+The original launcher runs the [serial audit](../jobs.py) on the last rank. For a large linear proof, [the alternative launcher](parallel_audit.py) can split that audit across the allocation. It uses exactly the same per-job checks. It does not change any Lean source, the required compiler decisions or the contents of a completed plan.
+
+After preparing a shared plan directory `run`, the following commands generate a script for the whole run. Review the script and run it inside the allocation. Here the example allows 4,096 ranks for the proof and 256 for the audit to limit concurrent filesystem reads. Adjust these counts for the site.
+
+```sh
+python3 -I allocation/parallel_audit.py script --mode build \
+    --out "$run" --reports "$work/audit-01" \
+    --workers 4096 --per-node 32 --audit-workers 256 > "$work/distributed.sh"
+bash -n "$work/distributed.sh"
+```
+
+* `--mode build` runs all proof levels through [the existing workers](run.py), then checks the two-sided conclusion and distributes the audit.
+* `--mode finish` starts with the two-sided conclusion when both directions are complete.
+* `--mode check`, the default, requires a completed plan. It creates no proof jobs. Each mode needs a **fresh** shared directory for `--reports`. A failed audit can be repeated with a new directory.
+* Add `--regenerate` only when you want every external proposal regenerated and compared with its original digest. That adds a proposal pass. In all modes this is an audit of existing results. Independent proof replay requires a new plan and new Lean executions.
+
+The first audit step pins the plan, source, root record and a fresh run identifier. Each worker verifies entire subtrees, including exact expected Lean statements, files, reports, assumption names, child digests and run metadata. A final rank compares the digests of the checked subtrees with those in the upper joins. It rechecks the input and application digests and requires complete coverage with exactly one compiled decision per leaf. A single child passed up a level is counted once. Inspect the final JSON summary and `complete.json`. The order of addition can change the last printed decimal of the CPU total. The audit needs trusted workers and a shared, immutable proof directory throughout the check. Reports are checksummed to catch accidental changes. They cannot authenticate a worker or detect arbitrary edits made after it has examined a file.
+
+For 2,500-year blocks, fanout 16 and 256 audit workers, the [structural test](test_parallel_audit.py) gives the following counts. The total includes the final proof. The last column counts proof records checked by the final rank, which also reads the 256 worker summaries. Record counts do not measure throughput. In particular, the upper joins have long assumption lists and still need a sufficiently large node.
+
+| Duration each way | Total records | Subtrees | Most records on one audit worker | Upper records |
+|---|---:|---:|---:|---:|
+| 10 million years | 8,535 | 500 | 34 | 35 |
+| 100 million years | 85,337 | 314 | 546 | 23 |
+| 1 billion years | 853,339 | 3,126 | 3,549 | 213 |
+| 10 billion years | 8,533,337 | 1,954 | 34,952 | 133 |
+
+Check the partition locally with the first command. The second needs an engine built with C or Rust proposals and batched arithmetic. It uses a local shell function in place of Slurm. The test builds a 2.5-year proof in each direction, mixes five direct and five C-assisted decisions, joins them in nine jobs, and compares the serial and distributed audit results. It exercises missing, duplicate, stale and altered records. The test does not submit jobs.
+
+```sh
+python3 -I allocation/test_parallel_audit.py
+python3 -I allocation/test_parallel_audit.py --engine "$work/engine"
+```
