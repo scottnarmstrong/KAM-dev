@@ -108,6 +108,12 @@ The [revised comparison](SJSUFull/Reserve/Design.lean) reduces the normalized ch
 
 An alternative [plan](SJSUFull/Reserve/Plan.lean) allows a proposed inverse norm of **26 billion** in place of 11 billion and uses a physical half-width $10^{-32}$. The normalized charge is at most 0.861096. [The proof of relaxation](SJSUFull/Reserve/Relax.lean) applies to any segment at its original endpoints and indices. The [four-body conclusion](SJSUFull/Reserve/Result.lean) still requires `Both (long Giga.reserve) 4000000000`. A smaller starting box does not fix a failed polynomial, frame, orbit or jump test. See the [native guide](../native/reserve/README.md) for a short example with both kinds of segment.
 
+## Quadratic charts over long intervals
+
+[Four conditional results](SJSUFull/LongQuadratic/Result.lean) use the same planar model, fixed masses, initial center and orbital bands. Each requires two [first-order paths and their second variations](SJSUFull/LongQuadratic/Evidence.lean). The second variation must use the very same state and frame data. Its differential residual is bounded uniformly within each step. The [growth estimate](SJSUFull/LongQuadratic/Charges.lean) charges larger first-order join errors once per 10,000 steps. The [orbital proof](SJSUFull/LongQuadratic/Orbit.lean) uses the stricter observation windows of the long calculation.
+
+The [proved scalar comparisons](SJSUFull/LongQuadratic/Cases.lean) allow physical radii of $10^{-17}$, $10^{-19}$ and $10^{-21}$ at ten million, one hundred million and one billion years each way respectively. The fourth design retains the original billion-year inverse and frame limits at radius $2\cdot10^{-22}$. These results require additional curvature and residual checks. **The numerical hypotheses remain open for all four designs.** The current first-order native checker alone cannot supply them. See the [limits and sensitivity calculation](../native/quadratic/README.md).
+
 ## Integer checks for ten billion years
 
 The new [ten-billion-year theorem](SJSUFull/TenGyr/Result.lean) is conditional. In Lean the premise is
