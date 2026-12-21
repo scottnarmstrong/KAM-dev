@@ -14,10 +14,31 @@ public import SJSUFull.PackedInput.Full
 public import SJSUFull.Quadratic.Application
 public import SJSUFull.Kepler.FromQuadratic
 public import SJSUFull.Fast.Result
+public import SJSUFull.Giga.Grouping
+public import SJSUFull.Giga.Result
+public import SJSUFull.Feed.Window
+public import SJSUFull.Long.HighTrace
+public import SJSUFull.Shift.Planar
+public import SJSUFull.Shift.Spatial
+public import SJSUFull.Shift.Schedule
+public import SJSUFull.Ten.First
+public import SJSUFull.Ten.Restarts
+public import SJSUFull.Shear.Examples
+public import SJSUFull.Scaled.Choices
+public import SJSUFull.Scaled.Bounds
 public import SJSUFull.Schedule.Confinement
+public import SJSUFull.Basis.PlanarBackward
+public import SJSUFull.Basis.PlanarForward
+public import SJSUFull.Basis.SpatialBackward
+public import SJSUFull.Basis.SpatialForward
+public import SJSUFull.Basis.Diagonal
+public import SJSUFull.Basis.Limitation
 public import SJSUFull.Columns.Acceptance
 public import SJSUFull.Replace.Conclusion
 public import SJSUFull.Links.Result
+public import SJSUFull.Long.Match
+public import SJSUFull.Long.Majorants
+public import SJSUFull.Long.Forward
 
 /-! Validated integration of the Sun, Jupiter, Saturn and Uranus. -/
 

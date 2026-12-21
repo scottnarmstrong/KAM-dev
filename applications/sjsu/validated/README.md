@@ -1,6 +1,6 @@
 # Validated integration of the Sun, Jupiter, Saturn and Uranus
 
-This opt-in Lean application proves a way to control errors along the **unaveraged Newtonian four-body flow**. It contains a complete planar calculation for a quarter year on each side of the epoch. The million-year statements are **conditional on finite arithmetic tests**. The kernel checks the implications, the initial data and the reduction of the supplied block summaries. It does not check the eight million quarter-year steps across both time directions for either million-year model.
+This opt-in Lean application proves a way to control errors along the **unaveraged Newtonian four-body flow**. It contains a complete planar calculation for a quarter year on each side of the epoch. All million-year and longer statements in this package are **conditional on finite arithmetic tests**. The kernel checks the implications, the initial data and the reduction of the supplied block summaries. It does not check the eight million quarter-year steps across both time directions for either million-year model.
 
 Start with [the research note](../../../docs/explorations/sjsu-full-validated-integration.md) for the numerical experiments. Read [FullSJSU.lean](SJSUFull/Bridge/FullSJSU.lean) for the exact statements and [BarycentricResult.lean](SJSUFull/Bridge/BarycentricResult.lean) for the meaning of `FourBody`. This package imports a small part of the KAM library. It is separate from the [sealed theorem for the secular polynomial](../../../docs/results/SJSU.md).
 
@@ -30,7 +30,7 @@ For `FourBody` the conclusions include the moving-Sun equations with uniqueness,
 | Saturn | [9.49, 9.62] | [0.005, 0.092] | 8.61692 |
 | Uranus | [19.07, 19.36] | [0.001, 0.069] | 17.75417 |
 
-The adjacent annuli are separated by at least 3.06284 and 7.24913 AU. The two longer implications use [wider bounds](SJSUFull/Rational/RationalTargets.lean). These results concern specified mathematical models. They make no claim of observational accuracy or stability for all time.
+The adjacent annuli are separated by at least 3.06284 and 7.24913 AU. The two forward-only implications in this table use [wider bounds](SJSUFull/Rational/RationalTargets.lean). These results concern specified mathematical models. They make no claim of observational accuracy or stability for all time.
 
 ## Proof outline
 
@@ -39,6 +39,130 @@ The adjacent annuli are separated by at least 3.06284 and 7.24913 AU. The two lo
 * **Concrete local tests.** [PackedRecords](SJSUFull/Polynomial/PackedRecords.lean) gives the integer premise. It requires a trace in each direction, including tests at every vertex, on every quarter-year polynomial and at the joins. The tests allow a choice between coefficient bounds and weighted sums. [RationalTrace](SJSUFull/Rational/RationalTrace.lean) gives another interface for arbitrary finite polynomial degrees. Both express conditions on numerical data. Neither assumes the existence or the stability of an exact trajectory.
 * **Closed examples.** The coefficients are literals. [EpochStep](SJSUFull/Polynomial/EpochStep.lean) and [PreviousStep](SJSUFull/Polynomial/PreviousStep.lean) check the first two steps from time zero. [RevisitTest](SJSUFull/Polynomial/RevisitTest.lean) gives an additional isolated step for which a coefficient test fails and the weighted test succeeds. This isolated step does not supply a trajectory from time zero to that point.
 * **Long intervals.** [PlanarSummary](SJSUFull/Arithmetic/PlanarSummary.lean) and [SpatialSummary](SJSUFull/Arithmetic/SpatialSummary.lean) check 400 block records in each direction. The summaries give the comparison constants and the outer bounds for the observations. They cannot establish the provenance of the records. [ContinuousBands](SJSUFull/Analysis/ContinuousBands.lean) passes from vertex estimates to all times. [RationalLong](SJSUFull/Rational/RationalLong.lean) instead uses uniform requirements for the two longer horizons.
+
+## Longer intervals in both directions
+
+The following planar results use the exact same initial point as `PlanarBridge.shortExact`. Each row still requires the indicated arithmetic tests at every vertex, step and join. The first three use uniform estimates. All radii are simultaneous absolute bounds in each position and velocity at fixed masses.
+
+| Declaration | Years each way | Physical radius | Hypothesis |
+|---|---:|---:|---|
+| `SJSULong.ten` | 10,000,000 | $10^{-25}$ | `SJSULong.TenTest` |
+| `SJSULong.billion` | 1,000,000,000 | $10^{-31}$ | `SJSULong.BillionTest` |
+| `SJSULong.Shooting.uniform` | 1,000,000,000 | $10^{-31}$ | `SJSULong.Shooting.Uniform` |
+| `SJSULong.Shooting.sparse` | 1,000,000,000 | $10^{-31}$ | `SJSULong.Shooting.Sparse` |
+| `SJSUScaled.billion` | 1,000,000,000 | $10^{-31}$ | `SJSUScaled.Complete` |
+| `SJSULong.TenBillion.uniform` | 10,000,000,000 | $10^{-34}$ | `SJSULong.TenBillion.Uniform` |
+| `SJSULong.TenBillion.Pieces.sparse` | 10,000,000,000 | $10^{-34}$ | `SJSULong.TenBillion.Pieces.Sparse` |
+
+[Design](SJSUFull/Long/Design.lean) treats the first two comparisons. [Majorants](SJSUFull/Long/Majorants.lean) checks rational sums for the proposed residual bounds. [Shooting](SJSUFull/Long/Shooting.lean) and [Match](SJSUFull/Long/Match.lean) allow separately computed segments. The sparse variant permits a larger error at the end of each 2,500-year block. [Sparse](SJSUFull/Long/Sparse.lean) counts those charges in the scalar estimate. All four use the wider long-time bands. **No billion-year trajectory has been checked.**
+
+[Choices](SJSUFull/Scaled/Choices.lean) permits a shorter polynomial in the variable $t/2$ on any subset of the quarter-year steps. [Substitute](SJSUFull/Scaled/Substitute.lean), [Edges](SJSUFull/Scaled/Edges.lean), [Path](SJSUFull/Scaled/Path.lean) and [Joins](SJSUFull/Scaled/Joins.lean) convert the exact rational tests back to physical time, including the factor of one half on the velocity rows. The kernel checks the numerical majorants in [Bounds](SJSUFull/Scaled/Bounds.lean). Neither the choice of a shorter step polynomial nor a return to the original procedure excuses any local test.
+
+[TenBillion](SJSUFull/Long/TenBillion.lean) reuses the billion-year rational tests on a finer grid than the 160/96-bit Boolean. It retains the sharper state and variation defect bounds $5.22\cdot10^{-46}$ and $7.67\cdot10^{-23}$. The uniform comparison tests the proposed inverse against $1.1\cdot10^{11}$, uses the true inverse bound $1.11\cdot10^{11}$ and has join parameters $2^{-164}$ and $2^{-89}$. [HighCharges](SJSUFull/Long/HighCharges.lean) and [HighTrace](SJSUFull/Long/HighTrace.lean) allow larger jumps at block ends and test the proposed inverse against $10^{11}$. This gives a true inverse bound of $1.01\cdot10^{11}$. The join parameters are $2^{-224}$ and $2^{-104}$ in the interior, $2^{-144}$ and $2^{-69}$ at block ends. This second estimate costs at most 0.854776 of the initial frame radius, against 0.9 allowed. **Both ten-billion-year tests are conditional** on all 40 billion quarter years per direction. Each uses the wider [long-duration bands](SJSUFull/Rational/RationalTargets.lean).
+
+A separate rational estimate uses [200 pairs of forward bounds](SJSUFull/Long/Forward.lean) at ten million years. The kernel checks the weights and scalar inequality at physical radius $2\cdot10^{-24}$. Each pair covers twenty consecutive blocks of 10,000 quarter years. [Records](SJSUFull/Long/Records.lean) specifies what must hold about both traces, including the [stricter observation limits](SJSUFull/Long/Observed.lean). [The conclusion](SJSUFull/Long/Conclusion.lean) gives the same outer bands as at one million years if both comparisons and both traces pass. The backward data are incomplete. The canonical half-width is the physical radius divided by 139 about the **exact** canonical preimage. Rounding the center to the earlier 26-place anchor would need a further estimate at that radius.
+
+## A Boolean for ten million years
+
+[SJSUReplay.Ten.test](SJSUFull/Ten/Run.lean) takes two sequences of checkpoints and the number of blocks each way. For the full length, the numerical premise is
+
+```lean
+SJSUReplay.Ten.test x y 4000 = true
+```
+
+Each sequence has type `Nat → SJSUTaylor.Tick`. Only indices 0 through 4000 are used. Each checkpoint proposes 12 entries for the state and 144 for the frame. The forward and backward frames may differ. The epoch position is fixed and the backward run reverses the velocities. The repository includes four blocks as runnable examples. The full 8,000 blocks remain a numerical premise.
+
+[Proposal](SJSUFull/Ten/Proposal.lean) constructs polynomials of degree at most 80 for position and 48 for its first variation. A rejected candidate can be tried again with more terms. [Interval](SJSUFull/Ten/Interval.lean) checks every coefficient of the residual polynomials, including the products of highest degree. [IntervalProof](SJSUFull/Ten/IntervalProof.lean) and [NodeProof](SJSUFull/Ten/NodeProof.lean) transfer the integer tests to the continuous estimates.
+
+[Cover](SJSUFull/Ten/Cover.lean) proves the equivalence `test_iff` with independent block tests, and [Grouping](SJSUFull/Ten/Grouping.lean) concatenates groups with matching boundary values. [Charges](SJSUFull/Ten/Charges.lean) accounts for 4,000 larger endpoint tolerances per direction. The [orbit conclusions](SJSUFull/Ten/Result.lean) give the same outer bands as at a million years, with physical radius $10^{-25}$. This calculation uses uniform frame bounds. The preceding rational comparison permits a larger radius if both its weighted estimates and all trajectory tests pass.
+
+### Trying a few steps
+
+[Examples](SJSUFull/Ten/Examples.lean) supplies the eight proposed checkpoints for the first block each way and forward blocks 3953 and 3999. [First](SJSUFull/Ten/First.lean) gives an explicit ±2,500-year consequence of proving both epoch checks. [RunTen](RunTen.lean) prints a diagnostic. In the application directory, after the build, try one step at each of these starting points.
+
+```sh
+lake env lean -j1 --run RunTen.lean sample forward 0 1
+lake env lean -j1 --run RunTen.lean sample backward 0 1
+lake env lean -j1 --run RunTen.lean sample forward 3953 1
+lake env lean -j1 --run RunTen.lean sample forward 3999 1
+```
+
+A sample stops early. For a full block including its terminal check, replace `sample forward 3953 1` with `block forward 3953`. This evaluates 10,000 intervals and can take a long time in the interpreter. Successful late blocks test only the proposed local data. The orbit from the epoch still needs all preceding blocks.
+
+## Integer tests for longer durations
+
+The [two plans](SJSUFull/Giga/Plans.lean) use the same proposed integer state and frame format as `Ten.test`. The physical radius is a half-width in each position and velocity coordinate. The duration is in years from the epoch, in each direction.
+
+| Numerical premise in `SJSUReplay.Giga` | Total blocks | Physical radius | Duration |
+|---|---:|---:|---:|
+| `test hundred x y 40000 = true` | 80,000 | $10^{-28}$ | ±100,000,000 |
+| `test billion x y 400000 = true` | 800,000 | $10^{-31}$ | ±1,000,000,000 |
+
+Both premises are open. Under these assumptions [Result](SJSUFull/Giga/Result.lean) gives four-body confinement, bounds for the Kepler elements of the exact input and radial separation. The [test](SJSUFull/Giga/Run.lean) includes the first and last vertices. [Cover](SJSUFull/Giga/Cover.lean) proves `test_iff` and [Grouping](SJSUFull/Giga/Grouping.lean) proves how to join batches.
+
+[Interval](SJSUFull/Giga/Interval.lean) and [IntervalProof](SJSUFull/Giga/IntervalProof.lean) use the same maximum degrees as for ten million years, with stricter residual tolerances. The extra endpoint allowances are $2^{-130}$ per state coordinate and $2^{-62}$ per frame entry. [Charges](SJSUFull/Giga/Charges.lean) accounts for how often these apply. [Design](SJSUFull/Giga/Design.lean) checks both total error budgets in Lean. Generating the needed compatible checkpoint tables remains a separate task.
+
+## Checking supplied coefficients on a cluster
+
+[RunSpan.lean](RunSpan.lean) can try either longer test on a short sample. From this application directory after the build, try
+
+```sh
+lake env lean -j1 --run RunSpan.lean 10 backward 0 example sample 1
+lake env lean -j1 --run RunSpan.lean 100 forward 0 example sample 1
+lake env lean -j1 --run RunSpan.lean 1000 forward 0 example sample 2
+```
+
+The first argument selects a duration in millions of years. The second selects a direction. The third is a zero-based block index. The examples reuse the previous four pairs of starting and ending vertices. A sample tests its starting vertex and the requested number of steps. It omits the terminal comparison. A complete block can take a long time in the interpreter.
+
+To use your own data replace `example` by a path. Put the two checkpoints on separate lines, with 156 signed decimal integers separated by single spaces on each line. First come six positions and six velocities in planet order with two components per planet, then the 144 entries of the frame in row-major order. Scale by $2^{160}$ for state and $2^{96}$ for frame. For backward time negate the velocity coordinates and the six corresponding rows of the physical frame. Use `block` in place of `sample 1` to check all 10,000 steps by internal generation and compare against the supplied endpoint.
+
+With `hints OFFSET N FILE` the two checkpoints refer to a span of `N` quarter years beginning `OFFSET` steps into the block. The span must fit within that block. The [decoder](SJSUFull/Feed/Read.lean) reads proposed polynomials and endpoints. The [checker](SJSUFull/Feed/Scan.lean) tests each actual value. It requires the exact endpoint unless the interval ends at a multiple of 10,000 steps. There it can charge a bounded discrepancy. The file is data only. No generator code is loaded into Lean.
+
+The [soundness proof](SJSUFull/Feed/Sound.lean) turns a successful Boolean check into a path between the given vertices. [Direct](SJSUFull/Feed/Direct.lean) does the same for an internally generated block. [Join](SJSUFull/Feed/Join.lean) composes adjacent proofs with matching indices, states and matrices. The two paths must start at the epoch with opposite time directions. [Result](SJSUFull/Feed/Result.lean) gives the physical and canonical bounds, Kepler elements and separation. [Window](SJSUFull/Feed/Window.lean) gives the same family of interior start dates as for internal generation.
+
+A successful command-line diagnostic is **not a proof**. A compiler-assisted proof of a Boolean uses extra trust in compiled evaluation. The application contains the implications with only the standard axioms. The [project policy](../../../docs/DECISIONS.md#L679-L691) governs separate compiled proofs.
+
+## Changing the starting date
+
+[Family](SJSUFull/Shift/Family.lean) uses one exact central orbit for all new starting dates. At each date take **every** initial state within the specified physical radius of the central orbit on that date. Existence, uniqueness and the original element and separation bounds hold for the indicated time in both directions. The times are quarter-year multiples. Each absolute date range includes both endpoints and both signs.
+
+| Implication | Years from original epoch | Number of starting dates | Years each way from each date | Physical radius |
+|---|---:|---:|---:|---:|
+| [Planar block test](SJSUFull/Shift/Schedule.lean) | 100,000–900,000 | 6,400,002 | 100,000 | $2\cdot10^{-22}$ |
+| [Spatial rational test](SJSUFull/Shift/Spatial.lean) | 100,000–900,000 | 6,400,002 | 100,000 | $10^{-22}$ |
+| [Planar ten-million-year rational test](SJSUFull/Shift/Family.lean) | 1,000,000–9,000,000 | 64,000,002 | 1,000,000 | $2\cdot10^{-25}$ |
+| [Planar ten-million-year integer test](SJSUFull/Ten/Restarts.lean) | 1,000,000–9,000,000 | 64,000,002 | 1,000,000 | $2.8\cdot10^{-25}$ |
+
+These statements require successful tests for the original orbit. The rational ten-million-year theorem also uses both scalar comparisons. This package includes `SJSULong.Observed.Forward.checked` for the forward estimate. The radius is relative to the true position and velocity. Any discrepancy with printed data must be accounted for separately.
+
+[Reverse](SJSUFull/Shift/Reverse.lean) reflects the velocity rows and runs each polynomial backward from its own endpoint. [Near](SJSUFull/Shift/Near.lean) transfers the inverse bound across the difference from the stored vertex. [Count](SJSUFull/Shift/Count.lean) handles extra block charges even if the new epoch falls between checkpoints. [The comparison](SJSUFull/Shift/Estimate.lean) uses the smaller error of the central orbit before adding the new perturbation.
+
+## Comparing initial bases
+
+[SJSUBasis](SJSUFull/Basis/Control.lean) asks how small the product of two bounds can be for an exact solution of the variational equation, in the chosen physical units. Take the supremum of the frame norm and the supremum of its inverse norm separately. Use the same initial basis throughout one time direction.
+
+[Check](SJSUFull/Basis/Check.lean) tests a signed integer direction at one stored matrix and a row of another matrix. The five basis `passes` declarations verify the arithmetic with `decide +kernel`. [Route](SJSUFull/Basis/Route.lean) bounds composition of a sequence of maps close to the identity, in either direction. [Interpolate](SJSUFull/Basis/Interpolate.lean) gives a continuous bound from grid samples and a second derivative estimate.
+
+On the forward ten-million-year example, [TenForward](SJSUFull/Basis/TenForward.lean) gives a lower bound of 156,589,297 on the product for any transported basis under the transport hypotheses. [SJSUBasis.TenForward.all_bases](SJSUFull/Basis/Quality.lean) compares that lower bound with an upper bound for the fitted basis. It gives a factor strictly below 1.319. To apply it one still needs `Between` for the true derivative from year 150,000 to year 9,882,500 and the two `Profile` hypotheses for signed evaluations of the exact fitted frame and its inverse. These include the grid, curvature and supremum conditions. The finite row test alone gives no orbit bound.
+
+[Diagonal](SJSUFull/Basis/Diagonal.lean) treats the initial matrix used at one million years. Given bounds on the sixth row of the old transported frame and on all inverse row sums at year 9,882,500, the product of the two norms exceeds 14.5 billion even with arbitrary separate constant rescalings of the columns. This is over 70 times the upper bound for the new basis. The [inequality for diagonal scaling](SJSUFull/Basis/Scaling.lean) is general. The lower bounds on those physical readings are explicit hypotheses.
+
+## A restriction on the first variation estimate
+
+The [recurrence](SJSUFull/Basis/Trial.lean) keeps just the positive quadratic error term, the local displacement condition and the matrix guards used in the ordinary linear calculation. It starts at the necessary error for a physical cube of radius $10^{-15}$ in the plane. The proof allows separate estimates every quarter year.
+
+* [Observation](SJSUFull/Basis/Observation.lean) specifies what must hold about transfers from the epoch and between two later times. [Paired](SJSUFull/Basis/Paired.lean) turns these lower estimates into lower bounds on two terms of the scalar recurrence.
+* [Spacing](SJSUFull/Basis/Spacing.lean) verifies that the selected steps are disjoint. [Charge](SJSUFull/Basis/Charge.lean) bounds the sum of truncated coefficients using a logarithmic potential.
+* [Flow](SJSUFull/Basis/Flow.lean) handles shifts in the time indices. [Limitation](SJSUFull/Basis/Limitation.lean) separates bounds on transfers of the true variational equation from the conditions on an arbitrary candidate frame.
+* [Radius](SJSUFull/Basis/Radius.lean) combines the inequalities. [RadiusForward](SJSUFull/Basis/RadiusForward.lean) and [RadiusBackward](SJSUFull/Basis/RadiusBackward.lean) verify the arithmetic of 199 pairs in each direction and derive a contradiction for any admissible scalar recurrence satisfying the transfer estimates. The latter estimates still need the external checks on the orbit and frame. The conclusion concerns this way of bounding the nonlinear error. The second variation theorem uses another estimate.
+
+### A restriction independent of measured transfers
+
+[SJSUShear.ceiling](SJSUFull/Shear/Ceiling.lean) proves that a planar linear [Chain](SJSUFull/Analysis/Chain.lean) satisfying the hypotheses below must have physical radius $\rho<400/T^3$ for an integer $T\ge2000$ years. This proof uses [Newtonian scaling](SJSUFull/Shear/Dilation.lean) to obtain the variation $(2q,-v)-3(t-a)(v,A(q))$ for each time $a$. Its growth forces lower bounds on products of frame and inverse norms at different times.
+
+The assumptions include the central physical orbit and its element bands, $Q=1$, frame bound at most $6$, inverse bound at most $12T$, the uniform local error bounds in [Precision](SJSUFull/Shear/Precision.lean), an epoch discrepancy at most the allowed state mismatch, and an initial allowance at least $\rho$ times the initial inverse bound. The proof allows separate estimates of the matrix norms on every quarter year. No measured variational data are assumed.
+
+[Examples](SJSUFull/Shear/Examples.lean) instantiates the result with the three precision choices. At a million years, this comparison cannot cover a radius of $10^{-15}$. The second variation changes the nonlinear estimate. At a billion years the orbital hypotheses are open. The bound concerns this way of proving confinement and places no upper bound on the actual stable set.
 
 ## Larger initial sets in the plane
 
@@ -82,7 +206,7 @@ The adjacent annuli are separated by at least 3.06284 and 7.24913 AU. The two lo
 * [Run](SJSUFull/Schedule/Run.lean) defines `SJSUSchedule.passes` for two checkpoint strings and a plan that selects one algorithm per block. [Range](SJSUFull/Schedule/Range.lean) joins completed subranges. The [soundness theorems](SJSUFull/Schedule/Bridge.lean) apply to any strings, any plan and any prefix of one through 400 blocks in each direction. The full example uses 401 records per direction, each containing 2,592 bytes in lowercase hexadecimal, for 2,078,784 characters per string. The numerical premise includes all intermediate checks.
 * For externally generated polynomials, [Application](SJSUFull/Replay/Application.lean) gives an alternative using a finite family of byte records. That route uses equality of the shared records. It makes no assumption about the software that produced them.
 
-All proofs in this package, including the implications for executable tests, use at most the three standard axioms. The [research note](../../../docs/explorations/sjsu-full-validated-integration.md) reports a separate native experiment. Its proof files and compiled artifacts are outside this package, in keeping with [D77](../../../docs/DECISIONS.md).
+All proofs in this package, including the implications for executable tests, use at most the three standard axioms. The [research note](../../../docs/explorations/sjsu-full-validated-integration.md) reports a separate native experiment. [D78](../../../docs/DECISIONS.md#L679-L691) places compiled proofs in a separate opt-in library in KAM-dev.
 
 ## Build and audit
 
