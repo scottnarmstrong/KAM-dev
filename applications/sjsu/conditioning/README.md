@@ -2,7 +2,7 @@
 
 Floating-point experiments for [the conditioning note](../../../docs/explorations/sjsu-full-conditioning-ladder.md) and for [the note on bases and the quadratic chart](../../../docs/explorations/sjsu-full-basis-and-curvature.md). They ask one question about the [moving-frame method](../../../docs/explorations/sjsu-full-validated-integration.md): over a given time interval, how small can one initial frame keep the transported matrix and its inverse?
 
-**Nothing here is validated arithmetic and nothing is a Lean claim.** The programs use binary64. They are independent of the external trajectory checker behind the [validated application](../validated/README.md). A few scripts read files of the native tools: the frame-fitting routine [balance.py](../native/checkpoints/balance.py), the output of the [Taylor pilot](../native/checkpoints/pilot.cpp), the [calculator of the quadratic designs](../native/quadratic/budget.py), and the stored example of the [quadratic driver](../native/tensor/README.md). Nothing else is shared.
+**Nothing here is validated arithmetic and nothing is a Lean claim.** The programs use binary64. They are independent of the external trajectory checker behind the [validated application](../validated/README.md). A few scripts read files of the native tools: the frame-fitting routine [balance.py](../native/checkpoints/balance.py), the output of the [Taylor pilot](../native/checkpoints/pilot.cpp), the calculators of the [tight](../native/quadratic/budget.py) and [staged](../native/quadratic/stages.py) quadratic designs, the [test of a supplied basis](../native/checkpoints/basis/README.md), and the stored 32-year example of the [quadratic driver](../native/tensor/README.md). Nothing else is shared.
 
 ## Files
 
@@ -22,7 +22,8 @@ Floating-point experiments for [the conditioning note](../../../docs/exploration
 | [crosscheck.py](crosscheck.py) | Runs the Taylor pilot of the checkpoint tools from a proposed basis and evaluates the basis on its samples. |
 | [sjsu_curvature.cpp](sjsu_curvature.cpp) | The same map with its second derivative, for the quadratic chart. |
 | [curvature.py](curvature.py) | Fits the initial curvature tensor of the quadratic chart and measures its norm at every step. |
-| [designs.py](designs.py) | Compares the measured norms with the four quadratic designs, using their own calculator. |
+| [designs.py](designs.py) | Compares the measured norms with the tight, staged and broad quadratic designs, using their own calculators. |
+| [export_axes.py](export_axes.py) | Writes a proposed basis as the plain matrix that `checkpoints/axes.py` reads, and runs the exact test of that tool on its stored samples. |
 | [export_pin.py](export_pin.py) | Writes a proposed frame and chart in the input format of the quadratic driver. |
 | [tables.py](tables.py) | Prints the tables of the second note from the result files. |
 | [results/](results) | Result files of the runs quoted in the note. |
@@ -72,11 +73,15 @@ python3 curvature.py --work $W/Z --basis results/basis_fwd_1e8.json --init resul
 python3 curvature.py --work $W/Z --basis results/basis_fwd_1e9.json --init results/curvature_fwd_1e8.json --out results/curvature_fwd_1e9.json --blocks 20000 --segments 40 --jobs 4
 python3 tables.py
 python3 designs.py
+python3 export_axes.py --all results
+python3 export_axes.py --check ../native --basis results/basis_fwd_1e8.json
 python3 export_pin.py --selftest ../native
 python3 export_pin.py --basis results/basis_fwd_1e8.json --chart results/curvature_fwd_1e8.json --table ../native/bench/1000-F.hex --out results/chart_fwd_1e8.pin
 ```
 
-The bases at $10^6$ and $10^7$ years use the same commands with `--k 6` and `--k 7`, and the backward charts the backward basis files. With `--segments` the first pass of `curvature.py` leaves restart records, and with `--jobs` every later pass runs as that many pieces side by side. A test with an unchanged chart reproduced the sequential pass bit for bit. A basis file holds the frame as integers times $2^{60}$ in the coordinates $(q,v)$, which is the `axes` array of `coarse.py`, and a second copy with the velocity rows negated for the backward direction as the checkpoint tables store it.
+The bases at $10^6$ and $10^7$ years use the same commands with `--k 6` and `--k 7`, and the backward charts the backward basis files. With `--segments` the first pass of `curvature.py` leaves restart records, and with `--jobs` every later pass runs as that many pieces side by side. A test with an unchanged chart reproduced the sequential pass bit for bit. A basis file holds the frame as integers times $2^{60}$ in the coordinates $(q,v)$, which is the `axes` array of `coarse.py`, and a second copy with the velocity rows negated for the backward direction as the checkpoint tables store it. `export_axes.py` writes the first form as 12 rows of 12 integers.
+
+**The billion-year checks in `results/` are unfinished.** `basis_fwd_1e9.json` and `basis_bwd_1e9.json` hold the fitted frames and, under `checks_unfinished`, the norms at every step of the part of each run that was completed: 850 million years at a half-year step and 220 million at a quarter-year step. The runs were interrupted. `tables.py` and `designs.py` mark these rows.
 
 The ladder deletes the stored samples of each pass. For the lower bound, keep the samples file of a second pass (a hard link made while the pass runs is enough) and run `lowerbound.py` on it.
 
@@ -104,4 +109,5 @@ One pass over $10^9$ years with a frame costs about 0.6 CPU hours at a one-year 
 | `crosscheck_*.json` | The same bases on the Taylor pilot of the checkpoint tools. |
 | `crosscheck_fwd_1e8_seedframe.json` | An earlier run of the Taylor pilot from another frame, on whose samples the same basis was evaluated. |
 | `curvature_*.json` | The quadratic chart on those bases: the norm $H$ of each pass and the fitted initial tensor. |
-| `chart_*.pin` | The same frames and charts as starting points for the quadratic driver. Proposals only. |
+| `axes_*.txt` | The same bases as plain matrices for `checkpoints/axes.py`. |
+| `chart_*.pin` | The frames and charts for $10^7$ and $10^8$ years as starting points for the quadratic driver. Proposals only. |

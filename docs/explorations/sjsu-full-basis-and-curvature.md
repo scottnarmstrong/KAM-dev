@@ -1,16 +1,17 @@
 # A basis for a billion years, and one quadratic chart for a whole run
 
-Research note, 21 December 2026. Project baseline `603018c9b`. It continues [the conditioning note](sjsu-full-conditioning-ladder.md) and addresses two open points of [SJSU HQ](../SJSU.md). For a billion years the outlook asks for an adequate basis. For the [quadratic designs](../../applications/sjsu/native/quadratic/README.md), no estimate yet shows that a single initial chart can serve a whole long trajectory. The programs and result files are in [applications/sjsu/conditioning](../../applications/sjsu/conditioning/README.md).
+Research note, 21 December 2026. Project baseline `4a75192ea`. It continues [the conditioning note](sjsu-full-conditioning-ladder.md) and addresses two open points of [SJSU HQ](../SJSU.md). For a billion years the outlook asks for an adequate basis. For the [quadratic designs](../../applications/sjsu/native/quadratic/README.md), the [driver's page](../../applications/sjsu/native/tensor/README.md) says that no estimate guarantees that a single initial chart will fit an entire long trajectory. The programs and result files are in [applications/sjsu/conditioning](../../applications/sjsu/conditioning/README.md).
 
-**Everything here is binary64 arithmetic with a symplectic splitting method.** The fits use [balance.py](../../applications/sjsu/native/checkpoints/balance.py) of the checkpoint tools. The comparisons read the output of their [pilot](../../applications/sjsu/native/checkpoints/pilot.cpp), the [calculator](../../applications/sjsu/native/quadratic/budget.py) of the quadratic designs and the stored example of the [quadratic driver](../../applications/sjsu/native/tensor/README.md). This note changes no theorem, frozen statement or trust policy, and it proves nothing.
+**Everything here is binary64 arithmetic with a symplectic splitting method.** The fits use [balance.py](../../applications/sjsu/native/checkpoints/balance.py) of the checkpoint tools. The comparisons read the output of their [pilot](../../applications/sjsu/native/checkpoints/pilot.cpp), the calculators of the [tight](../../applications/sjsu/native/quadratic/budget.py) and [staged](../../applications/sjsu/native/quadratic/stages.py) quadratic designs, the [test of a supplied basis](../../applications/sjsu/native/checkpoints/basis/README.md) and the stored 32-year example of the [quadratic driver](../../applications/sjsu/native/tensor/README.md). This note changes no theorem, frozen statement or trust policy, and it proves nothing.
 
 ## Summary
 
 1. **A proposed basis for each direction at $10^9$ years.** Fitted with `balance.fit` on the whole run. Over the first 850 million years, at every half-year step, the frame row sum is at most 3.30 and the exact inverse at most $6.77\cdot10^9$ in both directions, so $BC/T\le22.3$. The Lean plan allows 6, $1.1\cdot10^{10}$ and 66. **The check of the last 150 million years was interrupted and is not in this version**, nor are the quarter-year check beyond 220 million years and the Taylor pilot beyond 50 million.
 2. **The proposal does not depend on the flow once the flow is accurate.** At $10^8$ years a basis fitted with a half-year step gives the same $B$ and $C$ to four digits at a quarter-year step. The Taylor pilot of the checkpoint tools, run from the same basis, gives the same largest frame row sum over all its quarter-year ticks: 2.3994 forward and 2.4216 backward, against 2.3994 and 2.4224 here.
 3. **One initial chart serves a whole run.** With a single fitted tensor per horizon, the curvature norm $H$ at every step is 0.15 over $10^6$ years, 0.28 forward and 0.47 backward over $10^7$, and 0.28 and 0.32 over $10^8$. In the scale-free form $H/B^2$ it does not grow with the horizon.
-4. **The measured norms fit the quadratic designs.** Designs `10` and `100` cap the frame at 2.5, the proposed inverse at $9.99\,T$ and the curvature at 0.5. The bases and charts for $10^7$ and $10^8$ years meet all three as they stand, in both directions. At $10^9$ years the frame exceeds 2.5. A scalar rescaling between 0.68 and 0.76 brings frame and inverse under the caps of `1000`, which then allow a curvature up to 1.1 in the unscaled frame. The billion-year chart is not measured yet.
-5. **Starting points in the format of the quadratic driver.** The frames and charts are exported as `.pin` files. The exporter reproduces the recorded hashes of the driver's own example. The second-variation program reproduces the driver's saved curvature of that example, 19.975320108 forward, to 13 digits.
+4. **The measured norms fit the quadratic designs.** The tight designs `10` and `100` cap the frame at 2.5, the proposed inverse at $9.99\,T$ and the curvature at 0.5. The bases and charts for $10^7$ and $10^8$ years meet all three as they stand, in both directions. So they also meet the staged designs, whose caps are 3 and 1. At $10^9$ years the frame exceeds both frame caps. A scalar factor between 0.68 and 0.91 brings frame and inverse under the caps of `1000staged`, which then allow a curvature between 1.2 and 2.2 in the unscaled frame. For `1000` the factor is 0.68 to 0.76 and the curvature allowed 0.87 to 1.1. The billion-year chart is not measured yet.
+5. **Starting points in the format of the quadratic driver.** The frames and charts are exported as `.pin` files. The exporter reproduces the recorded hashes of the driver's 32-year example. The second-variation program reproduces the saved curvature of that example, 19.975320108 forward, to 13 digits.
+6. **The bases as matrices for `axes.py`.** The files `results/axes_*.txt` have the format of the [supplied-basis test](../../applications/sjsu/native/checkpoints/basis/README.md). On the 11 stored samples of its forward Taylor pilot the exact calculation reports 2.2417 and $7.4331\cdot10^8$ for the forward basis of $10^8$ years. The basis stored there gives 2.2640 and $7.4238\cdot10^8$. **With a saved pilot, SJSU HQ can test the billion-year bases this way without integrating again.**
 
 ## A more accurate symplectic pilot
 
@@ -97,11 +98,30 @@ The last column is the largest entry of $F^{-1}F-I$ for the transported pair. It
 
 A basis file `results/basis_*.json` holds the frame twice. `integers` is $F(0)\cdot2^{60}$ in the coordinates $(q,v)$ with ordinary velocity signs. This is the `axes` array that `balance.fit` returns and `coarse.py` shifts by 36 bits, and it is what the Taylor pilot reads. `integers_checkpoint_convention` has the velocity rows negated for the backward direction, as the checkpoint tables store it. `crosscheck.py frame` writes the file the pilot takes, and `crosscheck.py run` runs the pilot from it in restartable pieces.
 
-The billion-year proposals are `basis_fwd_1e9.json` and `basis_bwd_1e9.json`. For the first-order plan `Giga.billion` they can be used as they stand. For the quadratic design `1000` the frame needs a scalar factor, discussed below.
+The billion-year proposals are `basis_fwd_1e9.json` and `basis_bwd_1e9.json`. For the first-order plan `Giga.billion` they can be used as they stand. For the quadratic designs `1000` and `1000staged` the frame needs a scalar factor, discussed below.
+
+### The same bases as input for `axes.py`
+
+The [test of a supplied basis](../../applications/sjsu/native/checkpoints/basis/README.md) reads a plain matrix of 144 integers, the frame at the epoch times $2^{60}$ with ordinary velocity signs. [export_axes.py](../../applications/sjsu/conditioning/export_axes.py) writes the `integers` of each basis in that form as `results/axes_*.txt`. Its `--check` option runs the exact calculation `axes_exact.py` on the 11 samples stored with that test. They come from a forward Taylor pilot and lie 10 million years apart.
+
+| Basis | Largest frame row sum | Year | Largest inverse row sum | Year |
+|---|---:|---:|---:|---:|
+| `axes_fwd_1e8.txt`, fitted here for $10^8$ years | 2.2417 | 0 | 743,314,054 | 0 |
+| the basis stored with the test, fitted for $10^8$ years | 2.2640 | 100,000,000 | 742,382,070 | 90,000,000 |
+| `axes_fwd_1e9.txt`, fitted here for $10^9$ years | 3.0198 | 0 | 5,569,078,111 | 50,000,000 |
+
+**Eleven samples test the format and little else.** They show that the files are read as intended and that the two fits for $10^8$ years are of the same quality. The denser comparison needs a saved pilot that started from the demo frame, which `axes.py` requires. The Taylor pilot runs made here started from the proposed bases, so `axes.py` does not accept them. SJSU HQ has such pilots: forward to 387 million years and both ways to 100 million. From `applications/sjsu/native`, with `snapshots` set to a saved forward pilot, the test of the billion-year basis is
+
+```sh
+python3 checkpoints/axes.py inspect --side F --million-years 1000 \
+    --axes ../conditioning/results/axes_fwd_1e9.txt --snapshots "$snapshots" --guard 1.15
+```
+
+With `--cache` and `--out` the same command prepares a correction run from the supplied basis.
 
 ## One quadratic chart for a whole run
 
-The [quadratic designs](../../applications/sjsu/native/quadratic/README.md) write a nearby point as $x(t)+F(t)w+Z(t)[w,w]$. Their norm $H$ is the largest absolute row sum of $Z$ over positions and velocities, with each off-diagonal pair counted twice. The chart at the epoch is free: adding $F(t)W$ for a constant $W$ gives another solution. The [quadratic driver](../../applications/sjsu/native/tensor/README.md) fitted $W$ over 32 years and brought $H$ from 20 down to 0.21. Its page states that no estimate guarantees one initial chart for an entire long trajectory. This section measures that.
+The [quadratic designs](../../applications/sjsu/native/quadratic/README.md) write a nearby point as $x(t)+F(t)w+Z(t)[w,w]$. Their norm $H$ is the largest absolute row sum of $Z$ over positions and velocities, with each off-diagonal pair counted twice. The chart at the epoch is free: adding $F(t)W$ for a constant $W$ gives another solution. The [quadratic driver](../../applications/sjsu/native/tensor/README.md) fitted $W$ over 32 years and brought $H$ from 20 down to 0.21. Over [2,500 years](../../applications/sjsu/native/tensor/block/README.md) the unadjusted forward peak exceeded 1,500 and the fitted one stayed below 0.475. The driver's page states that no estimate guarantees one initial chart for an entire long trajectory. This section measures that.
 
 [sjsu_curvature.cpp](../../applications/sjsu/conditioning/sjsu_curvature.cpp) transports $Z$ through the same symplectic map. Each factor $m$ of the map acts by $Z\mapsto Dm\,Z+\tfrac12D^2m[Y,Y]$. The second derivative of the Kepler factor comes from second-order dual numbers, with two Newton steps in dual arithmetic for Kepler's equation. Two checks support it.
 
@@ -127,26 +147,38 @@ The [quadratic designs](../../applications/sjsu/native/quadratic/README.md) writ
 
 **Every step against samples.** The fit predicts $H$ on 10,001 samples. The next pass found 3% to 20% more at every step.
 
-### Against the four designs
+### Against the designs
 
-The designs cap three norms at every quarter-year vertex: the frame, the proposed inverse and the curvature. The caps are 2.5, $9.99\,T$ and 0.5 for `10`, `100` and `1000`, and 6, $11\,T$ and 3 for `broad`. Multiplying $F$ by $s$ and $Z$ by $s^2$ changes the three norms to $sB$, $C/s$ and $s^2H$. [designs.py](../../applications/sjsu/conditioning/designs.py) takes the caps and the scalar test from the designs' own [calculator](../../applications/sjsu/native/quadratic/budget.py) and substitutes the measured norms.
+The designs cap three norms at every quarter-year vertex: the frame, the proposed inverse and the curvature. The caps are 2.5, $9.99\,T$ and 0.5 for the tight designs `10`, `100` and `1000`. They are 3, $9.99\,T$ and 1 for the [staged designs](../../applications/sjsu/native/tensor/STAGES.md), and 6, $11\,T$ and 3 for `broad`. Multiplying $F$ by $s$ and $Z$ by $s^2$ changes the three norms to $sB$, $C/s$ and $s^2H$. [designs.py](../../applications/sjsu/conditioning/designs.py) takes the caps and the scalar test from the designs' own calculators, [budget.py](../../applications/sjsu/native/quadratic/budget.py) and [stages.py](../../applications/sjsu/native/quadratic/stages.py), and substitutes the measured norms.
 
 | Years | Direction | $B$ | $C/T$ | $H$ | Design | Caps $B$, $C/T$, $H$ | Scale window | Largest $H$ the caps allow | Fits | Design radius | Largest radius, same test |
 |---|---|---:|---:|---:|---|---|---|---:|---|---:|---:|
 | $10^{7}$ | forward | 2.093 | 8.628 | 0.278 | `10` | 2.5, 9.99, 0.5 | 0.864 to 1.194 | 0.67 | yes | $1\cdot10^{-17}$ | $1.7\cdot10^{-17}$ |
+| $10^{7}$ | forward | 2.093 | 8.628 | 0.278 | `10staged` | 3, 9.99, 1 | 0.864 to 1.433 | 1.34 | yes | $1\cdot10^{-17}$ |  |
 | $10^{7}$ | backward | 2.170 | 8.532 | 0.466 | `10` | 2.5, 9.99, 0.5 | 0.854 to 1.152 | 0.69 | yes | $1\cdot10^{-17}$ | $1.6\cdot10^{-17}$ |
+| $10^{7}$ | backward | 2.170 | 8.532 | 0.466 | `10staged` | 3, 9.99, 1 | 0.854 to 1.382 | 1.37 | yes | $1\cdot10^{-17}$ |  |
 | $10^{8}$ | forward | 2.399 | 9.132 | 0.282 | `100` | 2.5, 9.99, 0.5 | 0.914 to 1.042 | 0.60 | yes | $1\cdot10^{-19}$ | $1.3\cdot10^{-19}$ |
+| $10^{8}$ | forward | 2.399 | 9.132 | 0.282 | `100staged` | 3, 9.99, 1 | 0.914 to 1.250 | 1.20 | yes | $1\cdot10^{-19}$ |  |
 | $10^{8}$ | backward | 2.422 | 9.188 | 0.316 | `100` | 2.5, 9.99, 0.5 | 0.920 to 1.032 | 0.59 | yes | $1\cdot10^{-19}$ | $1.3\cdot10^{-19}$ |
+| $10^{8}$ | backward | 2.422 | 9.188 | 0.316 | `100staged` | 3, 9.99, 1 | 0.920 to 1.238 | 1.18 | yes | $1\cdot10^{-19}$ |  |
 | $10^{9}$ | forward (part of the run) | 3.296 | 6.763 | not measured | `1000` | 2.5, 9.99, 0.5 | 0.677 to 0.758 | 1.09 | open | $1\cdot10^{-21}$ |  |
+| $10^{9}$ | forward (part of the run) | 3.296 | 6.763 | not measured | `1000staged` | 3, 9.99, 1 | 0.677 to 0.910 | 2.18 | open | $1\cdot10^{-21}$ |  |
 | $10^{9}$ | forward (part of the run) | 3.296 | 6.763 | not measured | `broad` | 6, 11, 3 | 0.615 to 1.820 | 7.94 | open | $2\cdot10^{-22}$ |  |
 | $10^{9}$ | backward (part of the run) | 3.303 | 6.706 | not measured | `1000` | 2.5, 9.99, 0.5 | 0.671 to 0.757 | 1.11 | open | $1\cdot10^{-21}$ |  |
+| $10^{9}$ | backward (part of the run) | 3.303 | 6.706 | not measured | `1000staged` | 3, 9.99, 1 | 0.671 to 0.908 | 2.22 | open | $1\cdot10^{-21}$ |  |
 | $10^{9}$ | backward (part of the run) | 3.303 | 6.706 | not measured | `broad` | 6, 11, 3 | 0.610 to 1.816 | 8.07 | open | $2\cdot10^{-22}$ |  |
 
-**`10` and `100` are met as the bases stand, in both directions.** The frame is 3% to 16% below its cap, the inverse 8% to 15% and the curvature 7% to 44%. The scale window shows how far a common factor can trade these margins.
+**The designs for $10^7$ and $10^8$ years are met as the bases stand, in both directions.** Against the tight caps the frame is 3% to 16% below, the inverse 8% to 15% and the curvature 7% to 44%. The staged caps leave 19% to 30% on the frame and a factor of 2.1 to 3.6 on the curvature. The scale window shows how far a common factor can trade these margins.
 
-**At $10^9$ years the frame exceeds 2.5 and a scalar factor repairs it.** With $BC/T=22.3$, any factor between 0.68 and 0.76 brings the frame under 2.5 and the inverse under $9.99\,T$. The cap on the curvature then reads $H\le0.5/s^2$ in the unscaled frame, between 0.87 and 1.1. The measured ratio $H/B^2$ of 0.05 to 0.10 would put $H$ between 0.5 and 1.1. **So `1000` is within reach but not assured.** `broad` leaves a factor of 1.6 on the frame and the inverse and allows $H$ up to 7.9. The billion-year chart runs for both directions had just started when the runs were interrupted.
+**At $10^9$ years the frame exceeds 2.5 and 3, and a scalar factor repairs it.** The product $BC/T$ is 22.3, below the 29.97 that `1000staged` needs and the 24.975 that `1000` needs.
 
-**The design radii are close to what these bases allow.** The last column replaces the caps by the measured norms plus 2% and asks the same scalar test for the largest radius. It gives $1.7\cdot10^{-17}$ and $1.6\cdot10^{-17}$ at $10^7$ years and $1.3\cdot10^{-19}$ at $10^8$, against design radii of $10^{-17}$ and $10^{-19}$.
+- **`1000staged`**: any factor between 0.68 and 0.91 brings the frame under 3 and the inverse under $9.99\,T$. The cap on the curvature then reads $H\le1/s^2$ in the unscaled frame, between 1.2 and 2.2.
+- **`1000`**: the factor lies between 0.68 and 0.76, and the curvature allowed is between 0.87 and 1.1.
+- **`broad`** leaves a factor of 1.6 on the frame and the inverse and allows $H$ up to 7.9.
+
+The measured ratio $H/B^2$ of 0.05 to 0.10 would put the billion-year $H$ between 0.5 and 1.1. **That range lies inside what `1000staged` allows and straddles what `1000` allows.** It is an extrapolation. The billion-year chart runs for both directions had just started when the runs were interrupted. In an earlier forward attempt, with the chart of $10^8$ years carried over and not refitted, $H$ stayed between 0.51 and 0.62 over the first 73 million years.
+
+**The design radii are close to what these bases allow.** For the tight designs the last column replaces the caps by the measured norms plus 2% and asks the same scalar test for the largest radius. It gives $1.7\cdot10^{-17}$ and $1.6\cdot10^{-17}$ at $10^7$ years and $1.3\cdot10^{-19}$ at $10^8$, against design radii of $10^{-17}$ and $10^{-19}$.
 
 ### Starting points for the driver
 
@@ -163,7 +195,7 @@ The designs cap three norms at every quarter-year vertex: the frame, the propose
 ## Proposed next work
 
 1. **Finish the interrupted runs**: the last 150 million years of the two billion-year checks, the quarter-year checks, the Taylor pilot from both bases, and the billion-year chart in both directions with a confirmation pass at every step.
-2. **Generate billion-year checkpoint proposals from these bases.** `coarse.py` could take the `integers` in place of its own fit. The norms leave a factor of 1.6 below the caps of `Giga.billion`.
-3. **Try the exported starting points in the Lean replay** of the quadratic driver, first over a short interval under designs `10` and `100`.
+2. **Test the billion-year bases on the saved Taylor pilots of SJSU HQ** with `axes.py inspect`, then prepare correction runs from them with `--cache`. The norms leave a factor of 1.6 below the caps of `Giga.billion`.
+3. **Try the exported starting points in the Lean replay** of the quadratic driver, first over a short interval under the designs for $10^7$ and $10^8$ years.
 4. **Fit the chart by its largest row sum** in the parallel driver, or test the least-squares chart against the cap before a long run.
 5. **For ten billion years, improve the arithmetic of the tangent map** before fitting a basis.

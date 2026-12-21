@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Compare the measured frame, inverse and chart norms with the four quadratic designs.
+"""Compare the measured frame, inverse and chart norms with the quadratic designs.
 
-The designs and their scalar test are those of native/quadratic/budget.py, which mirrors
-SJSUFull/LongQuadratic. This script only substitutes measured numbers for the caps. It checks
-no trajectory and proves nothing.
+The four designs and their scalar test are those of native/quadratic/budget.py, which mirrors
+SJSUFull/LongQuadratic. The staged designs take their caps from native/quadratic/stages.py.
+This script only substitutes measured numbers for the caps. It checks no trajectory and proves
+nothing.
 
 For each result it prints
   the window of scalar rescalings F -> sF, Z -> s^2 Z that fits the caps of the design,
   the largest H the caps would allow for the measured B and C,
   the largest physical radius the same scalar test admits when the measured norms, with a
-  stated safety factor, replace the caps (residual bounds of the design unchanged).
+  stated safety factor, replace the caps (residual bounds of the design unchanged). This
+  column is left empty for the staged designs, whose test has several stages.
 
 Usage: python3 designs.py [--results results] [--budget ../native/quadratic/budget.py] [--safety 1.02]
 """
@@ -19,18 +21,26 @@ import importlib.util
 import json
 import math
 import os
+import sys
 from fractions import Fraction as Q
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = {1: 'forward', -1: 'backward'}
-CASES = {7: ['10'], 8: ['100'], 9: ['1000', 'broad']}
+CASES = {7: ['10', '10staged'], 8: ['100', '100staged'], 9: ['1000', '1000staged', 'broad']}
 
 
 def load_budget(path):
+    """budget.py, and stages.py beside it when present."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(path)))
     spec = importlib.util.spec_from_file_location('budget', path)
     mod = importlib.util.module_from_spec(spec)
+    sys.modules['budget'] = mod
     spec.loader.exec_module(mod)
-    return mod
+    try:
+        import stages
+    except ImportError:
+        stages = None
+    return mod, stages
 
 
 def rational(x, digits=6):
@@ -97,7 +107,7 @@ def main():
     ap.add_argument('--assume-ratio', type=float, default=None,
                     help='where no chart was measured, assume H = ratio * B^2')
     args = ap.parse_args()
-    budget = load_budget(args.budget)
+    budget, stages = load_budget(args.budget)
     load = lambda pat: [json.load(open(f)) for f in sorted(glob.glob(os.path.join(args.results, pat)))]
     curv = {(d['log10_years'], d['direction']): d['rounds'][-1]['H'] for d in load('curvature_*.json')}
     bases = sorted(load('basis_*.json'), key=lambda d: (d['log10_years'], -d['direction']))
@@ -118,7 +128,10 @@ def main():
         if assumed:
             H = args.assume_ratio * B * B
         for case in CASES[k]:
-            p = budget.settings(case)
+            staged = case.endswith('staged')
+            if staged and stages is None:
+                continue
+            p = stages.settings(case)[2] if staged else budget.settings(case)
             lo, hi = Q(rational(C)) / Q(p['peak']), p['frame'] / rational(B)
             hmax = float(p['bend']) / float(lo) ** 2
             cells = ['$10^{%d}$' % k, NAME[d['direction']] + ('' if d['checks'] else ' (part of the run)'),
@@ -129,9 +142,9 @@ def main():
             if H:
                 top = min(float(hi), math.sqrt(float(p['bend']) / H))
                 cells.append('yes' if float(lo) <= top else 'no')
-                best = largest_radius(budget, case, args.safety * B, args.safety * C, args.safety * H)
+                best = None if staged else largest_radius(budget, case, args.safety * B, args.safety * C, args.safety * H)
                 cells += [sci(float(p['radius']), 0),
-                          (sci(best['radius']) + ('' if best['passed'] else ' (not confirmed)')) if best else 'none']
+                          '' if staged else (sci(best['radius']) + ('' if best['passed'] else ' (not confirmed)')) if best else 'none']
             else:
                 cells += ['open' if lo <= hi else 'no', sci(float(p['radius']), 0), '']
             print('| ' + ' | '.join(cells) + ' |')
