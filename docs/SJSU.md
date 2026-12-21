@@ -1,6 +1,6 @@
 # SJSU HQ · Sun, Jupiter, Saturn and Uranus
 
-**Updated 21 Dec 2026 at 20:35 UTC** · [Update history](https://github.com/scottnarmstrong/KAM-dev/commits/main/docs/SJSU.md) · [Research note](explorations/sjsu-full-validated-integration.md) · [Lean application](../applications/sjsu/validated/README.md) · [Native proofs and cluster guide](../applications/sjsu/native/README.md) · [Campaign HQ](../README.md)
+**Updated 21 Dec 2026 at 20:49 UTC** · [Update history](https://github.com/scottnarmstrong/KAM-dev/commits/main/docs/SJSU.md) · [Research note](explorations/sjsu-full-validated-integration.md) · [Lean application](../applications/sjsu/validated/README.md) · [Native proofs and cluster guide](../applications/sjsu/native/README.md) · [Campaign HQ](../README.md)
 
 **Can the four bodies stay in separated orbits for a million years each way?**
 For specified initial data and fixed masses, an external calculation has passed all the local tests over that interval in both the planar and spatial models. The saved planar records now also pass the global checks from **−8,025,000 to +10,000,000 years** at a smaller starting radius. The Lean replay is checking the first million years each way. The next cluster targets are **10 million and 100 million years**. For one billion years the [latest paired measurements](#what-rust-changes-at-one-billion-years) suggest **36,600 CPU-hours** for the linear proof blocks, or **48,100** with a particular checkpoint preparation schedule. This assumes every test passes.
@@ -25,7 +25,7 @@ Each block covers 2,500 years. Each direction needs 400 blocks. We count a block
 
 **Inspect the calculation.** The public record currently covers the first 200 blocks each way, or ±500,000 years. The larger joined result above has been checked locally. The [recorded proof](../applications/sjsu/native/recorded/README.md) includes the [final Lean source](../applications/sjsu/native/recorded/Through.lean.in), exact input and source digests, and commands for an independent replay. The first run used an earlier block generator. Lean proved by definitional equality that the old and current decoded tables agree, and the final module is byte for byte the one produced by the public driver.
 
-**What is trusted.** Under [D78](DECISIONS.md#L679-L691), [native proofs](../applications/sjsu/native/README.md) live in this repository in the opt-in library `SJSUNative`. Standard axioms means `propext`, `Classical.choice` and `Quot.sound`. A `native_decide` proof additionally trusts compiled evaluation, including Lean's compiler, the C compiler and runtime arithmetic. These results are separate from the sealed count. The full four-body problem has **no sealed result**.
+**What is trusted.** Under [D78](DECISIONS.md#L679-L691), [native proofs](../applications/sjsu/native/README.md) live in this repository in the opt-in library `SJSUNative`. Standard axioms means `propext`, `Classical.choice` and `Quot.sound`. The kernel checks the mathematical argument and the joins. Each `native_decide` block adds one assumption about compiled evaluation, including Lean's compiler, the C compiler and runtime arithmetic. The kernel does not recompute the block's integer tests. These results are separate from the sealed count. The full four-body problem has **no sealed result**.
 
 **A kernel proof for a whole block in each direction.** Lean checked 20,000 quarter-year intervals using explicit integer polynomials and the standard axioms. The [generator and commands](../applications/sjsu/validated/README.md#reproducing-a-longer-proof-in-pieces) reproduce a small example. For a full pair use `modules 10000`. Allow several CPU hours and about 6 GB of temporary space. At this proof standard we can also start on any of 4,002 dates between 1,000 and 1,500 years on either side of the epoch and obtain 1,000 years each way at physical radius $2\cdot10^{-22}$ about the true position and velocity.
 
@@ -126,7 +126,11 @@ At the two worst sampled dates and the ends of that interval, Lean also checked 
 
 At a billion years the first option gives **ten orders of magnitude more width per coordinate** than the $10^{-31}$ linear design. It uses 92.97% of the growth allowance. The alternative retains the frame and inverse thresholds of the original linear test and uses 96.00%. See the [designs and calculator](../applications/sjsu/native/quadratic/README.md).
 
-The new result still requires a frame and a quadratic chart satisfying the tests on the **same trajectory** in each direction. The curvature limit covers the velocity rows as well as the positions. The differential residuals must hold between the vertices. Even a successful pilot on every grid point would leave those tests open. The first-order cluster code and the timing estimates below cover only the linear design.
+**What has actually passed?** The [quadratic integer checker](../applications/sjsu/validated/SJSUFull/Tensor/Scan.lean) checks the frame and chart along the **same trajectory**. It bounds residuals throughout each interval. The [first two-sided example](../applications/sjsu/native/tensor/example/Result.lean.in) covers **±32 years** at radius $10^{-21}$ under the billion-year limits. Lean reports [two compiled decisions](../applications/sjsu/native/tensor/example/assumptions.txt). Four isolated eight-year checks at proposed dates between 300 and 387 million years passed too. They have no verified connection to the epoch.
+
+**Why fit the chart?** A change of initial chart adds a homogeneous solution $F(t)W$ to the second variation. Fitting one constant tensor $W$ and rescaling the frame lowered the observed peak curvature from 19.98 to 0.214 forward and from 18.83 to 0.242 backward over the first 32 years. The [fit and measurements](../applications/sjsu/native/tensor/README.md) help us choose the inputs. Lean checks the rounded integers independently.
+
+**Cost.** The two short proofs used 48.93 CPU seconds including proposals, before the final join. Scaling that cost to a billion years each way gives roughly **425,000 CPU-hours**. The extrapolation excludes fitting, checkpoint generation, retries, joins and audit. We need a compatible set of state, frame and quadratic checkpoints over the full interval. The lower costs in the next section cover the linear method.
 
 ### What a cluster could do
 
@@ -212,6 +216,7 @@ The first pair used 5.53 GB of local scratch space. Lean rebuilt the three final
 
 ## Milestones
 
+- **21 Dec 2026, 20:48 UTC** · [Added the quadratic integer checker and two-sided proof](https://github.com/scottnarmstrong/KAM-dev/commit/1063bf9179b5867cb75431668f1d7368deab3751) through ±32 years at the tighter billion-year settings. Tested the physical conclusions of all four designs.
 - **21 Dec 2026, 20:33 UTC** · Verified [matched proof timings at all four long durations](../applications/sjsu/native/bench/README.md#matched-trials-at-four-durations). The new projections for the first two targets are 336 and 3,687 CPU hours for both directions.
 - **21 Dec 2026, 20:22 UTC** · Joined ±800,000 years using 640 compiled decisions. There are now 4,800,002 starting dates for intervals of ±100,000 years. The larger correlated starting region uses 641 compiled decisions.
 - **21 Dec 2026, 19:48 UTC** · [Proved what a quadratic calculation would need](https://github.com/scottnarmstrong/KAM-dev/commit/3c7e5bfc9e8d58664901298f8f22e0447ee6d283) to reach larger boxes over 10 million, 100 million and one billion years. The trajectory and curvature tests remain open.
