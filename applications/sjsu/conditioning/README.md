@@ -83,7 +83,7 @@ python3 export_pin.py --basis results/basis_fwd_1e8.json --chart results/curvatu
 
 The bases at $10^6$ and $10^7$ years use the same commands with `--k 6` and `--k 7`, and the backward charts the backward basis files. With `--segments` the first pass of `curvature.py` leaves restart records, and with `--jobs` every later pass runs as that many pieces side by side. A test with an unchanged chart reproduced the sequential pass bit for bit. A basis file holds the frame as integers times $2^{60}$ in the coordinates $(q,v)$, which is the `axes` array of `coarse.py`, and a second copy with the velocity rows negated for the backward direction as the checkpoint tables store it. `export_axes.py` writes the first form as 12 rows of 12 integers.
 
-**The billion-year checks in `results/` are unfinished.** `basis_fwd_1e9.json` and `basis_bwd_1e9.json` hold the fitted frames and, under `checks_unfinished`, the norms at every step of the part of each run that was completed: 850 million years at a half-year step and 220 million at a quarter-year step. The runs were interrupted. `tables.py` and `designs.py` mark these rows.
+**The quarter-year checks at $10^9$ years are unfinished.** `basis_fwd_1e9.json` and `basis_bwd_1e9.json` hold the fitted frames and the finished check at every half-year step of the whole run. Under `checks_unfinished` they hold the norms at every quarter-year step of the first 270 million years. That run continues. `tables.py` and `designs.py` mark such rows.
 
 The ladder deletes the stored samples of each pass. For the lower bound, keep the samples file of a second pass (a hard link made while the pass runs is enough) and run `lowerbound.py` on it.
 
