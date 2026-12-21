@@ -199,6 +199,15 @@ def mutations() -> list[tuple[str, str, str, bool, object]]:
         lambda t: t.append(PLAIN, "\ntheorem mut_f2 : (2 : ℕ) + 2 = 4 := by decide +native\n"))
     add("f3", "`Lean.ofReduceBool` use", "native_decide",
         lambda t: t.append(PLAIN, "\n#print axioms Lean.ofReduceBool\ntheorem mut_f3 := @Lean.ofReduceBool\n"))
+    # D78 permits only the named tactic, only inside the opt-in SJSU library.
+    add("f4", "native SJSU import from core", "native_decide",
+        lambda t: t.write("KAM/MutF4.lean", module_file("", "public meta import all\n  SJSUNative.Smoke\n")))
+    add("f5", "native tactic in adjacent SJSU application", "native_decide",
+        lambda t: t.write("applications/sjsu/validated/MutF5.lean",
+                          module_file("theorem mut_f5 : True := by native_decide\n")))
+    add("f6", "direct compiler primitive in opt-in SJSU library", "native_decide",
+        lambda t: t.write("applications/sjsu/native/SJSUNative/MutF6.lean",
+                          module_file("#check Lean.ofReduceBool\n")))
     # (g) resource overrides
     add("g1", "`set_option maxHeartbeats`", "resource-limit",
         lambda t: t.append(PLAIN, "\nset_option maxHeartbeats 400000\n"))

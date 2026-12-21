@@ -1,0 +1,114 @@
+# SJSU native proofs
+
+This opt-in library checks finite calculations for the planar, unaveraged Sun–Jupiter–Saturn–Uranus equations. See [SJSU HQ](../../../docs/SJSU.md) for the latest verified duration, [the research note](../../../docs/explorations/sjsu-full-validated-integration.md) for the mathematics and [D78](../../../docs/DECISIONS.md#L679-L691) for the trust policy.
+
+Each numerical piece has a Lean proof by `native_decide`. It adds one assumption about compiled evaluation, including the Lean and C compilers, runtime and large-integer arithmetic. The [mathematical implications](../validated/README.md) require at most `propext`, `Classical.choice` and `Quot.sound`. Joining pieces introduces no further compiler assumptions. The final audit checks the names of all expected assumptions for every reported conclusion. Neither core nor sealed proofs import this library.
+
+## Start with a short test
+
+Use Linux with a shared filesystem, Python 3.10 or later, elan and the repository's Lean 4.35.0 toolchain. Build [the opt-in application](../validated/README.md#build-and-audit) once. A cold build takes time. From the repository root, choose a **new shared scratch directory outside the checkout**. Keep the checkout, build and toolchain at identical absolute paths for all workers.
+
+```sh
+cd applications/sjsu/validated
+lake exe cache get
+python3 -I check.py
+cd ../native
+work=/absolute/path/to/new/shared/sjsu
+python3 -I sjsu.py build --engine "$work/engine"
+python3 -I sjsu.py smoke --engine "$work/engine"
+python3 -I test.py
+```
+
+[Smoke.lean](SJSUNative/Smoke.lean) checks **one year in each direction** under the ten-million-year rules. It proves confinement for the exact center and a physical box of radius $10^{-25}$. Its three reports must each list the standard axioms and the two compiler assumptions. `test.py` without flags checks the layouts without running Lean. Nothing here submits jobs or starts a long replay.
+
+[engine.py](engine.py) compiles the integer part of the checked Lean application and [DirectPath.lean](SJSUNative/DirectPath.lean) into a shared library using `leanc`. This avoids interpreting the integer arithmetic during `native_decide`. It loads no hand-written C into Lean. Check out a trusted revision and build the engine yourself. Source digests detect accidental changes. They cannot establish that the compiler, the compiled library or a worker is honest.
+
+## Reproduce the first pair of million-year blocks
+
+[The forward proof](SJSUNative/BlockF000.lean) and [the backward proof](SJSUNative/BlockB000.lean) each check 10,000 quarter-year intervals using the [committed tables](../validated/SJSUFull/Schedule/Input.lean). [The joint proof](SJSUNative/Through2500.lean) joins the two results. Allow several minutes per direction.
+
+```sh
+run="$work/first"
+python3 -I sjsu.py prepare --engine "$work/engine" --out "$run" --million-years 1 --pieces 1
+python3 -I sjsu.py job --out "$run" --stage 0 --id 0
+python3 -I sjsu.py job --out "$run" --stage 0 --id 1
+python3 -I sjsu.py job --out "$run" --stage 1 --id 0
+python3 -I sjsu.py audit --out "$run"
+```
+
+Preparing a plan only writes the inputs and job description. `--million-years` selects the mathematical bounds, while `--pieces` gives the number of pieces **per direction**. By default a piece spans 2,500 years. Increasing `--pieces` to 400 in a new directory prepares all 800 checks. [million.py](million.py) generates the individual Lean modules from the same templates as the checked-in first pair. It also generates the final proof of `SJSUSchedule.Million.test 400 = true`, exact-orbit and box results, and separation. Building a plan or generating that source alone proves nothing. Inspect any planned module with `source`. For example, the following commands print the last backward block and the million-year conclusion, without running any Lean proof.
+
+```sh
+python3 -I sjsu.py prepare --engine "$work/engine" --out "$work/million" --million-years 1 --pieces 400
+python3 -I sjsu.py source --out "$work/million" --stage 0 --id 799
+python3 -I sjsu.py source --out "$work/million" --stage 4 --id 0
+```
+
+## Prepare a longer run
+
+For the longer theorems each direction needs its own ordered file of proposed checkpoints. There is one extra record at the end. See [the input format](#checkpoint-format) below. The full plans use these dimensions.
+
+| Option | Years each way | Pieces each way | Total compiler assumptions | Physical radius |
+|---:|---:|---:|---:|---:|
+| 1 | 1,000,000 | 400 | 800 | $10^{-21}$ |
+| 10 | 10,000,000 | 4,000 | 8,000 | $10^{-25}$ |
+| 100 | 100,000,000 | 40,000 | 80,000 | $10^{-28}$ |
+| 1000 | 1,000,000,000 | 400,000 | 800,000 | $10^{-31}$ |
+
+The long numerical premises remain open. The [ten-billion-year comparison](../validated/SJSUFull/Long/HighTrace.lean) needs different rational tests and is outside this driver.
+
+```sh
+run="$work/ten"
+python3 -I sjsu.py prepare --engine "$work/engine" --out "$run" \
+    --million-years 10 --pieces 4000 \
+    --forward "$work/forward.bin" --backward "$work/backward.bin"
+python3 -I sjsu.py show --out "$run"
+python3 -I slurm.py --out "$run" --capacity 1000 --throttle 256 > "$work/submit.sh"
+```
+
+Inspect the generated script and choose resource requests for your site. [slurm.py](slurm.py) only prints commands. On the cluster, `bash "$work/submit.sh"` submits the arrays, forwarding extra arguments such as `--account`, `--time`, `--mem` and `--partition` to `sbatch`. Use a site-specific node-local `TMPDIR` for intermediate files. Size the final job for the full axiom report. Test a short plan before reserving a large allocation.
+
+With fanout 16 the ten-million-year plan has 8,000, 500, 32, 2 and 1 jobs in successive stages. At stage zero, IDs `2*k` and `2*k+1` check piece `k` forward and backward. The [worker](worker.sh) takes an explicit array offset. `--capacity` limits the size of each array, `--throttle` limits its concurrent tasks and `--group` runs consecutive jobs serially per task. The next array waits for the entire preceding array to succeed. This simple ordering can leave cores idle near the end of each array. See the [Slurm job array documentation](https://slurm.schedmd.com/job_array.html).
+
+```sh
+python3 -I sjsu.py status --out "$run"
+python3 -I sjsu.py audit --out "$run"
+```
+
+`status` only counts available records and lists missing jobs. An audit rechecks the pinned project sources, tables, recorded proof files, public Lean objects, dependency hashes and axiom lists. It rejects a missing piece. The plan fingerprints the local `SJSUFull` and imported `KAM` sources and objects, including the mathematical imports used at assembly. The Mathlib and toolchain dependencies must come from a trusted, stable build. We pin the Lake manifest and Lean binary and rely on the same installation throughout the run. The audit also relies on trusted worker outputs. An independent replay builds a fresh engine and recomputes the proofs. Repeating a job validates a completed result before reusing it. If inputs or code must change, prepare a new plan.
+
+**Recovery after a failed Slurm task.** A retry submitted under a new job ID does not satisfy the existing downstream `afterok` dependencies. Inspect the failed job and its dependents. If your site permits requeuing and the dependency is still valid, requeue the original task. Otherwise clear the blocked jobs according to local procedures and submit a fresh chain against the same plan. It will reuse verified results. See Slurm’s [dependency rules](https://slurm.schedmd.com/sbatch.html#OPT_dependency).
+
+## Checkpoint format
+
+Each file contains exactly `pieces + 1` records in time order away from the epoch. Each 2,592-byte record is the binary equivalent of one [hexadecimal record](../validated/SJSUFull/Schedule/Run.lean). It contains 12 signed 192-bit words for the state and 144 signed 128-bit words for the frame. Use little-endian two's complement, with no headers, separators or padding. [pack and unpack](plan.py) operate on the **stored integers**, before physical rescaling. Use the same state and row order as the [numerical examples](../validated/SJSUFull/Ten/Examples.lean). The backward table starts with reversed velocities and uses the corresponding reversed velocity rows of the frame.
+
+A piece can be shorter than a block when `--unit` divides 10,000. The duration then becomes `pieces * unit / 4` years per direction. Inside a block, proposed endpoints must be identical across the join. At a block boundary a rigorously budgeted mismatch is allowed between the generated endpoint and the prescribed next checkpoint. The two neighboring proofs still use exactly the same prescribed checkpoint. A late segment can only contribute to an orbit theorem after every preceding one has passed.
+
+## Optional C/GMP proposals
+
+Jaume suggested trying a compiled external generator. Install a C11 compiler and GMP development headers. Build a fresh engine with `--with-c`. For a nonstandard GMP installation, set `GMP_CFLAGS` and `GMP_LIBS`. The optional generator is a separate process. Lean receives a proposed coefficient string and applies its [own checker](../validated/SJSUFull/Feed/Sound.lean) before proving the same [segment proposition](../validated/SJSUFull/Feed/Join.lean) as the direct method.
+
+```sh
+python3 -I sjsu.py build --engine "$work/fast" --with-c
+python3 -I test.py --engine "$work/fast"
+python3 -I demo.py --engine "$work/fast" --out "$work/demo"
+python3 -I sjsu.py prepare --engine "$work/fast" --out "$work/mini" \
+    --million-years 10 --pieces 3 --unit 2 --fan 2 --method alternate \
+    --forward "$work/demo/F.bin" --backward "$work/demo/B.bin"
+```
+
+The optional test runs an entire mixed proof through ±1.5 years, checks repeatability, attempts premature assembly, and tests rejection of altered data. The separate demo plan uses the same dimensions. `--method direct` uses Lean to generate the proposal. `c` requires a C proposal. `alternate` exercises both. `auto` retries a failed C proposal with Lean on the **same endpoints**. C hints stay in local scratch. `audit --regenerate` recomputes and compares their digests.
+
+The short comparisons used approximately 75 kB of proposals per quarter-year step. A 10,000-step string could occupy roughly 750 MB before Lean elaboration. Measure memory and scratch at your site before attempting a long C job. The default direct method avoids this transfer.
+
+## Repeat the short timing comparison
+
+[The benchmark starts](bench/cases.json) include proposed states from two late blocks for each design. None of the late states is assumed to belong to the exact solution. A comparison checks identical endpoints in both methods and verifies the same Lean segment theorem and compiler assumptions. The order alternates to reduce bias. The timings cover four short samples per design. They exclude the one-time build of the shared library.
+
+```sh
+python3 -I compare.py --engine "$work/fast" --cases bench/cases.json \
+    --steps 128 --out "$work/timings.json"
+```
+
+The [initial measurements](../../../docs/explorations/sjsu-full-validated-integration.md#can-a-separate-generator-accelerate-a-lean-proof) saved 17.5% and 23.4% including generation. The [cluster estimates](../../../docs/SJSU.md#what-a-cluster-could-do) still use the direct method. The costs of obtaining compatible starting values, failed checks and the final assembly are separate.

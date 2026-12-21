@@ -92,8 +92,17 @@ bad = [
 for f in sys.stdin.read().split():
     code = m.code_mask(open(f, encoding="utf-8").read())
     rel = f[len(root) + 1:]
+    # D78: reserve this exact module namespace and the single tactic for the opt-in library.
+    # Scan masked code across lines, including private, meta, all and quoted imports.
+    native = rel.startswith("applications/sjsu/native/SJSUNative/")
+    if not native and "SJSUNative" in code:
+        for hit in re.finditer(r"\bimport\s+(?:all\s+)?\S*?(?<!\w)SJSUNative\b", code):
+            print("{}:{}: SJSUNative imported outside its opt-in library".format(
+                rel, code.count("\n", 0, hit.start()) + 1))
     for i, line in enumerate(code.splitlines(), 1):
         for pat, label in bad:
+            if native and label == "native_decide":
+                continue
             if re.search(pat, line):
                 print(f"{rel}:{i}: {label}")
         if drafts and not (rel.startswith("KAM/Frozen/") or rel.startswith("KAM/Provider/") or is_root(rel)):
