@@ -19,6 +19,18 @@ SETTINGS = {
 }
 
 
+# Keep the optional numerical path inside the same arithmetic library. At the
+# joins Lean checks that the literal plan is definitionally equal to Giga.reserve.
+RESERVE_RULES = "(long ⟨400000,26000000000⟩)"
+
+
+def settings(length, reserve):
+    if reserve:
+        need(length == 1000, "the second inverse limit is for a billion years only")
+        return RESERVE_RULES, "Giga.trial", "reserveRegion", 32
+    return SETTINGS[length]
+
+
 def tick(name, xs):
     def vec(x):
         return "#[\n    " + ",\n    ".join(map(str, x)) + "]"
@@ -42,10 +54,10 @@ open SJSUTaylor SJSUReplay SJSUFeed
 """ + tick("left", x) + tick("right", y)
 
 
-def leaf(length, side, lo, hi, x, y, method, *, symmetric=False):
+def leaf(length, side, lo, hi, x, y, method, *, symmetric=False, reserve=False):
     tag = label(side, lo, hi)
     need(hi <= length * 4000000 and (hi-1)//10000 == lo//10000, "span crosses a block")
-    r, trial, _, _ = SETTINGS[length]
+    r, trial, _, _ = settings(length, reserve)
     rev = str(side == "B").lower()
     line = f"{rev} {lo} {hi-lo} left right"
     need(method in ("direct", "c"), "proposal method")
@@ -81,26 +93,35 @@ end {tag}
     return tag, s
 
 
-def append(names):
+def child(name, reserve):
+    if reserve:
+        return "(SJSUFeed.asReserve " + name + ".valid (by decide))"
+    return name + ".valid"
+
+
+def append(names, reserve=False):
     if len(names) == 1:
-        return names[0] + ".valid"
+        return child(names[0], reserve)
     i = len(names) // 2
-    return "(Rules.Segment.append\n      " + append(names[:i]) + "\n      " + append(names[i:]) + ")"
+    return ("(Rules.Segment.append\n      " + append(names[:i], reserve) +
+            "\n      " + append(names[i:], reserve) + ")")
 
 
-def node(length, side, limits, x, y):
+def node(length, side, limits, x, y, *, reserve=False):
     lo, hi = limits[0], limits[-1]
     need(len(limits) >= 3, "a join needs at least two children")
     names = [label(side, i, j) for i, j in zip(limits, limits[1:])]
     tag = label(side, lo, hi)
-    r = SETTINGS[length][0]
+    r = settings(length, reserve)[0]
     rev = str(side == "B").lower()
     imports = "public import SJSUFull.Feed.Join\n" + "".join("import " + n + "\n" for n in names)
     if length == 10000:
         imports += "public import SJSUFull.TenGyr.Rules\n"
+    if reserve:
+        imports += "public import SJSUFull.Reserve.Relax\n"
     s = header(tag, imports, x, y)
     s += f"""theorem valid : {r}.Segment {rev} {lo} {hi} left right :=
-  {append(names)}
+  {append(names, reserve)}
 
 #print axioms valid
 end {tag}
@@ -108,12 +129,15 @@ end {tag}
     return tag, s
 
 
-def conclusions(length, ticks):
+def conclusions(length, ticks, *, reserve=False):
     need(0 < ticks <= length * 4000000, "length outside the design")
-    r, _, result, exponent = SETTINGS[length]
+    r, _, result, exponent = settings(length, reserve)
     f, b = [label(side, 0, ticks) for side in "FB"]
     tag = f"SJSUNative.Bound{length}At{ticks}"
     result_module = "SJSUFull.TenGyr.Result" if length == 10000 else "SJSUFull.Feed.Window"
+    if reserve:
+        result_module = "SJSUFull.Reserve.Result"
+        r = "(long Giga.reserve)"
     s = HEADER + f"""public import {result_module}
 import Mathlib.Tactic.NormNum
 import {f}
@@ -127,7 +151,7 @@ open SJSUFeed SJSUReplay
 open SJSUAnalysis SJSUAnalysis.Canonical SJSUAnalysis.PlanarModel
 
 theorem checked : Both {r} {ticks} :=
-  ⟨_,_,_,_,{f}.valid,{b}.valid⟩
+  ⟨_,_,_,_,{child(f, reserve)},{child(b, reserve)}⟩
 
 theorem physical : Region {ticks} (1/10^{exponent}) :=
   {result} checked (by decide)

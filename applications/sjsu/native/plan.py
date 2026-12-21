@@ -116,6 +116,7 @@ class Shape:
     fan: int = 16
     method: str = "direct"
     symmetric: bool = False
+    reserve: bool = False
 
     def __post_init__(self):
         for x in [self.length, self.unit, self.count, self.fan]:
@@ -128,6 +129,8 @@ class Shape:
         need(2 <= self.fan <= 64, "proof tree fanout must be between 2 and 64")
         need(self.method in ("direct", "c", "auto", "alternate"), "proposal method")
         need(type(self.symmetric) is bool, "expected a Boolean arithmetic selection")
+        need(type(self.reserve) is bool and (not self.reserve or self.length == 1000),
+             "second inverse limit available for the billion-year design only")
         if self.length == 1:
             need(not self.symmetric, "the fixed million-year schedule uses its own tests")
             need(self.unit == BLOCK and self.method == "direct", "use the embedded million-year plan")
@@ -240,13 +243,21 @@ class Plan:
     def folder(self, p):
         return self.home / "proofs" / str(p.left//256) / self.shape.tag(p)
 
-    def proof(self, p, method):
+    def original(self):
+        """Identity of the plan with the original limit and otherwise identical inputs."""
+        need(self.shape.reserve, "only the reserve plan can receive earlier proofs")
+        return stamp(dict(self.spec, shape=dict(self.spec["shape"], reserve=False)))
+
+    def proof(self, p, method, *, carried_from=None):
         s = self.shape
+        if carried_from is not None:
+            need(p.side and p.leaf and carried_from == self.original(),
+                 "only matching original leaves can be reused")
         need(method in s.options(p), "wrong proposal method")
         if not p.side:
             if s.length == 1:
                 return million.conclusions(s.count)
-            return render.conclusions(s.length, s.ticks)
+            return render.conclusions(s.length, s.ticks, reserve=s.reserve)
         cuts = [d.left for d in s.children(p)] + [p.right]
         if s.length == 1:
             data = million.block(p.side, p.left) if p.leaf else million.join(p.side, cuts)
@@ -254,7 +265,9 @@ class Plan:
             x, y = [self.row(p.side, i) for i in [p.left, p.right]]
             if p.leaf:
                 data = render.leaf(s.length, p.side, s.unit*p.left, s.unit*p.right,
-                                   x, y, method, symmetric=s.symmetric)
+                                   x, y, method, symmetric=s.symmetric,
+                                   reserve=s.reserve and carried_from is None)
             else:
-                data = render.node(s.length, p.side, [s.unit*i for i in cuts], x, y)
+                data = render.node(s.length, p.side, [s.unit*i for i in cuts], x, y,
+                                   reserve=s.reserve)
         return *data, ["valid"]

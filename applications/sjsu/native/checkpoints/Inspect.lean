@@ -23,8 +23,9 @@ private def rules (m : String) : IO Rules := do
   | "10" => return ten
   | "100" => return long Giga.hundred
   | "1000" => return long Giga.billion
+  | "1000r" => return long ⟨400000,26000000000⟩
   | "10000" => return tenGyr
-  | _ => throw (IO.userError "expected 10, 100, 1000 or 10000")
+  | _ => throw (IO.userError "expected 10, 100, 1000, 1000r or 10000")
 
 private def showVertex (v : Vertex) : String :=
   let orbits := all3 fun i => Ten.observation v.z i (v.obs i)

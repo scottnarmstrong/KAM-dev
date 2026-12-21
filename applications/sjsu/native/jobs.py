@@ -34,7 +34,7 @@ def verify(plan, p, *, regenerate=False):
     """Check a record against the proposed endpoints and its immediate dependencies."""
     folder = plan.folder(p)
     info = get(folder / "record.json")
-    tag, code, claims = plan.proof(p, info["method"])
+    tag, code, claims = plan.proof(p, info["method"], carried_from=info.get("carried_from"))
     need(tag == plan.shape.tag(p) == info["name"] and info["plan"] == plan.key,
          "different job " + tag)
     check_code(folder / "Proof.lean", code)
@@ -118,6 +118,41 @@ def run(plan, level, slot):
         return build_one(plan, p, "direct")
 
 
+def retain(source, target, first, stop):
+    """Reuse complete original block proofs in a second plan, rebuilding every join."""
+    need(target.original() == source.key, "expected identical original plan and tables")
+    need(0 <= first < stop <= target.shape.jobs[0], "invalid leaf slot range")
+    saved = skipped = missing = 0
+    cpu = 0.0
+    for slot in range(first, stop):
+        p = target.shape.part(0, slot)
+        dest = target.folder(p)
+        if dest.exists():
+            verify(target, p)
+            skipped += 1
+            continue
+        old = source.folder(p)
+        if not old.exists():
+            missing += 1
+            continue
+        data = verify(source, p)
+        need(data.get("carried_from") is None, "expected an original block")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=dest.parent, prefix=".reuse-") as work:
+            stage = Path(work) / "complete"
+            stage.mkdir()
+            for name in ("proof.olean", "Proof.lean", "report.log"):
+                shutil.copyfile(old / name, stage / name)
+            need(versions(stage) == data["files"], "original changed during copy")
+            put(stage / "record.json", dict(data, carried_from=source.key, plan=target.key))
+            stage.rename(dest)
+        verify(target, p)
+        saved += 1
+        cpu += data["cpu"]
+    return dict(copied=saved, missing_from_original=missing, existing=skipped,
+                copied_cpu_seconds=round(cpu, 4))
+
+
 def records(shape):
     for level, count in enumerate(shape.jobs):
         for slot in range(count):
@@ -130,6 +165,7 @@ def status(home, *, audit=False, regenerate=False):
     plan = Plan(home, audit=audit)
     shape = plan.shape
     missing, done, cpu = 0, 0, 0.0
+    carried, old_cpu = 0, 0.0
     methods = {}
     first = []
     for level, slot, p in records(shape):
@@ -142,6 +178,9 @@ def status(home, *, audit=False, regenerate=False):
             if audit:
                 rec = verify(plan, p, regenerate=regenerate)
                 cpu += rec["cpu"]
+                if rec.get("carried_from") is not None:
+                    carried += 1
+                    old_cpu += rec["cpu"]
                 key = rec["method"]
                 methods[key] = methods.get(key, 0) + 1
     summary = dict(key=plan.key, present=done, missing=missing, first_missing=first)
@@ -151,6 +190,8 @@ def status(home, *, audit=False, regenerate=False):
              "wrong number of decisions")
         # A concurrent edit must not change the pinned application, driver or inputs.
         need(Plan(home, audit=True).key == plan.key, "plan changed during audit")
+        if shape.reserve:
+            summary.update(carried_leaves=carried, carried_cpu_seconds=round(old_cpu, 4))
         summary.update(cpu_seconds=round(cpu, 4), methods=methods, years_each_way=shape.ticks/4,
                        compiled_decisions=shape.count*2, conclusion=shape.tag(shape.part(shape.depth+1, 0)))
     return summary

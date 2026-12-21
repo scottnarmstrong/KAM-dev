@@ -102,6 +102,12 @@ Both premises are open. Under these assumptions [Result](SJSUFull/Giga/Result.le
 
 [Interval](SJSUFull/Giga/Interval.lean) and [IntervalProof](SJSUFull/Giga/IntervalProof.lean) use the same maximum degrees as for ten million years, with stricter residual tolerances. The extra endpoint allowances are $2^{-130}$ per state coordinate and $2^{-62}$ per frame entry. [Charges](SJSUFull/Giga/Charges.lean) accounts for how often these apply. [Design](SJSUFull/Giga/Design.lean) checks both total error budgets in Lean. Generating the needed compatible checkpoint tables remains a separate task.
 
+### A second inverse limit for one billion years
+
+The [revised comparison](SJSUFull/Reserve/Design.lean) reduces the normalized charge for the original billion-year plan from at most 0.897151 to at most **0.883548**. The allowed total is 0.9. Only the analytical upper bound on the true inverse and the starting radius in the moving frame change. The original physical radius $10^{-31}$ and all the integer tests remain the same.
+
+An alternative [plan](SJSUFull/Reserve/Plan.lean) allows a proposed inverse norm of **26 billion** in place of 11 billion and uses a physical half-width $10^{-32}$. The normalized charge is at most 0.861096. [The proof of relaxation](SJSUFull/Reserve/Relax.lean) applies to any segment at its original endpoints and indices. The [four-body conclusion](SJSUFull/Reserve/Result.lean) still requires `Both (long Giga.reserve) 4000000000`. A smaller starting box does not fix a failed polynomial, frame, orbit or jump test. See the [native guide](../native/reserve/README.md) for a short example with both kinds of segment.
+
 ## Integer checks for ten billion years
 
 The new [ten-billion-year theorem](SJSUFull/TenGyr/Result.lean) is conditional. In Lean the premise is

@@ -50,7 +50,7 @@ def details(plan):
 def cli():
     p = argparse.ArgumentParser(description=__doc__)
     modes = p.add_subparsers(dest="action", required=True)
-    for name in ("build", "smoke", "prepare", "job", "source", "show", "status", "audit"):
+    for name in ("build", "smoke", "prepare", "job", "source", "show", "status", "audit", "retain"):
         cmd = modes.add_parser(name)
         if name in ("prepare", "build", "smoke"):
             cmd.add_argument("--engine", type=Path, required=True)
@@ -71,11 +71,17 @@ def cli():
                              default="direct")
             cmd.add_argument("--symmetric", action="store_true",
                              help="use the proved equivalent interval test for longer plans")
+            cmd.add_argument("--billion-reserve", action="store_true",
+                             help="allow 26 billion inverse row sum at physical radius 10^-32")
             cmd.add_argument("--forward", type=Path)
             cmd.add_argument("--backward", type=Path)
         if name in ("job", "source"):
             cmd.add_argument("--stage", type=int, required=True)
             cmd.add_argument("--id", type=int, required=True)
+        if name == "retain":
+            cmd.add_argument("--original", required=True, type=Path)
+            cmd.add_argument("--first", type=int, default=0, help="first leaf slot, inclusive")
+            cmd.add_argument("--stop", type=int, help="last leaf slot, exclusive")
         if name == "audit":
             cmd.add_argument("--regenerate", action="store_true",
                              help="also reproduce and hash every C proposal")
@@ -94,9 +100,14 @@ def execute(args):
         return smoke(Engine(args.engine, audit=True))
     if a == "prepare":
         s = Shape(args.million_years, args.pieces, args.unit, args.fan, args.method,
-                  symmetric=args.symmetric)
+                  symmetric=args.symmetric, reserve=args.billion_reserve)
         tabs = {d: path for d, path in [("F", args.forward), ("B", args.backward)] if path}
         return details(prepare(args.out, Engine(args.engine, audit=True), s, tabs))
+    if a == "retain":
+        src = Plan(args.original, audit=True)
+        dst = Plan(args.out, audit=True)
+        stop = args.stop if args.stop is not None else dst.shape.jobs[0]
+        return jobs.retain(src, dst, args.first, stop)
     if a == "show":
         return details(Plan(args.out))
     if a == "source":
@@ -104,7 +115,8 @@ def execute(args):
         piece = plan.shape.part(args.stage, args.id)
         method = plan.shape.options(piece)[0]
         if plan.folder(piece).exists():
-            method = jobs.verify(plan, piece)["method"]
+            info = jobs.verify(plan, piece)
+            return plan.proof(piece, info["method"], carried_from=info.get("carried_from"))[1]
         return plan.proof(piece, method)[1]
     if a == "job":
         return jobs.run(Plan(args.out), args.stage, args.id)

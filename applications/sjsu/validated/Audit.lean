@@ -790,3 +790,15 @@ public section
 #print axioms SJSUReplay.Symmetric.slow_zero
 #print axioms SJSUReplay.Symmetric.slow_pad
 #print axioms SJSUReplay.Symmetric.narrow_eq
+
+#print axioms SJSUReplay.Giga.fitsBillionTight
+#print axioms SJSUReplay.Giga.fitsReserve
+#print axioms SJSUReplay.Giga.tighterCharge
+#print axioms SJSUReplay.Giga.reserveCharge
+#print axioms SJSUReplay.Giga.vertex_of_le
+#print axioms SJSUFeed.long_weaken
+#print axioms SJSUFeed.asReserve
+#print axioms SJSUFeed.reserve_of_billion
+#print axioms SJSUFeed.tighterRegion
+#print axioms SJSUFeed.reserveRegion
+#print axioms SJSUFeed.reserveBillionYears

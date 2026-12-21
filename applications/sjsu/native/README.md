@@ -132,7 +132,11 @@ In four complete blocks at the 100-million-year settings the proposal file occup
 
 The [Rust producer](rust/README.md) speeds up the variation recurrence in the C/GMP executable. Build a fresh engine with `--with-rust` and prepare with `--method c`. A separate switch on `checkpoints/tools.py` enables the same recurrence for endpoint generation. Both programs fall back to GMP when a coefficient is too large.
 
-The paired short tests saved 22.8% and 24.2% of **proposal** CPU time at the 10-million-year and 100-million-year settings. Most proof time is in Lean. Keep the [full-block estimates](bench/README.md) separate from the generator timings.
+The paired short tests saved 22.8% and 24.2% of **proposal** CPU time at the 10-million-year and 100-million-year settings. At the billion-year settings the [matched experiment](bench/README.md#one-billion-years-with-rust) saved 26.8% of block CPU time against direct Lean. C/GMP and the Rust variant were within 0.5% of each other in mean time.
+
+## A larger inverse limit at one billion years
+
+The [alternative plan](reserve/README.md) allows a proposed inverse norm of 26 billion in place of 11 billion and reduces the initial physical radius from $10^{-31}$ to $10^{-32}$. It keeps the other checks and the target duration. The `retain` command can copy successful original blocks into the new plan. Lean checks the change of limit at the joins. Both long calculations remain open.
 
 ## Faster interval tests
 
