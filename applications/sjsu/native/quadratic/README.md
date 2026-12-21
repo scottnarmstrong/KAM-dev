@@ -2,7 +2,7 @@
 
 [Lean proves four conditional results](../../validated/SJSUFull/LongQuadratic/Result.lean) for the full planar four-body system. The proof uses a moving frame $F$ and a quadratic correction $Z$. At each vertex a displacement has the form $Fw+Z(w,w)$. The correction absorbs the quadratic term in the equations of motion. At small radii the main remaining error is cubic. This changes which starting boxes might be feasible at long times.
 
-**The numerical hypotheses are open.** These theorems do not establish that the required frame and chart exist along a billion-year orbit. The native cluster driver currently checks first-order data. To use these results we must also verify the [second-variation hypotheses](../../validated/SJSUFull/LongQuadratic/Evidence.lean) on the same trajectory, on all steps in both directions. A separate pilot, a small sampled curvature or a second computation on different polynomials will not suffice.
+**The numerical hypotheses are open.** These theorems do not establish that the required frame and chart exist along a billion-year orbit. The [quadratic driver](../tensor/README.md) checks both orders in short examples. To use these results over the target duration we must verify the [second-variation hypotheses](../../validated/SJSUFull/LongQuadratic/Evidence.lean) on the same trajectory, on all steps in both directions. A separate pilot, a small sampled curvature or a second computation on different polynomials will not suffice.
 
 ## Four designs
 

@@ -1,0 +1,30 @@
+'SJSUNative.Q1000both0To128.checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.SJSUNative.Q1000B0To128.0.SJSUNative.Q1000B0To128.passed._native.native_decide.ax_1_1,
+ _private.SJSUNative.Q1000F0To128.0.SJSUNative.Q1000F0To128.passed._native.native_decide.ax_1_1]
+'SJSUNative.Q1000both0To128.physical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.SJSUNative.Q1000B0To128.0.SJSUNative.Q1000B0To128.passed._native.native_decide.ax_1_1,
+ _private.SJSUNative.Q1000F0To128.0.SJSUNative.Q1000F0To128.passed._native.native_decide.ax_1_1]
+'SJSUNative.Q1000both0To128.exactOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.SJSUNative.Q1000B0To128.0.SJSUNative.Q1000B0To128.passed._native.native_decide.ax_1_1,
+ _private.SJSUNative.Q1000F0To128.0.SJSUNative.Q1000F0To128.passed._native.native_decide.ax_1_1]
+'SJSUNative.Q1000both0To128.canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.SJSUNative.Q1000B0To128.0.SJSUNative.Q1000B0To128.passed._native.native_decide.ax_1_1,
+ _private.SJSUNative.Q1000F0To128.0.SJSUNative.Q1000F0To128.passed._native.native_decide.ax_1_1]
+'SJSUNative.Q1000both0To128.joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.SJSUNative.Q1000B0To128.0.SJSUNative.Q1000B0To128.passed._native.native_decide.ax_1_1,
+ _private.SJSUNative.Q1000F0To128.0.SJSUNative.Q1000F0To128.passed._native.native_decide.ax_1_1]
+'SJSUNative.Q1000both0To128.separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.SJSUNative.Q1000B0To128.0.SJSUNative.Q1000B0To128.passed._native.native_decide.ax_1_1,
+ _private.SJSUNative.Q1000F0To128.0.SJSUNative.Q1000F0To128.passed._native.native_decide.ax_1_1]
