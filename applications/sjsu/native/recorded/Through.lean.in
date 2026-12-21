@@ -1,0 +1,44 @@
+/-
+Copyright (c) 2026. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+public import SJSUFull.Schedule.Confinement
+import SJSUNative.GroupF000To200
+import SJSUNative.GroupB000To200
+
+/-!
+Join both time directions at the epoch. All compiler assumptions enter
+through the individual block results. This file introduces none.
+-/
+
+public section
+noncomputable section
+namespace SJSUNative.Through500000
+open SJSUSchedule SJSUSchedule.Million SJSUReplay.Method
+open SJSUAnalysis SJSUAnalysis.PlanarModel SJSUAnalysis.PlanarBridge
+
+theorem completed : test 200 = true :=
+  assemble (p := measured) (n := 200) (x := forwardData) (y := backwardData)
+    (by decide) (by decide) SJSUNative.GroupF000To200.valid SJSUNative.GroupB000To200.valid
+
+theorem exactOrbit : Result (2500*(200 : Nat)) (fromPhysical l ν c center) :=
+  initialSpan completed
+
+theorem physical {z : Canonical.Phase 2}
+    (hx : ‖Canonical.input l μ ν z-center‖ ≤ 1/10^21) : Result (2500*(200 : Nat)) z :=
+  SJSUSchedule.physical (p := measured) (n := 200) (x := forwardData)
+    (y := backwardData) completed hx
+
+theorem canonical {z : Canonical.Phase 2}
+    (hx : ‖z-anchor‖ ≤ 7/10^24) : Result (2500*(200 : Nat)) z :=
+  SJSUSchedule.canonical (p := measured) (n := 200) (x := forwardData)
+    (y := backwardData) completed hx
+
+#print axioms completed
+#print axioms exactOrbit
+#print axioms physical
+#print axioms canonical
+
+end SJSUNative.Through500000
+end

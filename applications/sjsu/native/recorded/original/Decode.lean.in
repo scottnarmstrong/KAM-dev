@@ -1,0 +1,41 @@
+/-
+Copyright (c) 2026. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+public import SJSUFull.Taylor.Proposals
+
+/-!
+Input to the experimental native proofs. The decoder only determines which
+candidate the soundness theorem inspects. The input files are plain lowercase
+hexadecimal, 401 consecutive records per direction.
+-/
+
+public section
+namespace SJSUProof
+open SJSUTaylor
+
+@[expose] def nibble (a : UInt8) : UInt8 :=
+  if a < 58 then a - 48 else a - 87
+
+@[expose] def checkpoint (text : String) (index : Nat) : Tick := Id.run do
+  let s := text.toUTF8
+  let mut out := ByteArray.emptyWithCapacity 2592
+  for i in [:2592] do
+    let j := 2*(index*2592+i)
+    out := out.push (16 * nibble (s[j]?.getD 0) + nibble (s[j+1]?.getD 0))
+  return readSeed out
+
+@[expose] def probe (rev : Bool) (x : Nat → Tick) : Bool :=
+  let budgets := (SJSUReplay.limits rev).toArray
+  (List.range 400).all fun k =>
+    let r := SJSUReplay.budget budgets (10000*k)
+    let u := observe (x k)
+    let (d,s) := next (x k)
+    let last := observe (x (k+1))
+    let firstOK := if k = 0 then SJSUReplay.starts u (SJSUReplay.initial rev)
+        (SJSUReplay.summary rev) else SJSUReplay.vertex u
+    firstOK && SJSUReplay.accept r u d (observe s) &&
+      SJSUReplay.vertex last && decide (last.p ≤ r.inverse)
+
+end SJSUProof

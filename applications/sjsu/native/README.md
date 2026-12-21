@@ -4,6 +4,8 @@ This opt-in library checks finite calculations for the planar, unaveraged Sun–
 
 Each numerical piece has a Lean proof by `native_decide`. It adds one assumption about compiled evaluation, including the Lean and C compilers, runtime and large-integer arithmetic. The [mathematical implications](../validated/README.md) require at most `propext`, `Classical.choice` and `Quot.sound`. Joining pieces introduces no further compiler assumptions. The final audit checks the names of all expected assumptions for every reported conclusion. Neither core nor sealed proofs import this library.
 
+See [the recorded calculation](recorded/README.md) for the final Lean module of a longer run, the exact source and input digests, the axiom reports and commands for an independent replay.
+
 ## Start with a short test
 
 Use Linux with a shared filesystem, Python 3.10 or later, elan and the repository's Lean 4.35.0 toolchain. Build [the opt-in application](../validated/README.md#build-and-audit) once. A cold build takes time. From the repository root, choose a **new shared scratch directory outside the checkout**. Keep the checkout, build and toolchain at identical absolute paths for all workers.
