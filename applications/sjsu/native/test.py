@@ -49,6 +49,9 @@ def basic():
     rejected(lambda: Shape(1, 1, method="c"))
     rejected(lambda: Shape(1, 1, symmetric=True))
     rejected(lambda: Shape(10, 1, symmetric=1))
+    rejected(lambda: Shape(1, 1, batched=True))
+    rejected(lambda: Shape(10, 1, batched=1))
+    rejected(lambda: Shape(10, 1, symmetric=True, batched=True))
     for n in (1, 2, 3, 5, 15, 16, 17, 33, 99, 131, 255, 257, 400):
         for fan in (2, 3, 8, 16, 64):
             s = Shape(1, n, fan=fan)
@@ -101,10 +104,10 @@ def negative_checks(plan):
     print("PASS rejected damaged code, proof, log, inputs, duplicate and unexpected assumptions")
 
 
-def small(e, length, *, symmetric=False):
+def small(e, length, *, symmetric=False, batched=False):
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
-        spec = Shape(length, 3, unit=2, fan=2, method="alternate", symmetric=symmetric)
+        spec = Shape(length, 3, unit=2, fan=2, method="alternate", symmetric=symmetric, batched=batched)
         paths = demo.tables(e, base / "input", spec.length, spec.count, spec.unit)
         rejected(lambda: prepare(base / "short", e, Shape(length, 4), paths))
         rejected(lambda: prepare(base / "excess", e, Shape(length, 2), paths))
@@ -129,7 +132,9 @@ if __name__ == "__main__":
     parser.add_argument("--million-years", type=int, choices=sorted(render.SETTINGS), default=10,
                         help="settings for the optional 1.5-year proof")
     parser.add_argument("--symmetric", action="store_true", help="use the equivalent interval formulas")
+    parser.add_argument("--batched", action="store_true", help="group signed coefficients")
     opt = parser.parse_args()
     basic()
     if opt.engine:
-        small(Engine(opt.engine, audit=True), opt.million_years, symmetric=opt.symmetric)
+        small(Engine(opt.engine, audit=True), opt.million_years,
+              symmetric=opt.symmetric, batched=opt.batched)

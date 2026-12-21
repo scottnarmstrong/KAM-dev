@@ -100,6 +100,7 @@ def modules(app, out):
     add("SJSUFull.Feed.Direct")
     add("SJSUFull.TenGyr.Rules")
     add("SJSUFull.Symmetric.Tests")
+    add("SJSUFull.Batched.Tests")
     add("SJSUFull.Schedule.Input")
     return order
 

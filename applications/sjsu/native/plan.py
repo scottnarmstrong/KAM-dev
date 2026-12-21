@@ -117,6 +117,7 @@ class Shape:
     method: str = "direct"
     symmetric: bool = False
     reserve: bool = False
+    batched: bool = False
 
     def __post_init__(self):
         for x in [self.length, self.unit, self.count, self.fan]:
@@ -129,10 +130,12 @@ class Shape:
         need(2 <= self.fan <= 64, "proof tree fanout must be between 2 and 64")
         need(self.method in ("direct", "c", "auto", "alternate"), "proposal method")
         need(type(self.symmetric) is bool, "expected a Boolean arithmetic selection")
+        need(type(self.batched) is bool and not (self.symmetric and self.batched),
+             "select one arithmetic implementation")
         need(type(self.reserve) is bool and (not self.reserve or self.length == 1000),
              "second inverse limit available for the billion-year design only")
         if self.length == 1:
-            need(not self.symmetric, "the fixed million-year schedule uses its own tests")
+            need(not (self.symmetric or self.batched), "the fixed schedule uses its own tests")
             need(self.unit == BLOCK and self.method == "direct", "use the embedded million-year plan")
 
     @property
@@ -266,7 +269,7 @@ class Plan:
             if p.leaf:
                 data = render.leaf(s.length, p.side, s.unit*p.left, s.unit*p.right,
                                    x, y, method, symmetric=s.symmetric,
-                                   reserve=s.reserve and carried_from is None)
+                                   reserve=s.reserve and carried_from is None, batched=s.batched)
             else:
                 data = render.node(s.length, p.side, [s.unit*i for i in cuts], x, y,
                                    reserve=s.reserve)

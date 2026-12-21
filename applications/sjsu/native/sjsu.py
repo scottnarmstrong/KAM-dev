@@ -69,8 +69,11 @@ def cli():
             cmd.add_argument("--fan", type=int, default=16)
             cmd.add_argument("--method", choices=("direct", "c", "auto", "alternate"),
                              default="direct")
-            cmd.add_argument("--symmetric", action="store_true",
+            arith = cmd.add_mutually_exclusive_group()
+            arith.add_argument("--symmetric", action="store_true",
                              help="use the proved equivalent interval test for longer plans")
+            arith.add_argument("--batched", action="store_true",
+                               help="group signed coefficients in fours in the symmetric test")
             cmd.add_argument("--billion-reserve", action="store_true",
                              help="allow 26 billion inverse row sum at physical radius 10^-32")
             cmd.add_argument("--forward", type=Path)
@@ -100,7 +103,7 @@ def execute(args):
         return smoke(Engine(args.engine, audit=True))
     if a == "prepare":
         s = Shape(args.million_years, args.pieces, args.unit, args.fan, args.method,
-                  symmetric=args.symmetric, reserve=args.billion_reserve)
+                  symmetric=args.symmetric, reserve=args.billion_reserve, batched=args.batched)
         tabs = {d: path for d, path in [("F", args.forward), ("B", args.backward)] if path}
         return details(prepare(args.out, Engine(args.engine, audit=True), s, tabs))
     if a == "retain":

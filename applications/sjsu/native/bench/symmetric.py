@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare the original and symmetric Lean tests on the same proposed coefficients."""
+"""Compare two Lean tests on identical coefficients and endpoint statements."""
 from __future__ import annotations
 
 import argparse
@@ -16,6 +16,12 @@ from blocks import jobs, plan
 from engine import Engine, get, need, put, sha
 
 KINDS = ("original", "symmetric")
+GROUPED = ("symmetric", "batched")
+
+
+def shape(length, kind):
+    need(kind in (*KINDS, "batched"), "unknown arithmetic")
+    return plan.Shape(length, 1, method="c", symmetric=kind == "symmetric", batched=kind == "batched")
 
 
 def checkpoints(length, side):
@@ -26,10 +32,10 @@ def inputs(length):
     return {s: hashlib.sha256(checkpoints(length, s)).hexdigest() for s in "FB"}
 
 
-def plans(home, engine, length):
+def plans(home, engine, length, kinds=KINDS):
     result = {}
-    for kind in KINDS:
-        shape = plan.Shape(length, 1, method="c", symmetric=kind == "symmetric")
+    for kind in kinds:
+        spec = shape(length, kind)
         out = home / f"{length}-{kind}"
         if out.exists():
             p = plan.Plan(out, audit=True)
@@ -38,19 +44,19 @@ def plans(home, engine, length):
                 files = {s: Path(tmp) / s for s in "FB"}
                 for s in files:
                     files[s].write_bytes(checkpoints(length, s))
-                p = plan.prepare(out, engine, shape, files)
-        need(p.shape == shape and p.engine.key == engine.key, "incompatible plan")
+                p = plan.prepare(out, engine, spec, files)
+        need(p.shape == spec and p.engine.key == engine.key, "incompatible plan")
         need({s: sha(out / (s+".bin")) for s in "FB"} == inputs(length), "different inputs")
         result[kind] = p
     return result
 
 
-def compare(length, runs):
+def compare(length, runs, kinds=KINDS):
     result = dict(settings=length, years_each_way=2500, table=inputs(length))
     fixed, common = None, {}
-    for kind in KINDS:
+    for kind in kinds:
         p = runs[kind]
-        need(p.shape == plan.Shape(length, 1, method="c", symmetric=kind == "symmetric"),
+        need(p.shape == shape(length, kind),
              "different proof design")
         key = [p.spec[k] for k in ("key", "project", "driver", "inputs")]
         need(fixed is None or fixed == key, "incompatible environment")
@@ -78,17 +84,21 @@ def compare(length, runs):
                 need(common.setdefault(tag, src) == src, "different join")
         result[kind] = dict(leaves=leaves, reports=reports,
                             join_cpu=info["cpu"], root=info["files"]["Proof.lean"])
-    check(length, result)
+    if kinds == GROUPED:
+        result["proposer"] = runs["batched"].engine.proposer
+    check(length, result, kinds)
     return result
 
 
-def check(length, record):
+def check(length, record, kinds=KINDS):
     need(record["settings"] == length and record["years_each_way"] == 2500, "wrong duration")
     need(record["table"] == inputs(length), "different input")
-    ref = record["original"]
+    if kinds == GROUPED:
+        need(record["proposer"] == "c-gmp-rust", "wrong proposal generator")
+    ref = record[kinds[0]]
     shape = plan.Shape(length, 1)
     tags = [shape.tag(p) for _, _, p in jobs.records(shape)]
-    for kind in KINDS:
+    for kind in kinds:
         trial = record[kind]
         need(trial["reports"] == ref["reports"] and set(trial["reports"]) == set(tags),
              "different audit reports")
@@ -110,11 +120,19 @@ def calibration():
     return data
 
 
-def show(length, record):
-    check(length, record)
-    x, y = [statistics.mean(v["cpu"] for v in record[k]["leaves"]) for k in KINDS]
+def grouped():
+    data = get(HERE / "batched.json")
+    need(list(data) == ["1000"], "wrong timing group")
+    check(1000, data["1000"], GROUPED)
+    return data
+
+
+def show(length, record, kinds=KINDS):
+    check(length, record, kinds)
+    x, y = [statistics.mean(v["cpu"] for v in record[k]["leaves"]) for k in kinds]
+    generator = "Rust/C" if kinds == GROUPED else "C"
     print(f"{length} million-year settings, first block each way. "
-          f"{x:.3f} vs {y:.3f} CPU s/block with C proposals, saving {1-y/x:.2%}.")
+          f"{x:.3f} vs {y:.3f} CPU s/block with {generator} proposals, saving {1-y/x:.2%}.")
 
 
 def cli():
@@ -122,25 +140,28 @@ def cli():
     p.add_argument("--engine", type=Path)
     p.add_argument("--out", type=Path)
     p.add_argument("--run", type=int, choices=sorted(blocks.SIZES))
+    p.add_argument("--batched", action="store_true", help="compare symmetric with grouped, using Rust/C")
     a = p.parse_args()
+    kinds = GROUPED if a.batched else KINDS
     if a.run is None:
         need(a.engine is None and a.out is None, "pass --run for new jobs")
-        for length, record in calibration().items():
-            show(int(length), record)
+        data = grouped() if a.batched else calibration()
+        for length, record in data.items():
+            show(int(length), record, kinds)
         return
     need(a.engine and a.out, "supply both --engine and --out")
     engine = Engine(a.engine, audit=True)
-    need(not engine.data.get("with_rust", False), "compare the same C/GMP generator")
-    runs = plans(a.out, engine, a.run)
+    need(engine.data["with_rust"] == a.batched, "choose Rust/C for --batched and C/GMP otherwise")
+    runs = plans(a.out, engine, a.run, kinds)
     for slot in (0, 1):
-        for kind in KINDS[::1 if slot == 0 else -1]:
+        for kind in kinds[::1 if slot == 0 else -1]:
             print("Checking", kind, "FB"[slot], flush=True)
             jobs.run(runs[kind], 0, slot)
-    for kind in KINDS:
+    for kind in kinds:
         jobs.run(runs[kind], 1, 0)
-    result = compare(a.run, runs)
-    put(a.out / f"symmetric-{a.run}.json", result)
-    show(a.run, result)
+    result = compare(a.run, runs, kinds)
+    put(a.out / f"{kinds[-1]}-{a.run}.json", result)
+    show(a.run, result, kinds)
 
 
 if __name__ == "__main__":

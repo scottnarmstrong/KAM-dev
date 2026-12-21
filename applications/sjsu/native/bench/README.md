@@ -120,6 +120,27 @@ python3 -I bench/late.py --c-engine "$work/c" --rust-engine "$work/rust" --out "
 
 The [full-block benchmark](billion.py) checks for existing proofs on restart. The [local benchmark](late.py) requires a fresh output file. Invoking either program without options reads the checked-in timing records. For a cluster estimate without array limits use [one allocation](../allocation/README.md) with `--method rust-symmetric`. On the actual proof plan use the Rust-enabled engine, `--method c` and `--symmetric`. The estimator names distinguish calibration data.
 
+## Packing four coefficients
+
+We changed the arithmetic within the part Lean checks. A [packing identity](../../validated/SJSUFull/Batched/Laws.lean) lets the checker combine four coefficients at once, shift an absolute value and restore its sign, and skip zero tails. Lean proves [equality of the Boolean tests](../../validated/SJSUFull/Batched/Equivalence.lean) for all inputs.
+
+The [paired measurements](batched.json) used the same Rust/C generator and the first block each way at the one-billion-year settings, with physical radius $10^{-31}$. We ran the symmetric test first going forward and the batched test first going backward. The proposal digests, endpoints, segment statements, final proof source and lists of assumptions matched. Both joins were checked and took 5.09 and 4.19 CPU seconds respectively. The table excludes the joins.
+
+| Arithmetic in Lean | Mean proposal CPU s | Mean Lean CPU s | Mean total CPU s per 2,500 years | Projected CPU h for 800,000 blocks |
+|---|---:|---:|---:|---:|
+| Symmetric | 15.20 | 190.93 | 206.13 | 45,806 |
+| Batched | 15.13 | 149.75 | 164.87 | 36,638 |
+
+**The saving in this pair was 20.0%.** The earlier symmetric run at 234.32 seconds shows how much the timings can vary. The two batched results were 164.30 and 165.44 seconds. Estimates from these two blocks assume the same cost and success throughout the interval. Including the [three-correction scenario](#what-changes-in-checkpoint-preparation) adds about 11,472 CPU-hours for endpoint preparation, bringing the two stages to about 48,110 CPU-hours. This leaves out the pilot, fitting, serial merges, transfers, retries, proof joins and final audit. Neither the correction count nor the parallel speed has been validated at scale. There is no charge here for a quadratic chart.
+
+From the parent directory, use an engine built with `--with-rust`. Select `--method c --batched` when preparing a plan. The first two commands only read saved numbers. The last command checks four complete blocks and two joins.
+
+```sh
+python3 -I bench/symmetric.py --batched
+python3 -I allocation/estimate.py --million-years 1000 --method rust-batched --workers 4096
+python3 -I bench/symmetric.py --batched --engine "$work/rust" --out "$work/grouped" --run 1000
+```
+
 ## Repeat a small calibration
 
 [Build the engine with C support](../README.md#optional-cgmp-proposals) and assign `work` to a new scratch directory outside the checkout. The following **runs real proof jobs** and can take tens of minutes.

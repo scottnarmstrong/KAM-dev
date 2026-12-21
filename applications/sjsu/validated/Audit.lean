@@ -802,3 +802,20 @@ public section
 #print axioms SJSUFeed.tighterRegion
 #print axioms SJSUFeed.reserveRegion
 #print axioms SJSUFeed.reserveBillionYears
+
+#print axioms SJSUReplay.Batched.coded_eq
+#print axioms SJSUReplay.Batched.second_eq
+#print axioms SJSUReplay.Batched.tri_eq
+#print axioms SJSUReplay.Batched.edge_eq
+#print axioms SJSUReplay.Batched.edges_eq
+#print axioms SJSUReplay.Batched.state_eq
+#print axioms SJSUReplay.Batched.transport_eq
+#print axioms SJSUReplay.Batched.interval_eq
+#print axioms SJSUFeed.Batched.ten_eq
+#print axioms SJSUFeed.Batched.long_eq
+#print axioms SJSUFeed.Batched.tenGyr_eq
+#print axioms SJSUReplay.Batched.join_eq
+#print axioms SJSUReplay.Batched.pair_eq
+#print axioms SJSUReplay.Batched.four_eq
+#print axioms SJSUReplay.Batched.pack_eq
+#print axioms SJSUReplay.Batched.acc_eq

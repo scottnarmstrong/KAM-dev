@@ -152,6 +152,14 @@ python3 -I bench/symmetric.py
 python3 -I bench/budget.py --million-years 100 --method c-symmetric --workers 1024
 ```
 
+For the same four settings, `--batched` includes these optimizations and also packs four coefficients at a time using [proved identities](../validated/SJSUFull/Batched/Equivalence.lean). Select one of `--batched` and `--symmetric`. Rebuild the engine and prepare a fresh plan when changing the driver. To use the [measured combination](bench/README.md#packing-four-coefficients), build with `--with-rust` and prepare with `--method c --batched`. The Rust and C/GMP code proposes data. The batched arithmetic is in Lean and can also check proposals generated entirely in Lean.
+
+```sh
+python3 -I test.py --engine "$work/rust" --million-years 1000 --batched
+python3 -I bench/symmetric.py --batched
+python3 -I allocation/estimate.py --million-years 1000 --method rust-batched --workers 4096
+```
+
 The [paired benchmark](bench/README.md#symmetric-interval-tests) uses identical input tables and proposals. `c-symmetric` is the calculator's name for a plan prepared with `--method c --symmetric`.
 
 ## Repeat the short timing comparison

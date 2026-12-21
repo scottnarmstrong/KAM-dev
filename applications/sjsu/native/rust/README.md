@@ -45,6 +45,8 @@ python3 -I rust/check.py --out "$work/short-comparison.json"
 python3 -I rust/blocks.py --engine "$work/rust" --out "$work/proposal-blocks.json"
 ```
 
+The [paired block comparison](../bench/README.md#packing-four-coefficients) measures the additional effect of changing Lean's polynomial encoding while using this same generator. The calculator calls that combination `rust-batched`.
+
 ## Arithmetic
 
 Each input coefficient has magnitude below $2^{100}$ on the fast path. Split a signed integer into an unsigned low 64-bit part and a signed high part. Accumulate products of the low parts, mixed products, high products and carries separately. A coefficient uses at most $6\cdot47$ products. After multiplication by the rounded recurrence gain, an arithmetic shift by 206 bits gives the candidate coefficient. A second size check guards each new value before it enters later products. The final state is computed at a quarter of a year by integer shifts. This code is a proposal algorithm. The mathematical guarantee comes from the independently proved [soundness of the acceptance test](../../validated/SJSUFull/Feed/Sound.lean).

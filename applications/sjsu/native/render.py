@@ -54,7 +54,7 @@ open SJSUTaylor SJSUReplay SJSUFeed
 """ + tick("left", x) + tick("right", y)
 
 
-def leaf(length, side, lo, hi, x, y, method, *, symmetric=False, reserve=False):
+def leaf(length, side, lo, hi, x, y, method, *, symmetric=False, reserve=False, batched=False):
     tag = label(side, lo, hi)
     need(hi <= length * 4000000 and (hi-1)//10000 == lo//10000, "span crosses a block")
     r, trial, _, _ = settings(length, reserve)
@@ -66,12 +66,14 @@ def leaf(length, side, lo, hi, x, y, method, *, symmetric=False, reserve=False):
         imports += "public import SJSUFull.TenGyr.Rules\npublic meta import SJSUFull.TenGyr.Rules\n"
     tested = r
     proof = ""
-    if symmetric:
+    need(not (symmetric and batched), "select one implementation")
+    if symmetric or batched:
         # Keep the exported Segment in the original rules. Only the Boolean changes.
-        imports += "import SJSUFull.Symmetric.Equivalence\nmeta import SJSUFull.Symmetric.Tests\n"
+        variant = "Batched" if batched else "Symmetric"
+        imports += f"import SJSUFull.{variant}.Equivalence\nmeta import SJSUFull.{variant}.Tests\n"
         name = {10: "ten", 100: "long", 1000: "long", 10000: "tenGyr"}[length]
-        tested = r.replace(name, "SJSUFeed.Symmetric." + name)
-        proof = f"by\n  rw [← SJSUFeed.Symmetric.{name}_eq]\n  exact "
+        tested = r.replace(name, f"SJSUFeed.{variant}." + name)
+        proof = f"by\n  rw [← SJSUFeed.{variant}.{name}_eq]\n  exact "
     s = header(tag, imports, x, y)
     if method == "c":
         s += 'private def hint : String := include_str "../proposal.txt"\n\n'

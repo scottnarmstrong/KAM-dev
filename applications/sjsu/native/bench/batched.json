@@ -1,0 +1,61 @@
+{
+  "1000": {
+    "batched": {
+      "join_cpu": 4.186198,
+      "leaves": [
+        {
+          "cpu": 164.302156,
+          "generator": 14.670962,
+          "lean": 149.631194,
+          "name": "SJSUNative.SF0To10000",
+          "witness": "47cde0c4a15de26a33429ef5a4420569b308dd32a15a44c74e0292e81b6a83af"
+        },
+        {
+          "cpu": 165.4426,
+          "generator": 15.579242,
+          "lean": 149.863358,
+          "name": "SJSUNative.SB0To10000",
+          "witness": "b07715a97bb06c7b2f7c850664dbae9ce67aa581bc0220cc67d9860993574040"
+        }
+      ],
+      "reports": {
+        "SJSUNative.Bound1000At10000": "a86b7d42ca3bc60d8275834c401327c337405cf1781af452a52fc045d4611417",
+        "SJSUNative.SB0To10000": "7447563694814273e572687b3dfe12d0a0ac49a306deb9dc343ff239d930a68d",
+        "SJSUNative.SF0To10000": "4c8bd5d9e8619deeaaa877016278216c7eb7117782488efe021dc5f99b4bbfda"
+      },
+      "root": "7d46f778b52bfbc0c8893925c75f94ac076be0548fea04dd6163395f995ab820"
+    },
+    "proposer": "c-gmp-rust",
+    "settings": 1000,
+    "symmetric": {
+      "join_cpu": 5.092728,
+      "leaves": [
+        {
+          "cpu": 195.315347,
+          "generator": 14.739999,
+          "lean": 180.575348,
+          "name": "SJSUNative.SF0To10000",
+          "witness": "47cde0c4a15de26a33429ef5a4420569b308dd32a15a44c74e0292e81b6a83af"
+        },
+        {
+          "cpu": 216.937534,
+          "generator": 15.652273,
+          "lean": 201.285261,
+          "name": "SJSUNative.SB0To10000",
+          "witness": "b07715a97bb06c7b2f7c850664dbae9ce67aa581bc0220cc67d9860993574040"
+        }
+      ],
+      "reports": {
+        "SJSUNative.Bound1000At10000": "a86b7d42ca3bc60d8275834c401327c337405cf1781af452a52fc045d4611417",
+        "SJSUNative.SB0To10000": "7447563694814273e572687b3dfe12d0a0ac49a306deb9dc343ff239d930a68d",
+        "SJSUNative.SF0To10000": "4c8bd5d9e8619deeaaa877016278216c7eb7117782488efe021dc5f99b4bbfda"
+      },
+      "root": "7d46f778b52bfbc0c8893925c75f94ac076be0548fea04dd6163395f995ab820"
+    },
+    "table": {
+      "B": "5dee570fe7ff3673204dfda822cd18ec979e9455b29f8b565d91b62b6a8fe6a9",
+      "F": "07f7f8f79492df5b9420484e2beb5d0ea1f9a9b550a94294019a0dcf16291b34"
+    },
+    "years_each_way": 2500
+  }
+}

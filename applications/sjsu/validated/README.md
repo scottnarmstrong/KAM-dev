@@ -244,6 +244,8 @@ For the residual bound, a [signed digit estimate](SJSUFull/Symmetric/Radix.lean)
 
 The [equalities of the two rules](SJSUFull/Symmetric/Equivalence.lean) hold for **every** input, including a rejected proposal. `SJSUFeed.Symmetric.ten_eq`, `long_eq` and `tenGyr_eq` use just the standard axioms. The [native driver](../native/README.md#faster-interval-tests) can use these equalities for any of the four long designs. Every successful numerical block still carries its own compiler assumption.
 
+A [second implementation](SJSUFull/Batched/Arithmetic.lean) packs four coefficients at a time. It shifts a nonzero coefficient's magnitude and handles the sign by addition or subtraction. The [packing identities](SJSUFull/Batched/Laws.lean) include negative coefficients and incomplete groups. The [equivalence theorems](SJSUFull/Batched/Equivalence.lean) give the original Boolean answer on every input, including a rejected proposal. See the [timing comparison](../native/bench/README.md#packing-four-coefficients).
+
 ## Build and audit
 
 Use the repository's Lean 4.35.0 toolchain, Git and Python 3.10 or later. The local Lake manifest pins Mathlib and the other transitive dependencies to the same revisions as the parent package. From this directory, populate the Mathlib cache once if needed, then run the serial checker.

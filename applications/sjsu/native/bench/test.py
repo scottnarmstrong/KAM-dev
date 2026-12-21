@@ -120,6 +120,29 @@ def test_symmetric():
     rejected(lambda: budget.estimate(1000, "unknown", 120))
 
 
+def test_batched():
+    data = symmetric.grouped()
+    for key, orig in data.items():
+        n = int(key)
+        for field in ("reports", "root", "leaves"):
+            changed = copy.deepcopy(orig)
+            changed["batched"][field] = []
+            rejected(lambda: symmetric.check(n, changed, symmetric.GROUPED))
+        for field in ("cpu", "generator", "lean", "witness"):
+            changed = copy.deepcopy(orig)
+            changed["batched"]["leaves"][0][field] = 0
+            rejected(lambda: symmetric.check(n, changed, symmetric.GROUPED))
+        changed = copy.deepcopy(orig)
+        changed["proposer"] = "c-gmp"
+        rejected(lambda: symmetric.check(n, changed, symmetric.GROUPED))
+        s = budget.estimate(n, "rust-batched", None)
+        seconds = sum(t["cpu"] for t in orig["batched"]["leaves"])
+        need(math.isclose(s["cpu_hours"], seconds*400*n/3600), "batched projection")
+    for n in set(blocks.SIZES) - set(map(int, data)):
+        rejected(lambda: budget.estimate(n, "rust-batched", None))
+        budget.estimate(n, "rust-batched", 170)
+
+
 def test_billion():
     d = billion.calibration()
     r = billion.summaries(d)
@@ -214,6 +237,7 @@ if __name__ == "__main__":
     test_setup()
     test_records()
     test_symmetric()
+    test_batched()
     test_billion()
     test_late()
     test_march()
