@@ -24,7 +24,7 @@ These commands do not integrate a trajectory or write a correction plan. The sho
 | 11 | 10,000,000 | 2.2640 | 742,382,070 | 16.8072 |
 | 4,001 | 25,000 | 2.4483 | 800,247,163 | 19.5927 |
 
-Here $T=10^8$ years. In the denser file the largest frame norm occurred at year 99,700,000 and the largest inverse norm at year 96,925,000. The two maxima are taken separately. Even this denser set of samples can miss larger values.
+Here $T=10^8$ years. In the denser file the largest frame norm occurred at year 99,700,000 and the largest inverse norm at year 96,925,000. The two maxima are taken separately. Even this denser set of samples can miss larger values. A [comparison inside 13 gaps](watch/README.md) found an inverse peak 23.5% higher and tested a new set of column lengths.
 
 [The record](observed.json) includes the two input digests, exact fractions for the peaks and both summaries. The short test recomputes the 11-sample result and checks the arithmetic in the denser report. To reproduce the denser calculation, substitute the full `forward-100.snap` identified by its digest. Only the small sample is included in this repository.
 

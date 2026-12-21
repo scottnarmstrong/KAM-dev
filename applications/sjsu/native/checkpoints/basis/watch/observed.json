@@ -1,0 +1,3878 @@
+{
+  "build": {
+    "binary": "ec5a44747136e0eba2ec7724660660a27b557cab743a18127d2d127e943115bf",
+    "flags": [
+      "-std=c++20",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-fwrapv"
+    ],
+    "sources": {
+      "../allocation/run.py": "25b5a34cb5a2dcff6b8725f5e65e168bce4d71b5c357088d84f9dcdd6baef2b5",
+      "../demo.py": "05f2bc085c71c21e55c71f3241130554c81389253a7fa8e718e80df7a08cff1b",
+      "../engine.py": "a1a92be02b3446033dc7da52f56e6064cdd50195dab6575f6fbe1153f1e61c57",
+      "../plan.py": "ac7487b97dee50d07fc75b373264eb9bcbd4dbb7500a276e35d8ef861fd9bcf9",
+      "axes.py": "3f949d07659700252f50661e18121b6abdf39867ab85b2b9b4d9708033bbca4a",
+      "axes_exact.py": "71c9d0a9c3429a4a741b49c702072d62e6baf662fa01076aa9f9a5b2638b1dbe",
+      "coarse.py": "887fb7847aa4e6c00320a447ad604abcde33f2a3b7b21d5f467b1bc7261267f7",
+      "fixed.hpp": "0244cdfe8f110842cd235b9a7b6b61f491bdfeb73d8477a8abeff26c4ab7d8fe",
+      "initial.h": "208aa850b1e768a4bbc5ff2b99c97f37937987468ae6df27c89516baa85a2c8c",
+      "pilot.cpp": "9f6134210ea34fc8ff0bde671fa8c2a510def7f47cabb94ac65c10c4c24dc49c",
+      "resample.py": "01ba20ffd0bfa4d41f420c158c93fdf0950992326243c6a0126c4f765dde1736",
+      "step.hpp": "461547935bed4893936b24a0b3df11fe9f9d6a506f9386053fd6d66068daa8d3",
+      "tools.py": "4352b3cdb28cfc0b37099a579361e0185362d05cb944400b425ba1eb5f14da08",
+      "watch.cpp": "0e85a735405d25cbd287ef1c4327cb36af8ac04895746912547b24a5dcf759a5",
+      "watch.py": "e8480d90eb2c34c8f4654663eb3d546e9e1d2f82d52d5d541053fd9fb0ce65d1"
+    }
+  },
+  "proposal": {
+    "B": 2.49668765198758,
+    "C": 988522769.7496034,
+    "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+    "cap": 960000000,
+    "contiguous_from_epoch": false,
+    "factors": [
+      0.9153386512395806,
+      0.839266411125053,
+      0.8335907958333333,
+      0.8335907958333333,
+      1.0297112184891701,
+      0.8896120378828434,
+      0.894075923830089,
+      0.9671976161102346,
+      0.8645608950455023,
+      0.8444527343766497,
+      0.9613880413370774,
+      0.9155121102774864
+    ],
+    "floor": 800247164,
+    "intervals": 7,
+    "method": "direct",
+    "monitor": "0e85a735405d25cbd287ef1c4327cb36af8ac04895746912547b24a5dcf759a5",
+    "proposal": "bf39ea3c2a89d1f3860c4691d88de18a96e74ce18f124c306b5a4422177fb500",
+    "rows": [
+      {
+        "quarter": 398808021,
+        "value": 878725105.1899973
+      },
+      {
+        "quarter": 11462,
+        "value": 805695754.6800508
+      },
+      {
+        "quarter": 399928374,
+        "value": 784313498.5769581
+      },
+      {
+        "quarter": 369710695,
+        "value": 768516769.271248
+      },
+      {
+        "quarter": 398800715,
+        "value": 988522769.7496034
+      },
+      {
+        "quarter": 399903513,
+        "value": 854027556.3675296
+      },
+      {
+        "quarter": 399910819,
+        "value": 858312886.8768855
+      },
+      {
+        "quarter": 398800715,
+        "value": 928509711.4658252
+      },
+      {
+        "quarter": 398811792,
+        "value": 829978459.2436821
+      },
+      {
+        "quarter": 399910819,
+        "value": 810674625.0015837
+      },
+      {
+        "quarter": 398800715,
+        "value": 922932519.6835943
+      },
+      {
+        "quarter": 398800714,
+        "value": 878891625.8663869
+      }
+    ],
+    "side": "F",
+    "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+    "years_scanned": 175000
+  },
+  "runs": {
+    "after": {
+      "0": {
+        "axes": "bf39ea3c2a89d1f3860c4691d88de18a96e74ce18f124c306b5a4422177fb500",
+        "cpu_seconds": 3.97574,
+        "gap": "80fd75cf4fdca08313fe2db7fa2ea6b9ae910af6a318ecaed5fdcb24c2e9fc15",
+        "mode": "direct",
+        "peaks": {
+          "B": {
+            "quarter": 669,
+            "rational_at_candidate": {
+              "B": 2.006823601516906,
+              "C": 772361413.1046525,
+              "record": "659a25e3a4c4a9d8c4acb44bb6f6bb6eaaa48db9a7d3c77eca66e7b15d7e7af8"
+            },
+            "value": 2.006823601516906
+          },
+          "C": {
+            "quarter": 11462,
+            "rational_at_candidate": {
+              "B": 1.4095781450752918,
+              "C": 959999999.906712,
+              "record": "4f912730dbf477640acaf5a91356d3ea48aff1addda17156539bd3b7770c2d2e"
+            },
+            "value": 959999999.9061177
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 123,
+              "value": 853061461.7756895
+            },
+            {
+              "quarter": 11462,
+              "value": 959999999.9061177
+            },
+            {
+              "quarter": 97469,
+              "value": 134486983.50893772
+            },
+            {
+              "quarter": 28,
+              "value": 452296095.73087466
+            },
+            {
+              "quarter": 52787,
+              "value": 288342153.96367395
+            },
+            {
+              "quarter": 28,
+              "value": 269762646.31132084
+            },
+            {
+              "quarter": 28,
+              "value": 855078026.0865195
+            },
+            {
+              "quarter": 28,
+              "value": 418481725.55483115
+            },
+            {
+              "quarter": 29,
+              "value": 818088367.8866056
+            },
+            {
+              "quarter": 28,
+              "value": 941366751.7220365
+            },
+            {
+              "quarter": 123,
+              "value": 657210852.3265929
+            },
+            {
+              "quarter": 4155,
+              "value": 199378117.51045507
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 0,
+        "stop": 25000,
+        "vertices": 100001
+      },
+      "3697": {
+        "axes": "bf39ea3c2a89d1f3860c4691d88de18a96e74ce18f124c306b5a4422177fb500",
+        "cpu_seconds": 4.837502,
+        "gap": "e7bf040d8e51585b4cc3f9682f6b441509dba9b2d3ee2abafcb1113c912af929",
+        "mode": "direct",
+        "peaks": {
+          "B": {
+            "quarter": 369753741,
+            "rational_at_candidate": {
+              "B": 2.1109538845797684,
+              "C": 804793504.1271902,
+              "record": "58dcd94bb069359b14b9801c1f208f93e6989e25efac7c93a880493aaa25c430"
+            },
+            "value": 2.1109538845797684
+          },
+          "C": {
+            "quarter": 369770842,
+            "rational_at_candidate": {
+              "B": 1.5739514044528393,
+              "C": 945172287.490272,
+              "record": "b7ca965307285c465e02071141f79b4fe6ccd65174ba5c8cff4a75f03eb8f17a"
+            },
+            "value": 945172287.3626521
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 369736647,
+              "value": 832745274.3200336
+            },
+            {
+              "quarter": 369759410,
+              "value": 304300097.5424262
+            },
+            {
+              "quarter": 369700352,
+              "value": 827555903.1528187
+            },
+            {
+              "quarter": 369710695,
+              "value": 921935286.5731382
+            },
+            {
+              "quarter": 369714728,
+              "value": 705307850.5925281
+            },
+            {
+              "quarter": 369759410,
+              "value": 903842614.5938541
+            },
+            {
+              "quarter": 369736647,
+              "value": 676681528.5218202
+            },
+            {
+              "quarter": 369759410,
+              "value": 784935967.1401013
+            },
+            {
+              "quarter": 369770842,
+              "value": 945172287.3626521
+            },
+            {
+              "quarter": 369736647,
+              "value": 889893150.1087846
+            },
+            {
+              "quarter": 369759410,
+              "value": 826734443.9436702
+            },
+            {
+              "quarter": 369736647,
+              "value": 890589171.6039346
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 92425000,
+        "stop": 92450000,
+        "vertices": 100001
+      },
+      "3876": {
+        "axes": "bf39ea3c2a89d1f3860c4691d88de18a96e74ce18f124c306b5a4422177fb500",
+        "cpu_seconds": 4.056042,
+        "gap": "b184ef080d5a999a02df2fa3f6b15ccb22813c7b16ecab6203ae0a55eb6058bc",
+        "mode": "direct",
+        "peaks": {
+          "B": {
+            "quarter": 387604621,
+            "rational_at_candidate": {
+              "B": 2.0065981973043523,
+              "C": 826656537.016132,
+              "record": "6955242a0e286e449c22710f7e2bf946c046bb7786066ec43509bbfae1d93bd3"
+            },
+            "value": 2.0065981973043523
+          },
+          "C": {
+            "quarter": 387633138,
+            "rational_at_candidate": {
+              "B": 1.44798619033235,
+              "C": 946790919.5520142,
+              "record": "32d487a9b5bf2c5312848e0b12a882a8c68bdc6c53d2ff12c8712680ad81a95f"
+            },
+            "value": 946790919.458083
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 387629012,
+              "value": 922516258.8970855
+            },
+            {
+              "quarter": 387629013,
+              "value": 335292452.31890875
+            },
+            {
+              "quarter": 387658001,
+              "value": 907081153.722933
+            },
+            {
+              "quarter": 387643625,
+              "value": 813002100.2101978
+            },
+            {
+              "quarter": 387629013,
+              "value": 716784680.1493497
+            },
+            {
+              "quarter": 387633139,
+              "value": 842064258.9809914
+            },
+            {
+              "quarter": 387628775,
+              "value": 841856885.2482687
+            },
+            {
+              "quarter": 387629013,
+              "value": 918598767.3083277
+            },
+            {
+              "quarter": 387633138,
+              "value": 946790919.458083
+            },
+            {
+              "quarter": 387640209,
+              "value": 944413432.6547631
+            },
+            {
+              "quarter": 387629013,
+              "value": 932186930.338498
+            },
+            {
+              "quarter": 387629012,
+              "value": 924802210.3852061
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 96900000,
+        "stop": 96925000,
+        "vertices": 100001
+      },
+      "3877": {
+        "axes": "bf39ea3c2a89d1f3860c4691d88de18a96e74ce18f124c306b5a4422177fb500",
+        "cpu_seconds": 3.879673,
+        "gap": "2a6dbac87411a05ab9092be807ad5191a6382d56ec36bde19886f4da93ffecad",
+        "mode": "direct",
+        "peaks": {
+          "B": {
+            "quarter": 387799915,
+            "rational_at_candidate": {
+              "B": 2.005857256123382,
+              "C": 770704433.8845141,
+              "record": "e411fd52c5ef7b1d836b3a871357c1b6a0615eda217972257959475f2dbdfcaf"
+            },
+            "value": 2.005857256123382
+          },
+          "C": {
+            "quarter": 387782649,
+            "rational_at_candidate": {
+              "B": 1.5793327995742568,
+              "C": 947178685.2341702,
+              "record": "782965c68742cc62a66cf011162e5066491b81a65c948562640a11961a79fdb5"
+            },
+            "value": 947178685.4661994
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 387782649,
+              "value": 914319882.6201222
+            },
+            {
+              "quarter": 387789955,
+              "value": 326424697.69523036
+            },
+            {
+              "quarter": 387760825,
+              "value": 913077407.3335097
+            },
+            {
+              "quarter": 387760825,
+              "value": 819039836.1434712
+            },
+            {
+              "quarter": 387793843,
+              "value": 706869171.9497242
+            },
+            {
+              "quarter": 387797025,
+              "value": 837110184.847874
+            },
+            {
+              "quarter": 387782649,
+              "value": 841177745.7320822
+            },
+            {
+              "quarter": 387793845,
+              "value": 892978432.4142925
+            },
+            {
+              "quarter": 387798200,
+              "value": 934581263.2718617
+            },
+            {
+              "quarter": 387782649,
+              "value": 947178685.4661994
+            },
+            {
+              "quarter": 387793845,
+              "value": 903868252.1029809
+            },
+            {
+              "quarter": 387782649,
+              "value": 914699914.413284
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 96925000,
+        "stop": 96950000,
+        "vertices": 100001
+      },
+      "3987": {
+        "axes": "bf39ea3c2a89d1f3860c4691d88de18a96e74ce18f124c306b5a4422177fb500",
+        "cpu_seconds": 4.781207,
+        "gap": "51042533ddb6155616e9d352e9a9115d4639841ad32f4978234d2c9860d85a36",
+        "mode": "direct",
+        "peaks": {
+          "B": {
+            "quarter": 398717010,
+            "rational_at_candidate": {
+              "B": 2.210114705008603,
+              "C": 834452396.0602977,
+              "record": "f9f786c143e8d78c8f19c79849451ad9dd68181af03048c208ae2c64717fc13b"
+            },
+            "value": 2.210114705008603
+          },
+          "C": {
+            "quarter": 398766755,
+            "rational_at_candidate": {
+              "B": 2.051828847531456,
+              "C": 957695196.7273253,
+              "record": "d00dfabb17916a1e637e4d7ae0dd64de1f9345b8ec8dcc11926fa0462f642051"
+            },
+            "value": 957695196.7485387
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 398777952,
+              "value": 956200724.9102367
+            },
+            {
+              "quarter": 398789289,
+              "value": 347656001.4398205
+            },
+            {
+              "quarter": 398756033,
+              "value": 937584006.8390391
+            },
+            {
+              "quarter": 398756033,
+              "value": 868855443.7507892
+            },
+            {
+              "quarter": 398789289,
+              "value": 943046302.4250845
+            },
+            {
+              "quarter": 398773825,
+              "value": 956647498.7687311
+            },
+            {
+              "quarter": 398789291,
+              "value": 954214862.2911848
+            },
+            {
+              "quarter": 398789290,
+              "value": 944315234.0444319
+            },
+            {
+              "quarter": 398796945,
+              "value": 949560439.4870653
+            },
+            {
+              "quarter": 398766755,
+              "value": 957695196.7485387
+            },
+            {
+              "quarter": 398789289,
+              "value": 941799390.3665798
+            },
+            {
+              "quarter": 398777952,
+              "value": 956367730.5356321
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99675000,
+        "stop": 99700000,
+        "vertices": 100001
+      },
+      "3988": {
+        "axes": "bf39ea3c2a89d1f3860c4691d88de18a96e74ce18f124c306b5a4422177fb500",
+        "cpu_seconds": 5.121992,
+        "gap": "4e290d32355a492bc52ce638348c30ef8277e82835befbdc45ca412bae5c5cf4",
+        "mode": "direct",
+        "peaks": {
+          "B": {
+            "quarter": 398801344,
+            "rational_at_candidate": {
+              "B": 2.1832920948428076,
+              "C": 849361443.4583205,
+              "record": "2c3b9e38fa4609e60b8fff2732a2b165d2a76351c64cc3df708bdb7b4306309f"
+            },
+            "value": 2.1832920948428076
+          },
+          "C": {
+            "quarter": 398800714,
+            "rational_at_candidate": {
+              "B": 1.6120244807042303,
+              "C": 960000000.3065065,
+              "record": "d7a90ee5f6ad2bd28b598749c02c0d45f439377f32f03742d6cee240ef7c7842"
+            },
+            "value": 960000000.309
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 398808021,
+              "value": 959999999.9650095
+            },
+            {
+              "quarter": 398800715,
+              "value": 354241500.38580596
+            },
+            {
+              "quarter": 398867906,
+              "value": 936880192.3578237
+            },
+            {
+              "quarter": 398815564,
+              "value": 864637866.1634933
+            },
+            {
+              "quarter": 398800715,
+              "value": 959999999.8675781
+            },
+            {
+              "quarter": 398800714,
+              "value": 952289849.5271481
+            },
+            {
+              "quarter": 398808021,
+              "value": 946597606.389743
+            },
+            {
+              "quarter": 398800715,
+              "value": 959999999.6560954
+            },
+            {
+              "quarter": 398811792,
+              "value": 960000000.2314394
+            },
+            {
+              "quarter": 398841954,
+              "value": 954096171.3357798
+            },
+            {
+              "quarter": 398800715,
+              "value": 959999999.5632299
+            },
+            {
+              "quarter": 398800714,
+              "value": 960000000.309
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99700000,
+        "stop": 99725000,
+        "vertices": 100001
+      },
+      "3999": {
+        "axes": "bf39ea3c2a89d1f3860c4691d88de18a96e74ce18f124c306b5a4422177fb500",
+        "cpu_seconds": 3.71158,
+        "gap": "c433ecae4b136eb1b8dad18aaa22a60b26b843a38172745ef9f84cdec324df0d",
+        "mode": "direct",
+        "peaks": {
+          "B": {
+            "quarter": 399997962,
+            "rational_at_candidate": {
+              "B": 2.1962633071738002,
+              "C": 776286045.5995058,
+              "record": "2d65111fb680c3251fa8c077b1e73f2b18730ffd634e9b9b4497a47d29f57290"
+            },
+            "value": 2.1962633071738002
+          },
+          "C": {
+            "quarter": 399910819,
+            "rational_at_candidate": {
+              "B": 1.5187060680150613,
+              "C": 960000000.1698949,
+              "record": "062da204187e71a02eaee80889ac1d21fbff1cdebf1fdaf0f30afc1aef404555"
+            },
+            "value": 960000000.5119351
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 399910819,
+              "value": 954330988.2420331
+            },
+            {
+              "quarter": 399906929,
+              "value": 340548332.57048595
+            },
+            {
+              "quarter": 399928374,
+              "value": 940885506.9066333
+            },
+            {
+              "quarter": 399903513,
+              "value": 872728916.4705625
+            },
+            {
+              "quarter": 399906929,
+              "value": 906866248.8991618
+            },
+            {
+              "quarter": 399903513,
+              "value": 959999999.9335464
+            },
+            {
+              "quarter": 399910819,
+              "value": 960000000.5119351
+            },
+            {
+              "quarter": 399906929,
+              "value": 921950054.0687219
+            },
+            {
+              "quarter": 399903512,
+              "value": 939219774.8443061
+            },
+            {
+              "quarter": 399910819,
+              "value": 960000000.2703668
+            },
+            {
+              "quarter": 399906929,
+              "value": 911903317.1420882
+            },
+            {
+              "quarter": 399910819,
+              "value": 953117586.2445749
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99975000,
+        "stop": 100000000,
+        "vertices": 100001
+      }
+    },
+    "before": {
+      "0": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 6.3947,
+        "gap": "80fd75cf4fdca08313fe2db7fa2ea6b9ae910af6a318ecaed5fdcb24c2e9fc15",
+        "mode": "both",
+        "peaks": {
+          "B": {
+            "quarter": 669,
+            "rational_at_candidate": {
+              "B": 2.180319074828107,
+              "C": 648216991.3488873,
+              "record": "659a25e3a4c4a9d8c4acb44bb6f6bb6eaaa48db9a7d3c77eca66e7b15d7e7af8"
+            },
+            "value": 2.180319074828107
+          },
+          "C": {
+            "quarter": 11462,
+            "rational_at_candidate": {
+              "B": 1.538263399053567,
+              "C": 805695754.6819365,
+              "record": "4f912730dbf477640acaf5a91356d3ea48aff1addda17156539bd3b7770c2d2e"
+            },
+            "value": 805695754.6800508
+          },
+          "G": {
+            "quarter": 11462,
+            "rational_at_candidate": {
+              "B": 1.538263399053567,
+              "C": 805695754.6819365,
+              "record": "4f912730dbf477640acaf5a91356d3ea48aff1addda17156539bd3b7770c2d2e"
+            },
+            "value": 805695754.8099985
+          },
+          "direct_residual": {
+            "quarter": 8985,
+            "value": 7.821573944077898e-11
+          },
+          "form_residual": {
+            "quarter": 48611,
+            "value": 7.634837039471876e-06
+          },
+          "inverse_gap": {
+            "quarter": 90355,
+            "value": 2.265973282530913e-08
+          },
+          "norm_gap": {
+            "quarter": 67173,
+            "value": 1.8322296100374568e-08
+          },
+          "skew_gap": {
+            "quarter": 48611,
+            "value": 1.834558311278406e-09
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 123,
+              "value": 780840127.8639183
+            },
+            {
+              "quarter": 11462,
+              "value": 805695754.6800508
+            },
+            {
+              "quarter": 97469,
+              "value": 112107111.61610751
+            },
+            {
+              "quarter": 28,
+              "value": 377029862.41691226
+            },
+            {
+              "quarter": 52787,
+              "value": 296909150.7551811
+            },
+            {
+              "quarter": 28,
+              "value": 239984097.54207703
+            },
+            {
+              "quarter": 28,
+              "value": 764504676.1454865
+            },
+            {
+              "quarter": 28,
+              "value": 404754527.3746512
+            },
+            {
+              "quarter": 29,
+              "value": 707287211.558971
+            },
+            {
+              "quarter": 28,
+              "value": 794939727.5845993
+            },
+            {
+              "quarter": 123,
+              "value": 631834654.0955502
+            },
+            {
+              "quarter": 4155,
+              "value": 182533081.13750815
+            }
+          ],
+          "form": [
+            {
+              "quarter": 123,
+              "value": 780840127.7310547
+            },
+            {
+              "quarter": 11462,
+              "value": 805695754.8099985
+            },
+            {
+              "quarter": 97469,
+              "value": 112107111.45005125
+            },
+            {
+              "quarter": 28,
+              "value": 377029862.49619174
+            },
+            {
+              "quarter": 52787,
+              "value": 296909144.53249115
+            },
+            {
+              "quarter": 28,
+              "value": 239984097.5796977
+            },
+            {
+              "quarter": 28,
+              "value": 764504676.2840273
+            },
+            {
+              "quarter": 28,
+              "value": 404754527.4679248
+            },
+            {
+              "quarter": 29,
+              "value": 707287211.6504188
+            },
+            {
+              "quarter": 28,
+              "value": 794939727.7465012
+            },
+            {
+              "quarter": 123,
+              "value": 631834653.9762326
+            },
+            {
+              "quarter": 4155,
+              "value": 182533081.1365755
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 0,
+        "stop": 25000,
+        "vertices": 100001
+      },
+      "3697": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 6.515609,
+        "gap": "e7bf040d8e51585b4cc3f9682f6b441509dba9b2d3ee2abafcb1113c912af929",
+        "mode": "both",
+        "peaks": {
+          "B": {
+            "quarter": 369753741,
+            "rational_at_candidate": {
+              "B": 2.386100111425608,
+              "C": 670868457.5715166,
+              "record": "58dcd94bb069359b14b9801c1f208f93e6989e25efac7c93a880493aaa25c430"
+            },
+            "value": 2.386100111425608
+          },
+          "C": {
+            "quarter": 369770842,
+            "rational_at_candidate": {
+              "B": 1.7785992742735157,
+              "C": 817158998.8132823,
+              "record": "b7ca965307285c465e02071141f79b4fe6ccd65174ba5c8cff4a75f03eb8f17a"
+            },
+            "value": 817158998.8729806
+          },
+          "G": {
+            "quarter": 369770842,
+            "rational_at_candidate": {
+              "B": 1.7785992742735157,
+              "C": 817158998.8132823,
+              "record": "b7ca965307285c465e02071141f79b4fe6ccd65174ba5c8cff4a75f03eb8f17a"
+            },
+            "value": 817047857.9069483
+          },
+          "direct_residual": {
+            "quarter": 369723447,
+            "value": 1.1249023934567504e-10
+          },
+          "form_residual": {
+            "quarter": 369709651,
+            "value": 0.011839733924337667
+          },
+          "inverse_gap": {
+            "quarter": 369789525,
+            "value": 0.000802674135534864
+          },
+          "norm_gap": {
+            "quarter": 369744500,
+            "value": 0.0007414299491388667
+          },
+          "skew_gap": {
+            "quarter": 369743510,
+            "value": 1.9189491083259326e-06
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 369736647,
+              "value": 762243936.4838902
+            },
+            {
+              "quarter": 369759410,
+              "value": 255388850.7600558
+            },
+            {
+              "quarter": 369700352,
+              "value": 689842983.8175923
+            },
+            {
+              "quarter": 369710695,
+              "value": 768516769.271248
+            },
+            {
+              "quarter": 369714728,
+              "value": 726263406.0433973
+            },
+            {
+              "quarter": 369759410,
+              "value": 804069270.5783894
+            },
+            {
+              "quarter": 369736647,
+              "value": 605004663.0313146
+            },
+            {
+              "quarter": 369759410,
+              "value": 759188196.4984605
+            },
+            {
+              "quarter": 369770842,
+              "value": 817158998.8729806
+            },
+            {
+              "quarter": 369736647,
+              "value": 751472704.2104846
+            },
+            {
+              "quarter": 369759410,
+              "value": 794812608.0559368
+            },
+            {
+              "quarter": 369736647,
+              "value": 815345172.1999998
+            }
+          ],
+          "form": [
+            {
+              "quarter": 369736647,
+              "value": 762015184.0341437
+            },
+            {
+              "quarter": 369759410,
+              "value": 255336662.26612544
+            },
+            {
+              "quarter": 369700352,
+              "value": 690276286.8172306
+            },
+            {
+              "quarter": 369710695,
+              "value": 767966639.6282781
+            },
+            {
+              "quarter": 369714728,
+              "value": 726414681.219937
+            },
+            {
+              "quarter": 369759410,
+              "value": 803783836.9670646
+            },
+            {
+              "quarter": 369736647,
+              "value": 604926613.3607987
+            },
+            {
+              "quarter": 369759410,
+              "value": 759066287.8078736
+            },
+            {
+              "quarter": 369770842,
+              "value": 817047857.9069483
+            },
+            {
+              "quarter": 369736647,
+              "value": 751228021.3062358
+            },
+            {
+              "quarter": 369759410,
+              "value": 794741505.8710127
+            },
+            {
+              "quarter": 369736647,
+              "value": 815232499.6111047
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 92425000,
+        "stop": 92450000,
+        "vertices": 100001
+      },
+      "3876": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 6.515835,
+        "gap": "b184ef080d5a999a02df2fa3f6b15ccb22813c7b16ecab6203ae0a55eb6058bc",
+        "mode": "both",
+        "peaks": {
+          "B": {
+            "quarter": 387604621,
+            "rational_at_candidate": {
+              "B": 2.2694211269198727,
+              "C": 714694915.4847679,
+              "record": "6955242a0e286e449c22710f7e2bf946c046bb7786066ec43509bbfae1d93bd3"
+            },
+            "value": 2.2694211269198727
+          },
+          "C": {
+            "quarter": 387629013,
+            "rational_at_candidate": {
+              "B": 1.8819513298205874,
+              "C": 896193366.9925888,
+              "record": "123a64a9df06c90791ad3b44dfc79409f07720484f801d06cc40d4bb0bca33f0"
+            },
+            "value": 896193366.9993081
+          },
+          "G": {
+            "quarter": 387629013,
+            "rational_at_candidate": {
+              "B": 1.8819513298205874,
+              "C": 896193366.9925888,
+              "record": "123a64a9df06c90791ad3b44dfc79409f07720484f801d06cc40d4bb0bca33f0"
+            },
+            "value": 896137968.6859862
+          },
+          "direct_residual": {
+            "quarter": 387617992,
+            "value": 9.754830276875737e-11
+          },
+          "form_residual": {
+            "quarter": 387698826,
+            "value": 0.010584637645778328
+          },
+          "inverse_gap": {
+            "quarter": 387697811,
+            "value": 0.0009431253952069164
+          },
+          "norm_gap": {
+            "quarter": 387623187,
+            "value": 0.0006975794866372077
+          },
+          "skew_gap": {
+            "quarter": 387697456,
+            "value": 1.8229848416102916e-06
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 387629012,
+              "value": 844414787.9684215
+            },
+            {
+              "quarter": 387629013,
+              "value": 281399692.91156083
+            },
+            {
+              "quarter": 387658001,
+              "value": 756134500.9075547
+            },
+            {
+              "quarter": 387643625,
+              "value": 677711067.5745066
+            },
+            {
+              "quarter": 387629013,
+              "value": 738081226.3681315
+            },
+            {
+              "quarter": 387633139,
+              "value": 749110501.4088598
+            },
+            {
+              "quarter": 387628775,
+              "value": 752683972.3404236
+            },
+            {
+              "quarter": 387629013,
+              "value": 888466537.7058126
+            },
+            {
+              "quarter": 387633138,
+              "value": 818558404.7808244
+            },
+            {
+              "quarter": 387640209,
+              "value": 797512505.2081139
+            },
+            {
+              "quarter": 387629013,
+              "value": 896193366.9993081
+            },
+            {
+              "quarter": 387629012,
+              "value": 846667623.1595056
+            }
+          ],
+          "form": [
+            {
+              "quarter": 387629012,
+              "value": 844072509.395005
+            },
+            {
+              "quarter": 387629013,
+              "value": 281331181.1521028
+            },
+            {
+              "quarter": 387658001,
+              "value": 756637311.1117755
+            },
+            {
+              "quarter": 387643625,
+              "value": 677240774.2491918
+            },
+            {
+              "quarter": 387629013,
+              "value": 738068742.8197222
+            },
+            {
+              "quarter": 387633139,
+              "value": 749421245.1763053
+            },
+            {
+              "quarter": 387628775,
+              "value": 752507656.5490996
+            },
+            {
+              "quarter": 387629013,
+              "value": 888307848.870792
+            },
+            {
+              "quarter": 387633138,
+              "value": 818405366.8012199
+            },
+            {
+              "quarter": 387640209,
+              "value": 797193429.3646497
+            },
+            {
+              "quarter": 387629013,
+              "value": 896137968.6859862
+            },
+            {
+              "quarter": 387629012,
+              "value": 846503987.2407058
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 96900000,
+        "stop": 96925000,
+        "vertices": 100001
+      },
+      "3877": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 6.43739,
+        "gap": "2a6dbac87411a05ab9092be807ad5191a6382d56ec36bde19886f4da93ffecad",
+        "mode": "both",
+        "peaks": {
+          "B": {
+            "quarter": 387799915,
+            "rational_at_candidate": {
+              "B": 2.2690719925978473,
+              "C": 666320915.114692,
+              "record": "e411fd52c5ef7b1d836b3a871357c1b6a0615eda217972257959475f2dbdfcaf"
+            },
+            "value": 2.2690719925978473
+          },
+          "C": {
+            "quarter": 387793845,
+            "rational_at_candidate": {
+              "B": 2.077804803362911,
+              "C": 868968128.7206495,
+              "record": "e8673849b33a0b3cd20d4dba721e0b777ed509454fe912bfc080acf51b155df7"
+            },
+            "value": 868968128.7489488
+          },
+          "G": {
+            "quarter": 387793845,
+            "rational_at_candidate": {
+              "B": 2.077804803362911,
+              "C": 868968128.7206495,
+              "record": "e8673849b33a0b3cd20d4dba721e0b777ed509454fe912bfc080acf51b155df7"
+            },
+            "value": 868912878.0147488
+          },
+          "direct_residual": {
+            "quarter": 387775582,
+            "value": 1.330637822150038e-10
+          },
+          "form_residual": {
+            "quarter": 387738796,
+            "value": 0.010686169358715247
+          },
+          "inverse_gap": {
+            "quarter": 387705360,
+            "value": 0.0009427127178090038
+          },
+          "norm_gap": {
+            "quarter": 387795553,
+            "value": 0.0006922501719127611
+          },
+          "skew_gap": {
+            "quarter": 387738796,
+            "value": 1.8417046724714544e-06
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 387782649,
+              "value": 836912327.8967057
+            },
+            {
+              "quarter": 387789955,
+              "value": 273957284.3895214
+            },
+            {
+              "quarter": 387760825,
+              "value": 761132922.674681
+            },
+            {
+              "quarter": 387760825,
+              "value": 682744068.7738577
+            },
+            {
+              "quarter": 387793843,
+              "value": 727871116.2692792
+            },
+            {
+              "quarter": 387797025,
+              "value": 744703297.608961
+            },
+            {
+              "quarter": 387782649,
+              "value": 752076769.7590843
+            },
+            {
+              "quarter": 387793845,
+              "value": 863686611.2842712
+            },
+            {
+              "quarter": 387798200,
+              "value": 808002413.3804796
+            },
+            {
+              "quarter": 387782649,
+              "value": 799847630.6482947
+            },
+            {
+              "quarter": 387793845,
+              "value": 868968128.7489488
+            },
+            {
+              "quarter": 387782649,
+              "value": 837418848.7837925
+            }
+          ],
+          "form": [
+            {
+              "quarter": 387782649,
+              "value": 836565310.8771192
+            },
+            {
+              "quarter": 387789955,
+              "value": 273888494.76763916
+            },
+            {
+              "quarter": 387760825,
+              "value": 761641088.7531996
+            },
+            {
+              "quarter": 387760825,
+              "value": 682252408.1171747
+            },
+            {
+              "quarter": 387793843,
+              "value": 727866987.7841023
+            },
+            {
+              "quarter": 387797025,
+              "value": 745022341.7318827
+            },
+            {
+              "quarter": 387782649,
+              "value": 751896352.6331191
+            },
+            {
+              "quarter": 387793845,
+              "value": 863527659.4156651
+            },
+            {
+              "quarter": 387798200,
+              "value": 807854231.6800501
+            },
+            {
+              "quarter": 387782649,
+              "value": 799524098.8750042
+            },
+            {
+              "quarter": 387793845,
+              "value": 868912878.0147488
+            },
+            {
+              "quarter": 387782649,
+              "value": 837253511.3318957
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 96925000,
+        "stop": 96950000,
+        "vertices": 100001
+      },
+      "3987": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 6.804288,
+        "gap": "51042533ddb6155616e9d352e9a9115d4639841ad32f4978234d2c9860d85a36",
+        "mode": "both",
+        "peaks": {
+          "B": {
+            "quarter": 398717010,
+            "rational_at_candidate": {
+              "B": 2.49668765198758,
+              "C": 752722914.8870267,
+              "record": "f9f786c143e8d78c8f19c79849451ad9dd68181af03048c208ae2c64717fc13b"
+            },
+            "value": 2.49668765198758
+          },
+          "C": {
+            "quarter": 398789289,
+            "rational_at_candidate": {
+              "B": 1.783633158170866,
+              "C": 971065357.2411638,
+              "record": "5c5f07a4dc6e15dab7cf549be7bb51f07a3f8176e58a4b819428bba2933b03dc"
+            },
+            "value": 971065357.2630864
+          },
+          "G": {
+            "quarter": 398789289,
+            "rational_at_candidate": {
+              "B": 1.783633158170866,
+              "C": 971065357.2411638,
+              "record": "5c5f07a4dc6e15dab7cf549be7bb51f07a3f8176e58a4b819428bba2933b03dc"
+            },
+            "value": 971029138.0626172
+          },
+          "direct_residual": {
+            "quarter": 398720829,
+            "value": 1.2814815875117347e-10
+          },
+          "form_residual": {
+            "quarter": 398782277,
+            "value": 0.010262410149611156
+          },
+          "inverse_gap": {
+            "quarter": 398717172,
+            "value": 0.0008750593906716478
+          },
+          "norm_gap": {
+            "quarter": 398783790,
+            "value": 0.00048673054335262705
+          },
+          "skew_gap": {
+            "quarter": 398717074,
+            "value": 1.7491061393632565e-06
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 398777952,
+              "value": 875247481.8212574
+            },
+            {
+              "quarter": 398789289,
+              "value": 291776004.4891702
+            },
+            {
+              "quarter": 398756033,
+              "value": 781561398.1911881
+            },
+            {
+              "quarter": 398756033,
+              "value": 724269900.5947058
+            },
+            {
+              "quarter": 398789289,
+              "value": 971065357.2630864
+            },
+            {
+              "quarter": 398773825,
+              "value": 851045130.8663445
+            },
+            {
+              "quarter": 398789291,
+              "value": 853140534.1885202
+            },
+            {
+              "quarter": 398789290,
+              "value": 913339443.5523275
+            },
+            {
+              "quarter": 398796945,
+              "value": 820952823.30838
+            },
+            {
+              "quarter": 398766755,
+              "value": 808728327.4264741
+            },
+            {
+              "quarter": 398789289,
+              "value": 905434671.3848492
+            },
+            {
+              "quarter": 398777952,
+              "value": 875566239.3294479
+            }
+          ],
+          "form": [
+            {
+              "quarter": 398777952,
+              "value": 874918352.5943111
+            },
+            {
+              "quarter": 398789289,
+              "value": 291700408.04833287
+            },
+            {
+              "quarter": 398756033,
+              "value": 782149267.9020768
+            },
+            {
+              "quarter": 398756033,
+              "value": 723805194.0173062
+            },
+            {
+              "quarter": 398789289,
+              "value": 971029138.0626172
+            },
+            {
+              "quarter": 398773825,
+              "value": 851392615.6215624
+            },
+            {
+              "quarter": 398789291,
+              "value": 853023123.1426756
+            },
+            {
+              "quarter": 398789290,
+              "value": 913190174.8300735
+            },
+            {
+              "quarter": 398796945,
+              "value": 820785899.5659586
+            },
+            {
+              "quarter": 398766755,
+              "value": 808475257.5215324
+            },
+            {
+              "quarter": 398789289,
+              "value": 905392273.549176
+            },
+            {
+              "quarter": 398777952,
+              "value": 875455300.397225
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99675000,
+        "stop": 99700000,
+        "vertices": 100001
+      },
+      "3988": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 6.498348,
+        "gap": "4e290d32355a492bc52ce638348c30ef8277e82835befbdc45ca412bae5c5cf4",
+        "mode": "both",
+        "peaks": {
+          "B": {
+            "quarter": 398801344,
+            "rational_at_candidate": {
+              "B": 2.4671259899684848,
+              "C": 755638921.8265167,
+              "record": "2c3b9e38fa4609e60b8fff2732a2b165d2a76351c64cc3df708bdb7b4306309f"
+            },
+            "value": 2.4671259899684848
+          },
+          "C": {
+            "quarter": 398800715,
+            "rational_at_candidate": {
+              "B": 1.8551058432799135,
+              "C": 988522769.6346607,
+              "record": "2aa7ac960a41c83f20d4d16cf704f548096c1230f293e31a851d324a7cf349ac"
+            },
+            "value": 988522769.7496034
+          },
+          "G": {
+            "quarter": 398800715,
+            "rational_at_candidate": {
+              "B": 1.8551058432799135,
+              "C": 988522769.6346607,
+              "record": "2aa7ac960a41c83f20d4d16cf704f548096c1230f293e31a851d324a7cf349ac"
+            },
+            "value": 988485031.9953105
+          },
+          "direct_residual": {
+            "quarter": 398863874,
+            "value": 1.2848766495210384e-10
+          },
+          "form_residual": {
+            "quarter": 398811924,
+            "value": 0.010288461648349057
+          },
+          "inverse_gap": {
+            "quarter": 398895328,
+            "value": 0.0008748325716806846
+          },
+          "norm_gap": {
+            "quarter": 398813689,
+            "value": 0.00048601903468731777
+          },
+          "skew_gap": {
+            "quarter": 398843468,
+            "value": 1.7625444280347528e-06
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 398808021,
+              "value": 878725105.1899973
+            },
+            {
+              "quarter": 398800715,
+              "value": 297302992.6418387
+            },
+            {
+              "quarter": 398867906,
+              "value": 780974705.195011
+            },
+            {
+              "quarter": 398815564,
+              "value": 720754166.7690239
+            },
+            {
+              "quarter": 398800715,
+              "value": 988522769.7496034
+            },
+            {
+              "quarter": 398800714,
+              "value": 847168513.8541725
+            },
+            {
+              "quarter": 398808021,
+              "value": 846330129.5193527
+            },
+            {
+              "quarter": 398800715,
+              "value": 928509711.4658252
+            },
+            {
+              "quarter": 398811792,
+              "value": 829978459.2436821
+            },
+            {
+              "quarter": 398841954,
+              "value": 805689120.6706045
+            },
+            {
+              "quarter": 398800715,
+              "value": 922932519.6835943
+            },
+            {
+              "quarter": 398800714,
+              "value": 878891625.8663869
+            }
+          ],
+          "form": [
+            {
+              "quarter": 398808021,
+              "value": 878394533.4360821
+            },
+            {
+              "quarter": 398800715,
+              "value": 297225795.75726056
+            },
+            {
+              "quarter": 398867906,
+              "value": 781558582.8914413
+            },
+            {
+              "quarter": 398815564,
+              "value": 720310157.7112947
+            },
+            {
+              "quarter": 398800715,
+              "value": 988485031.9953105
+            },
+            {
+              "quarter": 398800714,
+              "value": 847508327.7446195
+            },
+            {
+              "quarter": 398808021,
+              "value": 846204389.5624748
+            },
+            {
+              "quarter": 398800715,
+              "value": 928359199.9204621
+            },
+            {
+              "quarter": 398811792,
+              "value": 829794497.4132797
+            },
+            {
+              "quarter": 398841954,
+              "value": 805427003.2032537
+            },
+            {
+              "quarter": 398800715,
+              "value": 922889975.8173665
+            },
+            {
+              "quarter": 398800714,
+              "value": 878776436.8125496
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99700000,
+        "stop": 99725000,
+        "vertices": 100001
+      },
+      "3999": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 5.911408,
+        "gap": "c433ecae4b136eb1b8dad18aaa22a60b26b843a38172745ef9f84cdec324df0d",
+        "mode": "both",
+        "peaks": {
+          "B": {
+            "quarter": 399997962,
+            "rational_at_candidate": {
+              "B": 2.4814158042482095,
+              "C": 690200800.6686722,
+              "record": "2d65111fb680c3251fa8c077b1e73f2b18730ffd634e9b9b4497a47d29f57290"
+            },
+            "value": 2.4814158042482095
+          },
+          "C": {
+            "quarter": 399906929,
+            "rational_at_candidate": {
+              "B": 2.268815787158082,
+              "C": 933810350.0437074,
+              "record": "3912399730fae2a88a25b6e083a72308746c20e8bc4cf07353ae20d535a3b7c9"
+            },
+            "value": 933810350.1549561
+          },
+          "G": {
+            "quarter": 399906929,
+            "rational_at_candidate": {
+              "B": 2.268815787158082,
+              "C": 933810350.0437074,
+              "record": "3912399730fae2a88a25b6e083a72308746c20e8bc4cf07353ae20d535a3b7c9"
+            },
+            "value": 933762556.8773458
+          },
+          "direct_residual": {
+            "quarter": 399921399,
+            "value": 1.1743939154484906e-10
+          },
+          "form_residual": {
+            "quarter": 399921149,
+            "value": 0.009909199412327041
+          },
+          "inverse_gap": {
+            "quarter": 399966047,
+            "value": 0.0008719448746476859
+          },
+          "norm_gap": {
+            "quarter": 399901285,
+            "value": 0.00047525014157690057
+          },
+          "skew_gap": {
+            "quarter": 399999088,
+            "value": 1.6964040809178366e-06
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 399910819,
+              "value": 873536039.1948262
+            },
+            {
+              "quarter": 399906929,
+              "value": 285810776.7162402
+            },
+            {
+              "quarter": 399928374,
+              "value": 784313498.5769581
+            },
+            {
+              "quarter": 399903513,
+              "value": 727498792.0492942
+            },
+            {
+              "quarter": 399906929,
+              "value": 933810350.1549561
+            },
+            {
+              "quarter": 399903513,
+              "value": 854027556.3675296
+            },
+            {
+              "quarter": 399910819,
+              "value": 858312886.8768855
+            },
+            {
+              "quarter": 399906929,
+              "value": 891707894.4877225
+            },
+            {
+              "quarter": 399903512,
+              "value": 812012689.187136
+            },
+            {
+              "quarter": 399910819,
+              "value": 810674625.0015837
+            },
+            {
+              "quarter": 399906929,
+              "value": 876692944.0311358
+            },
+            {
+              "quarter": 399910819,
+              "value": 872590692.49391
+            }
+          ],
+          "form": [
+            {
+              "quarter": 399910819,
+              "value": 873197675.5130433
+            },
+            {
+              "quarter": 399906929,
+              "value": 285731153.2195568
+            },
+            {
+              "quarter": 399928374,
+              "value": 784900858.1914033
+            },
+            {
+              "quarter": 399903513,
+              "value": 727034142.5998386
+            },
+            {
+              "quarter": 399906929,
+              "value": 933762556.8773458
+            },
+            {
+              "quarter": 399903513,
+              "value": 854379580.6704042
+            },
+            {
+              "quarter": 399910819,
+              "value": 858186058.9526432
+            },
+            {
+              "quarter": 399906929,
+              "value": 891553555.5482749
+            },
+            {
+              "quarter": 399903512,
+              "value": 811814755.9822035
+            },
+            {
+              "quarter": 399910819,
+              "value": 810417920.6827141
+            },
+            {
+              "quarter": 399906929,
+              "value": 876651512.8328133
+            },
+            {
+              "quarter": 399910819,
+              "value": 872475555.1286043
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99975000,
+        "stop": 100000000,
+        "vertices": 100001
+      }
+    },
+    "held_out": {
+      "1823": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 5.172493,
+        "gap": "4706dbe722435e70fcdf3e1ff3d6410325acd2cc81e07f57a293da1ded1034b2",
+        "mode": "both",
+        "peaks": {
+          "B": {
+            "quarter": 182361820,
+            "rational_at_candidate": {
+              "B": 1.6276624687210288,
+              "C": 591335795.7754805,
+              "record": "35499c9c0d4542ca51c6943493051e43be21338e9dcf5218fd21bb5b9becfb8b"
+            },
+            "value": 1.6276624687210288
+          },
+          "C": {
+            "quarter": 182381858,
+            "rational_at_candidate": {
+              "B": 1.2029142687751395,
+              "C": 799713103.1732212,
+              "record": "a8db56c3b6f8624e1d2b460bafa204a2b4fd2f93412af15088ce449b20ff5b4e"
+            },
+            "value": 799713103.1921852
+          },
+          "G": {
+            "quarter": 182381858,
+            "rational_at_candidate": {
+              "B": 1.2029142687751395,
+              "C": 799713103.1732212,
+              "record": "a8db56c3b6f8624e1d2b460bafa204a2b4fd2f93412af15088ce449b20ff5b4e"
+            },
+            "value": 799722079.2109215
+          },
+          "direct_residual": {
+            "quarter": 182380398,
+            "value": 6.303585431410852e-11
+          },
+          "form_residual": {
+            "quarter": 182365607,
+            "value": 0.0006365862423427515
+          },
+          "inverse_gap": {
+            "quarter": 182372320,
+            "value": 6.393799883898287e-05
+          },
+          "norm_gap": {
+            "quarter": 182303780,
+            "value": 1.2034701406318921e-05
+          },
+          "skew_gap": {
+            "quarter": 182367076,
+            "value": 6.264800624320688e-08
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 182393289,
+              "value": 77559474.97866227
+            },
+            {
+              "quarter": 182337176,
+              "value": 369980669.352889
+            },
+            {
+              "quarter": 182359095,
+              "value": 613840783.7130384
+            },
+            {
+              "quarter": 182385984,
+              "value": 310255617.75705504
+            },
+            {
+              "quarter": 182322800,
+              "value": 492501850.50827515
+            },
+            {
+              "quarter": 182385630,
+              "value": 366551778.1972401
+            },
+            {
+              "quarter": 182347661,
+              "value": 257390964.2576133
+            },
+            {
+              "quarter": 182381858,
+              "value": 564081478.745975
+            },
+            {
+              "quarter": 182381858,
+              "value": 799713103.1921852
+            },
+            {
+              "quarter": 182363128,
+              "value": 789853147.5108446
+            },
+            {
+              "quarter": 182381858,
+              "value": 679411270.4789499
+            },
+            {
+              "quarter": 182381858,
+              "value": 495784114.639165
+            }
+          ],
+          "form": [
+            {
+              "quarter": 182393289,
+              "value": 77544946.18280733
+            },
+            {
+              "quarter": 182337176,
+              "value": 369960031.68788576
+            },
+            {
+              "quarter": 182359095,
+              "value": 613820777.1847471
+            },
+            {
+              "quarter": 182385984,
+              "value": 310257661.35187274
+            },
+            {
+              "quarter": 182322800,
+              "value": 492480182.69495034
+            },
+            {
+              "quarter": 182385630,
+              "value": 366532138.6667952
+            },
+            {
+              "quarter": 182347661,
+              "value": 257363597.96695337
+            },
+            {
+              "quarter": 182381858,
+              "value": 564084948.92325
+            },
+            {
+              "quarter": 182381858,
+              "value": 799722079.2109215
+            },
+            {
+              "quarter": 182363128,
+              "value": 789858539.4385358
+            },
+            {
+              "quarter": 182381858,
+              "value": 679412109.0958868
+            },
+            {
+              "quarter": 182381858,
+              "value": 495783349.39815116
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 45575000,
+        "stop": 45600000,
+        "vertices": 100001
+      },
+      "2535": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 5.743259,
+        "gap": "7ca6ebc8cc7b0c2ac3f50423dcd7d63a12c72674584466ca343300d669dbc8e2",
+        "mode": "both",
+        "peaks": {
+          "B": {
+            "quarter": 253540067,
+            "rational_at_candidate": {
+              "B": 1.8002775888086398,
+              "C": 690265035.2118375,
+              "record": "3b2da8b2b674f24030ad463f8e6dc2c5f277602f96673d87df780447b257fcc4"
+            },
+            "value": 1.8002775888086398
+          },
+          "C": {
+            "quarter": 253571427,
+            "rational_at_candidate": {
+              "B": 1.4292105486221145,
+              "C": 823855609.2561909,
+              "record": "6c268ea2033cf226a6077b753be378df7e16f9f8718e93cecd80d1a754597d81"
+            },
+            "value": 823855609.2260157
+          },
+          "G": {
+            "quarter": 253571427,
+            "rational_at_candidate": {
+              "B": 1.4292105486221145,
+              "C": 823855609.2561909,
+              "record": "6c268ea2033cf226a6077b753be378df7e16f9f8718e93cecd80d1a754597d81"
+            },
+            "value": 823890436.7688013
+          },
+          "direct_residual": {
+            "quarter": 253579624,
+            "value": 7.439293625566279e-11
+          },
+          "form_residual": {
+            "quarter": 253509112,
+            "value": 0.0018321746820879614
+          },
+          "inverse_gap": {
+            "quarter": 253550647,
+            "value": 0.00011816631578699584
+          },
+          "norm_gap": {
+            "quarter": 253558038,
+            "value": 0.00010055228326931455
+          },
+          "skew_gap": {
+            "quarter": 253509120,
+            "value": 2.9037140189694915e-07
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 253529950,
+              "value": 230841584.00031766
+            },
+            {
+              "quarter": 253501056,
+              "value": 203620064.89055857
+            },
+            {
+              "quarter": 253507509,
+              "value": 600818132.7050596
+            },
+            {
+              "quarter": 253563885,
+              "value": 459691293.730782
+            },
+            {
+              "quarter": 253571191,
+              "value": 476689053.2139417
+            },
+            {
+              "quarter": 253585803,
+              "value": 549946904.7452651
+            },
+            {
+              "quarter": 253505089,
+              "value": 377609614.5655854
+            },
+            {
+              "quarter": 253578734,
+              "value": 674096666.4206371
+            },
+            {
+              "quarter": 253571427,
+              "value": 823855609.2260157
+            },
+            {
+              "quarter": 253590157,
+              "value": 793248698.0849273
+            },
+            {
+              "quarter": 253571427,
+              "value": 744713743.2739824
+            },
+            {
+              "quarter": 253571427,
+              "value": 632139553.4767492
+            }
+          ],
+          "form": [
+            {
+              "quarter": 253529950,
+              "value": 230832683.93159786
+            },
+            {
+              "quarter": 253501056,
+              "value": 203604294.86739227
+            },
+            {
+              "quarter": 253507509,
+              "value": 600827654.7267125
+            },
+            {
+              "quarter": 253563885,
+              "value": 459694369.77312034
+            },
+            {
+              "quarter": 253571191,
+              "value": 476679362.6557598
+            },
+            {
+              "quarter": 253585803,
+              "value": 549929173.9648848
+            },
+            {
+              "quarter": 253505089,
+              "value": 377593983.27161765
+            },
+            {
+              "quarter": 253578734,
+              "value": 674126096.9581143
+            },
+            {
+              "quarter": 253571427,
+              "value": 823890436.7688013
+            },
+            {
+              "quarter": 253590157,
+              "value": 793308123.6726534
+            },
+            {
+              "quarter": 253571427,
+              "value": 744732432.359412
+            },
+            {
+              "quarter": 253571427,
+              "value": 632167870.7461933
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 63375000,
+        "stop": 63400000,
+        "vertices": 100001
+      },
+      "3100": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 5.164565,
+        "gap": "6f48529f06c094f4a1d48abaad6b6f739a7ea24ed9934d8c77b0b00164c5603a",
+        "mode": "both",
+        "peaks": {
+          "B": {
+            "quarter": 310097286,
+            "rational_at_candidate": {
+              "B": 2.1158937087307303,
+              "C": 649652540.4713607,
+              "record": "6cad3381f8c67dfbb3b36d4671f4754f8dc2ce824c60ad7dba845e246e49ff46"
+            },
+            "value": 2.1158937087307303
+          },
+          "C": {
+            "quarter": 310004084,
+            "rational_at_candidate": {
+              "B": 1.6380768366762146,
+              "C": 793183089.0261297,
+              "record": "a4ef7ad5e0f0c276030dde2507257607af9af0dedc9ac7c8ca002f6d2b3db84c"
+            },
+            "value": 793183088.973529
+          },
+          "G": {
+            "quarter": 310004084,
+            "rational_at_candidate": {
+              "B": 1.6380768366762146,
+              "C": 793183089.0261297,
+              "record": "a4ef7ad5e0f0c276030dde2507257607af9af0dedc9ac7c8ca002f6d2b3db84c"
+            },
+            "value": 793315308.3947161
+          },
+          "direct_residual": {
+            "quarter": 310038148,
+            "value": 8.153289154932963e-11
+          },
+          "form_residual": {
+            "quarter": 310001850,
+            "value": 0.006329380853689948
+          },
+          "inverse_gap": {
+            "quarter": 310097457,
+            "value": 0.00031315151009710324
+          },
+          "norm_gap": {
+            "quarter": 310097459,
+            "value": 0.00017264680910400644
+          },
+          "skew_gap": {
+            "quarter": 310001658,
+            "value": 7.268231960489078e-07
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 310004084,
+              "value": 500504776.4434346
+            },
+            {
+              "quarter": 310004084,
+              "value": 197889092.968306
+            },
+            {
+              "quarter": 310003847,
+              "value": 589960270.1143706
+            },
+            {
+              "quarter": 310003847,
+              "value": 534925055.95031124
+            },
+            {
+              "quarter": 310000077,
+              "value": 525668900.9747719
+            },
+            {
+              "quarter": 310003847,
+              "value": 600310889.259745
+            },
+            {
+              "quarter": 310045172,
+              "value": 467723142.6986593
+            },
+            {
+              "quarter": 310004084,
+              "value": 745486271.3478658
+            },
+            {
+              "quarter": 310004437,
+              "value": 700093752.5316591
+            },
+            {
+              "quarter": 310004084,
+              "value": 793183088.973529
+            },
+            {
+              "quarter": 310004084,
+              "value": 790835929.9786745
+            },
+            {
+              "quarter": 310004084,
+              "value": 677911862.2912785
+            }
+          ],
+          "form": [
+            {
+              "quarter": 310004084,
+              "value": 500525331.69206667
+            },
+            {
+              "quarter": 310004084,
+              "value": 197890525.09347534
+            },
+            {
+              "quarter": 310003847,
+              "value": 590114019.0646774
+            },
+            {
+              "quarter": 310003847,
+              "value": 534737974.58879673
+            },
+            {
+              "quarter": 310000077,
+              "value": 525691799.00362897
+            },
+            {
+              "quarter": 310003847,
+              "value": 600431614.990799
+            },
+            {
+              "quarter": 310045172,
+              "value": 467784468.19338256
+            },
+            {
+              "quarter": 310004084,
+              "value": 745533838.194064
+            },
+            {
+              "quarter": 310004437,
+              "value": 700160547.7847157
+            },
+            {
+              "quarter": 310004084,
+              "value": 793315308.3947161
+            },
+            {
+              "quarter": 310004084,
+              "value": 790853358.2393969
+            },
+            {
+              "quarter": 310004084,
+              "value": 678015262.0934739
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 77500000,
+        "stop": 77525000,
+        "vertices": 100001
+      },
+      "3986": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 6.805847,
+        "gap": "88b5cca585d7ce879a3d3cc0215319a7ef1c417a38e1b34cdfce36ca158fbf3e",
+        "mode": "both",
+        "peaks": {
+          "B": {
+            "quarter": 398606132,
+            "rational_at_candidate": {
+              "B": 2.5337763556519697,
+              "C": 768506534.4451731,
+              "record": "eda020fbebb3b2acdd227f0b96eab6863c77c2638453c001b1ac5fcb2c220d72"
+            },
+            "value": 2.5337763556519697
+          },
+          "C": {
+            "quarter": 398609466,
+            "rational_at_candidate": {
+              "B": 2.164293001704697,
+              "C": 962350605.4244761,
+              "record": "22618a759ccc71eb9b2300909434a7ecbda34ce26841cbeeae8925f63ee4ee07"
+            },
+            "value": 962350605.5174718
+          },
+          "G": {
+            "quarter": 398609466,
+            "rational_at_candidate": {
+              "B": 2.164293001704697,
+              "C": 962350605.4244761,
+              "record": "22618a759ccc71eb9b2300909434a7ecbda34ce26841cbeeae8925f63ee4ee07"
+            },
+            "value": 962310701.9815587
+          },
+          "direct_residual": {
+            "quarter": 398620946,
+            "value": 1.2007339567077224e-10
+          },
+          "form_residual": {
+            "quarter": 398691075,
+            "value": 0.010235528904213087
+          },
+          "inverse_gap": {
+            "quarter": 398676031,
+            "value": 0.0008801567644392559
+          },
+          "norm_gap": {
+            "quarter": 398626210,
+            "value": 0.00047854747528077357
+          },
+          "skew_gap": {
+            "quarter": 398691095,
+            "value": 1.75178331286194e-06
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 398609465,
+              "value": 871963629.1084718
+            },
+            {
+              "quarter": 398609466,
+              "value": 287930923.85448027
+            },
+            {
+              "quarter": 398653209,
+              "value": 783587718.2647004
+            },
+            {
+              "quarter": 398628347,
+              "value": 723097735.2980583
+            },
+            {
+              "quarter": 398609466,
+              "value": 962350605.5174718
+            },
+            {
+              "quarter": 398628347,
+              "value": 848684716.7779702
+            },
+            {
+              "quarter": 398616914,
+              "value": 849866496.385593
+            },
+            {
+              "quarter": 398605813,
+              "value": 901578566.0504708
+            },
+            {
+              "quarter": 398601808,
+              "value": 819635157.4941239
+            },
+            {
+              "quarter": 398624315,
+              "value": 811980799.2780187
+            },
+            {
+              "quarter": 398605813,
+              "value": 892015725.4628377
+            },
+            {
+              "quarter": 398609465,
+              "value": 871176925.7333277
+            }
+          ],
+          "form": [
+            {
+              "quarter": 398609465,
+              "value": 871631242.8240242
+            },
+            {
+              "quarter": 398609466,
+              "value": 287854386.519929
+            },
+            {
+              "quarter": 398653209,
+              "value": 784172599.8614825
+            },
+            {
+              "quarter": 398628347,
+              "value": 722630286.3631343
+            },
+            {
+              "quarter": 398609466,
+              "value": 962310701.9815587
+            },
+            {
+              "quarter": 398628347,
+              "value": 849035131.678842
+            },
+            {
+              "quarter": 398616914,
+              "value": 849741680.3777158
+            },
+            {
+              "quarter": 398605813,
+              "value": 901429424.7951287
+            },
+            {
+              "quarter": 398601808,
+              "value": 819491267.6791221
+            },
+            {
+              "quarter": 398624315,
+              "value": 811725412.6096458
+            },
+            {
+              "quarter": 398605813,
+              "value": 891975898.866292
+            },
+            {
+              "quarter": 398609465,
+              "value": 871063112.8078234
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99650000,
+        "stop": 99675000,
+        "vertices": 100001
+      },
+      "3989": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 6.723946,
+        "gap": "9d931da7f008402734f8a081ce353115b9e8e4fec8ce49cbf68e0d907a9dc4a6",
+        "mode": "both",
+        "peaks": {
+          "B": {
+            "quarter": 398960346,
+            "rational_at_candidate": {
+              "B": 2.4427506742804272,
+              "C": 609347517.3701257,
+              "record": "e29fa4cb64b1093048586d107dbd114ee5d0377180f1d91c8af4d1cc082740c7"
+            },
+            "value": 2.4427506742804272
+          },
+          "C": {
+            "quarter": 398995591,
+            "rational_at_candidate": {
+              "B": 1.8981969173746236,
+              "C": 984456666.8542624,
+              "record": "1779f9771f46dc8245c1ad964a0790ffc6ca7fcb7ba40e9f912bc01e0f54715f"
+            },
+            "value": 984456666.9102616
+          },
+          "G": {
+            "quarter": 398995591,
+            "rational_at_candidate": {
+              "B": 1.8981969173746236,
+              "C": 984456666.8542624,
+              "record": "1779f9771f46dc8245c1ad964a0790ffc6ca7fcb7ba40e9f912bc01e0f54715f"
+            },
+            "value": 984415185.6656995
+          },
+          "direct_residual": {
+            "quarter": 398928375,
+            "value": 1.3132739340449007e-10
+          },
+          "form_residual": {
+            "quarter": 398905289,
+            "value": 0.01009425640122652
+          },
+          "inverse_gap": {
+            "quarter": 398911463,
+            "value": 0.0008717904439537455
+          },
+          "norm_gap": {
+            "quarter": 398993695,
+            "value": 0.000492582293331312
+          },
+          "skew_gap": {
+            "quarter": 398954381,
+            "value": 1.7231802046866204e-06
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 398995591,
+              "value": 879547689.4623573
+            },
+            {
+              "quarter": 398995591,
+              "value": 296262319.1086697
+            },
+            {
+              "quarter": 398925695,
+              "value": 780671840.6760122
+            },
+            {
+              "quarter": 398995592,
+              "value": 723059871.2320571
+            },
+            {
+              "quarter": 398995591,
+              "value": 984456666.9102616
+            },
+            {
+              "quarter": 398995591,
+              "value": 847193819.9238722
+            },
+            {
+              "quarter": 398995591,
+              "value": 848756278.1954348
+            },
+            {
+              "quarter": 398995591,
+              "value": 924508152.2953659
+            },
+            {
+              "quarter": 398999362,
+              "value": 830032697.6815037
+            },
+            {
+              "quarter": 398961658,
+              "value": 804929775.5469761
+            },
+            {
+              "quarter": 398995591,
+              "value": 917435775.8735496
+            },
+            {
+              "quarter": 398995591,
+              "value": 879233161.8185169
+            }
+          ],
+          "form": [
+            {
+              "quarter": 398995591,
+              "value": 879216358.9873031
+            },
+            {
+              "quarter": 398995591,
+              "value": 296183671.40750885
+            },
+            {
+              "quarter": 398925695,
+              "value": 781266261.6597269
+            },
+            {
+              "quarter": 398995592,
+              "value": 722622415.6973199
+            },
+            {
+              "quarter": 398995591,
+              "value": 984415185.6656995
+            },
+            {
+              "quarter": 398995591,
+              "value": 847544499.536239
+            },
+            {
+              "quarter": 398995591,
+              "value": 848632284.5508727
+            },
+            {
+              "quarter": 398995591,
+              "value": 924354708.6542029
+            },
+            {
+              "quarter": 398999362,
+              "value": 829857054.9114498
+            },
+            {
+              "quarter": 398961658,
+              "value": 804677773.5388014
+            },
+            {
+              "quarter": 398995591,
+              "value": 917390945.9611554
+            },
+            {
+              "quarter": 398995591,
+              "value": 879117289.8270425
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99725000,
+        "stop": 99750000,
+        "vertices": 100001
+      },
+      "3998": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 6.168128,
+        "gap": "1ecc97ef68cb831b434219126df8de478358ccca7a877c7a1e1075acc262d0b0",
+        "mode": "both",
+        "peaks": {
+          "B": {
+            "quarter": 399875582,
+            "rational_at_candidate": {
+              "B": 2.471150105843058,
+              "C": 737183398.7561331,
+              "record": "2dedb7bd1c68428981f6463160200e301ca73b7f5b4637ec678db1cf69515818"
+            },
+            "value": 2.471150105843058
+          },
+          "C": {
+            "quarter": 399865546,
+            "rational_at_candidate": {
+              "B": 1.8632926650330714,
+              "C": 978389250.7172643,
+              "record": "0823ef675f748837c65958bca8dad350a7d00e55b6c35f9651cd07c1cf40e0b2"
+            },
+            "value": 978389250.6670524
+          },
+          "G": {
+            "quarter": 399865546,
+            "rational_at_candidate": {
+              "B": 1.8632926650330714,
+              "C": 978389250.7172643,
+              "record": "0823ef675f748837c65958bca8dad350a7d00e55b6c35f9651cd07c1cf40e0b2"
+            },
+            "value": 978352443.6299087
+          },
+          "direct_residual": {
+            "quarter": 399865556,
+            "value": 1.1300238522693462e-10
+          },
+          "form_residual": {
+            "quarter": 399830950,
+            "value": 0.009907163716734058
+          },
+          "inverse_gap": {
+            "quarter": 399802419,
+            "value": 0.000860996120819832
+          },
+          "norm_gap": {
+            "quarter": 399867682,
+            "value": 0.00048590184416576475
+          },
+          "skew_gap": {
+            "quarter": 399891886,
+            "value": 1.6898640797693458e-06
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 399899480,
+              "value": 881285168.6567454
+            },
+            {
+              "quarter": 399869317,
+              "value": 298873564.1106195
+            },
+            {
+              "quarter": 399809431,
+              "value": 783044191.1547825
+            },
+            {
+              "quarter": 399809431,
+              "value": 723589437.2553779
+            },
+            {
+              "quarter": 399865546,
+              "value": 978389250.6670524
+            },
+            {
+              "quarter": 399809431,
+              "value": 848808904.7154948
+            },
+            {
+              "quarter": 399899480,
+              "value": 862467307.9690206
+            },
+            {
+              "quarter": 399869317,
+              "value": 928395811.1953998
+            },
+            {
+              "quarter": 399869317,
+              "value": 831484441.3950244
+            },
+            {
+              "quarter": 399899480,
+              "value": 814098607.8920254
+            },
+            {
+              "quarter": 399869317,
+              "value": 923301194.616696
+            },
+            {
+              "quarter": 399899480,
+              "value": 880584101.6747013
+            }
+          ],
+          "form": [
+            {
+              "quarter": 399899480,
+              "value": 880948256.8757639
+            },
+            {
+              "quarter": 399869317,
+              "value": 298795044.5005247
+            },
+            {
+              "quarter": 399809431,
+              "value": 783640444.2662824
+            },
+            {
+              "quarter": 399809431,
+              "value": 723114884.2228677
+            },
+            {
+              "quarter": 399865546,
+              "value": 978352443.6299087
+            },
+            {
+              "quarter": 399809431,
+              "value": 849171558.5547938
+            },
+            {
+              "quarter": 399899480,
+              "value": 862343962.7414637
+            },
+            {
+              "quarter": 399869317,
+              "value": 928244609.5035073
+            },
+            {
+              "quarter": 399869317,
+              "value": 831292743.8975685
+            },
+            {
+              "quarter": 399899480,
+              "value": 813844308.8442838
+            },
+            {
+              "quarter": 399869317,
+              "value": 923257750.3414453
+            },
+            {
+              "quarter": 399899480,
+              "value": 880470626.2757984
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99950000,
+        "stop": 99975000,
+        "vertices": 100001
+      }
+    },
+    "retested": {
+      "1823": {
+        "axes": "bf39ea3c2a89d1f3860c4691d88de18a96e74ce18f124c306b5a4422177fb500",
+        "cpu_seconds": 4.461596,
+        "gap": "4706dbe722435e70fcdf3e1ff3d6410325acd2cc81e07f57a293da1ded1034b2",
+        "mode": "direct",
+        "peaks": {
+          "B": {
+            "quarter": 182368540,
+            "rational_at_candidate": {
+              "B": 1.4770375554034156,
+              "C": 712450677.3330618,
+              "record": "173ae04a3f14fa6091134d255899fcb51eb2bdcaf3851d6c949438a645dc4c5a"
+            },
+            "value": 1.4770375554034156
+          },
+          "C": {
+            "quarter": 182363128,
+            "rational_at_candidate": {
+              "B": 1.1032910983308288,
+              "C": 935343229.1017243,
+              "record": "f93c131bc52e186a612f99495744e923dc2131646a67d394f659b309e004eccc"
+            },
+            "value": 935343229.098424
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 182393289,
+              "value": 84733092.88974872
+            },
+            {
+              "quarter": 182337176,
+              "value": 440838170.6389642
+            },
+            {
+              "quarter": 182359095,
+              "value": 736381431.8123493
+            },
+            {
+              "quarter": 182385984,
+              "value": 372191750.8004071
+            },
+            {
+              "quarter": 182322800,
+              "value": 478291235.1476019
+            },
+            {
+              "quarter": 182385630,
+              "value": 412035541.9621733
+            },
+            {
+              "quarter": 182347661,
+              "value": 287884907.04970133
+            },
+            {
+              "quarter": 182381858,
+              "value": 583212230.1452742
+            },
+            {
+              "quarter": 182381858,
+              "value": 924993378.393827
+            },
+            {
+              "quarter": 182363128,
+              "value": 935343229.098424
+            },
+            {
+              "quarter": 182381858,
+              "value": 706698274.980944
+            },
+            {
+              "quarter": 182381858,
+              "value": 541537472.9345825
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 45575000,
+        "stop": 45600000,
+        "vertices": 100001
+      },
+      "2535": {
+        "axes": "bf39ea3c2a89d1f3860c4691d88de18a96e74ce18f124c306b5a4422177fb500",
+        "cpu_seconds": 4.394418,
+        "gap": "7ca6ebc8cc7b0c2ac3f50423dcd7d63a12c72674584466ca343300d669dbc8e2",
+        "mode": "direct",
+        "peaks": {
+          "B": {
+            "quarter": 253540067,
+            "rational_at_candidate": {
+              "B": 1.6209527729752944,
+              "C": 817411095.9949031,
+              "record": "3b2da8b2b674f24030ad463f8e6dc2c5f277602f96673d87df780447b257fcc4"
+            },
+            "value": 1.6209527729752944
+          },
+          "C": {
+            "quarter": 253571427,
+            "rational_at_candidate": {
+              "B": 1.281726824806823,
+              "C": 952917965.4979388,
+              "record": "6c268ea2033cf226a6077b753be378df7e16f9f8718e93cecd80d1a754597d81"
+            },
+            "value": 952917965.537121
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 253529950,
+              "value": 252192545.14098325
+            },
+            {
+              "quarter": 253501056,
+              "value": 242616721.3139013
+            },
+            {
+              "quarter": 253507509,
+              "value": 720759077.2030848
+            },
+            {
+              "quarter": 253563885,
+              "value": 551459176.3976
+            },
+            {
+              "quarter": 253571191,
+              "value": 462934699.27037203
+            },
+            {
+              "quarter": 253585803,
+              "value": 618187346.0734838
+            },
+            {
+              "quarter": 253505089,
+              "value": 422346251.0475271
+            },
+            {
+              "quarter": 253578734,
+              "value": 696958568.9349072
+            },
+            {
+              "quarter": 253571427,
+              "value": 952917965.537121
+            },
+            {
+              "quarter": 253590157,
+              "value": 939364236.2560132
+            },
+            {
+              "quarter": 253571427,
+              "value": 774623472.7614669
+            },
+            {
+              "quarter": 253571427,
+              "value": 690476451.8736951
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 63375000,
+        "stop": 63400000,
+        "vertices": 100001
+      },
+      "3100": {
+        "axes": "bf39ea3c2a89d1f3860c4691d88de18a96e74ce18f124c306b5a4422177fb500",
+        "cpu_seconds": 4.238574,
+        "gap": "6f48529f06c094f4a1d48abaad6b6f739a7ea24ed9934d8c77b0b00164c5603a",
+        "mode": "direct",
+        "peaks": {
+          "B": {
+            "quarter": 310097286,
+            "rational_at_candidate": {
+              "B": 1.8838339424189439,
+              "C": 769317824.409112,
+              "record": "6cad3381f8c67dfbb3b36d4671f4754f8dc2ce824c60ad7dba845e246e49ff46"
+            },
+            "value": 1.8838339424189439
+          },
+          "C": {
+            "quarter": 310004084,
+            "rational_at_candidate": {
+              "B": 1.4529027271070947,
+              "C": 939286542.2542522,
+              "record": "a4ef7ad5e0f0c276030dde2507257607af9af0dedc9ac7c8ca002f6d2b3db84c"
+            },
+            "value": 939286542.1826291
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 310004084,
+              "value": 546797380.2082734
+            },
+            {
+              "quarter": 310004084,
+              "value": 235788172.1811739
+            },
+            {
+              "quarter": 310003847,
+              "value": 707733666.196959
+            },
+            {
+              "quarter": 310003847,
+              "value": 641711807.0532655
+            },
+            {
+              "quarter": 310000077,
+              "value": 510501285.7430848
+            },
+            {
+              "quarter": 310003847,
+              "value": 674800771.1786084
+            },
+            {
+              "quarter": 310045172,
+              "value": 523135821.1983083
+            },
+            {
+              "quarter": 310004084,
+              "value": 770769343.1642245
+            },
+            {
+              "quarter": 310004437,
+              "value": 809768006.6664568
+            },
+            {
+              "quarter": 310004084,
+              "value": 939286542.1826291
+            },
+            {
+              "quarter": 310004084,
+              "value": 822598051.8424886
+            },
+            {
+              "quarter": 310004084,
+              "value": 740472850.8031472
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 77500000,
+        "stop": 77525000,
+        "vertices": 100001
+      },
+      "3986": {
+        "axes": "bf39ea3c2a89d1f3860c4691d88de18a96e74ce18f124c306b5a4422177fb500",
+        "cpu_seconds": 4.52408,
+        "gap": "88b5cca585d7ce879a3d3cc0215319a7ef1c417a38e1b34cdfce36ca158fbf3e",
+        "mode": "direct",
+        "peaks": {
+          "B": {
+            "quarter": 398606132,
+            "rational_at_candidate": {
+              "B": 2.2428076837958213,
+              "C": 875029313.4045954,
+              "record": "eda020fbebb3b2acdd227f0b96eab6863c77c2638453c001b1ac5fcb2c220d72"
+            },
+            "value": 2.2428076837958213
+          },
+          "C": {
+            "quarter": 398624315,
+            "rational_at_candidate": {
+              "B": 1.581296429227577,
+              "C": 961546770.335868,
+              "record": "70eda1e9fcc6a7db19c3020e79a6e20be3a22526bb6b38852a4ce0c3b9a64a8d"
+            },
+            "value": 961546770.3317083
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 398609465,
+              "value": 952613143.2231895
+            },
+            {
+              "quarter": 398609466,
+              "value": 343074523.3090065
+            },
+            {
+              "quarter": 398653209,
+              "value": 940014839.6524204
+            },
+            {
+              "quarter": 398628347,
+              "value": 867449279.4638146
+            },
+            {
+              "quarter": 398609466,
+              "value": 934583005.4511799
+            },
+            {
+              "quarter": 398628347,
+              "value": 953994191.3221171
+            },
+            {
+              "quarter": 398616914,
+              "value": 950552938.2476978
+            },
+            {
+              "quarter": 398605813,
+              "value": 932155488.0460256
+            },
+            {
+              "quarter": 398601808,
+              "value": 948036352.6344864
+            },
+            {
+              "quarter": 398624315,
+              "value": 961546770.3317083
+            },
+            {
+              "quarter": 398605813,
+              "value": 927841503.0872865
+            },
+            {
+              "quarter": 398609465,
+              "value": 951573350.4012222
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99650000,
+        "stop": 99675000,
+        "vertices": 100001
+      },
+      "3989": {
+        "axes": "bf39ea3c2a89d1f3860c4691d88de18a96e74ce18f124c306b5a4422177fb500",
+        "cpu_seconds": 4.622633,
+        "gap": "9d931da7f008402734f8a081ce353115b9e8e4fec8ce49cbf68e0d907a9dc4a6",
+        "mode": "direct",
+        "peaks": {
+          "B": {
+            "quarter": 398960346,
+            "rational_at_candidate": {
+              "B": 2.1585968629299197,
+              "C": 686418901.9920347,
+              "record": "e29fa4cb64b1093048586d107dbd114ee5d0377180f1d91c8af4d1cc082740c7"
+            },
+            "value": 2.1585968629299197
+          },
+          "C": {
+            "quarter": 398995591,
+            "rational_at_candidate": {
+              "B": 1.6789763920796916,
+              "C": 960898666.7353414,
+              "record": "1779f9771f46dc8245c1ad964a0790ffc6ca7fcb7ba40e9f912bc01e0f54715f"
+            },
+            "value": 960898666.4416293
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 398995591,
+              "value": 960898666.4416293
+            },
+            {
+              "quarter": 398995591,
+              "value": 353001520.4995586
+            },
+            {
+              "quarter": 398925695,
+              "value": 936516867.0155661
+            },
+            {
+              "quarter": 398995592,
+              "value": 867403856.7181909
+            },
+            {
+              "quarter": 398995591,
+              "value": 956051220.0640292
+            },
+            {
+              "quarter": 398995591,
+              "value": 952318295.812089
+            },
+            {
+              "quarter": 398995591,
+              "value": 949311188.578849
+            },
+            {
+              "quarter": 398995591,
+              "value": 955862728.2143703
+            },
+            {
+              "quarter": 398999362,
+              "value": 960062735.538059
+            },
+            {
+              "quarter": 398961658,
+              "value": 953196955.6596559
+            },
+            {
+              "quarter": 398995591,
+              "value": 954282491.7715503
+            },
+            {
+              "quarter": 398995591,
+              "value": 960373054.1790738
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99725000,
+        "stop": 99750000,
+        "vertices": 100001
+      },
+      "3998": {
+        "axes": "bf39ea3c2a89d1f3860c4691d88de18a96e74ce18f124c306b5a4422177fb500",
+        "cpu_seconds": 4.330745,
+        "gap": "1ecc97ef68cb831b434219126df8de478358ccca7a877c7a1e1075acc262d0b0",
+        "mode": "direct",
+        "peaks": {
+          "B": {
+            "quarter": 399875582,
+            "rational_at_candidate": {
+              "B": 2.1796869785024384,
+              "C": 828657175.639875,
+              "record": "2dedb7bd1c68428981f6463160200e301ca73b7f5b4637ec678db1cf69515818"
+            },
+            "value": 2.1796869785024384
+          },
+          "C": {
+            "quarter": 399899480,
+            "rational_at_candidate": {
+              "B": 1.6319849800062625,
+              "C": 964646608.8847303,
+              "record": "fc20e6644915ac4c83eb6bf79b7428acafc226387c234ccbc7132db88848c1bd"
+            },
+            "value": 964646608.6247771
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 399899480,
+              "value": 962796848.3532932
+            },
+            {
+              "quarter": 399869317,
+              "value": 356112862.808136
+            },
+            {
+              "quarter": 399809431,
+              "value": 939362808.268273
+            },
+            {
+              "quarter": 399809431,
+              "value": 868039139.549785
+            },
+            {
+              "quarter": 399865546,
+              "value": 950158872.8577467
+            },
+            {
+              "quarter": 399809431,
+              "value": 954133789.2204001
+            },
+            {
+              "quarter": 399899480,
+              "value": 964646608.6247771
+            },
+            {
+              "quarter": 399869317,
+              "value": 959882236.9538823
+            },
+            {
+              "quarter": 399869317,
+              "value": 961741904.2763325
+            },
+            {
+              "quarter": 399899480,
+              "value": 964054676.3345447
+            },
+            {
+              "quarter": 399869317,
+              "value": 960383481.9935298
+            },
+            {
+              "quarter": 399899480,
+              "value": 961848665.3695489
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99950000,
+        "stop": 99975000,
+        "vertices": 100001
+      }
+    },
+    "timings": {
+      "0-direct": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 3.598668,
+        "gap": "80fd75cf4fdca08313fe2db7fa2ea6b9ae910af6a318ecaed5fdcb24c2e9fc15",
+        "mode": "direct",
+        "peaks": {
+          "B": {
+            "quarter": 669,
+            "rational_at_candidate": {
+              "B": 2.180319074828107,
+              "C": 648216991.3488873,
+              "record": "659a25e3a4c4a9d8c4acb44bb6f6bb6eaaa48db9a7d3c77eca66e7b15d7e7af8"
+            },
+            "value": 2.180319074828107
+          },
+          "C": {
+            "quarter": 11462,
+            "rational_at_candidate": {
+              "B": 1.538263399053567,
+              "C": 805695754.6819365,
+              "record": "4f912730dbf477640acaf5a91356d3ea48aff1addda17156539bd3b7770c2d2e"
+            },
+            "value": 805695754.6800508
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 123,
+              "value": 780840127.8639183
+            },
+            {
+              "quarter": 11462,
+              "value": 805695754.6800508
+            },
+            {
+              "quarter": 97469,
+              "value": 112107111.61610751
+            },
+            {
+              "quarter": 28,
+              "value": 377029862.41691226
+            },
+            {
+              "quarter": 52787,
+              "value": 296909150.7551811
+            },
+            {
+              "quarter": 28,
+              "value": 239984097.54207703
+            },
+            {
+              "quarter": 28,
+              "value": 764504676.1454865
+            },
+            {
+              "quarter": 28,
+              "value": 404754527.3746512
+            },
+            {
+              "quarter": 29,
+              "value": 707287211.558971
+            },
+            {
+              "quarter": 28,
+              "value": 794939727.5845993
+            },
+            {
+              "quarter": 123,
+              "value": 631834654.0955502
+            },
+            {
+              "quarter": 4155,
+              "value": 182533081.13750815
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 0,
+        "stop": 25000,
+        "vertices": 100001
+      },
+      "0-form": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 2.918122,
+        "gap": "80fd75cf4fdca08313fe2db7fa2ea6b9ae910af6a318ecaed5fdcb24c2e9fc15",
+        "mode": "form",
+        "peaks": {
+          "B": {
+            "quarter": 669,
+            "rational_at_candidate": {
+              "B": 2.180319074828107,
+              "C": 648216991.3488873,
+              "record": "659a25e3a4c4a9d8c4acb44bb6f6bb6eaaa48db9a7d3c77eca66e7b15d7e7af8"
+            },
+            "value": 2.180319074828107
+          },
+          "G": {
+            "quarter": 11462,
+            "rational_at_candidate": {
+              "B": 1.538263399053567,
+              "C": 805695754.6819365,
+              "record": "4f912730dbf477640acaf5a91356d3ea48aff1addda17156539bd3b7770c2d2e"
+            },
+            "value": 805695754.8099985
+          }
+        },
+        "rows": {
+          "form": [
+            {
+              "quarter": 123,
+              "value": 780840127.7310547
+            },
+            {
+              "quarter": 11462,
+              "value": 805695754.8099985
+            },
+            {
+              "quarter": 97469,
+              "value": 112107111.45005125
+            },
+            {
+              "quarter": 28,
+              "value": 377029862.49619174
+            },
+            {
+              "quarter": 52787,
+              "value": 296909144.53249115
+            },
+            {
+              "quarter": 28,
+              "value": 239984097.5796977
+            },
+            {
+              "quarter": 28,
+              "value": 764504676.2840273
+            },
+            {
+              "quarter": 28,
+              "value": 404754527.4679248
+            },
+            {
+              "quarter": 29,
+              "value": 707287211.6504188
+            },
+            {
+              "quarter": 28,
+              "value": 794939727.7465012
+            },
+            {
+              "quarter": 123,
+              "value": 631834653.9762326
+            },
+            {
+              "quarter": 4155,
+              "value": 182533081.1365755
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 0,
+        "stop": 25000,
+        "vertices": 100001
+      },
+      "0-pilot": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 2.274424,
+        "gap": "80fd75cf4fdca08313fe2db7fa2ea6b9ae910af6a318ecaed5fdcb24c2e9fc15",
+        "mode": "pilot",
+        "peaks": {},
+        "rows": {},
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 0,
+        "stop": 25000,
+        "vertices": 100001
+      },
+      "3988-direct": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 4.240932,
+        "gap": "4e290d32355a492bc52ce638348c30ef8277e82835befbdc45ca412bae5c5cf4",
+        "mode": "direct",
+        "peaks": {
+          "B": {
+            "quarter": 398801344,
+            "rational_at_candidate": {
+              "B": 2.4671259899684848,
+              "C": 755638921.8265167,
+              "record": "2c3b9e38fa4609e60b8fff2732a2b165d2a76351c64cc3df708bdb7b4306309f"
+            },
+            "value": 2.4671259899684848
+          },
+          "C": {
+            "quarter": 398800715,
+            "rational_at_candidate": {
+              "B": 1.8551058432799135,
+              "C": 988522769.6346607,
+              "record": "2aa7ac960a41c83f20d4d16cf704f548096c1230f293e31a851d324a7cf349ac"
+            },
+            "value": 988522769.7496034
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 398808021,
+              "value": 878725105.1899973
+            },
+            {
+              "quarter": 398800715,
+              "value": 297302992.6418387
+            },
+            {
+              "quarter": 398867906,
+              "value": 780974705.195011
+            },
+            {
+              "quarter": 398815564,
+              "value": 720754166.7690239
+            },
+            {
+              "quarter": 398800715,
+              "value": 988522769.7496034
+            },
+            {
+              "quarter": 398800714,
+              "value": 847168513.8541725
+            },
+            {
+              "quarter": 398808021,
+              "value": 846330129.5193527
+            },
+            {
+              "quarter": 398800715,
+              "value": 928509711.4658252
+            },
+            {
+              "quarter": 398811792,
+              "value": 829978459.2436821
+            },
+            {
+              "quarter": 398841954,
+              "value": 805689120.6706045
+            },
+            {
+              "quarter": 398800715,
+              "value": 922932519.6835943
+            },
+            {
+              "quarter": 398800714,
+              "value": 878891625.8663869
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99700000,
+        "stop": 99725000,
+        "vertices": 100001
+      },
+      "3988-form": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 3.108616,
+        "gap": "4e290d32355a492bc52ce638348c30ef8277e82835befbdc45ca412bae5c5cf4",
+        "mode": "form",
+        "peaks": {
+          "B": {
+            "quarter": 398801344,
+            "rational_at_candidate": {
+              "B": 2.4671259899684848,
+              "C": 755638921.8265167,
+              "record": "2c3b9e38fa4609e60b8fff2732a2b165d2a76351c64cc3df708bdb7b4306309f"
+            },
+            "value": 2.4671259899684848
+          },
+          "G": {
+            "quarter": 398800715,
+            "rational_at_candidate": {
+              "B": 1.8551058432799135,
+              "C": 988522769.6346607,
+              "record": "2aa7ac960a41c83f20d4d16cf704f548096c1230f293e31a851d324a7cf349ac"
+            },
+            "value": 988485031.9953105
+          }
+        },
+        "rows": {
+          "form": [
+            {
+              "quarter": 398808021,
+              "value": 878394533.4360821
+            },
+            {
+              "quarter": 398800715,
+              "value": 297225795.75726056
+            },
+            {
+              "quarter": 398867906,
+              "value": 781558582.8914413
+            },
+            {
+              "quarter": 398815564,
+              "value": 720310157.7112947
+            },
+            {
+              "quarter": 398800715,
+              "value": 988485031.9953105
+            },
+            {
+              "quarter": 398800714,
+              "value": 847508327.7446195
+            },
+            {
+              "quarter": 398808021,
+              "value": 846204389.5624748
+            },
+            {
+              "quarter": 398800715,
+              "value": 928359199.9204621
+            },
+            {
+              "quarter": 398811792,
+              "value": 829794497.4132797
+            },
+            {
+              "quarter": 398841954,
+              "value": 805427003.2032537
+            },
+            {
+              "quarter": 398800715,
+              "value": 922889975.8173665
+            },
+            {
+              "quarter": 398800714,
+              "value": 878776436.8125496
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99700000,
+        "stop": 99725000,
+        "vertices": 100001
+      },
+      "3988-pilot": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 2.46603,
+        "gap": "4e290d32355a492bc52ce638348c30ef8277e82835befbdc45ca412bae5c5cf4",
+        "mode": "pilot",
+        "peaks": {},
+        "rows": {},
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99700000,
+        "stop": 99725000,
+        "vertices": 100001
+      },
+      "3999-direct": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 3.883341,
+        "gap": "c433ecae4b136eb1b8dad18aaa22a60b26b843a38172745ef9f84cdec324df0d",
+        "mode": "direct",
+        "peaks": {
+          "B": {
+            "quarter": 399997962,
+            "rational_at_candidate": {
+              "B": 2.4814158042482095,
+              "C": 690200800.6686722,
+              "record": "2d65111fb680c3251fa8c077b1e73f2b18730ffd634e9b9b4497a47d29f57290"
+            },
+            "value": 2.4814158042482095
+          },
+          "C": {
+            "quarter": 399906929,
+            "rational_at_candidate": {
+              "B": 2.268815787158082,
+              "C": 933810350.0437074,
+              "record": "3912399730fae2a88a25b6e083a72308746c20e8bc4cf07353ae20d535a3b7c9"
+            },
+            "value": 933810350.1549561
+          }
+        },
+        "rows": {
+          "direct": [
+            {
+              "quarter": 399910819,
+              "value": 873536039.1948262
+            },
+            {
+              "quarter": 399906929,
+              "value": 285810776.7162402
+            },
+            {
+              "quarter": 399928374,
+              "value": 784313498.5769581
+            },
+            {
+              "quarter": 399903513,
+              "value": 727498792.0492942
+            },
+            {
+              "quarter": 399906929,
+              "value": 933810350.1549561
+            },
+            {
+              "quarter": 399903513,
+              "value": 854027556.3675296
+            },
+            {
+              "quarter": 399910819,
+              "value": 858312886.8768855
+            },
+            {
+              "quarter": 399906929,
+              "value": 891707894.4877225
+            },
+            {
+              "quarter": 399903512,
+              "value": 812012689.187136
+            },
+            {
+              "quarter": 399910819,
+              "value": 810674625.0015837
+            },
+            {
+              "quarter": 399906929,
+              "value": 876692944.0311358
+            },
+            {
+              "quarter": 399910819,
+              "value": 872590692.49391
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99975000,
+        "stop": 100000000,
+        "vertices": 100001
+      },
+      "3999-form": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 3.206937,
+        "gap": "c433ecae4b136eb1b8dad18aaa22a60b26b843a38172745ef9f84cdec324df0d",
+        "mode": "form",
+        "peaks": {
+          "B": {
+            "quarter": 399997962,
+            "rational_at_candidate": {
+              "B": 2.4814158042482095,
+              "C": 690200800.6686722,
+              "record": "2d65111fb680c3251fa8c077b1e73f2b18730ffd634e9b9b4497a47d29f57290"
+            },
+            "value": 2.4814158042482095
+          },
+          "G": {
+            "quarter": 399906929,
+            "rational_at_candidate": {
+              "B": 2.268815787158082,
+              "C": 933810350.0437074,
+              "record": "3912399730fae2a88a25b6e083a72308746c20e8bc4cf07353ae20d535a3b7c9"
+            },
+            "value": 933762556.8773458
+          }
+        },
+        "rows": {
+          "form": [
+            {
+              "quarter": 399910819,
+              "value": 873197675.5130433
+            },
+            {
+              "quarter": 399906929,
+              "value": 285731153.2195568
+            },
+            {
+              "quarter": 399928374,
+              "value": 784900858.1914033
+            },
+            {
+              "quarter": 399903513,
+              "value": 727034142.5998386
+            },
+            {
+              "quarter": 399906929,
+              "value": 933762556.8773458
+            },
+            {
+              "quarter": 399903513,
+              "value": 854379580.6704042
+            },
+            {
+              "quarter": 399910819,
+              "value": 858186058.9526432
+            },
+            {
+              "quarter": 399906929,
+              "value": 891553555.5482749
+            },
+            {
+              "quarter": 399903512,
+              "value": 811814755.9822035
+            },
+            {
+              "quarter": 399910819,
+              "value": 810417920.6827141
+            },
+            {
+              "quarter": 399906929,
+              "value": 876651512.8328133
+            },
+            {
+              "quarter": 399910819,
+              "value": 872475555.1286043
+            }
+          ]
+        },
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99975000,
+        "stop": 100000000,
+        "vertices": 100001
+      },
+      "3999-pilot": {
+        "axes": "113b5dafb57b8f2cf29280c534b150c611280b11db648071467ab457876824ee",
+        "cpu_seconds": 2.619061,
+        "gap": "c433ecae4b136eb1b8dad18aaa22a60b26b843a38172745ef9f84cdec324df0d",
+        "mode": "pilot",
+        "peaks": {},
+        "rows": {},
+        "side": "F",
+        "significand_bits": 64,
+        "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+        "start": 99975000,
+        "stop": 100000000,
+        "vertices": 100001
+      }
+    }
+  }
+}
