@@ -1,0 +1,51 @@
+/-
+Copyright (c) 2026. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+public import SJSUFull.Tensor.Result
+import Mathlib.Tactic.NormNum
+import SJSUNative.Q1000F0To10000
+import SJSUNative.Q1000B0To10000
+
+/-! Both directions start at the epoch. The length counts quarter years. -/
+
+public section
+noncomputable section
+namespace SJSUNative.Q1000both0To10000
+open SJSUAnalysis SJSUAnalysis.PlanarModel SJSUAnalysis.Canonical
+open SJSUQuadratic.Tensor
+
+theorem checked : Both (tight 1000000000) 10000 :=
+  ⟨_,_,_,_,SJSUNative.Q1000F0To10000.valid,SJSUNative.Q1000B0To10000.valid⟩
+
+theorem physical : SJSUFeed.Region 10000 (1/10^21) :=
+  SJSUQuadratic.Tensor.billion checked (by decide) (by decide)
+
+theorem exactOrbit :
+    SJSUReplay.Method.Result (years 10000) (fromPhysical l ν c PlanarModel.center) :=
+  physical.exactOrbit (by norm_num)
+
+theorem canonical {z : Canonical.Phase 2}
+    (hz : ‖z-fromPhysical l ν c PlanarModel.center‖ ≤ (1/10^21)/139) :
+    SJSUReplay.Method.Result (years 10000) z :=
+  physical.canonical hz
+
+theorem joint :
+    SJSULP.Joint (fromPhysical l ν c PlanarModel.center) (l*(-years 10000)) (l*years 10000) :=
+  physical.joint (by norm_num)
+
+theorem separated {z : Canonical.Phase 2}
+    (hx : ‖Canonical.input l μ ν z-PlanarModel.center‖ ≤ 1/10^21) :
+    SJSULP.NoCrossing z (l*years 10000) :=
+  physical.separated hx
+
+#print axioms checked
+#print axioms physical
+#print axioms exactOrbit
+#print axioms canonical
+#print axioms joint
+#print axioms separated
+
+end SJSUNative.Q1000both0To10000
+end

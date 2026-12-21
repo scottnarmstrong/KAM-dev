@@ -2,7 +2,9 @@
 
 The [integer checker](../../validated/SJSUFull/Tensor/Scan.lean) checks a second variation along the same proposed path and frame that the first-order checker uses. This can enlarge the initial box substantially. The price is extra work at every step. The [four original designs](../quadratic/README.md#four-designs) and [four staged designs through ten billion years](STAGES.md) remain conditional until the checks cover both directions from the epoch.
 
-**A completed example covers 32 years each way.** It uses the billion-year limits and proves confinement and separation for a physical box of half-width $10^{-21}$ over those **32 years**. The first and last indices in [the final proof](example/Result.lean.in) count quarter years. The [assumption report](example/assumptions.txt) lists the three standard axioms and two `native_decide` assumptions for each of six conclusions. The [current duration record](../../../../docs/SJSU.md) uses a separate calculation.
+**The [longer example](block/README.md) covers 2,500 years each way** with the tight billion-year bounds. Its backward half uses 21 prescribed checkpoints and 20 independent proof jobs.
+
+**A shorter example covers 32 years each way.** It uses the billion-year limits and proves confinement and separation for a physical box of half-width $10^{-21}$ over those **32 years**. The first and last indices in [the final proof](example/Result.lean.in) count quarter years. The [assumption report](example/assumptions.txt) lists the three standard axioms and two `native_decide` assumptions for each of six conclusions. The [current duration record](../../../../docs/SJSU.md) uses a separate calculation.
 
 The [parallel driver](CLUSTER.md) fits a single initial chart from independently computed responses. The same driver can distribute the Lean checks inside a cluster allocation.
 

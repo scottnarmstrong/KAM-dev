@@ -8,7 +8,7 @@ See [the recorded calculation](recorded/README.md) for the final Lean module of 
 
 For any completed prefix of the original planar schedule, [one extra check](region/README.md) enlarges the initial region by allowing correlated position and velocity changes. The proof of the volume factor uses only standard axioms.
 
-An optional [quadratic checker](tensor/README.md) verifies a second variation on the same polynomial data as the first variation. See the [limits](quadratic/README.md) for what this would buy at long times. The recorded example covers 32 years in each direction with the billion-year bounds. The [parallel quadratic driver](tensor/CLUSTER.md) can generate chart checkpoints and check the resulting pieces inside a Slurm allocation.
+An optional [quadratic checker](tensor/README.md) verifies a second variation on the same polynomial data as the first variation. See the [limits](quadratic/README.md) for what this would buy at long times. The [longer example](tensor/block/README.md) covers 2,500 years in each direction with the billion-year bounds. The [parallel quadratic driver](tensor/CLUSTER.md) can generate chart checkpoints and check the resulting pieces inside a Slurm allocation.
 
 ## Start with a short test
 
