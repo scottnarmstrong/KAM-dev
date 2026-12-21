@@ -92,6 +92,19 @@ python3 -I sjsu.py audit --out "$run"
 
 **Recovery after a failed Slurm task.** A retry submitted under a new job ID does not satisfy the existing downstream `afterok` dependencies. Inspect the failed job and its dependents. If your site permits requeuing and the dependency is still valid, requeue the original task. Otherwise clear the blocked jobs according to local procedures and submit a fresh chain against the same plan. It will reuse verified results. See Slurm’s [dependency rules](https://slurm.schedmd.com/sbatch.html#OPT_dependency).
 
+## One allocation for many proof jobs
+
+With a large reserved pool of cores, use the [allocation launcher](allocation/README.md) to run one Slurm step per level of the proof tree. It can split a large stage into disjoint ranges and resume partial runs. The [estimator](allocation/estimate.py) accounts for idle slots in the final round of checks.
+
+The driver verifies a long join by reading the printed list of assumptions one line at a time. It checks each complete private name, direction and endpoint. A [bit for each expected block](reports.py) detects repeated and missing entries, even if the order changes. Each claim must also have exactly the three standard axioms. The originals of all reports are retained. The final job still has to build the Lean objects and print those reports.
+
+```sh
+python3 -I bench/test_reports.py
+python3 -I bench/test_reports.py --large
+```
+
+The second command generates about 56 MB of temporary **synthetic text** for six claims with 80,000 compiler assumptions each. The Python process used about 20.4 MiB of peak resident memory during the initial Linux test. The test measures no Lean assembly costs. The production reports, joins and shared filesystem at this scale still need measurement.
+
 ## Checkpoint format
 
 Each file contains exactly `pieces + 1` records in time order away from the epoch. Each 2,592-byte record is the binary equivalent of one [hexadecimal record](../validated/SJSUFull/Schedule/Run.lean). It contains 12 signed 192-bit words for the state and 144 signed 128-bit words for the frame. Use little-endian two's complement, with no headers, separators or padding. [pack and unpack](plan.py) operate on the **stored integers**, before physical rescaling. Use the same state and row order as the [numerical examples](../validated/SJSUFull/Ten/Examples.lean). The backward table starts with reversed velocities and uses the corresponding reversed velocity rows of the frame.

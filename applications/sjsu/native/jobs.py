@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-import render
+import reports
 from compare import propose
 from engine import get, need, put, sha
 from plan import Plan
@@ -45,8 +45,7 @@ def verify(plan, p, *, regenerate=False):
         val = [info[k][label] for k in ("compiler", "generator")]
         need(all(math.isfinite(x) and x >= 0 for x in val) and sum(val) == info[label],
              "inconsistent timing " + tag)
-    log = (folder / "report.log").read_text(encoding="utf-8")
-    render.check(log, tag, plan.shape.leaves(p), claims)
+    reports.check(folder / "report.log", tag, claims, plan.shape, p)
     if info["method"] == "c":
         need(len(info["witness"]) == 64, "missing proposal digest")
         if regenerate:
@@ -80,8 +79,8 @@ def build_one(plan, p, method):
             _, gen = propose(plan.engine, work, plan.row(p.side, p.left),
                              plan.shape.unit, plan.shape.length)
             digest = sha(work / "proposal.txt")
-        log, cost = plan.engine.compile(work, tag, arts, method != "join")
-        render.check(log, tag, plan.shape.leaves(p), claims)
+        log, cost = plan.engine.compile_log(work, tag, arts, method != "join")
+        reports.check(log, tag, claims, plan.shape, p)
         need(deps == dependencies(plan, p), "children changed during build " + tag)
         check_code(src, code)
         need(method != "c" or digest == sha(work / "proposal.txt"), "changed proposal")
