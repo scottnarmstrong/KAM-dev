@@ -7,6 +7,8 @@ public import SJSUFull.Bridge.FullSJSU
 public import SJSUFull.Arithmetic.Bounds
 public import SJSUFull.Arithmetic.SumEstimates
 public import SJSUFull.Polynomial.RevisitTest
+public import SJSUFull.Replay.Application
+public import SJSUFull.Taylor.Parallel
 
 /-! Validated integration of the Sun, Jupiter, Saturn and Uranus. -/
 
