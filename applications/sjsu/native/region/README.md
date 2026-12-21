@@ -2,7 +2,7 @@
 
 The million-year planar proof starts with a cube of radius $10^{-21}$ in each of 12 physical coordinates at fixed masses. The same orbit calculation controls a larger region if we let the coordinates vary together. The [volume theorem](../../validated/SJSUFull/Directions/Volume.lean) gives a factor greater than $10^{47}$ relative to that small cube. The region remains extremely narrow in some directions.
 
-See [SJSU HQ](../../../../docs/SJSU.md) for the time interval already proved. This additional check works on any completed prefix of the [million-year schedule](../../validated/SJSUFull/Schedule/Input.lean), up to 400 blocks in each direction. It does not extend the duration. There is no change to the masses or the equations of motion. The bounds on all six pairwise distances and all six orbital elements stay the same.
+The [completed planar proof](../recorded/README.md) gives **±1,000,000 years**. The [region theorem](Region1000000.lean.in) uses all 800 orbit decisions plus [one check of both starting frames](../SJSUNative/Alignment.lean). See [SJSU HQ](../../../../docs/SJSU.md) for the physical bounds. This additional check works on any completed prefix of the [million-year schedule](../../validated/SJSUFull/Schedule/Input.lean), up to 400 blocks in each direction. It does not extend the duration. There is no change to the masses or the equations of motion. The bounds on all six pairwise distances and all six orbital elements stay the same.
 
 ## Which initial states are included?
 
@@ -39,6 +39,10 @@ $$
 
 The simple [lower bound for initial states satisfying the orbital conclusion](../../validated/SJSUFull/Directions/Conclusion.lean) uses $1.11789\cdot10^{47}$. All these implications and the geometry use at most the three standard Lean axioms.
 
+## Inspect the million-year result
+
+From `applications/sjsu/native`, run `python3 -I region/record.py`. It checks the source digests and reconstructs the axiom lists of `physical`, `exampleOrbit` and `volume` against [the recorded hashes](receipt.json). Add `--report` to print those lists. This inspection uses no Lean execution. To reproduce the proof, run the [base calculation](../recorded/README.md#independently-check-the-same-conclusion) and apply the following check.
+
 ## Apply the check to a completed run
 
 From `applications/sjsu/native`, follow the [build and first-pair instructions](../README.md#reproduce-the-first-pair-of-million-year-blocks). With `work` set as there and using a fresh destination outside the checkout, engine and plan, run
@@ -48,6 +52,6 @@ python3 -I region/replay.py --source 1
 python3 -I region/replay.py --out "$work/first" --dest "$work/first-region"
 ```
 
-For the completed million-year plan, replace `"$work/first"` with `"$work/million"` and use a new destination. The [command](replay.py) audits the existing proof jobs, runs [one additional compiled decision](../SJSUNative/Alignment.lean) on the first frame in each table and checks the resulting assumptions on all three conclusions. The decision tests both frames together. No trajectory steps are repeated. The [first-pair example](../SJSUNative/Region2500.lean) uses three compiler assumptions. The same construction on all 400 pairs uses 801. The output directory contains the Lean sources, reports, compiled modules and a record of the input digests.
+For a completed million-year plan, replace `"$work/first"` with the path of the audited plan. The recorded proof instructions use `"$work/recorded"` and the [main driver instructions](../README.md#reproduce-the-first-pair-of-million-year-blocks) use `"$work/million"`. Choose a fresh destination in either case. The [command](replay.py) audits the existing proof jobs, runs [one additional compiled decision](../SJSUNative/Alignment.lean) on the first frame in each table and checks the resulting assumptions on all three conclusions. The decision tests both frames together. No trajectory steps are repeated. The [first-pair example](../SJSUNative/Region2500.lean) uses three compiler assumptions. The same construction on all 400 pairs uses 801. The output directory contains the Lean sources, reports, compiled modules and a record of the input digests.
 
 The region of possible starting states depends on the specific starting frames. The procedure here applies only to the original planar schedule. The cluster plans for longer durations have different frames, tolerances and starting radii.

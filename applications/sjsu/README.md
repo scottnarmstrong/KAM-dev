@@ -9,9 +9,12 @@ and Sansottera ([GLS17](https://doi.org/10.1134/S156035471701004X), §2;
 [arXiv:1702.04894v1](https://arxiv.org/abs/1702.04894v1)), together with its generator, the
 averaged reference semi-major axes, and validation tables against the published numbers.
 
-This directory is the project root of the SJSU application of KAM-dev (decision D51); the
-future Lean certificate package will live here too. **Nothing here is a Lean result.** The
-model is a *reconstruction*: the authors' coefficient file was not available, and the
+This page describes the secular dataset. See the [sealed secular theorem](../../docs/results/SJSU.md)
+for the Lean result in that model. For the unaveraged Newtonian equations, start at
+[SJSU HQ](../../docs/SJSU.md) or inspect the [planar million-year proof](native/recorded/README.md)
+and its [mathematical reduction](validated/README.md).
+
+The dataset is a *reconstruction*. The authors' coefficient file was unavailable, and the
 published description leaves several choices open. Every known difference from the
 published numbers is listed below and in the report
 [`docs/explorations/sjsu-model-recovery.md`](../../docs/explorations/sjsu-model-recovery.md).

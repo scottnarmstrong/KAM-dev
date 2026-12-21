@@ -1,0 +1,39 @@
+/-
+Copyright (c) 2026. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+public import SJSUNative.Alignment
+public import SJSUNative.Through1000000
+
+/-!
+Apply both starting-frame tests to the completed 1,000,000-year proof in
+each time direction. The volume and explicit displacement are measured
+in physical coordinates at fixed masses.
+-/
+
+public section
+noncomputable section
+namespace SJSUNative.Region1000000
+open SJSUDirections SJSUAnalysis SJSUAnalysis.PlanarModel
+open SJSUReplay.Method SJSUPacked MeasureTheory
+
+theorem physical {x : Phase} (hx : region x) :
+    Result (2500*(400 : ℕ)) (fromPhysical l ν c x) :=
+  overRegion Through1000000.completed Alignment.verified hx
+
+theorem exampleOrbit : Result (2500*(400 : ℕ))
+    (fromPhysical l ν c (center + shift witness)) :=
+  atWitness Through1000000.completed Alignment.verified
+
+theorem volume (m : Measure Phase) [m.IsAddHaarMeasure] :
+    ENNReal.ofReal (111789 * 10^42) * m {x | ‖x-center‖ ≤ 1/10^21} ≤
+      m {x | Result (2500*(400 : ℕ)) (fromPhysical l ν c x)} :=
+  volumeBound Through1000000.completed Alignment.verified m
+
+#print axioms physical
+#print axioms exampleOrbit
+#print axioms volume
+
+end SJSUNative.Region1000000
+end

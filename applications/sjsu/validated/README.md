@@ -1,6 +1,8 @@
 # Validated integration of the Sun, Jupiter, Saturn and Uranus
 
-This opt-in Lean application proves a way to control errors along the **unaveraged Newtonian four-body flow**. It contains a complete planar calculation for a quarter year on each side of the epoch. All million-year and longer statements in this package are **conditional on finite arithmetic tests**. The kernel checks the implications, the initial data and the reduction of the supplied block summaries. It does not check the eight million quarter-year steps across both time directions for either million-year model.
+This opt-in Lean application proves a way to control errors along the **unaveraged Newtonian four-body flow**. It contains a complete planar calculation for a quarter year on each side of the epoch. The million-year theorems in this library reduce the question to finite arithmetic tests. The kernel checks these implications, the initial data and the reduction of the supplied block summaries.
+
+For the planar linear calculation, the separate [native library](../native/recorded/README.md) **proves the numerical premise** on these exact inputs. It uses 800 compiled decisions for eight million quarter-year steps, including the joins between blocks. The spatial and longer calculations still have outstanding numerical premises in Lean.
 
 See [SJSU HQ](../../../docs/SJSU.md) and [the recorded native proof](../native/recorded/README.md) for the duration reached under each trust convention. Start with [the research note](../../../docs/explorations/sjsu-full-validated-integration.md) for the numerical experiments. Read [FullSJSU.lean](SJSUFull/Bridge/FullSJSU.lean) for the exact statements and [BarycentricResult.lean](SJSUFull/Bridge/BarycentricResult.lean) for the meaning of `FourBody`. This package imports a small part of the KAM library. It is separate from the [sealed theorem for the secular polynomial](../../../docs/results/SJSU.md).
 

@@ -1,0 +1,29 @@
+{
+  "claims": [
+    "SJSUNative.Region1000000.physical",
+    "SJSUNative.Region1000000.exampleOrbit",
+    "SJSUNative.Region1000000.volume"
+  ],
+  "decisions_per_claim": 801,
+  "extra_decision": "_private.SJSUNative.Alignment.0.SJSUNative.Alignment.verified._native.native_decide.ax_1_1",
+  "extra_dependencies": {
+    "applications/sjsu/validated/SJSUFull/Directions/Conclusion.lean": "bd7dbe02ed9787169ff82e4122ed4d95cb6dc83f6539eea2a2c198f75b8403a2",
+    "applications/sjsu/validated/SJSUFull/Directions/Coordinates.lean": "abc02ac1eed620ba5da50555616231fb23bde06d659e9d4edfac8ad7c35afe48",
+    "applications/sjsu/validated/SJSUFull/Directions/Data.lean": "f87ecdf066eb201bbe8d834e6a6b1db237f3b9d56c4761f9c78bb60f6b199f27",
+    "applications/sjsu/validated/SJSUFull/Directions/Determinant.lean": "6f52eb5ebd7889878724e84d919a384a1ecd63aa181eecc59acd6aa59d603a8a",
+    "applications/sjsu/validated/SJSUFull/Directions/Elimination.lean": "a42b52b5a78bd786ac644ed2022e2cfeec1d7f78c804f03949d0f15430bdd44e",
+    "applications/sjsu/validated/SJSUFull/Directions/Entry.lean": "976bc8915c14fbd542ebc1a35b6417e60cf2bffaa532a6cb1267116f825e93e4",
+    "applications/sjsu/validated/SJSUFull/Directions/Orbit.lean": "ee3fd8b4aedce7898676ddc119b7a3e51a514de81dc946659fddf3b842d00d86",
+    "applications/sjsu/validated/SJSUFull/Directions/Region.lean": "a25597e3e48938de5cf261a9cb534f35e60669eda6df3826c7afbcd629c17654",
+    "applications/sjsu/validated/SJSUFull/Directions/Rows.lean": "4b40526f1c55ad749640caf6aa31b24ae4c142d88af986736775d852671b3368",
+    "applications/sjsu/validated/SJSUFull/Directions/Volume.lean": "7698e471f796c98362c6f04e7cc17f36795301a66fb098ba8826cc02538b2e25",
+    "applications/sjsu/validated/SJSUFull/Directions/Width.lean": "a306fbafff6c08858131fecc850f5e4c7562bb0e48f1dc2c26a36210f17d54c9"
+  },
+  "extra_sources": {
+    "SJSUNative/Alignment.lean": "8e74880ef0520f488a26ab0c992dea2b207c082b16238f8e2ad1614a0421ec9f",
+    "SJSUNative/Region1000000.lean": "0a6bd30c529335fda0bcb4f03891ea258e037dfb53062cc6bb538ed9d8c99162"
+  },
+  "orbit_receipt_sha256": "00926b61f23fbb979df96a36379ca007120ae064406e07de34bfb18cd89c7ba5",
+  "print_axioms_sha256": "6235e21212360766ecea3c3c5563e209e4f81f0489afce3882853dec1e268b99",
+  "years_each_way": 1000000
+}
