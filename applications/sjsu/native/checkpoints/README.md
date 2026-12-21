@@ -17,6 +17,7 @@ Set `GMP_CFLAGS` and `GMP_LIBS` if needed. The test uses three one-year pieces p
 
 - **Saved prefix.** Continue a [binary table](../README.md#checkpoint-format) serially using [resume.py](resume.py). For parallel workers, [continue the same table with corrections](#parallel-continuation-of-a-saved-prefix). An existing complete table can go straight to the [row check](#inspect-the-data).
 - **Saved pilot snapshots.** [Restore denser samples in parallel](#parallel-restart-from-sparse-pilot-data) to fit a basis before the corrections. A pilot snapshot stores less precision in the orbital state than a proof checkpoint.
+- **Independently chosen basis.** [Compare a supplied matrix](basis/README.md) with a saved pilot, check the norm calculation on the stored samples using integers, or start corrections with that matrix.
 - **New long calculation.** Run a [coarse pilot and fit](#pilot-and-parallel-corrections) in each direction and then correct pieces concurrently. The number of passes needed at large durations is unknown.
 
 ### Serial continuation
