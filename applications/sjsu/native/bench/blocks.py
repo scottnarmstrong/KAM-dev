@@ -159,6 +159,7 @@ def main():
                 print(opt.run, stage, slot, m, flush=True)
                 jobs.run(plans[m], stage, slot)
     result = compare(opt.run, plans)
+    result["external_generator"] = engine.proposer
     path = home / f"results-{opt.run}.json"
     put(path, result)
     print("Verified both proofs. New timing record in", path)

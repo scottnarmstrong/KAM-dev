@@ -7,9 +7,10 @@ import os
 from pathlib import Path
 import re
 import resource
-import shlex
 import subprocess
 import time
+
+import proposal
 
 HERE = Path(__file__).resolve().parent
 PURE = frozenset(("propext", "Classical.choice", "Quot.sound"))
@@ -73,9 +74,9 @@ def toolchain(app):
     return dict(lean=str(lean), version=version, paths=paths, binary=sha(lean))
 
 
-def local_sources():
-    paths = [HERE / "SJSUNative/DirectPath.lean", HERE / "engine.py", *sorted((HERE / "c").glob("*.[ch]"))]
-    return {str(p.relative_to(HERE)): sha(p) for p in paths}
+def local_sources(with_rust=False):
+    names = ["SJSUNative/DirectPath.lean", "engine.py", "c/emit.c", *proposal.sources(with_rust)]
+    return {name: sha(HERE / name) for name in names}
 
 
 def modules(app, out):
@@ -115,7 +116,7 @@ def files(order):
     return {name: [sha(x) for x in artifacts] for name, artifacts in order.items()}
 
 
-def build(kam, out, with_c):
+def build(kam, out, with_c, with_rust=False):
     kam, out = kam.resolve(), out.resolve()
     app = kam / APP
     need(app.is_dir() and not out.is_relative_to(kam), "use a build directory outside the checkout")
@@ -136,6 +137,7 @@ def build(kam, out, with_c):
 
     order = modules(app, out)
     origin = sources(app)
+    driver = local_sources(with_rust)
     objects = []
     for name, (source, c, obj) in order.items():
         if name == "SJSUNative.DirectPath":
@@ -148,15 +150,16 @@ def build(kam, out, with_c):
         objects.append(part)
     call(app, leanc, "-shared", "-o", out / "libCheck.so", *objects)
     extra = {}
-    if with_c:
-        cc = shlex.split(os.environ.get("CC", "cc"))
-        flags = shlex.split(os.environ.get("GMP_CFLAGS", ""))
-        libs = shlex.split(os.environ.get("GMP_LIBS", "-lgmp"))
-        call(HERE, *cc, "-O3", "-Wall", "-Wextra", "-std=c11", *flags,
-             "c/offer.c", "c/emit.c", "-o", out / "emit", *libs)
+    commands = []
+    if with_c or with_rust:
+        commands = proposal.commands(out, "emit", with_rust)
+        for cmd in commands:
+            call(HERE, *cmd)
         extra = {"emit": sha(out / "emit")}
     data = dict(toolchain=identity, kam=str(kam), modules=files(order), source=stamp(origin),
-                driver=local_sources(), outputs={"libCheck.so": sha(out / "libCheck.so"), **extra})
+                driver=driver, with_rust=with_rust, proposal_commands=commands,
+                outputs={"libCheck.so": sha(out / "libCheck.so"), **extra})
+    need(driver == local_sources(with_rust), "driver changed during build")
     need(sources(app) == origin, "sources changed during build")
     put(out / "build.json", data)
     return data
@@ -177,7 +180,10 @@ class Engine:
         self.env["LEAN_PATH"] = os.pathsep.join([str(self.home)] + tc["paths"])
         self.lib = self.home / "libCheck.so"
         self.emit = self.home / "emit" if "emit" in d["outputs"] else None
-        need(sha(self.lean) == tc["binary"] and d["driver"] == local_sources(),
+        need(type(d["with_rust"]) is bool and (not d["with_rust"] or self.emit is not None),
+             "invalid generator selection")
+        self.proposer = ("c-gmp-rust" if d["with_rust"] else "c-gmp") if self.emit else None
+        need(sha(self.lean) == tc["binary"] and d["driver"] == local_sources(d["with_rust"]),
              "toolchain or driver changed")
         for name, digest in d["outputs"].items():
             need(sha(self.home / name) == digest, "changed executable " + name)
@@ -186,7 +192,8 @@ class Engine:
             need(stamp(sources(self.app)) == d["source"], "application sources changed")
             need(files(modules(self.app, self.home)) == d["modules"], "compiler inputs changed")
 
-    def compile(self, cwd, module, arts, native):
+    def compile_log(self, cwd, module, arts, native):
+        """Return the raw log path for an exact audit by the caller."""
         cwd = cwd.resolve()
         out = cwd / (module + ".olean")
         setup = cwd / "setup.json"
@@ -201,7 +208,14 @@ class Engine:
         log = cwd / (module + ".log")
         with log.open("wb") as stream:
             p, record = timed(args, cwd=cwd, env=self.env, stdout=stream, stderr=subprocess.STDOUT)
+        if p.returncode:
+            with log.open("r", encoding="utf-8", errors="replace") as stream:
+                raise ValueError("Lean failed on " + module + " " + stream.read(1250))
+        return log, record
+
+    def compile(self, cwd, module, arts, native):
+        log, record = self.compile_log(cwd, module, arts, native)
         output = log.read_text(encoding="utf-8")
-        need(p.returncode == 0 and not re.search(r"(error|warning):", output),
+        need(not re.search(r"(error|warning):", output),
              "Lean failed on " + module + " " + output[:1250])
         return output, record

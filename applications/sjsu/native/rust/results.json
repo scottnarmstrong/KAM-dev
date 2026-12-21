@@ -1,0 +1,378 @@
+{
+  "repeats": 4,
+  "rows": [
+    {
+      "attempts": [
+        {
+          "first": "gmp",
+          "gmp": 0.313274,
+          "rust": 0.20502
+        },
+        {
+          "first": "rust",
+          "gmp": 0.262771,
+          "rust": 0.212431
+        },
+        {
+          "first": "gmp",
+          "gmp": 0.248725,
+          "rust": 0.217534
+        },
+        {
+          "first": "rust",
+          "gmp": 0.276105,
+          "rust": 0.20085
+        }
+      ],
+      "endpoint": "7f9c6bd880f549f068f0c9334640872557a22e7df1a9cfbb9254479f986b53f9",
+      "length": 10,
+      "retry": false,
+      "size": 9063976,
+      "witness": "3d29adc94e7a61bc10bf2b9c78373faf7dc41e255eb41118c195c45bd17ce4f6",
+      "year": 0
+    },
+    {
+      "attempts": [
+        {
+          "first": "gmp",
+          "gmp": 0.025701,
+          "rust": 0.019571
+        }
+      ],
+      "endpoint": "d9dfd1118353c202f8837d8b526e808a6371ce8c57d0e8aa5a6e5226e155ca6b",
+      "length": 10,
+      "retry": true,
+      "size": 534968,
+      "witness": "3a9924dd57a73f0706550a782936868193d75fc5e288ad3b5f3542e71b54eecb",
+      "year": 0
+    },
+    {
+      "attempts": [
+        {
+          "first": "rust",
+          "gmp": 0.299227,
+          "rust": 0.217812
+        },
+        {
+          "first": "gmp",
+          "gmp": 0.259354,
+          "rust": 0.215329
+        },
+        {
+          "first": "rust",
+          "gmp": 0.237532,
+          "rust": 0.169872
+        },
+        {
+          "first": "gmp",
+          "gmp": 0.240588,
+          "rust": 0.19167
+        }
+      ],
+      "endpoint": "3291f4b0d601f8feebda7e99f5fb8b56c5cca7f2d4683a1faa59f3ff9c43b63e",
+      "length": 10,
+      "retry": false,
+      "size": 8825476,
+      "witness": "128afef506832d974ac3fdefbd9ee40a2ecf4524224bb062d0a0163b5ae7a210",
+      "year": 150000
+    },
+    {
+      "attempts": [
+        {
+          "first": "rust",
+          "gmp": 0.020295,
+          "rust": 0.022221
+        }
+      ],
+      "endpoint": "87366c086737a2ee62f5e1a55de8b12aa2d65f556759c791cac7ef8b9809c2ed",
+      "length": 10,
+      "retry": true,
+      "size": 534968,
+      "witness": "b9eb42e2b21f04d2ce7b2069b1c88dee8b9ae7fc0fee5e084e1f823040297e4c",
+      "year": 150000
+    },
+    {
+      "attempts": [
+        {
+          "first": "gmp",
+          "gmp": 0.318413,
+          "rust": 0.196755
+        },
+        {
+          "first": "rust",
+          "gmp": 0.23708,
+          "rust": 0.194558
+        },
+        {
+          "first": "gmp",
+          "gmp": 0.270639,
+          "rust": 0.197157
+        },
+        {
+          "first": "rust",
+          "gmp": 0.241622,
+          "rust": 0.21841
+        }
+      ],
+      "endpoint": "7503c3df7aaf98693051d9495301057ab673c080afdd7c5bf4e58308e08728b2",
+      "length": 10,
+      "retry": false,
+      "size": 9242536,
+      "witness": "79416fbd8a512e906b4040772f06a7ac44a602515dbfee272c64947feb788ca4",
+      "year": 9882500
+    },
+    {
+      "attempts": [
+        {
+          "first": "gmp",
+          "gmp": 0.017911,
+          "rust": 0.015151
+        }
+      ],
+      "endpoint": "8f786bcc62224be54a128a60cac9759fac748c1e54ce4182d82f63970da2c7c1",
+      "length": 10,
+      "retry": true,
+      "size": 534968,
+      "witness": "bf0ef6b32b8c44cd8ca7d11675477610f8031e6021b4a21aa9e5452ad9635ecc",
+      "year": 9882500
+    },
+    {
+      "attempts": [
+        {
+          "first": "rust",
+          "gmp": 0.22467,
+          "rust": 0.195766
+        },
+        {
+          "first": "gmp",
+          "gmp": 0.245689,
+          "rust": 0.204508
+        },
+        {
+          "first": "rust",
+          "gmp": 0.228347,
+          "rust": 0.202445
+        },
+        {
+          "first": "gmp",
+          "gmp": 0.288411,
+          "rust": 0.195516
+        }
+      ],
+      "endpoint": "9601e3f80db8ed156828df5c4289b1fe0f847bf9905455df8b9f48e546e23e79",
+      "length": 10,
+      "retry": false,
+      "size": 9324256,
+      "witness": "40dc4395720c339a4dc33d53056b9218fb78725ddcfd0903b00a45c4133ee86e",
+      "year": 9997500
+    },
+    {
+      "attempts": [
+        {
+          "first": "rust",
+          "gmp": 0.019405,
+          "rust": 0.01875
+        }
+      ],
+      "endpoint": "a2a2a562531dfd1aa02c12275c26dc8487afa867143a685868d631adb57021ad",
+      "length": 10,
+      "retry": true,
+      "size": 534968,
+      "witness": "861bfbb991aa1a7d39a32058bd630f7705a5d085c043af5cb633132b3e9adb6a",
+      "year": 9997500
+    },
+    {
+      "attempts": [
+        {
+          "first": "gmp",
+          "gmp": 0.296047,
+          "rust": 0.196904
+        },
+        {
+          "first": "rust",
+          "gmp": 0.306267,
+          "rust": 0.207028
+        },
+        {
+          "first": "gmp",
+          "gmp": 0.265246,
+          "rust": 0.189713
+        },
+        {
+          "first": "rust",
+          "gmp": 0.235144,
+          "rust": 0.196644
+        }
+      ],
+      "endpoint": "93910344bb177fb5fa6c83b41a3811708c7cda1cbe889a344c186478f5c87351",
+      "length": 100,
+      "retry": false,
+      "size": 9960016,
+      "witness": "523e9a34b607ad2ecc6b341c023462d271a24db890a3510948145d4084d334a0",
+      "year": 0
+    },
+    {
+      "attempts": [
+        {
+          "first": "gmp",
+          "gmp": 0.019067,
+          "rust": 0.01543
+        }
+      ],
+      "endpoint": "c310b63f8d430b7b1e3806a79446f3cfd17e1822fc8c619a586b35a3a0036814",
+      "length": 100,
+      "retry": true,
+      "size": 534968,
+      "witness": "15a12016a4e68c745d0141b8cda2f3185df353ab54d768a2325d234dba6fc62d",
+      "year": 0
+    },
+    {
+      "attempts": [
+        {
+          "first": "rust",
+          "gmp": 0.232167,
+          "rust": 0.17974
+        },
+        {
+          "first": "gmp",
+          "gmp": 0.268568,
+          "rust": 0.202225
+        },
+        {
+          "first": "rust",
+          "gmp": 0.263253,
+          "rust": 0.19022
+        },
+        {
+          "first": "gmp",
+          "gmp": 0.274822,
+          "rust": 0.212437
+        }
+      ],
+      "endpoint": "eefcbbbc811a0819575b14dc76766063038e57df7bf50da3db7a32e3027d61be",
+      "length": 100,
+      "retry": false,
+      "size": 9731236,
+      "witness": "813b128e030b54e74b4984a89b39960f38ecabbc585684d0761c0e7ac34a99f7",
+      "year": 150000
+    },
+    {
+      "attempts": [
+        {
+          "first": "rust",
+          "gmp": 0.018157,
+          "rust": 0.015502
+        }
+      ],
+      "endpoint": "e7436129447a4a97763719e3d06f606f870d544ebf3c4fde24b440cbffa199bf",
+      "length": 100,
+      "retry": true,
+      "size": 534968,
+      "witness": "2edaebfbd388c1906d160f94a2b7bfbabfeee09c445e014a4ae301b2c01f8e34",
+      "year": 150000
+    },
+    {
+      "attempts": [
+        {
+          "first": "gmp",
+          "gmp": 0.272049,
+          "rust": 0.196575
+        },
+        {
+          "first": "rust",
+          "gmp": 0.318564,
+          "rust": 0.20387
+        },
+        {
+          "first": "gmp",
+          "gmp": 0.296618,
+          "rust": 0.231372
+        },
+        {
+          "first": "rust",
+          "gmp": 0.320757,
+          "rust": 0.215142
+        }
+      ],
+      "endpoint": "ef24cb3d8dd0969702998078e0ed967aada7984472d99af26bf3c68064c7723e",
+      "length": 100,
+      "retry": false,
+      "size": 10038676,
+      "witness": "1de26cd1952c3ec90d6171113e6ae1627c3292c6b1311a3dd0ebf0045aa99a6f",
+      "year": 85000000
+    },
+    {
+      "attempts": [
+        {
+          "first": "gmp",
+          "gmp": 0.021383,
+          "rust": 0.019021
+        }
+      ],
+      "endpoint": "283ab4c49c7cc720e5f4c1a5a39777423296a622a07592bb011811f478d45f51",
+      "length": 100,
+      "retry": true,
+      "size": 534968,
+      "witness": "4e5c8d819ef39e72dd9a62ab30a9426abf1e3fb13d507177bb8f5f7a7ef5d4a3",
+      "year": 85000000
+    },
+    {
+      "attempts": [
+        {
+          "first": "rust",
+          "gmp": 0.300745,
+          "rust": 0.210019
+        },
+        {
+          "first": "gmp",
+          "gmp": 0.293374,
+          "rust": 0.270951
+        },
+        {
+          "first": "rust",
+          "gmp": 0.298639,
+          "rust": 0.271141
+        },
+        {
+          "first": "gmp",
+          "gmp": 0.276798,
+          "rust": 0.253745
+        }
+      ],
+      "endpoint": "40a7edd723984cd7b8b88601e192e616d0cb5bcdce9ac612c8af25913d2d7b2a",
+      "length": 100,
+      "retry": false,
+      "size": 10131016,
+      "witness": "d9717fed516d600dd8994010d6e21a1a656cb98f12dbcbfef80faf75b2fb1336",
+      "year": 99975000
+    },
+    {
+      "attempts": [
+        {
+          "first": "rust",
+          "gmp": 0.028504,
+          "rust": 0.016613
+        }
+      ],
+      "endpoint": "034888d382c5b36207e967d1b3051bee64229eb75d188bf4af885be892c88b2b",
+      "length": 100,
+      "retry": true,
+      "size": 527948,
+      "witness": "f92330dca073bfcab6531756a7f0b82b0c64785eee5b259e36c003bcf7339b9a",
+      "year": 99975000
+    }
+  ],
+  "sources": {
+    "bench/cases.json": "e35957f56a888bf63c211da6613efa59e95e0d2e68c1613b49c64a641edfb7fa",
+    "c/emit.c": "d0be3fe9cdd9f9f4d18810a87f879616d03dbc9c1790b8352aa5c0d4f99ac0b0",
+    "c/offer.c": "fb1b41596e0865443706623212a61a61cd82fddefdc347e0aa10acb89e9102ed",
+    "c/offer.h": "67c23ace9522da92cbffa2fcae7c3023f80d23dd7c962dab2f6e8f59bd033d07",
+    "checkpoints/march.c": "88f5414fde3bdfd9d7e68f5e26935aa54857aa319cf489e057f5c739ebd829e9",
+    "proposal.py": "27db542fc4ce872f12515cd2119186340888f9afdb5d6df088abd3ceef4e2ffb",
+    "rust/bridge.c": "d355197548735ecba110a27b240c5f7c186e4a552bdcf7e6956e549286758a8f",
+    "rust/check.py": "31ca6be5d09e85a43aa3f73708be9a7da0d7ecb71aadfb5ad2ed2ac94b4b7aa1",
+    "rust/test.c": "16ad3d80705cf49ddb790c3a7e376c8b6f7ec12e2220214cab56e759ff0e95fa",
+    "rust/variation.rs": "23100883cb2e10a31108d6606ba0c52131b6f86fdd68412d457939a98f4c00ed"
+  },
+  "steps": 128
+}

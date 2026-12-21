@@ -97,6 +97,7 @@ def main():
     summary = summarize(samples)
     print(summary)
     put(a.out, dict(engine=e.key, cases=sha(a.cases), program=sha(Path(__file__)),
+                    external_generator=e.proposer,
                     renderer=sha(Path(render.__file__)), rounds=a.rounds,
                     measurements=samples, summary=summary))
 

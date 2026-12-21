@@ -43,7 +43,8 @@ def smoke(e):
 def details(plan):
     s = plan.shape
     return dict(plan=plan.key, stages=s.jobs, ticks_each_way=s.ticks,
-                target_years_each_way=s.ticks/4, shape=vars(s))
+                target_years_each_way=s.ticks/4, shape=vars(s),
+                external_generator=plan.engine.proposer)
 
 
 def cli():
@@ -58,6 +59,8 @@ def cli():
         if name == "build":
             cmd.add_argument("--kam", type=Path, default=HERE.parents[2])
             cmd.add_argument("--with-c", action="store_true")
+            cmd.add_argument("--with-rust", action="store_true",
+                             help="include C/GMP with the optional Rust variation step")
         if name == "prepare":
             cmd.add_argument("--million-years", type=int, required=True, choices=[1, 10, 100, 1000, 10000],
                              help="select theorem and tolerances, duration comes from --pieces")
@@ -83,9 +86,10 @@ def execute(args):
     check_examples()
     a = args.action
     if a == "build":
-        engine.build(args.kam, args.engine, args.with_c)
+        engine.build(args.kam, args.engine, args.with_c, args.with_rust)
         e = Engine(args.engine, audit=True)
-        return dict(engine=e.key, compiled=len(e.data["modules"]), with_c=e.emit is not None)
+        return dict(engine=e.key, compiled=len(e.data["modules"]), with_c=e.emit is not None,
+                    with_rust=e.data["with_rust"])
     if a == "smoke":
         return smoke(Engine(args.engine, audit=True))
     if a == "prepare":

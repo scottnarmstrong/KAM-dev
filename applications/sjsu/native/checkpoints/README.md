@@ -9,6 +9,8 @@ python3 -I checkpoints/tools.py --out "$work/propose"
 python3 -I checkpoints/test.py --engine "$work/engine" --tools "$work/propose"
 ```
 
+The [optional Rust variation step](../rust/README.md) is available in the endpoint generator. Add `--with-rust` to `checkpoints/tools.py` when building a new directory. Changing the generator invalidates in-progress corrections that use the old tool identity.
+
 Set `GMP_CFLAGS` and `GMP_LIBS` if needed. The test uses three one-year pieces per direction at each of the 10, 100, 1,000 and 10,000 million-year settings. It also runs the fast pilot for 5,000 years each way from existing checkpoints. It simulates arrays locally, including out-of-order batches, omissions, restarts, altered rows, the wrong velocity sign and a failed terminal comparison. It has no scheduler access requirement.
 
 ## Choose a starting point

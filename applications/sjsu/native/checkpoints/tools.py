@@ -11,41 +11,41 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+import proposal
 from engine import get, need, put, sha, stamp
 from plan import BLOCK, ROW, pack, unpack
 
 
-def inputs():
-    files = ("march.c", "pilot.cpp", "step.hpp", "initial.h", "fixed.hpp",
-             "../c/offer.c", "../c/offer.h")
+def inputs(with_rust):
+    files = ["tools.py", "march.c", "pilot.cpp", "step.hpp", "initial.h", "fixed.hpp"]
+    files += ["../" + name for name in proposal.sources(with_rust)]
     return {f: sha(HERE/f) for f in files}
 
 
-def build(dest):
+def build(dest, with_rust=False):
     dest = dest.resolve()
     need(not dest.is_relative_to(HERE.parent), "build outside the proof library")
     dest.mkdir(parents=True)
     env = lambda name, default="": shlex.split(os.environ.get(name, default))
-    c = env("CC", "cc") + ["-std=c11", "-O3", "-Wall", "-Wextra"] + env("GMP_CFLAGS")
     cpp = env("CXX", "c++") + ["-std=c++20", "-O3", "-Wall", "-Wextra"]
     cpp += env("PILOT_CXXFLAGS") + ["-ffp-contract=off", "-fwrapv"]
-    source = inputs()
-    commands = [
-        c + ["march.c", "../c/offer.c", "-o", str(dest/"march")] + env("GMP_LIBS", "-lgmp"),
-        cpp + ["pilot.cpp", "-o", str(dest/"pilot")],
-    ]
+    source = inputs(with_rust)
+    commands = proposal.commands(dest, "march", with_rust)
+    commands.append(cpp + ["checkpoints/pilot.cpp", "-o", str(dest/"pilot")])
     for cmd in commands:
-        subprocess.run(cmd, check=True, cwd=HERE)
+        subprocess.run(cmd, check=True, cwd=proposal.HERE)
     binaries = {f: sha(dest/f) for f in ("march", "pilot")}
-    need(inputs() == source, "sources changed")
-    put(dest/"tools.json", dict(inputs=source, bins=binaries, commands=commands))
+    need(inputs(with_rust) == source, "sources changed")
+    put(dest/"tools.json", dict(inputs=source, bins=binaries, commands=commands,
+                                with_rust=with_rust))
 
 
 class Tools:
     def __init__(self, path):
         self.home = path.resolve()
         ref = get(self.home/"tools.json")
-        need(ref["inputs"] == inputs(), "proposal code changed")
+        need(type(ref.get("with_rust")) is bool and ref["inputs"] == inputs(ref["with_rust"]),
+             "proposal code changed")
         need(ref["bins"] == {n: sha(self.home/n) for n in ("pilot", "march")},
              "changed proposal binary")
         self.key = stamp(ref)
@@ -86,6 +86,8 @@ def limits(length):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--with-rust", action="store_true",
+                   help="use Rust for the variation step of the endpoint proposer")
     a = p.parse_args()
-    build(a.out)
+    build(a.out, a.with_rust)
     print("Proposal tools", Tools(a.out).key)

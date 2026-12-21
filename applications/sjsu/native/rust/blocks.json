@@ -1,0 +1,38 @@
+{
+  "10": [
+    {
+      "bytes": 711486920,
+      "cpu": 14.348074,
+      "endpoint": "3008cc6c71b9ac5dea8312ae6f942b397fc3d2cb2b58f61949bf834be57ce676",
+      "name": "SJSUNative.SF0To10000",
+      "wall": 14.629246,
+      "witness": "dc25e8dbdce928a65bfa1e79b16b91aa8fcfd5cb1214b965c02420a9707149ba"
+    },
+    {
+      "bytes": 710670980,
+      "cpu": 16.903182,
+      "endpoint": "6bac9193a8b194ff8c87e13d10facd7c8471cc4086fa67df82c35cebc2bcb452",
+      "name": "SJSUNative.SB0To10000",
+      "wall": 17.620024,
+      "witness": "13ccc1d3bddf21db09768817d4c7fefedfeabc8b421eb7eba19c0fe8a5773f85"
+    }
+  ],
+  "100": [
+    {
+      "bytes": 782420600,
+      "cpu": 19.119617,
+      "endpoint": "46a91ab287639b7b1203ffca8bad74f6274818ca0b0046eff41d6b8b776b36b6",
+      "name": "SJSUNative.SF0To10000",
+      "wall": 19.348909,
+      "witness": "9667b74c01ff371cc6626b0ef72e791c1f2e4e5bfd68d28b49d06442a1238389"
+    },
+    {
+      "bytes": 782024780,
+      "cpu": 19.902483,
+      "endpoint": "5d8369edcedf252f146f7039259c495b88695d3f1a806aa13683a860942c0d25",
+      "name": "SJSUNative.SB0To10000",
+      "wall": 20.527874,
+      "witness": "d18af86b0dbdf37a8decc25973ff6f2b10f0bfd75467708742ae37cec7defc5e"
+    }
+  ]
+}

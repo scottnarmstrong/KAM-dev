@@ -115,6 +115,12 @@ The optional test runs an entire mixed proof through ±1.5 years, checks repeata
 
 In four complete blocks at the 100-million-year settings the proposal file occupied 781–783 MB per worker. We observed up to 2.35 GB of local scratch use and about 2.7 GiB of resident memory during the block jobs. The default direct method avoids this transfer. Measure the requirements of both methods and the final assembly at your site.
 
+### Optional Rust acceleration
+
+The [Rust producer](rust/README.md) speeds up the variation recurrence in the C/GMP executable. Build a fresh engine with `--with-rust` and prepare with `--method c`. A separate switch on `checkpoints/tools.py` enables the same recurrence for endpoint generation. Both programs fall back to GMP when a coefficient is too large.
+
+The paired short tests saved 22.8% and 24.2% of **proposal** CPU time at the 10-million-year and 100-million-year settings. Most proof time is in Lean. Keep the [full-block estimates](bench/README.md) separate from the generator timings.
+
 ## Faster interval tests
 
 For lengths `10`, `100`, `1000` and `10000`, add `--symmetric` to `sjsu.py prepare` for a **new plan**. The option works with all proposal methods. It keeps the original segment statements and the same endpoints. The fixed million-year schedule has a separate checker.
