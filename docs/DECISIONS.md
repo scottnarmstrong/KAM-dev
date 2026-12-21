@@ -669,10 +669,23 @@ Owner rulings are marked *(Scott)*. Orchestrator decisions are revisable unless 
     the source lint's ban on these constructs stays in force everywhere else, and such a result is never frozen, sealed
     or counted among the sealed theorems. Its trust base is the kernel plus the Lean compiler, the C compiler and the
     runtime's big-number arithmetic.
-  - **Now:** the native-checked SJSU certificate (branch `codex/sjsu-native-certificate-20261107` of
-    `lemma-farm/KAM-dev`) stays in that repository for now. The README describes it as an experimental route; nothing
-    of it is merged.
-  - **When it lands later:** the representation-independent `numerical_certificate` interface and its soundness proof
+  - **Original placement, superseded by D78.** Jaume's native-checked SJSU certificate on branch
+    `codex/sjsu-native-certificate-20261107` of `lemma-farm/KAM-dev` was left in that repository at the time.
+  - **When incorporating Jaume's work,** the representation-independent `numerical_certificate` interface and its soundness proof
     (standard axioms) may go into core; the native proof goes into its own opt-in library; the runtime speedups are
     added alongside the existing engine instead of rewriting the modules the sealed SJSU proof depends on; commits
     credit the author with a `Co-authored-by:` line.
+
+- **D78 (2026-12-21, 14:13 UTC) Keep SJSU native proofs in KAM-dev.** Scott approved changing D77's
+  placement decision. Its trust and sealing rules continue to apply.
+  - Publish the Lean `native_decide` proofs, reproducible inputs or input generators, and cluster driver
+    under `applications/sjsu/native/`. The opt-in library is `SJSUNative`. Keep build products, worker
+    scratch files and large intermediate computations out of Git.
+  - Allow `native_decide` only in `applications/sjsu/native/SJSUNative/`. Keep the other source checks,
+    including the bans on direct uses of `ofReduceBool` and `ofReduceNat`. Core, standard-axiom
+    applications, frozen statements and sealed proofs must never import this library.
+  - Report compiler assumptions alongside the usual axioms. The native tier relies on the Lean and C
+    compilers and runtime arithmetic, including GMP. It contributes no sealed results. The existing
+    sealed secular theorem is unchanged.
+  - This decision also covers the independent full Newtonian calculation. It does not record a merge
+    of Jaume's secular branch. Credit his contributions as specified in D77 when incorporating them.
