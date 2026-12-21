@@ -135,6 +135,8 @@ It requires two checked paths of 40 billion quarter years, starting at the same 
 
 This version and the rational calculation on the finer grid above use different local error tests. The [cluster driver](../native/README.md#prepare-a-longer-run) selects the integer version with `--million-years 10000`.
 
+An optional [reader](SJSUFull/Refined/Reader.lean) accepts high-precision weight proposals from C/GMP. The [soundness proof](SJSUFull/Refined/Result.lean) reconstructs the original interval condition for the supplied polynomials. It reaches the same physical conclusion with the same radius. See [measurements and replay commands](../native/refined/README.md). The implication uses standard axioms. Each numerical block uses `native_decide`.
+
 ## Checking supplied coefficients on a cluster
 
 [RunSpan.lean](RunSpan.lean) can try all four longer tests on a short sample. From this application directory after the build, try

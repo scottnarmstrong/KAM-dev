@@ -24,7 +24,10 @@ SETTINGS = {
 RESERVE_RULES = "(long ⟨400000,26000000000⟩)"
 
 
-def settings(length, reserve):
+def settings(length, reserve, refined=False):
+    if refined:
+        need(length == 10000 and not reserve, "refined weights require the ten-billion-year plan")
+        return "SJSUFeed.Refined.rules", None, "SJSUFeed.Refined.region", 34
     if reserve:
         need(length == 1000, "the second inverse limit is for a billion years only")
         return RESERVE_RULES, "Giga.trial", "reserveRegion", 32
@@ -54,16 +57,21 @@ open SJSUTaylor SJSUReplay SJSUFeed
 """ + tick("left", x) + tick("right", y)
 
 
-def leaf(length, side, lo, hi, x, y, method, *, symmetric=False, reserve=False, batched=False):
+def leaf(length, side, lo, hi, x, y, method, *, symmetric=False, reserve=False, batched=False,
+         refined=False):
     tag = label(side, lo, hi)
     need(hi <= length * 4000000 and (hi-1)//10000 == lo//10000, "span crosses a block")
-    r, trial, _, _ = settings(length, reserve)
+    r, trial, _, _ = settings(length, reserve, refined)
     rev = str(side == "B").lower()
     line = f"{rev} {lo} {hi-lo} left right"
     need(method in ("direct", "c"), "proposal method")
     imports = "public import SJSUNative.DirectPath\npublic meta import SJSUNative.DirectPath\n"
     if length == 10000:
         imports += "public import SJSUFull.TenGyr.Rules\npublic meta import SJSUFull.TenGyr.Rules\n"
+    if refined:
+        need(method == "c" and not symmetric and not batched, "invalid refined method")
+        imports += ("public import SJSUFull.Refined.Reader\n"
+                    "public meta import SJSUFull.Refined.Reader\n")
     tested = r
     proof = ""
     need(not (symmetric and batched), "select one implementation")
@@ -109,16 +117,18 @@ def append(names, reserve=False):
             "\n      " + append(names[i:], reserve) + ")")
 
 
-def node(length, side, limits, x, y, *, reserve=False):
+def node(length, side, limits, x, y, *, reserve=False, refined=False):
     lo, hi = limits[0], limits[-1]
     need(len(limits) >= 3, "a join needs at least two children")
     names = [label(side, i, j) for i, j in zip(limits, limits[1:])]
     tag = label(side, lo, hi)
-    r = settings(length, reserve)[0]
+    r = settings(length, reserve, refined)[0]
     rev = str(side == "B").lower()
     imports = "public import SJSUFull.Feed.Join\n" + "".join("import " + n + "\n" for n in names)
     if length == 10000:
         imports += "public import SJSUFull.TenGyr.Rules\n"
+    if refined:
+        imports += "public import SJSUFull.Refined.Reader\n"
     if reserve:
         imports += "public import SJSUFull.Reserve.Relax\n"
     s = header(tag, imports, x, y)
@@ -131,12 +141,14 @@ end {tag}
     return tag, s
 
 
-def conclusions(length, ticks, *, reserve=False):
+def conclusions(length, ticks, *, reserve=False, refined=False):
     need(0 < ticks <= length * 4000000, "length outside the design")
-    r, _, result, exponent = settings(length, reserve)
+    r, _, result, exponent = settings(length, reserve, refined)
     f, b = [label(side, 0, ticks) for side in "FB"]
     tag = f"SJSUNative.Bound{length}At{ticks}"
     result_module = "SJSUFull.TenGyr.Result" if length == 10000 else "SJSUFull.Feed.Window"
+    if refined:
+        result_module = "SJSUFull.Refined.Result"
     if reserve:
         result_module = "SJSUFull.Reserve.Result"
         r = "(long Giga.reserve)"

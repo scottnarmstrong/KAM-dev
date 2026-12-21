@@ -1,0 +1,66 @@
+{
+  "batched": [
+    {
+      "compiler": 328.709609,
+      "cpu": 347.445993,
+      "generator": 18.736384,
+      "name": "SJSUNative.SF0To10000",
+      "report": "4c8bd5d9e8619deeaaa877016278216c7eb7117782488efe021dc5f99b4bbfda",
+      "source": "ea1b73e016bce0285a777a677e1e4d1f840b5d0ce536b809a6ec83c88d543ea4",
+      "witness": "47cde0c4a15de26a33429ef5a4420569b308dd32a15a44c74e0292e81b6a83af"
+    },
+    {
+      "compiler": 294.187367,
+      "cpu": 311.21016,
+      "generator": 17.022793,
+      "name": "SJSUNative.SB0To10000",
+      "report": "7447563694814273e572687b3dfe12d0a0ac49a306deb9dc343ff239d930a68d",
+      "source": "0faa4a129184ada4139fde1da696ad2d80cf78655cedd375f4bb49808cf97f30",
+      "witness": "b07715a97bb06c7b2f7c850664dbae9ce67aa581bc0220cc67d9860993574040"
+    },
+    {
+      "compiler": 7.789308,
+      "cpu": 7.789308,
+      "generator": 0,
+      "name": "SJSUNative.Bound10000At10000",
+      "report": "17bed8361477929a9f5a0c5a391d3d389fbfdaf89df510e9582a0532526af41f",
+      "source": "c096994b6606933621b0248602e8743393c61f0751d1af7b2f87a5f8e0dc1df7",
+      "witness": null
+    }
+  ],
+  "refined": [
+    {
+      "compiler": 237.886801,
+      "cpu": 267.406603,
+      "generator": 29.519802,
+      "name": "SJSUNative.SF0To10000",
+      "report": "4c8bd5d9e8619deeaaa877016278216c7eb7117782488efe021dc5f99b4bbfda",
+      "source": "5922e345b717a52c28072da2a674e02aaec34d021c1f51435ccc08de655bbfd5",
+      "witness": "aa08666879c1e863970f248fee8dd9df9f86be7e78513adac972ef8cfb5e4dc3"
+    },
+    {
+      "compiler": 261.231605,
+      "cpu": 287.766982,
+      "generator": 26.535377,
+      "name": "SJSUNative.SB0To10000",
+      "report": "7447563694814273e572687b3dfe12d0a0ac49a306deb9dc343ff239d930a68d",
+      "source": "2dd8674189117e6515359b317b04cfd6517d47cc4dca8973c2e9f06ab4c5b949",
+      "witness": "d864ce45303d088377b94803a0e7b1083a969bad985891ea592ce0957cfb5a0a"
+    },
+    {
+      "compiler": 6.691183,
+      "cpu": 6.691183,
+      "generator": 0,
+      "name": "SJSUNative.Bound10000At10000",
+      "report": "17bed8361477929a9f5a0c5a391d3d389fbfdaf89df510e9582a0532526af41f",
+      "source": "040757eb83c1aad365ca5ba99bce9281bf726dd808359323a412413f2ea90e8d",
+      "witness": null
+    }
+  ],
+  "settings": 10000,
+  "tables": {
+    "B": "40e1f6e5578b93909a9f6f5472cd442d1d6584b8a1bea218b46753f99d91f00c",
+    "F": "372b1e9392058708ef7ce3fa5895d26b235d06565e81d01bcfa8efd56c75a23c"
+  },
+  "years_each_way": 2500
+}

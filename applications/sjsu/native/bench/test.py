@@ -120,6 +120,21 @@ def test_symmetric():
     rejected(lambda: budget.estimate(1000, "unknown", 120))
 
 
+def test_refined():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "refined"))
+    import benchmark
+    original = benchmark.get(benchmark.HERE / "timings.json")
+    for field in ("report", "source", "witness", "compiler", "generator"):
+        edited = copy.deepcopy(original)
+        edited["refined"][0][field] = "" if field in ("report", "source", "witness") else 0
+        rejected(lambda: benchmark.check(edited))
+    seconds = sum(row["cpu"] for row in original["refined"][:2])/2
+    price = budget.estimate(10000, "rust-refined", None)
+    need(math.isclose(price["cpu_hours"], seconds*8000000/3600), "refined projection")
+    for n in (10, 100, 1000):
+        rejected(lambda: budget.estimate(n, "rust-refined", None))
+
+
 def test_batched():
     data = symmetric.grouped()
     for key, orig in data.items():
@@ -239,6 +254,7 @@ if __name__ == "__main__":
     test_records()
     test_symmetric()
     test_batched()
+    test_refined()
     test_billion()
     test_late()
     test_march()

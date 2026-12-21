@@ -154,6 +154,10 @@ python3 -I allocation/estimate.py --million-years 1000 --method rust-batched --w
 python3 -I bench/symmetric.py --batched --engine "$work/rust" --out "$work/grouped" --run 1000
 ```
 
+### Supplying higher precision weights
+
+For ten billion years, a [further comparison](../refined/README.md) moves one more proposal calculation to C/GMP. It has its own measurement and explicit options. The estimates above continue to use the same batched arithmetic and proposal method across all four settings.
+
 ## Repeat a small calibration
 
 [Build the engine with C support](../README.md#optional-cgmp-proposals) and assign `work` to a new scratch directory outside the checkout. The following **runs real proof jobs** and can take tens of minutes.

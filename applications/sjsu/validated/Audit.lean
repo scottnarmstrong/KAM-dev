@@ -983,3 +983,7 @@ public section
 #print axioms SJSUQuadratic.Stages.extend_step
 #print axioms SJSUQuadratic.Stages.finish
 #print axioms SJSUQuadratic.Stages.single
+
+#print axioms SJSUFeed.Refined.interval
+#print axioms SJSUFeed.Refined.ready
+#print axioms SJSUFeed.Refined.region

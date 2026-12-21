@@ -8,6 +8,7 @@ import tempfile
 
 import million
 import render
+import refined
 from engine import Engine, HERE, IMPORT, get, need, put, sha, stamp
 
 WIDTHS = (24,) * 12 + (16,) * 144
@@ -118,6 +119,7 @@ class Shape:
     symmetric: bool = False
     reserve: bool = False
     batched: bool = False
+    refined: bool = False
 
     def __post_init__(self):
         for x in [self.length, self.unit, self.count, self.fan]:
@@ -134,6 +136,10 @@ class Shape:
              "select one arithmetic implementation")
         need(type(self.reserve) is bool and (not self.reserve or self.length == 1000),
              "second inverse limit available for the billion-year design only")
+        need(type(self.refined) is bool, "expected a Boolean refined setting")
+        if self.refined:
+            need(self.length == 10000 and self.method == "c" and not self.batched
+                 and not self.symmetric, "use --refined with --million-years 10000 --method c")
         if self.length == 1:
             need(not (self.symmetric or self.batched), "the fixed schedule uses its own tests")
             need(self.unit == BLOCK and self.method == "direct", "use the embedded million-year plan")
@@ -197,6 +203,8 @@ class Shape:
 
 def prepare(home, engine, shape, tables):
     root = home.resolve()
+    if shape.refined:
+        engine = refined.attach(engine, audit=True)
     need(not root.exists(), "choose a fresh plan directory")
     need(not root.is_relative_to(engine.kam) and not root.is_relative_to(engine.home),
          "keep worker files outside checkout and engine")
@@ -227,6 +235,8 @@ class Plan:
         need(s["version"] == VERSION and s["driver"] == directory_hashes(), "changed driver")
         self.shape = Shape(**s["shape"])
         self.engine = Engine(Path(s["engine"]), audit=audit)
+        if self.shape.refined:
+            self.engine = refined.attach(self.engine, audit=audit)
         need(s["key"] == self.engine.key, "engine identity changed")
         if audit:
             need(project_digest(self.engine) == s["project"], "project imports changed")
@@ -260,7 +270,7 @@ class Plan:
         if not p.side:
             if s.length == 1:
                 return million.conclusions(s.count)
-            return render.conclusions(s.length, s.ticks, reserve=s.reserve)
+            return render.conclusions(s.length, s.ticks, reserve=s.reserve, refined=s.refined)
         cuts = [d.left for d in s.children(p)] + [p.right]
         if s.length == 1:
             data = million.block(p.side, p.left) if p.leaf else million.join(p.side, cuts)
@@ -269,8 +279,9 @@ class Plan:
             if p.leaf:
                 data = render.leaf(s.length, p.side, s.unit*p.left, s.unit*p.right,
                                    x, y, method, symmetric=s.symmetric,
-                                   reserve=s.reserve and carried_from is None, batched=s.batched)
+                                   reserve=s.reserve and carried_from is None, batched=s.batched,
+                                   refined=s.refined)
             else:
                 data = render.node(s.length, p.side, [s.unit*i for i in cuts], x, y,
-                                   reserve=s.reserve)
+                                   reserve=s.reserve, refined=s.refined)
         return *data, ["valid"]

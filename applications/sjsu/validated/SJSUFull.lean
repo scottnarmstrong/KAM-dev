@@ -35,6 +35,7 @@ public import SJSUFull.Batched.Equivalence
 public import SJSUFull.LongQuadratic.Result
 public import SJSUFull.Tensor.Result
 public import SJSUFull.Stages.Result
+public import SJSUFull.Refined.Result
 public import SJSUFull.Basis.PlanarBackward
 public import SJSUFull.Basis.PlanarForward
 public import SJSUFull.Basis.SpatialBackward

@@ -11,11 +11,12 @@ python3 -I allocation/test.py
 python3 -I allocation/estimate.py --million-years 100 --method c --workers 4096
 python3 -I allocation/estimate.py --million-years 1000 --method rust-symmetric --workers 4096
 python3 -I allocation/estimate.py --million-years 1000 --method rust-batched --workers 4096
+python3 -I allocation/estimate.py --million-years 10000 --method rust-refined --workers 4096
 python3 -I allocation/run.py script --out "$run" --workers 4096 --per-node 32 > "$work/steps.sh"
 bash -n "$work/steps.sh"
 ```
 
-The [two billion-year estimates](../bench/README.md#packing-four-coefficients) use different Lean arithmetic with the same Rust/C proposal algorithm. The method name in the calculator selects timing data. It does not configure the engine or prepare the plan.
+The [two billion-year estimates](../bench/README.md#packing-four-coefficients) use different Lean arithmetic with the same Rust/C proposal algorithm. The [ten-billion-year comparison](../refined/README.md) supplies high-precision gravitational coefficients from C/GMP. The method name in the calculator selects timing data. It does not configure the engine or prepare the plan.
 
 The last two commands print a shell script and check its syntax. Review it before running `bash "$work/steps.sh"` **inside an existing allocation**. The script requires `SLURM_JOB_ID`. It never calls `sbatch`. In this example the first stage needs 128 nodes with at least 32 suitable worker slots each. Omit `--per-node` if task placement comes from the allocation and site defaults.
 

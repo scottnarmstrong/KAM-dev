@@ -59,6 +59,8 @@ def cli():
         if name == "build":
             cmd.add_argument("--kam", type=Path, default=HERE.parents[2])
             cmd.add_argument("--with-c", action="store_true")
+            cmd.add_argument("--with-refined", action="store_true",
+                             help="also build a refined generator for ten billion years")
             cmd.add_argument("--with-rust", action="store_true",
                              help="include C/GMP with the optional Rust variation step")
         if name == "prepare":
@@ -70,6 +72,8 @@ def cli():
             cmd.add_argument("--method", choices=("direct", "c", "auto", "alternate"),
                              default="direct")
             arith = cmd.add_mutually_exclusive_group()
+            arith.add_argument("--refined", action="store_true",
+                               help="supply refined weights and use the batched ten-billion-year test")
             arith.add_argument("--symmetric", action="store_true",
                              help="use the proved equivalent interval test for longer plans")
             arith.add_argument("--batched", action="store_true",
@@ -95,15 +99,22 @@ def execute(args):
     check_examples()
     a = args.action
     if a == "build":
+        need(not args.with_refined or args.with_c or args.with_rust,
+             "choose --with-c or --with-rust for --with-refined")
         engine.build(args.kam, args.engine, args.with_c, args.with_rust)
         e = Engine(args.engine, audit=True)
+        if args.with_refined:
+            import refined
+            refined.build(e)
+            refined.attach(e, audit=True)
         return dict(engine=e.key, compiled=len(e.data["modules"]), with_c=e.emit is not None,
                     with_rust=e.data["with_rust"])
     if a == "smoke":
         return smoke(Engine(args.engine, audit=True))
     if a == "prepare":
         s = Shape(args.million_years, args.pieces, args.unit, args.fan, args.method,
-                  symmetric=args.symmetric, reserve=args.billion_reserve, batched=args.batched)
+                  symmetric=args.symmetric, reserve=args.billion_reserve, batched=args.batched,
+                  refined=args.refined)
         tabs = {d: path for d, path in [("F", args.forward), ("B", args.backward)] if path}
         return details(prepare(args.out, Engine(args.engine, audit=True), s, tabs))
     if a == "retain":

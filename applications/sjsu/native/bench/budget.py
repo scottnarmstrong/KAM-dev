@@ -18,7 +18,8 @@ from engine import need
 from plan import Shape
 from slurm import batches
 
-METHODS = (*blocks.METHODS, *(k + "-symmetric" for k in billion.KINDS), "rust-batched")
+METHODS = (*blocks.METHODS, *(k + "-symmetric" for k in billion.KINDS), "rust-batched",
+           "rust-refined")
 
 
 def batch_rounds(n, group, workers):
@@ -67,7 +68,14 @@ def estimate(years, method, seconds, **kw):
     if seconds is not None:
         source = "user-supplied CPU seconds per block"
     else:
-        if method == "rust-batched":
+        if method == "rust-refined":
+            need(years == 10000, "refined weights require the ten-billion-year tests")
+            sys.path.insert(0, str(HERE.parent / "refined"))
+            import benchmark
+            data = benchmark.get(benchmark.HERE / "timings.json")
+            benchmark.check(data)
+            rows = data["refined"][:2]
+        elif method == "rust-batched":
             data = symmetric.grouped()
             need(str(years) in data, "no calibration for this horizon, pass --seconds-per-block")
             rows = data[str(years)]["batched"]["leaves"]

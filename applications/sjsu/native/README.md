@@ -66,7 +66,7 @@ For the longer theorems each direction needs its own ordered file of proposed ch
 | 1000 | 1,000,000,000 | 400,000 | 800,000 | $10^{-31}$ |
 | 10000 | 10,000,000,000 | 4,000,000 | 8,000,000 | $10^{-34}$ |
 
-The long numerical premises remain open. Option `10000` uses the [integer checks for ten billion years](../validated/SJSUFull/TenGyr/Result.lean). It keeps the 160-bit state and 96-bit frame grids, and refines the inverse-cube calculations to 192 fractional bits inside Lean. The driver accepts either proposed C/GMP coefficients or coefficients from Lean. [HighTrace](../validated/SJSUFull/Long/HighTrace.lean) gives a separate comparison with different rational hypotheses.
+The long numerical premises remain open. Option `10000` uses the [integer checks for ten billion years](../validated/SJSUFull/TenGyr/Result.lean). It keeps the 160-bit state and 96-bit frame grids, and uses 192 fractional bits for the inverse-cube calculations. By default Lean computes these refined weights from the proposed position polynomial. A [faster option](refined/README.md) supplies the weights from C/GMP and checks them in Lean. It uses `--with-refined` at build time and `--method c --refined` when preparing a plan. [HighTrace](../validated/SJSUFull/Long/HighTrace.lean) gives a separate comparison with different rational hypotheses.
 
 To check the tightest settings on a small example, run `python3 -I test.py --engine "$work/engine" --million-years 10000` using an engine built with `--with-c`. This checks 1.5 years each way with both methods and joins the proofs. A full table would need four million pieces per direction. The final assembly and the accuracy of very late checkpoints have yet to be demonstrated at this scale.
 
