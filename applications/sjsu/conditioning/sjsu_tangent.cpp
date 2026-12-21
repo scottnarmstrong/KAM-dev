@@ -15,8 +15,9 @@
 //
 // The physical Sun-relative velocity is v_i = w_i / (1 + c_i) + sum_j sigma_j w_j.
 //
-// Integrator. SABA_n of Laskar and Robutel (2001) for H = A + B with B = T1 + U1, where the flow
-// of B over tau is replaced by T1(tau/2) U1(tau) T1(tau/2). Every factor is an exact flow, so the
+// Integrator. A symmetric splitting for H = A + B with B = T1 + U1: SABA_n of Laskar and Robutel
+// (2001) or ABA(8,6,4) of Blanes et al. (2013). The flow of B over tau is replaced by
+// T1(tau/2) U1(tau) T1(tau/2). Every factor is an exact flow, so the
 // map is symplectic and time-reversible, and its derivative (computed here factor by factor) is
 // symplectic for the form Omega = sum_i beta_i dq_i ^ dw_i up to rounding.
 //
@@ -275,28 +276,44 @@ static inline void kick_U1(double tau) {
     }
 }
 
-// ------------------------------------------------------------------ SABA_n step
-static int saba_n = 4;
-static double cA[8], dB[8];
+// ------------------------------------------------------------------ splitting step
+// A palindromic sequence A(cA[0]) B(dB[0]) A(cA[1]) ... B(dB[nB-1]) A(cA[nB]).
+// Schemes 1 to 4 are SABA_n of Laskar and Robutel (2001), with error of order
+// eps h^(2n) + eps^2 h^2. Scheme 864 is ABA(8,6,4) of Blanes, Casas, Farres, Laskar, Makazaga and
+// Murua (2013), with error of order eps h^8 + eps^2 h^6 + eps^3 h^4 when B is an exact flow. Here B
+// is the symmetric product T1 U1 T1, which adds a term of order eps^3 h^2.
+static int nB = 4;
+static double cA[16], dB[16];
 
-static void setup_saba(int n) {
-  saba_n = n;
-  if (n == 1) { cA[0] = cA[1] = 0.5; dB[0] = 1.0; }
+static void setup_scheme(int n) {
+  if (n == 1) { nB = 1; cA[0] = cA[1] = 0.5; dB[0] = 1.0; }
   else if (n == 2) {
+    nB = 2;
     cA[0] = cA[2] = 0.5 - std::sqrt(3.0) / 6.0; cA[1] = std::sqrt(3.0) / 3.0; dB[0] = dB[1] = 0.5;
   } else if (n == 3) {
+    nB = 3;
     cA[0] = cA[3] = 0.5 - std::sqrt(15.0) / 10.0; cA[1] = cA[2] = std::sqrt(15.0) / 10.0;
     dB[0] = dB[2] = 5.0 / 18.0; dB[1] = 4.0 / 9.0;
   } else if (n == 4) {
+    nB = 4;
     const double s30 = std::sqrt(30.0);
     const double p = std::sqrt(525.0 + 70.0 * s30), m = std::sqrt(525.0 - 70.0 * s30);
     cA[0] = cA[4] = 0.5 - p / 70.0; cA[1] = cA[3] = (p - m) / 70.0; cA[2] = m / 35.0;
     dB[0] = dB[3] = 0.25 - s30 / 72.0; dB[1] = dB[2] = 0.25 + s30 / 72.0;
+  } else if (n == 864) {
+    nB = 7;
+    const double a[4] = {0.0711334264982231177779387300061549964174, 0.241153427956640098736487795326289649618,
+                         0.521411761772814789212136078067994229991, -0.333698616227678005726562603400438876027};
+    const double b[3] = {0.183083687472197221961703757166430291072, 0.310782859898574869507522291054262796375,
+                         -0.0265646185119588006972121379164987592663};
+    for (int k = 0; k < 4; k++) cA[k] = cA[7 - k] = a[k];
+    for (int k = 0; k < 3; k++) dB[k] = dB[6 - k] = b[k];
+    dB[3] = 1.0 - 2.0 * (b[0] + b[1] + b[2]);
   } else { std::fprintf(stderr, "unsupported scheme %d\n", n); std::exit(2); }
 }
 
 static inline void step(double h) {
-  for (int k = 0; k < saba_n; k++) {
+  for (int k = 0; k < nB; k++) {
     const double ta = cA[k] * h;
     for (int i = 0; i < NP; i++) kepler(i, ta);
     const double tb = dB[k] * h;
@@ -304,7 +321,7 @@ static inline void step(double h) {
     kick_U1(tb);
     drift_T1(0.5 * tb);
   }
-  const double ta = cA[saba_n] * h;
+  const double ta = cA[nB] * h;
   for (int i = 0; i < NP; i++) kepler(i, ta);
 }
 
@@ -451,7 +468,7 @@ int main(int argc, char** argv) {
   std::fclose(f);
   if (ncol != 0 && ncol != MAXC) { std::fprintf(stderr, "ncol must be 0 or %d\n", MAXC); return 2; }
   setup_system(kappa, cv.data());
-  setup_saba(scheme);
+  setup_scheme(scheme);
   for (int i = 0; i < NP; i++)
     for (int d = 0; d < D; d++) { q[i][d] = qv[i * D + d]; w[i][d] = wv[i * D + d]; }
   for (int r = 0; r < K; r++)
