@@ -45,6 +45,7 @@ def basic():
     rejected(lambda: Shape(100, 40001))
     rejected(lambda: Shape(10, 4, 3))
     rejected(lambda: Shape(1000, 0))
+    rejected(lambda: Shape(10000, 4000001))
     rejected(lambda: Shape(1, 1, method="c"))
     for n in (1, 2, 3, 5, 15, 16, 17, 33, 99, 131, 255, 257, 400):
         for fan in (2, 3, 8, 16, 64):
@@ -58,7 +59,7 @@ def basic():
                         need(js == s.leaves(p), "gaps, overlaps or incorrect order")
                         need(2 <= len(children) <= s.fan, "bad arity")
             rejected(lambda: s.part(s.depth+1, 1))
-    for years, n in [(10, 4000), (100, 40000), (1000, 400000)]:
+    for years, n in [(10, 4000), (100, 40000), (1000, 400000), (10000, 4000000)]:
         s = Shape(years, n)
         need(s.jobs[0] == 2*n and s.jobs[-1] == 1, "production counts")
         for level, count in enumerate(s.jobs[:-1]):
@@ -98,13 +99,13 @@ def negative_checks(plan):
     print("PASS rejected damaged code, proof, log, inputs, duplicate and unexpected assumptions")
 
 
-def small(e):
+def small(e, length):
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
-        spec = Shape(10, 3, unit=2, fan=2, method="alternate")
+        spec = Shape(length, 3, unit=2, fan=2, method="alternate")
         paths = demo.tables(e, base / "input", spec.length, spec.count, spec.unit)
-        rejected(lambda: prepare(base / "short", e, Shape(10, 4), paths))
-        rejected(lambda: prepare(base / "excess", e, Shape(10, 2), paths))
+        rejected(lambda: prepare(base / "short", e, Shape(length, 4), paths))
+        rejected(lambda: prepare(base / "excess", e, Shape(length, 2), paths))
         home = base / "run"
         plan = prepare(home, e, spec, paths)
         rejected(lambda: jobs.run(plan, spec.depth+1, 0))
@@ -123,7 +124,9 @@ def small(e):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", type=Path)
+    parser.add_argument("--million-years", type=int, choices=sorted(render.SETTINGS), default=10,
+                        help="settings for the optional 1.5-year proof")
     opt = parser.parse_args()
     basic()
     if opt.engine:
-        small(Engine(opt.engine, audit=True))
+        small(Engine(opt.engine, audit=True), opt.million_years)

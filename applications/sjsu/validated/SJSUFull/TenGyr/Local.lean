@@ -1,0 +1,50 @@
+/-
+Copyright (c) 2026. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+public import SJSUFull.TenGyr.Forces
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+
+/-! Reduced numerical conditions imply the continuous path tests. -/
+
+public section
+noncomputable section
+namespace SJSUPacked.TenGyr
+open Set SJSUAnalysis SJSUAnalysis.Edge
+open SJSUPacked.SumTest (Squares first)
+
+structure Probes (g : ℤ) (m : Masses) (x : Track) (y : Table) (p : Family)
+    (b : Squares) : Prop where
+  stateGrid : OnGrid x 80 165
+  frameGrid : ∀ i, OnGrid (y i) 48 99
+  tests : EdgeSums x g b p
+  trajectory : ∀ i a, positionSum x p m i a = true
+  transport : ∀ j i a, tangentSum (y j) p m i a = true
+
+variable {x : Track} {y : Table} {p : Family} {g : ℤ} {κ : ℝ} {a : Masses} {b : Squares}
+
+theorem Probes.valid (h : Probes g a x y p b) (hk : κ ∈ Icc (39:ℝ) 40)
+    (hg : |κ - (g:ℝ)/2^160| ≤ 1/2^160) (hm : ∀ i, (a i).natAbs ≤ 2^160) :
+    PathTests κ (mass a) tenGyrTolerance (edges b p) (stepPath x y) := by
+  refine ⟨fun t _ ↦ (arc_deriv x 160 t).hasDerivWithinAt,?_,
+    fun t _ w ↦ (step_deriv x y t w).hasDerivWithinAt,h.tests.pass h.stateGrid rfl hk hg,
+    fun _ ht ↦ center_pass h.stateGrid h.tests hm h.trajectory rfl rfl ht,?_,?_⟩
+  · exact fun t _ ↦ (atTime_deriv (speed (speed x)) 160 t).continuousAt.continuousWithinAt
+  · intro t ht w
+    change ‖(combine (fun i ↦ arc (y i) 96 t) w).1‖ ≤ _
+    rw [combine_fst]
+    exact (combined_bound (z := fun i ↦ atTime (y i) 96 t)
+      (fun i ↦ Ten.position_col (h.frameGrid i) ht) w).trans_eq
+      (by norm_num [tenGyrTolerance])
+  intro t ht w
+  change ‖approximateTangent (family x p) (mass a) t (combine (fun i ↦ arc (y i) 96 t) w).1 -
+    combine (fun i ↦ atTime (speed (speed (y i))) 96 t) w‖ ≤ _
+  rw [combine_fst,tilt_sum,combined_sub]
+  apply (combined_bound (r := 1/10^24) _ w).trans
+  · exact mul_le_mul_of_nonneg_right (by norm_num [tenGyrTolerance]) (norm_nonneg w)
+  exact fun i ↦ column_pass (h.frameGrid i) h.tests hm (h.transport i) ht
+
+end SJSUPacked.TenGyr
+end

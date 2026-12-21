@@ -17,6 +17,7 @@ public import SJSUFull.Fast.Result
 public import SJSUFull.Giga.Grouping
 public import SJSUFull.Giga.Result
 public import SJSUFull.Feed.Window
+public import SJSUFull.TenGyr.Result
 public import SJSUFull.Long.HighTrace
 public import SJSUFull.Shift.Planar
 public import SJSUFull.Shift.Spatial

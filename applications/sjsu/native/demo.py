@@ -24,7 +24,7 @@ def example(e, side):
 
 
 def tables(e, home, length, pieces, unit):
-    need(length in (10, 100, 1000) and pieces > 0 and 1 <= unit <= 10000 and
+    need(length in (10, 100, 1000, 10000) and pieces > 0 and 1 <= unit <= 10000 and
          10000 % unit == 0 and pieces*unit <= 10000, "demo must fit in a single block")
     files = {}
     home.mkdir(parents=True)

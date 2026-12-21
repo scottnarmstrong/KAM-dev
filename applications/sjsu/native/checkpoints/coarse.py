@@ -82,7 +82,7 @@ def fit(e, tools, root, side, length, count, span=2500, chunk=400, cycles=4,
         os.environ[env] = "1"
     import balance
     import numpy as np
-    need(length in (10, 100, 1000) and side in ("F", "B"), "bad plan")
+    need(length in (10, 100, 1000, 10000) and side in ("F", "B"), "bad plan")
     need(span >= 1 and 2500 % span == 0 and 1 <= count and count*span <= length*1000000,
          "invalid duration or sample spacing")
     need(chunk > 0 and cycles >= 0 and spacing > 0 and sample_limit > 1, "bad sampling options")
@@ -145,7 +145,7 @@ if __name__ == "__main__":
     p.add_argument("--tools", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--side", required=True, choices=["F", "B"])
-    p.add_argument("--million-years", type=int, required=True, choices=[10, 100, 1000])
+    p.add_argument("--million-years", type=int, required=True, choices=[10, 100, 1000, 10000])
     p.add_argument("--pieces", type=int, required=True)
     p.add_argument("--span", type=int, default=2500, help="years per piece, normally 2500")
     p.add_argument("--chunk", type=int, default=400, help="pieces between saved pilot restarts")

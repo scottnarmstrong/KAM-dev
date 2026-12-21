@@ -9,7 +9,7 @@ python3 -I checkpoints/tools.py --out "$work/propose"
 python3 -I checkpoints/test.py --engine "$work/engine" --tools "$work/propose"
 ```
 
-Set `GMP_CFLAGS` and `GMP_LIBS` if needed. The test uses three one-year pieces per direction at each of the 10, 100 and 1,000 million-year settings. It also runs the fast pilot for 5,000 years each way from existing checkpoints. It simulates arrays locally, including out-of-order batches, omissions, restarts, altered rows, the wrong velocity sign and a failed terminal comparison. It has no scheduler access requirement.
+Set `GMP_CFLAGS` and `GMP_LIBS` if needed. The test uses three one-year pieces per direction at each of the 10, 100, 1,000 and 10,000 million-year settings. It also runs the fast pilot for 5,000 years each way from existing checkpoints. It simulates arrays locally, including out-of-order batches, omissions, restarts, altered rows, the wrong velocity sign and a failed terminal comparison. It has no scheduler access requirement.
 
 ## Choose a starting point
 
@@ -61,7 +61,7 @@ python3 -I checkpoints/test.py --engine "$work/engine" --tools "$work/propose" -
 
 ## Pilot and parallel corrections
 
-This example prepares **5,000 years each way** with the 100-million-year tolerances. The number of pieces per direction for a full run is 4,000 at 10 million years, 40,000 at 100 million and 400,000 at one billion. Use a fresh directory for each design and duration. Save identical paths on every node.
+This example prepares **5,000 years each way** with the 100-million-year tolerances. The number of pieces per direction for a full run is 4,000 at 10 million years, 40,000 at 100 million, 400,000 at one billion and 4,000,000 at ten billion. Use a fresh directory for each design and duration. Save identical paths on every node.
 
 ```sh
 m=100
@@ -100,11 +100,11 @@ done
 1. [The pilot](pilot.cpp) proposes the orbit and samples a variational matrix. [The fit](balance.py) uses a singular value decomposition, column scalings and shears to reduce its largest absolute row sum while controlling a sampled inverse norm. The initial matrix is rounded to a dyadic grid. These are sample diagnostics. A peak between samples can invalidate the fit.
 2. Pass zero independently integrates each piece from its proposed state with frame $2^{-14}I$. Scaling the terminal frame by $2^{14}$ gives a proposed derivative $A_i$ across that piece. Subsequent passes start with the actual proposed frames.
 3. [The merge](shooting.py) compares actual endpoints with the next starts. When correction is needed, it fixes the epoch and sweeps forward, predicting a new endpoint from the computed endpoint plus $A_i$ times the correction to the start. It uses this update on the state and on every frame column. It neglects the dependence of the derivative on the state and rounds to integers. The next parallel pass measures the remaining errors.
-4. A candidate is ready for Lean checks only after a pass with the fitted initial frame and zero failed proposal joins. At multiples of 10,000 ticks the allowed differences in stored integers are $2^{50}$ and $2^{40}$ for the state and frame at 10 million years, or $2^{30}$ and $2^{34}$ at the two longer horizons. Inside a block both differences must vanish. See [Ten.vertex](../../validated/SJSUFull/Ten/Vertex.lean) and [Giga.nearby](../../validated/SJSUFull/Giga/Plans.lean).
+4. A candidate is ready for Lean checks only after a pass with the fitted initial frame and zero failed proposal joins. At multiples of 10,000 ticks the allowed differences in stored integers are $2^{50}$ and $2^{40}$ for the state and frame at 10 million years, $2^{30}$ and $2^{34}$ at 100 million and one billion, and $2^{19}$ and $2^{29}$ at ten billion. Inside a block both differences must vanish. See [Ten.vertex](../../validated/SJSUFull/Ten/Vertex.lean), [Giga.nearby](../../validated/SJSUFull/Giga/Plans.lean) and [TenGyr](../../validated/SJSUFull/TenGyr/Rules.lean).
 
 A pass writes `pass-N/result/comparison.json` or, on success, `proposed/comparison.json` and `proposed/table.bin`. The report identifies the first failing C/GMP proposal join and the largest discrepancy of each kind. An index of 1 denotes the end of the first piece. Later passes can reuse a finished proposal. If corrections are converging slowly, rerun the submission generator with a larger `--passes` and keep the other options unchanged. If errors grow, revisit the pilot, sampling or basis. Changing the group size, degrees, tools, inputs or code requires a fresh run. The optional `--full-degree` forces higher-degree C proposals and can change the endpoints.
 
-Raw checkpoint storage is 2,592 bytes per row, about 104 MB per direction for 100 million years or 1.04 GB at one billion. Budget several copies for the pilot, start and end tables from each pass, plus restart records and proof storage. Keep one stable build and disjoint output directories.
+Raw checkpoint storage is 2,592 bytes per row, about 104 MB per direction for 100 million years, 1.04 GB at one billion and 10.37 GB at ten billion. Budget several copies for the pilot, start and end tables from each pass, plus restart records and proof storage. Keep one stable build and disjoint output directories.
 
 ## Inspect the data
 

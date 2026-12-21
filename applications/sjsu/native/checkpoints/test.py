@@ -161,7 +161,7 @@ def signed_records(e):
 
 
 def sizing():
-    for length in (10, 100, 1000):
+    for length in (10, 100, 1000, 10000):
         tasks = length*400//8
         entries = list(arrays.jobs(tasks, 3, 1000))
         for i in range(4):
@@ -235,6 +235,6 @@ if __name__ == "__main__":
         restart_test(engine, tools, Path(temp))
         for side in "FB":
             extension(engine, tools, Path(temp), side, a.finish_suffix)
-            for length in (10, 100, 1000):
+            for length in (10, 100, 1000, 10000):
                 trial(engine, tools, Path(temp)/f"{side}-{length}", side, length, length == 100)
     print("PASS checkpoints, corrections, mutations, arrays and offsets")

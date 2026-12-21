@@ -15,7 +15,7 @@ from engine import Engine
 
 
 def diagnose(e, table, side, length, pieces, unit=BLOCK, piece=None):
-    need(side in ("F", "B") and length in (10, 100, 1000), "invalid design")
+    need(side in ("F", "B") and length in (10, 100, 1000, 10000), "invalid design")
     need(0 < unit <= BLOCK and BLOCK % unit == 0 and
          pieces > 0 and pieces*unit <= 4000000*length, "dimensions outside the plan")
     table = table.resolve()
@@ -45,7 +45,7 @@ def diagnose(e, table, side, length, pieces, unit=BLOCK, piece=None):
             b, ib, peak, ip = map(int, fields[2:])
             out.update(rows=pieces+1, table=digest, max_frame=b/2**96, frame_row=ib,
                        max_proposed_inverse=peak/2**32, proposed_inverse_row=ip,
-                       frame_cap=6, proposed_inverse_cap=11000000*length)
+                       frame_cap=6, proposed_inverse_cap=100000000000 if length == 10000 else 11000000*length)
         else:
             need(fields[:3] == ["PIECE", str(piece*unit), str((piece+1)*unit)] and len(fields) == 4,
                  "piece report")
@@ -58,7 +58,7 @@ if __name__ == "__main__":
     p.add_argument("--engine", type=Path, required=True)
     p.add_argument("--table", type=Path, required=True)
     p.add_argument("--side", required=True, choices=["F", "B"])
-    p.add_argument("--million-years", type=int, required=True, choices=[10, 100, 1000])
+    p.add_argument("--million-years", type=int, required=True, choices=[10, 100, 1000, 10000])
     p.add_argument("--pieces", type=int, required=True)
     p.add_argument("--unit", type=int, default=BLOCK)
     p.add_argument("--piece", type=int, help="recompute only one piece, using direct Lean proposals")

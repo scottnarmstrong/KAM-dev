@@ -15,6 +15,7 @@ SETTINGS = {
     10: ("ten", "Ten.trial", "tenRegion", 25),
     100: ("(long Giga.hundred)", "Giga.trial", "hundredRegion", 28),
     1000: ("(long Giga.billion)", "Giga.trial", "billionRegion", 31),
+    10000: ("tenGyr", "Giga.trial", "tenGyrRegion", 34),
 }
 
 
@@ -27,7 +28,7 @@ def tick(name, xs):
 
 
 def label(side, lo, hi):
-    need(side in ("F", "B") and 0 <= lo < hi <= 4000000000, "segment label")
+    need(side in ("F", "B") and 0 <= lo < hi <= 40000000000, "segment label")
     return f"SJSUNative.S{side}{lo}To{hi}"
 
 
@@ -48,7 +49,10 @@ def leaf(length, side, lo, hi, x, y, method):
     rev = str(side == "B").lower()
     line = f"{rev} {lo} {hi-lo} left right"
     need(method in ("direct", "c"), "proposal method")
-    s = header(tag, "public import SJSUNative.DirectPath\npublic meta import SJSUNative.DirectPath\n", x, y)
+    imports = "public import SJSUNative.DirectPath\npublic meta import SJSUNative.DirectPath\n"
+    if length == 10000:
+        imports += "public import SJSUFull.TenGyr.Rules\npublic meta import SJSUFull.TenGyr.Rules\n"
+    s = header(tag, imports, x, y)
     if method == "c":
         s += 'private def hint : String := include_str "../proposal.txt"\n\n'
         p = f"{r}.check {line} hint.toUTF8"
@@ -84,6 +88,8 @@ def node(length, side, limits, x, y):
     r = SETTINGS[length][0]
     rev = str(side == "B").lower()
     imports = "public import SJSUFull.Feed.Join\n" + "".join("import " + n + "\n" for n in names)
+    if length == 10000:
+        imports += "public import SJSUFull.TenGyr.Rules\n"
     s = header(tag, imports, x, y)
     s += f"""theorem valid : {r}.Segment {rev} {lo} {hi} left right :=
   {append(names)}
@@ -99,7 +105,8 @@ def conclusions(length, ticks):
     r, _, result, exponent = SETTINGS[length]
     f, b = [label(side, 0, ticks) for side in "FB"]
     tag = f"SJSUNative.Bound{length}At{ticks}"
-    s = HEADER + f"""public import SJSUFull.Feed.Window
+    result_module = "SJSUFull.TenGyr.Result" if length == 10000 else "SJSUFull.Feed.Window"
+    s = HEADER + f"""public import {result_module}
 import Mathlib.Tactic.NormNum
 import {f}
 import {b}

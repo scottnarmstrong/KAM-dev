@@ -46,6 +46,10 @@ python3 -I sjsu.py source --out "$work/million" --stage 0 --id 799
 python3 -I sjsu.py source --out "$work/million" --stage 4 --id 0
 ```
 
+### Test the final Lean module before a large allocation
+
+Run `python3 -I bench/templates.py --engine "$work/engine"` to try the final proofs for all five target durations. For just one use `--million-years 100`, for example. The [test](bench/templates.py) takes the two entire paths as hypotheses and checks the conclusions and their printed axioms. This catches problems in the final proof template before generating all the blocks. No integration takes place. It cannot check memory use in the final assembly or establish that a path satisfies its tests.
+
 ## Prepare a longer run
 
 For the longer theorems each direction needs its own ordered file of proposed checkpoints. There is one extra record at the end. See [the checkpoint generator and diagnostics](checkpoints/README.md) and [the input format](#checkpoint-format) below. The full plans use these dimensions.
@@ -56,8 +60,11 @@ For the longer theorems each direction needs its own ordered file of proposed ch
 | 10 | 10,000,000 | 4,000 | 8,000 | $10^{-25}$ |
 | 100 | 100,000,000 | 40,000 | 80,000 | $10^{-28}$ |
 | 1000 | 1,000,000,000 | 400,000 | 800,000 | $10^{-31}$ |
+| 10000 | 10,000,000,000 | 4,000,000 | 8,000,000 | $10^{-34}$ |
 
-The long numerical premises remain open. The [ten-billion-year comparison](../validated/SJSUFull/Long/HighTrace.lean) needs different rational tests and is outside this driver.
+The long numerical premises remain open. Option `10000` uses the [integer checks for ten billion years](../validated/SJSUFull/TenGyr/Result.lean). It keeps the 160-bit state and 96-bit frame grids, and refines the inverse-cube calculations to 192 fractional bits inside Lean. The driver accepts either proposed C/GMP coefficients or coefficients from Lean. [HighTrace](../validated/SJSUFull/Long/HighTrace.lean) gives a separate comparison with different rational hypotheses.
+
+To check the tightest settings on a small example, run `python3 -I test.py --engine "$work/engine" --million-years 10000` using an engine built with `--with-c`. This checks 1.5 years each way with both methods and joins the proofs. A full table would need four million pieces per direction. The final assembly and the accuracy of very late checkpoints have yet to be demonstrated at this scale.
 
 ```sh
 run="$work/ten"
@@ -78,6 +85,8 @@ python3 -I sjsu.py audit --out "$run"
 ```
 
 `status` only counts available records and lists missing jobs. An audit rechecks the pinned project sources, tables, recorded proof files, public Lean objects, dependency hashes and axiom lists. It rejects a missing piece. The plan fingerprints the local `SJSUFull` and imported `KAM` sources and objects, including the mathematical imports used at assembly. The Mathlib and toolchain dependencies must come from a trusted, stable build. We pin the Lake manifest and Lean binary and rely on the same installation throughout the run. The audit also relies on trusted worker outputs. An independent replay builds a fresh engine and recomputes the proofs. Repeating a job validates a completed result before reusing it. If inputs or code must change, prepare a new plan.
+
+**Before committing a full allocation**, [sample a few real proof jobs](bench/README.md#try-selected-blocks-first) near the epoch, inside the interval and at the far ends. With external checkpoint tables the sample can include both sides of the largest frame and proposed inverse row sums. All successful jobs count toward the chosen plan.
 
 **Recovery after a failed Slurm task.** A retry submitted under a new job ID does not satisfy the existing downstream `afterok` dependencies. Inspect the failed job and its dependents. If your site permits requeuing and the dependency is still valid, requeue the original task. Otherwise clear the blocked jobs according to local procedures and submit a fresh chain against the same plan. It will reuse verified results. See Slurm’s [dependency rules](https://slurm.schedmd.com/sbatch.html#OPT_dependency).
 
@@ -106,7 +115,7 @@ In four complete blocks at the 100-million-year settings the proposal file occup
 
 ## Repeat the short timing comparison
 
-[The benchmark starts](bench/cases.json) include proposed states from two late blocks for each design. None of the late states is assumed to belong to the exact solution. A comparison checks identical endpoints in both methods and verifies the same Lean segment theorem and compiler assumptions. The order alternates to reduce bias. The timings cover four short samples per design. They exclude the one-time build of the shared library.
+[The benchmark starts](bench/cases.json) include proposed states from two late blocks for each of the 10-million-year and 100-million-year settings. None of the late states is assumed to belong to the exact solution. A comparison checks identical endpoints in both methods and verifies the same Lean segment theorem and compiler assumptions. The order alternates to reduce bias. The timings cover four short samples per design. They exclude the one-time build of the shared library.
 
 ```sh
 python3 -I compare.py --engine "$work/fast" --cases bench/cases.json \

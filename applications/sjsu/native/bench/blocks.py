@@ -15,7 +15,7 @@ import plan
 from engine import Engine, get, need, put, sha
 
 # Counts per direction. Even the longest test covers only 5,000 years each way.
-SIZES = {10: 1, 100: 2, 1000: 1}
+SIZES = {10: 1, 100: 2, 1000: 1, 10000: 1}
 METHODS = ("direct", "c")
 
 
@@ -127,7 +127,7 @@ def compare(length, plans):
 
 def calibration(path=HERE / "blocks.json"):
     data = get(path)
-    need(set(data) == {str(n) for n in SIZES}, "need all three calibrations")
+    need(set(data) == {str(n) for n in SIZES}, "need all four calibrations")
     for n in SIZES:
         check(n, data[str(n)])
     return data

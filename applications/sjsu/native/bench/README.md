@@ -12,9 +12,10 @@ python3 -I bench/test.py
 python3 -I bench/budget.py --million-years 10 --method c --workers 256
 python3 -I bench/budget.py --million-years 100 --method c --workers 1024 --capacity 1000
 python3 -I bench/budget.py --million-years 1000 --method direct --workers 4096 --json
+python3 -I bench/budget.py --million-years 10000 --method c --workers 1024
 ```
 
-[The calculator](budget.py) multiplies the observed mean by the number of blocks. Choose `--seconds-per-block` to replace it with a site measurement or a conservative allowance. A ten-billion-year projection also requires this explicit assumption. All long estimates assume sufficient memory and successful checks. None establishes stability.
+[The calculator](budget.py) multiplies the observed mean by the number of blocks. Choose `--seconds-per-block` to replace it with a site measurement or a conservative allowance. The ten-billion-year entry also uses a short test near the epoch. All long estimates assume sufficient memory and successful checks. None establishes stability.
 
 The wall time follows the sequence of arrays emitted by [slurm.py](../slurm.py). Pass the same `--group`, `--throttle` and `--capacity` values to both programs. The calculator defaults the throttle to the number of workers. The submission generator defaults to 256, so set it explicitly on larger allocations. The model assumes equal block times at a common fraction of the measured per-core speed, 70% by default. Change this with `--efficiency`.
 
@@ -29,12 +30,14 @@ The measured block CPU includes starting Lean and, for C proposals, writing, loa
 | 10 million years | 2 | 343.5 | 233.9 | 31.9% |
 | 100 million years | 4 | 381.8 | 257.9 | 32.4% |
 | 1 billion years | 2 | 366.2 | 261.1 | 28.7% |
+| 10 billion years | 2 | 511.0 | 435.4 | 14.8% |
 
 | Target each way | Blocks | Lean only, CPU h | With C/GMP, CPU h | 256 cores with C | 1,024 cores with C |
 |---|---:|---:|---:|---:|---:|
 | 10 million years | 8,000 | 763 | 520 | 3 h | 0.74 h |
 | 100 million years | 80,000 | 8,485 | 5,732 | 32.8 h | 8.2 h |
 | 1 billion years | 800,000 | 81,373 | 58,019 | 13.8 d | 82.9 h |
+| 10 billion years | 8,000,000 | 1,135,628 | 967,657 | 230.4 d | 57.6 d |
 
 These timings come from a shared machine with an AMD Ryzen 7 7700 and one thread per job. They are small samples. The C and direct tests were taken in separate runs. Each pair used the same prescribed checkpoints, proof inputs, libraries and toolchain. We compared the Lean segment statements, complete joined sources and all printed axiom reports. The C column includes proposal generation. The [data](blocks.json) record those CPU times and the separately measured joins. The short trials on [later proposed states](cases.json) test different local conditions. They do not prove the orbit from the epoch reaches any of those states.
 
@@ -48,9 +51,29 @@ During the four full C-assisted jobs at the 100-million-year settings the propos
 python3 -I bench/blocks.py --engine "$work/fast" --out "$work/timings" --run 100
 ```
 
-The `--run` argument selects the test settings in millions of years. This benchmark uses only the first two blocks per direction for 100 and only the first block per direction for 10 and 1000. Each `.hex` file in this directory has one [binary checkpoint](../README.md#checkpoint-format) written as lowercase hexadecimal per line. The final row is the prescribed target.
+The `--run` argument selects the test settings in millions of years. This benchmark uses only the first two blocks per direction for 100 and only the first block per direction for 10, 1000 and 10000. Each `.hex` file in this directory has one [binary checkpoint](../README.md#checkpoint-format) written as lowercase hexadecimal per line. The final row is the prescribed target.
 
 [The benchmark](blocks.py) executes both methods and alternates their order between forward and backward jobs. It checks all completed records, rejoins the proofs in each direction and writes `results-100.json`. Interrupted runs can reuse completed jobs on the same engine and checkout. To measure a second time, use fresh scratch.
+
+## Try selected blocks first
+
+On the cluster, prepare a [proof plan](../README.md#prepare-a-longer-run) and set `run` to that directory. The [sample selector](sample.py) generates one small Slurm array using the existing plan. Its first and last pieces are always included in each direction. For a plan with at least four pieces per direction, the following commands test eight pieces. The last line **submits** the sample. Supply your site's account, memory and time requests as arguments to that line.
+
+```sh
+python3 -I bench/test_sample.py
+python3 -I bench/sample.py --out "$run" --per-side 4 > "$work/sample.sh"
+bash "$work/sample.sh"
+```
+
+Once that array succeeds, check the selected proof records and look at the observed CPU times.
+
+```sh
+python3 -I bench/sample.py --out "$run" --per-side 4 --audit
+```
+
+To target difficult joins as well, save an entire [row diagnostic](../checkpoints/README.md#inspect-the-data) as JSON for each direction. Add `--rows "$work/F.json" --rows "$work/B.json"` to **both** invocations of `sample.py`. This includes the pieces on either side of the largest observed frame and proposed inverse row sums at the saved checkpoints. The selector checks the table and engine digests. The extra positions may overlap the regular sample. Omit `--rows` on a million-year plan with embedded tables. We tested the selection logic on simulated arrays and audited a real two-block plan near the epoch. Late blocks still require a cluster test.
+
+The full proof reuses successful sample jobs on the same plan. A failed sample is a reason to inspect the first failing step before starting the full array. If the checkpoints or program change, prepare a new plan. A passing sample gives individual segment proofs. The trajectory from the epoch still needs a complete sequence of proofs and joins.
 
 ## Cost of preparing checkpoints
 

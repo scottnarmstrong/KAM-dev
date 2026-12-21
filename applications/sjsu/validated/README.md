@@ -2,7 +2,7 @@
 
 This opt-in Lean application proves a way to control errors along the **unaveraged Newtonian four-body flow**. It contains a complete planar calculation for a quarter year on each side of the epoch. All million-year and longer statements in this package are **conditional on finite arithmetic tests**. The kernel checks the implications, the initial data and the reduction of the supplied block summaries. It does not check the eight million quarter-year steps across both time directions for either million-year model.
 
-Start with [the research note](../../../docs/explorations/sjsu-full-validated-integration.md) for the numerical experiments. Read [FullSJSU.lean](SJSUFull/Bridge/FullSJSU.lean) for the exact statements and [BarycentricResult.lean](SJSUFull/Bridge/BarycentricResult.lean) for the meaning of `FourBody`. This package imports a small part of the KAM library. It is separate from the [sealed theorem for the secular polynomial](../../../docs/results/SJSU.md).
+See [SJSU HQ](../../../docs/SJSU.md) and [the recorded native proof](../native/recorded/README.md) for the duration reached under each trust convention. Start with [the research note](../../../docs/explorations/sjsu-full-validated-integration.md) for the numerical experiments. Read [FullSJSU.lean](SJSUFull/Bridge/FullSJSU.lean) for the exact statements and [BarycentricResult.lean](SJSUFull/Bridge/BarycentricResult.lean) for the meaning of `FourBody`. This package imports a small part of the KAM library. It is separate from the [sealed theorem for the secular polynomial](../../../docs/results/SJSU.md).
 
 ## Results
 
@@ -102,14 +102,32 @@ Both premises are open. Under these assumptions [Result](SJSUFull/Giga/Result.le
 
 [Interval](SJSUFull/Giga/Interval.lean) and [IntervalProof](SJSUFull/Giga/IntervalProof.lean) use the same maximum degrees as for ten million years, with stricter residual tolerances. The extra endpoint allowances are $2^{-130}$ per state coordinate and $2^{-62}$ per frame entry. [Charges](SJSUFull/Giga/Charges.lean) accounts for how often these apply. [Design](SJSUFull/Giga/Design.lean) checks both total error budgets in Lean. Generating the needed compatible checkpoint tables remains a separate task.
 
+## Integer checks for ten billion years
+
+The new [ten-billion-year theorem](SJSUFull/TenGyr/Result.lean) is conditional. In Lean the premise is
+
+```lean
+SJSUFeed.Both SJSUFeed.tenGyr 40000000000
+```
+
+It requires two checked paths of 40 billion quarter years, starting at the same epoch with the appropriate velocity signs. The conclusion covers **every real time** in the interval. The physical radius is $10^{-34}$ per component about `PlanarModel.center`. `tenBillionExact` treats that exact center, `tenBillionCanonical` gives the canonical radius $10^{-34}/139$ about its exact preimage `fromPhysical l ν c PlanarModel.center`, and `tenBillionSeparated` gives no crossing throughout the interval. The same [implication for shorter paths](SJSUFull/TenGyr/Result.lean) uses only the length actually checked.
+
+* [Rules](SJSUFull/TenGyr/Rules.lean) retains the checkpoint grids of 160 fractional bits for the state and 96 for the frame. It recomputes all 161 coefficients of each proposed squared distance from the position polynomial. It then proposes the inverse-cube factors with 192 fractional bits.
+* [Interval](SJSUFull/TenGyr/Interval.lean) checks the recomputed values, the Newtonian equations and all 12 columns of the variational equation. [Tolerance](SJSUFull/TenGyr/Tolerance.lean) bounds the two defects by $2.4\cdot10^{-46}$ and $6.5\cdot10^{-23}$. An inaccurate proposal can make a step fail.
+* [NodeProof](SJSUFull/TenGyr/NodeProof.lean) converts tested row sums and inverse residuals into the frame and inverse bounds 6 and $1.01\cdot10^{11}$. The proposed inverse must have norm at most $10^{11}$. [Boundary](SJSUFull/TenGyr/Boundary.lean) permits extra discrepancies of $2^{-141}$ per state coordinate and $2^{-67}$ per frame entry once every 10,000 steps.
+* [Charges](SJSUFull/TenGyr/Charges.lean) accounts for every such restart. Lean proves an upper bound of **0.839830** for the total normalized error charge against a budget of **0.9**. This verifies the scalar comparison alone. It leaves 8,000,000 complete block checks to establish the long premise.
+
+This version and the rational calculation on the finer grid above use different local error tests. The [cluster driver](../native/README.md#prepare-a-longer-run) selects the integer version with `--million-years 10000`.
+
 ## Checking supplied coefficients on a cluster
 
-[RunSpan.lean](RunSpan.lean) can try either longer test on a short sample. From this application directory after the build, try
+[RunSpan.lean](RunSpan.lean) can try all four longer tests on a short sample. From this application directory after the build, try
 
 ```sh
 lake env lean -j1 --run RunSpan.lean 10 backward 0 example sample 1
 lake env lean -j1 --run RunSpan.lean 100 forward 0 example sample 1
 lake env lean -j1 --run RunSpan.lean 1000 forward 0 example sample 2
+lake env lean -j1 --run RunSpan.lean 10000 forward 0 example sample 1
 ```
 
 The first argument selects a duration in millions of years. The second selects a direction. The third is a zero-based block index. The examples reuse the previous four pairs of starting and ending vertices. A sample tests its starting vertex and the requested number of steps. It omits the terminal comparison. A complete block can take a long time in the interpreter.

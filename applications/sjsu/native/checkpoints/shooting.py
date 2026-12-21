@@ -66,7 +66,7 @@ class Pass:
         self.length = spec["length"]
         self.scale = spec["scale"]
         need(self.count > 0 and group > 0 and iteration >= 0 and
-             self.length in (10, 100, 1000) and 0 < self.steps <= BLOCK and
+             self.length in (10, 100, 1000, 10000) and 0 < self.steps <= BLOCK and
              BLOCK % self.steps == 0 and self.steps*self.count <= self.length*4000000
              and 0 <= self.scale <= 60, "bad shooting dimensions")
         self.tasks = (self.count+group-1)//group

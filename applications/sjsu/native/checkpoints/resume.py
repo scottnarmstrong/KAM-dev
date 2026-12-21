@@ -19,7 +19,7 @@ def extend(engine, tools, root, side, length, prefix, pieces, chunk, full):
     root = root.resolve()
     need(not root.is_relative_to(engine.kam) and not root.is_relative_to(engine.home),
          "choose scratch outside checkout and engine")
-    need(side in ("F", "B") and length in (10, 100, 1000), "design")
+    need(side in ("F", "B") and length in (10, 100, 1000, 10000), "design")
     need(0 < pieces <= 400*length and 0 < chunk <= pieces, "piece count")
     if prefix is None:
         with tempfile.TemporaryDirectory() as td:
@@ -83,7 +83,7 @@ if __name__ == "__main__":
     p.add_argument("--tools", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--side", required=True, choices=["F", "B"])
-    p.add_argument("--million-years", required=True, type=int, choices=[10, 100, 1000])
+    p.add_argument("--million-years", required=True, type=int, choices=[10, 100, 1000, 10000])
     p.add_argument("--prefix", type=Path, help="if omitted use just the published Ten epoch")
     p.add_argument("--pieces", type=int, required=True, help="total, including the prefix")
     p.add_argument("--chunk", type=int, default=1)

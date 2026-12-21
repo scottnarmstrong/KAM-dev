@@ -225,7 +225,7 @@ int main(int argc,char**argv){
     int s=std::atoi(argv[1]);
     u64 start=std::strtoull(argv[2],nullptr,10),years=std::strtoull(argv[3],nullptr,10),
         span=std::strtoull(argv[4],nullptr,10);
-    CHECK((s==1||s==-1) && start<=1000000000ULL && years>=1 && years<=1000000000ULL-start &&
+    CHECK((s==1||s==-1) && start<=10000000000ULL && years>=1 && years<=10000000000ULL-start &&
           span>=1 && span<=years && years%span==0);
     static Pilot p;
     FILE* f=std::fopen(argv[5],"r");

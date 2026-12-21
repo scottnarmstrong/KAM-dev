@@ -119,7 +119,7 @@ class Shape:
     def __post_init__(self):
         for x in [self.length, self.unit, self.count, self.fan]:
             need(type(x) is int, "expected integer proof dimensions")
-        need(self.length in (1, *render.SETTINGS), "choose 1, 10, 100 or 1000 million years")
+        need(self.length in (1, *render.SETTINGS), "choose 1, 10, 100, 1000 or 10000 million years")
         need(0 < self.unit <= BLOCK and BLOCK % self.unit == 0,
              "piece size must divide 10000 quarter-year intervals")
         need(1 <= self.count and self.ticks <= self.length * 4000000,

@@ -8,7 +8,6 @@ import math
 from pathlib import Path
 import statistics
 import sys
-from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
@@ -27,7 +26,7 @@ def batch_rounds(n, group, workers):
 
 def project(years, per_block, *, workers=256, efficiency=.70, capacity=1000, group=1,
             throttle=None, fan=16):
-    need(years in (*blocks.SIZES, 10000), "unsupported design")
+    need(years in blocks.SIZES, "unsupported design")
     if throttle is None:
         throttle = workers
     for v in (workers, capacity, group, throttle, fan):
@@ -36,11 +35,7 @@ def project(years, per_block, *, workers=256, efficiency=.70, capacity=1000, gro
     need(math.isfinite(per_block) and per_block > 0, "need positive CPU seconds per block")
     need(0 < efficiency <= 1, "efficiency must be in (0,1]")
     count = 400 * years
-    if years == 10000:
-        # A hypothetical cost only, without an executable ten-billion-year plan.
-        shape = SimpleNamespace(jobs=[2*count])
-    else:
-        shape = Shape(years, count, fan=fan)
+    shape = Shape(years, count, fan=fan)
     arrays = tasks = rounds = 0
     parallel = min(workers, throttle, capacity)
     for stage, offset, total, size in batches(shape, capacity, group):
@@ -60,14 +55,13 @@ def project(years, per_block, *, workers=256, efficiency=.70, capacity=1000, gro
                 efficiency=efficiency, arrays=arrays, tasks=tasks,
                 serial_block_times=rounds, array_wall_hours=wall,
                 ideal_wall_hours=cpu/workers, effective_concurrency=cpu/wall,
-                later_stage_slots=shape.jobs[1:] if years != 10000 else None)
+                later_stage_slots=shape.jobs[1:])
 
 
 def estimate(years, method, seconds, **kw):
     if seconds is not None:
         source = "user-supplied CPU seconds per block"
     else:
-        need(years != 10000, "ten billion years requires an explicit --seconds-per-block scenario")
         rows = blocks.calibration()[str(years)][method]["leaves"]
         seconds = statistics.mean(x["cpu"] for x in rows)
         source = f"{method} mean, {len(rows)} complete blocks near the epoch"
@@ -76,7 +70,7 @@ def estimate(years, method, seconds, **kw):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--million-years", type=int, required=True, choices=[*blocks.SIZES, 10000])
+    parser.add_argument("--million-years", type=int, required=True, choices=sorted(blocks.SIZES))
     parser.add_argument("--method", choices=blocks.METHODS, default="direct")
     parser.add_argument("--seconds-per-block", type=float, help="override the measured mean")
     parser.add_argument("--workers", type=int, default=256, help="available single-core workers")
@@ -95,7 +89,7 @@ def main():
         parser.error(str(exc))
     r["exclusions"] = "checkpoints, build, queue, I/O, retries, joins and final audit"
     if years == 10000:
-        r["scenario"] = "No complete ten-billion-year driver is assumed."
+        r["scenario"] = "Ten billion years is a scenario. The numerical premise remains open."
     if raw:
         print(json.dumps(r, indent=2))
         return

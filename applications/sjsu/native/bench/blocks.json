@@ -192,5 +192,59 @@
       "F": "07f7f8f79492df5b9420484e2beb5d0ea1f9a9b550a94294019a0dcf16291b34"
     },
     "years_each_way": 2500
+  },
+  "10000": {
+    "c": {
+      "joins": 7.945059,
+      "leaves": [
+        {
+          "cpu": 458.038656,
+          "generator": 25.849065,
+          "lean": 432.189591,
+          "name": "SJSUNative.SF0To10000"
+        },
+        {
+          "cpu": 412.85250299999996,
+          "generator": 27.410246,
+          "lean": 385.442257,
+          "name": "SJSUNative.SB0To10000"
+        }
+      ],
+      "reports": {
+        "SJSUNative.Bound10000At10000": "17bed8361477929a9f5a0c5a391d3d389fbfdaf89df510e9582a0532526af41f",
+        "SJSUNative.SB0To10000": "7447563694814273e572687b3dfe12d0a0ac49a306deb9dc343ff239d930a68d",
+        "SJSUNative.SF0To10000": "4c8bd5d9e8619deeaaa877016278216c7eb7117782488efe021dc5f99b4bbfda"
+      },
+      "root": "c096994b6606933621b0248602e8743393c61f0751d1af7b2f87a5f8e0dc1df7"
+    },
+    "direct": {
+      "joins": 5.223483,
+      "leaves": [
+        {
+          "cpu": 496.375402,
+          "generator": 0,
+          "lean": 496.375402,
+          "name": "SJSUNative.SF0To10000"
+        },
+        {
+          "cpu": 525.68978,
+          "generator": 0,
+          "lean": 525.68978,
+          "name": "SJSUNative.SB0To10000"
+        }
+      ],
+      "reports": {
+        "SJSUNative.Bound10000At10000": "17bed8361477929a9f5a0c5a391d3d389fbfdaf89df510e9582a0532526af41f",
+        "SJSUNative.SB0To10000": "7447563694814273e572687b3dfe12d0a0ac49a306deb9dc343ff239d930a68d",
+        "SJSUNative.SF0To10000": "4c8bd5d9e8619deeaaa877016278216c7eb7117782488efe021dc5f99b4bbfda"
+      },
+      "root": "c096994b6606933621b0248602e8743393c61f0751d1af7b2f87a5f8e0dc1df7"
+    },
+    "steps": 10000,
+    "table": {
+      "B": "40e1f6e5578b93909a9f6f5472cd442d1d6584b8a1bea218b46753f99d91f00c",
+      "F": "372b1e9392058708ef7ce3fa5895d26b235d06565e81d01bcfa8efd56c75a23c"
+    },
+    "years_each_way": 2500
   }
 }

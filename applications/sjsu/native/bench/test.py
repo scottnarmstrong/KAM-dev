@@ -51,15 +51,14 @@ def test_arithmetic():
             need(math.isclose(p["array_wall_hours"], expected[2]/7.5), "wall hours")
             need(p["ideal_wall_hours"] <= p["array_wall_hours"], "faster than ideal")
             need(p["cpu_hours"] == length*80, "both directions")
-            if length <= 1000:
-                need(p["later_stage_slots"] == Shape(length, 400*length).jobs[1:], "fanout")
+            need(p["later_stage_slots"] == Shape(length, 400*length).jobs[1:], "fanout")
     rejected(lambda: budget.project(10, -1))
     rejected(lambda: budget.project(10, math.nan))
     rejected(lambda: budget.project(10, 1, workers=0))
     rejected(lambda: budget.project(10, 1, efficiency=1.1))
     rejected(lambda: budget.project(10, 1, throttle=0))
     rejected(lambda: budget.project(10, 1, group=-1))
-    rejected(lambda: budget.estimate(10000, "c", None))
+    rejected(lambda: budget.project(10001, 360))
 
 
 def test_setup():

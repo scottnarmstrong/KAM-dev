@@ -52,7 +52,7 @@ class Tools:
         self.pilot = self.home/"pilot"
 
     def advance(self, x, steps, length, full=False):
-        need(0 < steps <= BLOCK and length in (10, 100, 1000), "invalid parameters")
+        need(0 < steps <= BLOCK and length in (10, 100, 1000, 10000), "invalid parameters")
         pack(x)
         p = subprocess.run([self.home/"march", str(steps), str(int(length != 10)),
                             str(int(full))], check=True, text=True, capture_output=True,
@@ -78,6 +78,8 @@ def gaps(x, y):
 
 
 def limits(length):
+    if length == 10000:
+        return [2**19, 2**29]
     return [2**50, 2**40] if length == 10 else [2**30, 2**34]
 
 

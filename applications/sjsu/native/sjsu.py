@@ -59,7 +59,7 @@ def cli():
             cmd.add_argument("--kam", type=Path, default=HERE.parents[2])
             cmd.add_argument("--with-c", action="store_true")
         if name == "prepare":
-            cmd.add_argument("--million-years", type=int, required=True, choices=[1, 10, 100, 1000],
+            cmd.add_argument("--million-years", type=int, required=True, choices=[1, 10, 100, 1000, 10000],
                              help="select theorem and tolerances, duration comes from --pieces")
             cmd.add_argument("--pieces", type=int, required=True, help="number in EACH direction")
             cmd.add_argument("--unit", type=int, default=BLOCK, help="quarter years per piece")
