@@ -4,6 +4,8 @@ The [integer checker](../../validated/SJSUFull/Tensor/Scan.lean) checks a second
 
 **A completed example covers 32 years each way.** It uses the billion-year limits and proves confinement and separation for a physical box of half-width $10^{-21}$ over those **32 years**. The first and last indices in [the final proof](example/Result.lean.in) count quarter years. The [assumption report](example/assumptions.txt) lists the three standard axioms and two `native_decide` assumptions for each of six conclusions. The [current duration record](../../../../docs/SJSU.md) uses a separate calculation.
 
+The [parallel driver](CLUSTER.md) fits a single initial chart from independently computed responses. The same driver can distribute the Lean checks inside a cluster allocation.
+
 ## Why the initial chart matters
 
 Write a nearby point as $x(t)+F(t)w+Z(t)[w,w]$. For fixed $x,F$ the differential equation for $Z$ is linear with a known forcing. Adding $F(t)W$ for a constant bilinear map $W$ changes the initial chart without changing the forcing. [fit.py](fit.py) stacks the sampled $F(t)$ and chooses $W$ by least squares. This controls an average, so we still test the worst vertex and the residual on every real time interval.
@@ -42,6 +44,7 @@ python3 -I tensor/proof.py audit --runtime "$work/quadratic" --out "$work/exampl
 ```
 
 The first two commands only inspect stored data and test the driver. Use a fresh output directory to recompile each decision. An audit checks the proof sources, files, joins and names in every assumption report. `--regenerate` additionally regenerates the proposed polynomial streams, checking their digests and computed endpoints. Output directories are resumable for the same engine, endpoints, settings and partition.
+
 ## Further checks
 
 ```sh
@@ -54,7 +57,7 @@ The first command joins smaller pieces and tests corrupted coefficients, endpoin
 
 ## Check a supplied interval
 
-A `.pin` file has 21,312 bytes. Start with one [first-order row](../plan.py) of 2,592 bytes. The 12 state entries are signed little-endian 24-byte integers at scale $2^{160}$, followed by 144 row-major 16-byte frame entries at scale $2^{96}$. Append 936 [encoded chart entries](inputs.py) at scale $2^{96}$, in output row order and then lexicographic order of pairs $i\le j$. Add $2^{119}$ to each signed integer and store twenty low-to-high six-bit digits as ASCII codes 33 through 96. As in the first-order checker, use reversed velocities for the backward initial state.
+A `.pin` file has 21,312 bytes. Start with one [first-order row](../plan.py) of 2,592 bytes. The 12 state entries are signed little-endian 24-byte integers at scale $2^{160}$, followed by 144 row-major 16-byte frame entries at scale $2^{96}$. Append 936 [encoded chart entries](inputs.py) at scale $2^{96}$, in output row order and then lexicographic order of pairs $i\le j$. Add $2^{119}$ to each signed integer and store twenty low-to-high six-bit digits as ASCII codes 33 through 96. As in the first-order checker, reverse the velocities and the corresponding velocity rows of the frame for the backward initial data.
 
 To generate two **candidate** starting points, install NumPy and run [fit.py](fit.py). The default fit uses the first 128 quarters and the same scaling as the example. The floating-point fit can vary across machines. The proof always checks the actual integers it receives.
 
@@ -69,7 +72,7 @@ python3 -I tensor/proof.py join --runtime "$work/quadratic" --out "$work/pieces"
     SJSUNative.Q1000F0To128 SJSUNative.Q1000B0To128
 ```
 
-`--start` is inclusive and `--end` exclusive, in quarters. Choose `10`, `100`, `1000` or `broad` for `--design`. A series joins pieces of one fixed size `--unit`, at most 10,000. Sizes of 250 or 500 keep the temporary files smaller. Supply `--target right.pin` to require a prescribed final endpoint. To distribute work, check disjoint series in separate jobs using the same output directory and identical shared endpoints. Then join adjacent proofs in order, pairing neighboring intervals at each level. The final join takes the forward prefix first. Every join checks that the piece sizes and designs agree.
+`--start` is inclusive and `--end` exclusive, in quarters. Choose `10`, `100`, `1000` or `broad` for `--design`. A series joins pieces of one fixed size `--unit`, at most 10,000. This size must divide `end - start`. Sizes of 250 or 500 keep the temporary files smaller. Supply `--target right.pin` to require a prescribed final endpoint. To distribute work, check disjoint series in separate jobs using the same output directory and identical shared endpoints. Then join adjacent proofs in order, pairing neighboring intervals at each level. The final join takes the forward prefix first. Every join checks that the piece sizes and designs agree.
 
 The default quadratic proposals have 28 coefficients for each edge component and 13 acceleration coefficients per mixed column. Use `--terms` and `--order` to change those lengths, and `--retry` to select longer first-order polynomials. Use a fresh directory for a different trial. Invalid input or a rejected piece stops the job.
 
@@ -77,4 +80,4 @@ The default quadratic proposals have 28 coefficients for each edge component and
 
 The two 128-quarter proofs used 0.554 CPU seconds for the Rust/C first-order proposals, 8.385 for the C++ quadratic proposals and 39.995 for Lean. The final join took another 5.362. These are measurements of one short run on a shared machine. Holding its cost per step fixed gives **about 425,000 CPU hours** for eight billion quarters, excluding joins, fitting, checkpoint generation, retries and audit. The [first-order estimate](../bench/README.md#matched-trials-at-four-durations) has a much smaller radius and requires no curvature calculation. Longer blocks can give a different rate.
 
-Before planning a full quadratic run, we need compatible state, frame **and chart** checkpoints in both directions. The first-order checkpoint tools supply only the first two. Independently fitting a new chart at every block will generally violate the endpoint condition.
+A full quadratic run requires compatible state, frame **and chart** checkpoints in both directions. The [first-order tools](../checkpoints/README.md) propose the first two. The [parallel chart fit](CLUSTER.md) proposes the third and the proof driver tests the resulting joins. Long runs still need a successful fit, a passing replay and a final audit.
