@@ -87,3 +87,33 @@ Check the partition locally with the first command. The second needs an engine b
 python3 -I allocation/test_parallel_audit.py
 python3 -I allocation/test_parallel_audit.py --engine "$work/engine"
 ```
+
+## Extend a completed prefix
+
+A short run can be useful while the final checkpoints are still being prepared. [The extension tool](extend.py) copies the original leaf proofs when the longer plan has exactly the same inputs up to and including both old endpoints. It never imports the shorter run's conclusion or joins. The longer plan builds its own joins, including the two new boundaries.
+
+For example, the 10-million-year design needs 4,000 pieces per direction. A run with `--million-years 10 --pieces 3210` already tests 8,025,000 years each way. If all those proofs pass, **6,420 of the 8,000 leaves** can be reused. Checking the other 1,580 at the [measured rate](../bench/README.md#matched-trials-at-four-durations) would take about 66 CPU hours. This avoids repeating about 270 CPU hours compared with starting over after the shorter proof. The total cost of checking each leaf once remains about 336 CPU hours. File copies, audits, checkpoint generation and joins are extra.
+
+Use the same engine, project, checker settings, piece size and fanout for both plans. This includes using the same design duration even for the short run. Keep the two directories disjoint, with trusted workers and immutable inputs. This command handles ordinary plans with supplied tables. Use [the separate reserve procedure](../reserve/README.md) to change the inverse limit.
+
+From `applications/sjsu/native`, set `short` and `run` to the earlier and freshly prepared longer plans. The example below assumes 3,210 and 4,000 pieces. Run the copy before submitting the extended plan, with no concurrent writer to the same slots.
+
+```sh
+set -e
+python3 -I allocation/extend.py inspect --source "$short" --out "$run"
+python3 -I allocation/extend.py copy --source "$short" --out "$run"
+python3 -I allocation/extend.py verify --source "$short" --out "$run"
+python3 -I allocation/run.py script --out "$run" --workers 256 \
+    --first 0 --last 0 --start 6420 --stop 8000 > "$work/remaining.sh"
+python3 -I allocation/run.py script --out "$run" --workers 256 --first 1 > "$work/joins.sh"
+```
+
+Run `remaining.sh` inside the allocation and then `joins.sh` after success. The last stage audits the complete proof. Alternatively the [distributed launcher](#distribute-the-final-audit) checks existing jobs and skips their computation. Total CPU time in the final audit includes the recorded original times of reused proofs.
+
+* `inspect` compares the settings and both prefixes byte for byte. It counts eligible slots, irrespective of how many proofs have finished.
+* `copy` requires the selected leaves to exist. For each one it checks the record and assumption names, regenerates the source for both plans and requires exact equality. It copies the public interface, source and report to a temporary directory, verifies their hashes and publishes the directory by renaming it. The new record identifies the immediate source plan and its receipt digest. Keep earlier plan records to trace multiple extensions.
+* `verify` rechecks both sides and the provenance. Missing, altered or independently computed copies fail this comparison. The normal proof audit checks the new plan independently of that extra provenance. As with all reused Lean modules the original compiled artifacts must be trusted.
+
+Use `--first` and `--stop` for a half-open range of leaf slots. A retry recognizes identical copies. If a later copy fails, the earlier copies remain available. No existing proof is overwritten.
+
+Run `python3 -I allocation/test_extend.py` for the data checks, or add `--engine "$work/rust"` for [a short Lean test](test_extend.py). The latter extends a half year to one year in each direction and checks all four compiled decisions.
