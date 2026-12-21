@@ -1,6 +1,6 @@
 # SJSU HQ · Sun, Jupiter, Saturn and Uranus
 
-**Updated 21 Dec 2026 at 17:37 UTC** · [Update history](https://github.com/scottnarmstrong/KAM-dev/commits/main/docs/SJSU.md) · [Research note](explorations/sjsu-full-validated-integration.md) · [Lean application](../applications/sjsu/validated/README.md) · [Native proofs and cluster guide](../applications/sjsu/native/README.md) · [Campaign HQ](../README.md)
+**Updated 21 Dec 2026 at 17:41 UTC** · [Update history](https://github.com/scottnarmstrong/KAM-dev/commits/main/docs/SJSU.md) · [Research note](explorations/sjsu-full-validated-integration.md) · [Lean application](../applications/sjsu/validated/README.md) · [Native proofs and cluster guide](../applications/sjsu/native/README.md) · [Campaign HQ](../README.md)
 
 **Can the four bodies stay in separated orbits for a million years each way?**
 For specified initial data and fixed masses, an external calculation has passed all the local tests over that interval in both the planar and spatial models. The saved planar records now also pass the global checks from **−8,025,000 to +10,000,000 years** at a smaller starting radius. The Lean replay is checking the first million years each way. We are preparing **10 million and 100 million years** for a cluster, with one billion years as a longer-term goal.
@@ -55,6 +55,12 @@ These million-year bounds leave at least **3.06284 AU** between the radial range
 | Spatial, physical coordinates | $5\cdot10^{-22}$ | 1,000,000 years |
 
 Physical coordinates are positions in AU and velocities in AU/year. Canonical coordinates use the repository's scaled positions and momenta. The million-year boxes are extremely small. The results apply to the stated mathematical models. They give no guarantee for observational uncertainties, changes in the masses, other planets or relativistic corrections.
+
+### How much can the initial state change?
+
+The [new correlated region](../applications/sjsu/native/region/README.md) contains the original $10^{-21}$ physical cube. It also contains a parallelotope with **over $10^{47}$ times that volume**. It is still extremely thin in some directions. For [one allowed displacement](../applications/sjsu/validated/SJSUFull/Directions/Width.lean), Saturn's second position coordinate moves by over $7.5\cdot10^{-15}$ AU and the other coordinates move with it.
+
+The [determinant](../applications/sjsu/validated/SJSUFull/Directions/Determinant.lean) and [volume comparison](../applications/sjsu/validated/SJSUFull/Directions/Volume.lean) use standard Lean axioms. The [orbit proof](../applications/sjsu/validated/SJSUFull/Directions/Conclusion.lean) reuses the whole trace and checks the fit of those displacements to both starting frames. The joined result for this region currently covers **±600,000 years** with **481 compiled decisions**. The one extra decision covers both frames. This result is separate from the quadratic calculation in the table.
 
 ## What is formalized in Lean
 
@@ -136,6 +142,7 @@ The first pair used 5.53 GB of local scratch space. Lean rebuilt the three final
 
 ## Milestones
 
+- **21 Dec 2026, 17:41 UTC** · [Proved a larger region of correlated initial changes](https://github.com/scottnarmstrong/KAM-dev/commit/9a6066b31d9023c6c7ead86928a1e154cc53bf30). Applied the proof to ±600,000 years using 481 compiled decisions.
 - **21 Dec 2026, 17:37 UTC** · [Added the ten-billion-year integer tests and a command for sampling cluster jobs](https://github.com/scottnarmstrong/KAM-dev/commit/fcc585eaea6d6702d24deba6b2bf8e161934ee1e). Verified two complete blocks at the new settings.
 - **21 Dec 2026, 17:31 UTC** · Joined 480 proofs through ±600,000 years. A [parallel continuation](../applications/sjsu/native/checkpoints/README.md) of the backward proposals has passed a test on two blocks ending at −8,025,000 years.
 - **21 Dec 2026, 16:39 UTC** · Compared two generation methods on eight complete blocks across three designs. Published the [inputs, timing records and CPU calculator](../applications/sjsu/native/bench/README.md).
