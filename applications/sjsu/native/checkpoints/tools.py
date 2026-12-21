@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Build standalone proposal programs. Neither binary is linked into Lean."""
+from __future__ import annotations
+
+import argparse
+import os
+from pathlib import Path
+import shlex
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from engine import get, need, put, sha, stamp
+from plan import BLOCK, ROW, pack, unpack
+
+
+def inputs():
+    files = ("march.c", "pilot.cpp", "step.hpp", "initial.h", "fixed.hpp",
+             "../c/offer.c", "../c/offer.h")
+    return {f: sha(HERE/f) for f in files}
+
+
+def build(dest):
+    dest = dest.resolve()
+    need(not dest.is_relative_to(HERE.parent), "build outside the proof library")
+    dest.mkdir(parents=True)
+    env = lambda name, default="": shlex.split(os.environ.get(name, default))
+    c = env("CC", "cc") + ["-std=c11", "-O3", "-Wall", "-Wextra"] + env("GMP_CFLAGS")
+    cpp = env("CXX", "c++") + ["-std=c++20", "-O3", "-Wall", "-Wextra"]
+    cpp += env("PILOT_CXXFLAGS") + ["-ffp-contract=off", "-fwrapv"]
+    source = inputs()
+    commands = [
+        c + ["march.c", "../c/offer.c", "-o", str(dest/"march")] + env("GMP_LIBS", "-lgmp"),
+        cpp + ["pilot.cpp", "-o", str(dest/"pilot")],
+    ]
+    for cmd in commands:
+        subprocess.run(cmd, check=True, cwd=HERE)
+    binaries = {f: sha(dest/f) for f in ("march", "pilot")}
+    need(inputs() == source, "sources changed")
+    put(dest/"tools.json", dict(inputs=source, bins=binaries, commands=commands))
+
+
+class Tools:
+    def __init__(self, path):
+        self.home = path.resolve()
+        ref = get(self.home/"tools.json")
+        need(ref["inputs"] == inputs(), "proposal code changed")
+        need(ref["bins"] == {n: sha(self.home/n) for n in ("pilot", "march")},
+             "changed proposal binary")
+        self.key = stamp(ref)
+        self.pilot = self.home/"pilot"
+
+    def advance(self, x, steps, length, full=False):
+        need(0 < steps <= BLOCK and length in (10, 100, 1000), "invalid parameters")
+        pack(x)
+        p = subprocess.run([self.home/"march", str(steps), str(int(length != 10)),
+                            str(int(full))], check=True, text=True, capture_output=True,
+                           input=" ".join(map(str, x))+"\n")
+        y = list(map(int, p.stdout.split()))
+        pack(y)
+        return y
+
+
+def signed_seed(x, side):
+    need(side in ("F", "B") and len(x) == 156, "bad orientation")
+    return [-a if side == "B" and (6 <= j < 12 or j >= 84) else a for j, a in enumerate(x)]
+
+
+def read_row(file, k):
+    file.seek(k*ROW)
+    return unpack(file.read(ROW))
+
+
+def gaps(x, y):
+    need(len(x) == len(y) == 156, "bad record size")
+    return [max(abs(a-b) for a, b in zip(x[u:v], y[u:v])) for u, v in ((0, 12), (12, 156))]
+
+
+def limits(length):
+    return [2**50, 2**40] if length == 10 else [2**30, 2**34]
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--out", type=Path, required=True)
+    a = p.parse_args()
+    build(a.out)
+    print("Proposal tools", Tools(a.out).key)

@@ -46,7 +46,7 @@ python3 -I sjsu.py source --out "$work/million" --stage 4 --id 0
 
 ## Prepare a longer run
 
-For the longer theorems each direction needs its own ordered file of proposed checkpoints. There is one extra record at the end. See [the input format](#checkpoint-format) below. The full plans use these dimensions.
+For the longer theorems each direction needs its own ordered file of proposed checkpoints. There is one extra record at the end. See [the checkpoint generator and diagnostics](checkpoints/README.md) and [the input format](#checkpoint-format) below. The full plans use these dimensions.
 
 | Option | Years each way | Pieces each way | Total compiler assumptions | Physical radius |
 |---:|---:|---:|---:|---:|
