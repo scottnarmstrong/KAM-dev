@@ -1,6 +1,6 @@
 # SJSU HQ · Sun, Jupiter, Saturn and Uranus
 
-**Updated 21 Dec 2026 at 16:00 UTC** · [Update history](https://github.com/scottnarmstrong/KAM-dev/commits/main/docs/SJSU.md) · [Research note](explorations/sjsu-full-validated-integration.md) · [Lean application](../applications/sjsu/validated/README.md) · [Native proofs and cluster guide](../applications/sjsu/native/README.md) · [Campaign HQ](../README.md)
+**Updated 21 Dec 2026 at 16:39 UTC** · [Update history](https://github.com/scottnarmstrong/KAM-dev/commits/main/docs/SJSU.md) · [Research note](explorations/sjsu-full-validated-integration.md) · [Lean application](../applications/sjsu/validated/README.md) · [Native proofs and cluster guide](../applications/sjsu/native/README.md) · [Campaign HQ](../README.md)
 
 **Can the four bodies stay in separated orbits for a million years each way?**
 For specified initial data and fixed masses, an external calculation has passed all the local tests over that interval in both the planar and spatial models. The saved planar records now also pass the global checks from **−8,025,000 to +10,000,000 years** at a smaller starting radius. The Lean replay is checking the first million years each way. We are preparing **10 million and 100 million years** for a cluster, with one billion years as a longer-term goal.
@@ -108,23 +108,21 @@ The [checkpoint tools](../applications/sjsu/native/checkpoints/README.md) can re
 
 A cluster can check different blocks concurrently once the checkpoints are available. A trial over 100,000 years in each direction corrected 40 proposed blocks in two passes and passed the endpoint tolerances. The number of passes needed over much longer intervals is still unknown.
 
-**Compiled Lean replay in both directions.** These are planning estimates for the standard axioms plus `native_decide`. We assume 70% utilization and similar per-core performance to the test machine. For one direction, halve the total CPU hours.
+**Compiled Lean replay in both directions.** We compared complete 2,500-year block proofs using the standard axioms plus `native_decide`. We tested the first block in each direction for the 10-million-year and billion-year settings, and the first two in each direction for the 100-million-year settings. Both methods proved the same six conclusions for each short interval, with identical lists of assumptions. The [calculator and measured inputs](../applications/sjsu/native/bench/README.md) let you change the worker count, array size or speed.
 
-| Duration each way | 2,500-year blocks | Total CPU hours | 256 cores | 1,024 cores |
-|---|---:|---:|---:|---:|
-| 10 million years | 8,000 | 745–770 | 4.2–4.3 hours | 1.0–1.1 hours |
-| 100 million years | 80,000 | 8,430–13,050 | 47–73 hours | 12–18 hours |
-| 1 billion years | 800,000 | 84,300–130,500 | 20–30 days | 4.9–7.6 days |
+| Target each way | Blocks | Lean only, CPU h | With C/GMP, CPU h | 256 cores with C | 1,024 cores with C |
+|---|---:|---:|---:|---:|---:|
+| 10 million years | 8,000 | 763 | 520 | 3 h | 0.74 h |
+| 100 million years | 80,000 | 8,485 | 5,732 | 32.8 h | 8.2 h |
+| 1 billion years | 800,000 | 81,373 | 58,019 | 13.8 d | 82.9 h |
 
-The low estimates extrapolate four complete ten-million-year block tests averaging 335 CPU seconds, and two blocks at the billion-year settings averaging 379 seconds. The high estimates use short timing samples of 34.6 and 58.7 ms per quarter year. The latter used a different, higher-precision prototype. These are scenarios. They exclude checkpoint generation and correction, retries, transfer, scheduling and assembly. We have yet to measure parallel efficiency.
+**What the estimates include.** The table projects the mean time per successful block onto the entire target. The two right columns assume one thread per worker, 70% of the test speed, at most 1,000 tasks per array and one active array at a time. For one direction, halve the total CPU hours. Checkpoint preparation and correction, retries, queues, transfer, the joins and final audit all cost extra. Late blocks could take longer or fail.
 
-**Can C speed this up?** At Jaume's suggestion we tried a C/GMP generator. [Lean checks its output](../applications/sjsu/validated/SJSUFull/Feed/Sound.lean) by testing the polynomials, residuals and joins. The generator supplies no trusted verdict. On eight 32-year stretches with identical endpoints, generation plus checking took 40.16 CPU seconds against 50.71 for Lean alone. The 10-million-year settings saved 17.5% and the 100-million-year settings saved 23.4%. The table gives the earlier Lean-only budget.
+At Jaume's suggestion we also tried a separate C/GMP program. It proposes coefficients. [Lean checks the polynomials, residuals, inverses and joins](../applications/sjsu/validated/SJSUFull/Feed/Sound.lean). Including the time to generate the proposals, the block proofs saved **31.9%, 32.4% and 28.7%** respectively. On the 100-million-year settings this was 1,032 CPU seconds against 1,527 for Lean alone over four complete blocks. The [earlier comparison of 32-year stretches](explorations/sjsu-full-validated-integration.md#can-a-separate-generator-accelerate-a-lean-proof) gave smaller savings.
 
-**Two complete blocks at the 10-million-year settings.** The C-assisted proofs of the first block in each direction took 226 and 242 CPU seconds, including generation. The mean projects to **520 CPU hours** for 8,000 blocks if they all pass at that rate.
+**Preparing a run.** The 10-million-year backward table is missing 790 blocks. At an assumed 18 seconds per block, serial continuation takes 3.95 CPU hours. The [parallel setup example](../applications/sjsu/native/bench/README.md#cost-of-preparing-checkpoints) estimates the cost if a serial pilot and three corrections suffice. The conversions between CPU time and wall time remain untested on a cluster.
 
-**Four complete blocks at the 100-million-year settings.** On the first 5,000 years each way, both methods proved the same six conclusions, with identical axiom lists. Generation and checking fell from 1,527 to 1,032 CPU seconds, a **32.4% saving**. At the observed mean of 258 seconds per block, checking all 80,000 would take about **5,732 CPU hours**, excluding assembly. With 1,024 workers running at 70% of the test speed, 80 consecutive arrays of 1,000 tasks would take about **8.2 hours**. These four blocks do not predict the rate of retries, the cost of the late blocks or the efficiency of a real cluster.
-
-**Ten billion years** is an exploratory target in the same fixed-mass model. At unchanged throughput, 8 million blocks would take 0.84–1.31 million CPU hours. The billion-year error budget fails at this duration. A [two-sided Lean implication](../applications/sjsu/validated/SJSUFull/Long/HighTrace.lean) with tighter residual bounds and a physical radius of $10^{-34}$ limits the normalized charge to 0.854776 against a budget of 0.9. It requires the proposed inverse norm to stay at most $10^{11}$ and the quarter-year tests to pass 40 billion times in each direction. The required precision may increase the cost, and we have no evidence that the full orbit would pass the tests.
+**Ten billion years** is an exploratory target in the same fixed-mass model. Even at 261 seconds per block, 8 million blocks would require about 580,000 CPU hours. This is a hypothetical rate taken from the billion-year test. The billion-year error budget fails at this duration. A [two-sided Lean implication](../applications/sjsu/validated/SJSUFull/Long/HighTrace.lean) with tighter residual bounds and a physical radius of $10^{-34}$ limits the normalized charge to 0.854776 against a budget of 0.9. It requires the proposed inverse norm to stay at most $10^{11}$ and the quarter-year tests to pass 40 billion times in each direction. The required precision may increase the cost, and we have no evidence that the full orbit would pass the tests.
 
 **Why the checkpoint tolerance matters.** The 224/104-bit prototype passed 10,000 individual steps and failed its original terminal comparison. The matrix discrepancy was $5.16\cdot10^{-22}$, about 9.75 times that limit. The same trial passed a separate test that allows a larger discrepancy once every 10,000 steps. The proof must charge each such boundary.
 
@@ -134,6 +132,7 @@ The first pair used 5.53 GB of local scratch space. Lean rebuilt the three final
 
 ## Milestones
 
+- **21 Dec 2026, 16:39 UTC** · Compared two generation methods on eight complete blocks across three designs. Published the [inputs, timing records and CPU calculator](../applications/sjsu/native/bench/README.md).
 - **21 Dec 2026, 16:00 UTC** · Reached halfway with 400 compiled decisions covering ±500,000 years. Published [the original proof record and reconstruction commands](../applications/sjsu/native/recorded/README.md).
 - **21 Dec 2026, 15:16 UTC** · Joined 360 compiled decisions through ±450,000 years. Added [checkpoint preparation, correction and diagnostics](https://github.com/scottnarmstrong/KAM-dev/commit/7d251f50727d32e33815efbeabaebeeacf3cc647) for cluster runs.
 - **21 Dec 2026, 14:54 UTC** · Published the [native proofs and cluster driver](../applications/sjsu/native/README.md). Joined the local Lean proof through ±425,000 years. Verified the longer external bounds through ±8,025,000 years using saved records.
