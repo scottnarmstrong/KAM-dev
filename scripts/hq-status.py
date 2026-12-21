@@ -1421,6 +1421,12 @@ def section_updated(rows, est):
             'Details: [progress by subproject](#progress-by-subproject).')
 
 
+def with_sjsu_link(status):
+    """Keep the live four-body research page separate from the sealed theorem count."""
+    return (status + '\n\n**[SJSU HQ](docs/SJSU.md)** · Sun, Jupiter, Saturn and Uranus · '
+            'Latest full four-body results, Lean proofs and next targets.')
+
+
 def section_progress(rows):
     pct, groups, total, done = completion(rows)
     orig, so1, so2, _ = completion_split(rows)
@@ -1582,7 +1588,7 @@ def section_papers():
 rows = statement_rows()
 size_text, est = section_size(rows)
 sections = {
-    'updated': section_updated(rows, est),
+    'updated': with_sjsu_link(section_updated(rows, est)),
     'progress': section_progress(rows),
     'size': size_text,
     'glance': section_glance(rows),

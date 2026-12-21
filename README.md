@@ -9,6 +9,8 @@ Diophantine frequencies, as soon as f is small enough.
 
 <!-- AUTO:updated -->
 > **Last updated: 2026-11-25 16:00 UTC** (automatic: every 20 minutes and after every commit) · **frozen statements proved: 77 / 77** · **6,078,872 lines of hand-written Lean** (plus 4,097,429 lines of generated certificate data) · **in progress:** LG00 (side) 97 %, HD 11964 (side) 51 %; every other subproject is complete. Details: [progress by subproject](#progress-by-subproject).
+
+**[SJSU HQ](docs/SJSU.md)** · Sun, Jupiter, Saturn and Uranus · Latest full four-body results, Lean proofs and next targets.
 <!-- /AUTO:updated -->
 
 ## Main theorems
