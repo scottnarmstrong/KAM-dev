@@ -9,6 +9,10 @@ public import SJSUFull.Arithmetic.SumEstimates
 public import SJSUFull.Polynomial.RevisitTest
 public import SJSUFull.Replay.Application
 public import SJSUFull.Taylor.Parallel
+public import SJSUFull.PackedInput.Expand
+public import SJSUFull.PackedInput.Full
+public import SJSUFull.Quadratic.Application
+public import SJSUFull.Kepler.FromQuadratic
 
 /-! Validated integration of the Sun, Jupiter, Saturn and Uranus. -/
 

@@ -1,6 +1,6 @@
 # Following the full SJSU orbit in a moving basis
 
-Research note, 20 December 2026. Project baseline `b6af80d73`. The [opt-in Lean application](../../applications/sjsu/validated/README.md) contains proofs and worked examples. The external trajectory checker and long traces are outside KAM-dev. The project's frozen statements and trust policy are unchanged.
+Research note, 20 December 2026. Updated 21 December 2026. Project baseline `b6af80d73`. The [opt-in Lean application](../../applications/sjsu/validated/README.md) contains proofs and worked examples. The external trajectory checker and long traces are outside KAM-dev. The project's frozen statements and trust policy are unchanged.
 
 ## Why reconsider direct integration?
 
@@ -14,7 +14,7 @@ The question becomes quantitative. Can one initial basis keep both the transport
 
 For each orbit the target is existence, uniqueness, disjoint radial annuli and bounds on the instantaneous heliocentric osculating semimajor axes and eccentricities, at **every real time** in the stated interval. The Sun moves. Jupiter, Saturn and Uranus interact with it and with one another. The masses are fixed. The calculation does not address the other planets, relativistic corrections, observational uncertainty, quasiperiodicity or asymptotic stability.
 
-The [Lean statements](../../applications/sjsu/validated/SJSUFull/Bridge/FullSJSU.lean) prove the analytic implication from finite local tests for the linear method. This includes a translation to the project's moving-Sun equations, osculating elements and barycentric formulation. The end-to-end planar kernel proof covers one quarter year each way, with a starting radius of $10^{-22}$ in physical Cartesian coordinates. For one million years, Lean also checks the reduction of the 400 block summaries in each direction. The numerical evidence for every step at that horizon comes from external runs. The wide-cube argument has additional external interval calculations. A separate local experiment checks 2,500 years each way with compiler trust, as described below. The [D77 distinction](../DECISIONS.md#L665-L680) applies. No full-system run has been sealed.
+The [Lean statements](../../applications/sjsu/validated/SJSUFull/Bridge/FullSJSU.lean) prove the analytic implication from finite local tests for the linear method. This includes a translation to the project's moving-Sun equations, osculating elements and barycentric formulation. The built-in planar kernel proof covers one quarter year each way, with a starting radius of $10^{-22}$ in physical Cartesian coordinates. For one million years, Lean also checks the reduction of the 400 block summaries in each direction. The numerical evidence for every step at that horizon comes from external runs. The wide-cube argument has additional external interval calculations. Separate local Lean runs reached 25 years each way with the three standard axioms and 20,000 each way with compiler trust. The two proof methods are described below. The [D77 distinction](../DECISIONS.md#L665-L680) applies. No full-system run has been sealed.
 
 The published [secular result](../results/SJSU.md) remains a different statement. It confines a box in six secular variables for five billion years for an explicit averaged polynomial. Its eccentricity proxy uses the reference actions. The following calculations use the physical relative velocities.
 
@@ -22,11 +22,12 @@ The published [secular result](../results/SJSU.md) remains a different statement
 |---|---|---|
 | Planar Table 1, canonical cube | $10^{-7}$ in project $(q,p)$ units | $[-1000,1000]$ |
 | Planar Table 1, physical Cartesian cube | $10^{-21}$ in AU and AU/year | $[-10^6,10^6]$ |
+| Planar Table 1, quadratic method | $10^{-15}$ in AU and AU/year or $10^{-17}$ in project $(q,p)$ units | $[-10^6,10^6]$ |
 | Spatial JPL example, physical Cartesian cube | $5\cdot10^{-22}$ in AU and AU/year | $[-10^6,10^6]$ |
 
 The million-year calculations require extremely small starting boxes. The larger canonical cube has been checked for 1,000 years each way.
 
-For the first two rows take the exact printed decimals of [Sansottera, Locatelli and Giorgilli, Table 1](https://arxiv.org/pdf/1010.2609#page=6) with the [project’s Poincaré reading](../../applications/sjsu/scripts/nbody.py). Set $c_i=m_i/m_0$, with reciprocals 1047.355, 3498.5 and 22902.98, and $\kappa=Gm_0=4\pi^2$ in AU and years. If $b_i$ is barycentric planetary velocity, the Kepler velocity from the table is $(1+c_i)b_i$. The physical velocity is $v_i=b_i+\sum_j c_j b_j$. In project units set $\mu=c_J$, $\nu_i=c_i/\mu$, $p_i=\nu_i b_i/(2\pi)$ and use time $2\pi t$. The wide calculation covers the canonical cube about this exact center and also about the center rounded to 26 decimal places. The conversion of the exact Table 1 data matters at the smaller radii. Simply rounding them to binary64 first can move the center outside the box.
+For the planar rows take the exact printed decimals of [Sansottera, Locatelli and Giorgilli, Table 1](https://arxiv.org/pdf/1010.2609#page=6) with the [project’s Poincaré reading](../../applications/sjsu/scripts/nbody.py). Set $c_i=m_i/m_0$, with reciprocals 1047.355, 3498.5 and 22902.98, and $\kappa=Gm_0=4\pi^2$ in AU and years. If $b_i$ is barycentric planetary velocity, the Kepler velocity from the table is $(1+c_i)b_i$. The physical velocity is $v_i=b_i+\sum_j c_j b_j$. In project units set $\mu=c_J$, $\nu_i=c_i/\mu$, $p_i=\nu_i b_i/(2\pi)$ and use time $2\pi t$. The wide calculation covers the canonical cube about this exact center and also about the center rounded to 26 decimal places. The conversion of the exact Table 1 data matters at the smaller radii. Simply rounding them to binary64 first can move the center outside the box.
 
 The spatial row uses separate data. Take [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/manual.html) DE441 geometric Sun-relative vectors of the three planetary system barycenters (targets 5, 6, 7) at JD 2440400.5 TDB in the ecliptic of J2000, with [DE440 gravitational parameters](https://ssd.jpl.nasa.gov/astro_par.html). The printed data define the example. There is no assertion that the starting box contains the actual system.
 
@@ -84,7 +85,7 @@ Induction gives a bound of $10R$ at every vertex. The observed block norms make 
 
 ## What the external checks found
 
-Each million-year direction used four million steps, bundled into 400 blocks of 2,500 years. The bounds on the norms and the comparison come from the traces and are rounded upwards. The comparison column uses the radii in the first table. Its acceptance threshold is 0.9.
+Each million-year direction used four million steps, bundled into 400 blocks of 2,500 years. The bounds on the norms and the comparison come from the traces and are rounded upwards. The comparison column uses the two physical radii for the linear method, $10^{-21}$ and $5\cdot10^{-22}$. Its acceptance threshold is 0.9.
 
 | Model | Direction | $B$ | $C/10^6$ | Comparison | CPU hours |
 |---|---|---:|---:|---:|---:|
@@ -106,6 +107,41 @@ Both million-year examples fit the following common bounds.
 The minimum Sun–planet distance is at least 4.85784 AU. Subtracting the inner apocenter bound from the outer pericenter bound gives at least 3.06284 AU for Jupiter–Saturn and 7.24913 AU for Saturn–Uranus.
 
 Do not reuse the secular numerical endpoints for physical eccentricity. For example, on the full planar run at $+577072$ years Jupiter has $e_J\in[0.0259920,0.0259921]$. At $-17500$ years Saturn has $e_S\in[0.0853437,0.0853438]$. At $-500000$ years Uranus has $e_U\in[0.0039403,0.0039404]$. Each lies outside the corresponding interval for the secular proxy. This leaves the polynomial theorem intact.
+
+## Following the curvature for a million years
+
+The linear argument spends most of its allowance bounding the quadratic part of the force. One can follow this term as well. Use a symmetric bilinear polynomial $Z$ and the chart
+
+$$
+q=X+Yw+Z[w,w],\qquad v=X'+Y'w+Z'[w,w].
+$$
+
+For the additional equation, test the residual of $Z''-A'(X)Z-\tfrac12 A''(X)[Y,Y]$ on the whole step. It suffices to get below $10^{-6}$ in the maximum sum of absolute values over ordered pairs in each row. The main nonlinear error is now cubic. There is also a quadratic error multiplied by this small residual.
+
+**Choosing the initial curvature matters.** A particular solution starting at zero can grow by hundreds of thousands in the pilot. With positions and velocities stacked, add a homogeneous solution $F(t)W$. Choose the constant tensor $W$ by least squares over the same sampled history. This changes the initial chart and leaves the inhomogeneous equation unchanged for exact variations. After fitting, sampled norms were below 1.6 in both directions. The pilot chooses the coefficients. The interval calculation checks the new differential equation and bounds the actual chart.
+
+**The coordinates have to be recovered at each join.** If the next vertex has inverse norm at most $C$ and quadratic norm at most $H$, inversion on a ball of radius $R$ has a contraction estimate $2CHR$. Check $2CHR<1$ and divide the linear-coordinate mismatch by $1-2CHR$. The [join proof](../../applications/sjsu/validated/SJSUFull/Quadratic/Meeting.lean) and [two rational tables](../../applications/sjsu/validated/SJSUFull/Quadratic/Tables.lean) carry this estimate over all four million steps in each direction.
+
+The external calculation at the larger radius reproduced the earlier linear records in both directions. The largest observed upper bounds on $H$ were 1.579 and 2.312. The 40 groups of 25,000 years each gave $2CHR<0.413$ and a physical error at vertices below $5.06\cdot10^{-8}$ in both directions. The two runs together took about 2.76 CPU hours. It gives the same outer physical bands. The [Lean theorem](../../applications/sjsu/validated/SJSUFull/Quadratic/Application.lean) requires the full local records, including the second variation. Lean has checked the scalar tables and inversions at the epoch. Checking the trajectory itself in Lean at this radius remains open.
+
+The two exact linear inverses at the epoch also permit more initial states than an axis-aligned cube suggests. Require the initial displacement from the stored center, projected separately in the two frames, to have maximum norm at most $10^{-8}$ in each. Reverse velocity in the backward coordinates. This is a restriction on projections, **not** a physical radius of $10^{-8}$. The kernel verifies that the two projections admit each of the following sets.
+
+* A physical cube of radius $10^{-15}$ centered on the exact table and another about a particular [dyadic vector](../../applications/sjsu/validated/SJSUFull/Quadratic/Seeds.lean) obtained by rounding the input calculation to binary64.
+* A canonical cube of radius $10^{-17}$ about the [rounded anchor](../../applications/sjsu/validated/SJSUFull/Analysis/PlanarData.lean).
+* A [parallelotope](../../applications/sjsu/validated/SJSUFull/Quadratic/Directions.lean) centered on the exact table. The [determinant](../../applications/sjsu/validated/SJSUFull/Quadratic/Volume.lean) gives more than $3\cdot10^{45}$ times the volume of the tiny physical cube of radius $10^{-15}$. Some directions are very thin. This ratio has no probabilistic meaning.
+
+A separate external interval calculation in the twelve printed elements allows each last decimal place to vary by half a unit, simultaneously, at fixed masses. The largest of the two projections is then below $4.894\cdot10^{-10}$. This covers rounding of the listed elements. The uncertainty of a physical ephemeris is a different question.
+
+## Two choices of orbital elements
+
+The proposed target uses the Kepler elements for the unperturbed Hamiltonian. For planet $i$ the relevant velocity in project units is $p_i/\nu_i$. The physical velocity differs by the common term $\mu\sum_j p_j$. When comparing energies or eccentricity vectors, separate the planet's own term from the other two. This retains a cancellation with the change in gravitational parameter. The [comparison theorem](../../applications/sjsu/validated/SJSUFull/Kepler/Joint.lean) gives both sets of observables on the same unique orbit. Starting with the physical bands above, it proves negative Kepler energies and gives the following conservative intervals without further integration.
+
+| Planet | `keplerAxis` (AU) | Norm of `keplerEccVector` |
+|---|---|---|
+| Jupiter | [5.18, 5.23] | [0.023, 0.066] |
+| Saturn | [9.45, 9.66] | [0.001, 0.096] |
+| Uranus | [18.96, 19.47] | [0, 0.075] |
+The [componentwise statement](../../applications/sjsu/validated/SJSUFull/Kepler/NoCrossing.lean) uses the frozen definitions and includes lower bounds of 4.85784 AU for all solar distances and 3.06284 AU for all planet pairs. Its [quadratic version](../../applications/sjsu/validated/SJSUFull/Kepler/FromQuadratic.lean) specializes to either 1,000 or 1,000,000 years each way with the same $10^{-17}$ canonical radius. Both specializations require the full million-year records.
 
 ## Why the larger cube needs a second idea
 
@@ -131,6 +167,18 @@ A separate local experiment used `native_decide` on all 10,000 steps each way th
 
 The [second version](../../applications/sjsu/validated/SJSUFull/Taylor/Parallel.lean) lets 800 independent jobs start at prescribed checkpoints, each 2,592 bytes, about 2.1 MB for both sequences including endpoints. Simply assuming that neighboring jobs agree would leave a hole in the proof. Instead, the [last step](../../applications/sjsu/validated/SJSUFull/Replay/Checkpoints.lean) checks the next prescribed state and frame and compares them with the computed endpoint. The allowed differences are at most $2^{-104}$ per state coordinate and $2^{-40}$ per matrix entry. [The comparison proof](../../applications/sjsu/validated/SJSUFull/Replay/Charges.lean) charges at most 400 such discrepancies per direction. Testing the first interval of all 800 blocks succeeded in a local native run. This samples one step in 10,000. The implication `parallel_million` still requires every check in every block.
 
+Every interval and every join in the first **20,000 years each way** has also passed this second version locally using `native_decide`. The three resulting theorems each report the three standard axioms and 16 distinct compiler-generated axioms, one per block. The eight blocks per direction use the same starting sets as the earlier 2,500-year example. The 160,000 intervals took just under three CPU hours, giving a similar projected total of about 149 CPU hours. The claim applies to this uninterrupted prefix.
+
+**A route with only the standard axioms.** Accept proposed coefficients as large integers. Compute the derivatives, products, absolute coefficient sums and endpoint substitutions by arithmetic on many coefficients at once. The [equivalence proof](../../applications/sjsu/validated/SJSUFull/PackedInput/Step.lean) connects this computation to the same local tests. For example, take a polynomial $P$ of degree at most $n$ and an integer base $B$. As $4B\equiv1\bmod(4B-1)$,
+
+$$
+4^nP(1/4)\equiv4^nP(B)\pmod{4B-1}.
+$$
+
+With checked size bounds, [a single remainder](../../applications/sjsu/validated/SJSUFull/PackedInput/End.lean) recovers the exact endpoint integer. An incorrect proposer still has to pass all tests. The [small example](../../applications/sjsu/validated/README.md#reproducing-a-kernel-proof-from-a-clean-input) needs no external data.
+
+A separate local assembly using these identities verified **25 years each way** in the kernel from the planar epoch. All 200 intervals together cost about 560 CPU seconds including assembly, with only the three standard axioms. This is roughly 6,200 CPU hours extrapolated to the million-year target. Storing all intermediate files would also be expensive. The [composition proof](../../applications/sjsu/validated/SJSUFull/PackedInput/Full.lean) allows independent proofs with shared literal endpoints. All these timing measurements concern the linear method.
+
 ## Is a billion years plausible?
 
 There is a concrete conditional calculation. Suppose that a single appropriately scaled basis on a time interval of length $T$ years has $B=O(1)$ and $C=O(T)$. The quadratic cost over $O(T)$ steps is $O(T^2 R^2)$. Keeping this small compared with $R$ suggests $R=O(T^{-2})$ and physical starting radius $O(T^{-3})$. The corresponding state and variation defect targets scale as $T^{-4}$ and $T^{-2}$. These are sufficient scales for this particular estimate.
@@ -141,8 +189,8 @@ A separate, unvalidated one-year-step fourth-order splitting pilot reached a bil
 
 ## Proposed next work
 
-1. **Run the independent Lean blocks.** Start by covering an uninterrupted prefix in both directions. Require the exact same checkpoint functions in the assembly proof. Check the dependencies of each conclusion and publish any compiler-dependent proof only under a clearly stated trust policy.
-2. **Measure kernel checking of the new integer tests.** The Fourier multiplication benchmarks measured a different operation. A long proof with only the standard axioms still needs a much cheaper way of checking the local tests. Compare the cost of checking proposed records with the cost of generating them again.
+1. **Complete the independent Lean blocks.** The 20,000-year assembly used 16 of 800 blocks. Retain the checkpoint functions, proof dependencies and a separate accounting of compiler trust. Evaluate independent replication as well as total work.
+2. **Reduce the cost of kernel checking.** A verified fast evaluator for the force and its variations would help. Measure the effect on time, memory and storage together. For the quadratic method, avoid forming 144 separate copies of the same pair interaction.
 3. **Test conditioning over successive decades of time.** Use high-accuracy trajectories for basis selection. At each horizon record the worst frame, inverse and accumulated comparison, and the complete trajectory checks. If conditioning grows rapidly, more precision alone may not recover the estimate at the desired radius.
 4. **Keep the large-region question separate.** A wider family over a million years will need further control of the nonlinear terms or a different argument. For an averaging proof, verify divisors on the transformed action domain and include the inverse change to physical observables. A pointwise estimate of the full pulled-back bracket, with all retained terms included, is a useful early test.
 

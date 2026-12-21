@@ -40,6 +40,34 @@ The adjacent annuli are separated by at least 3.06284 and 7.24913 AU. The two lo
 * **Closed examples.** The coefficients are literals. [EpochStep](SJSUFull/Polynomial/EpochStep.lean) and [PreviousStep](SJSUFull/Polynomial/PreviousStep.lean) check the first two steps from time zero. [RevisitTest](SJSUFull/Polynomial/RevisitTest.lean) gives an additional isolated step for which a coefficient test fails and the weighted test succeeds. This isolated step does not supply a trajectory from time zero to that point.
 * **Long intervals.** [PlanarSummary](SJSUFull/Arithmetic/PlanarSummary.lean) and [SpatialSummary](SJSUFull/Arithmetic/SpatialSummary.lean) check 400 block records in each direction. The summaries give the comparison constants and the outer bounds for the observations. They cannot establish the provenance of the records. [ContinuousBands](SJSUFull/Analysis/ContinuousBands.lean) passes from vertex estimates to all times. [RationalLong](SJSUFull/Rational/RationalLong.lean) instead uses uniform requirements for the two longer horizons.
 
+## Larger initial sets in the plane
+
+[Application.lean](SJSUFull/Quadratic/Application.lean) gives an alternative million-year theorem for the same Newtonian system. It uses a quadratic change of coordinates for the displacement. Its **one numerical hypothesis**, `SJSUQuadratic.Planar.Validated`, requires two sequences of local records, one per time direction. The records must meet the specified tests for the polynomials, inverses, joins, observations and block bounds. The kernel checks the scalar argument and the tests at the initial time for the starting sets. Supplying records for all the local tests remains separate.
+
+| Declaration relative to `SJSUQuadratic.Planar` | Starting set, with the same physical conclusions as `PlanarBridge.fullMillion` |
+|---|---|
+| `fullExact` | Exact planar center |
+| `fullPhysical` | Radius $10^{-15}$ in physical Cartesian coordinates about the exact center |
+| `fullCanonical` | Radius $10^{-17}$ in canonical coordinates about the [specified anchor](SJSUFull/Analysis/PlanarData.lean) |
+| `fullFrozen` | Radius $10^{-15}$ in physical coordinates about the [listed dyadic vector](SJSUFull/Quadratic/Seeds.lean) |
+| `fullInside` | Displacements satisfying the [two linear projection tests](SJSUFull/Quadratic/Projection.lean) |
+| `fullCorrelated` | The image of the unit cube under the [given matrix](SJSUFull/Quadratic/Directions.lean), added to the exact center |
+
+* [Transport through a quadratic chart](SJSUFull/Quadratic/Meeting.lean) includes a nonlinear inversion at each endpoint. [Pair](SJSUFull/Quadratic/Pair.lean) identifies the second variation of the force. [Cubic](SJSUFull/Quadratic/Cubic.lean) bounds the remainder. [Segment](SJSUFull/Quadratic/Segment.lean) tests rational polynomials on a whole interval.
+* [Tables](SJSUFull/Quadratic/Tables.lean) checks two lists of rational bounds. [Schedule](SJSUFull/Quadratic/Schedule.lean) proves that they pay for each step, including the two occurrences of every shared vertex. [Capture](SJSUFull/Quadratic/Capture.lean) specifies what must match the initial conditions.
+* The two initial matrices and the [determinant calculation](SJSUFull/Quadratic/Volume.lean) are checked separately. Comparing volumes uses the numerical units AU and AU/year and says nothing about observational confidence.
+
+## Kepler elements on the same solution
+
+[Joint.lean](SJSUFull/Kepler/Joint.lean) proves simultaneous bounds for the physical elements and for the unperturbed elements `keplerAxis` and `keplerEccVector` of the [proposed target](../../../docs/explorations/sjsu-full-problem-scope.md). The latter use $p_i/\nu_i$ in canonical units. The physical velocity includes the Sun's motion. The theorem `SJSULP.joint` takes a planar `FourBody` result with the displayed physical bounds and gives both sets of observables on that same orbit. It applies to the quadratic results as well. `SJSULP.short` and `SJSULP.shortBox` are closed examples.
+
+| Planet | `keplerAxis` (AU) | Length of `keplerEccVector` |
+|---|---|---|
+| Jupiter | [5.18, 5.23] | [0.023, 0.066] |
+| Saturn | [9.45, 9.66] | [0.001, 0.096] |
+| Uranus | [18.96, 19.47] | [0, 0.075] |
+[NoCrossing.lean](SJSUFull/Kepler/NoCrossing.lean) gives a componentwise version of the proposed conclusion. It states the lower bounds directly on `bodyVector` and on differences of these vectors. `shortNoCrossing` uses the built-in proof. In [FromQuadratic.lean](SJSUFull/Kepler/FromQuadratic.lean), `SJSULP.thousand` and `SJSULP.million` use the **same** numerical premise for the two complete million-year paths and the canonical radius $10^{-17}$. The 1,000-year theorem there uses a much smaller box than the separate external experiment at $10^{-7}$.
+
 ## Replaying a planar calculation
 
 [Closed.lean](SJSUFull/Taylor/Closed.lean) defines `SJSUTaylor.verifyBoth n`, a Boolean with no input files. Here `n` is the number of quarter-year steps **per direction**. The two small [trial frames](SJSUFull/Taylor/Axes.lean) and the stored center determine the calculation. [Analysis.lean](SJSUFull/Taylor/Analysis.lean) proves `million_target` from the single equality `verifyBoth 4000000 = true`. Evaluating this expression at full size is a substantial computation. The build does not evaluate it.
@@ -67,6 +95,21 @@ lake env lean -j1 Audit.lean
 ```
 
 The audit allows only `propext`, `Classical.choice` and `Quot.sound`. A clean axiom report for a conditional theorem still leaves the hypotheses in its statement. No native reduction or external trajectory checker is part of these proofs. The external programs and long-run traces are outside this application.
+
+## Reproducing a kernel proof from a clean input
+
+After the build, run these commands from this directory. They put the generated file in a new temporary directory. The first call can use ordinary compiled Lean to propose coefficients. The second checks the literal coefficients in the kernel, establishes the physical theorem in both directions and reports its dependencies. Check the exit status of both calls.
+
+```sh
+set -e
+scratch=$(mktemp -d)
+lake env lean -j1 --run Generate.lean 4 > "$scratch/Sample.lean"
+lake env lean -j1 "$scratch/Sample.lean"
+```
+
+The argument counts **quarter years per direction**. Try 1 for the smallest case. The command above gives a full year on each side. Expect about half a minute of CPU time and several GB of memory for the second command with 4. The example accepts 1 through 10. At 10 the peak resident memory was about 6.1 GiB. Large integer literals make the output unsuitable for browsing. The expected report for `SJSUWords.Sample.checked` lists `propext`, `Classical.choice` and `Quot.sound`. [Result](SJSUFull/PackedInput/Result.lean) defines the conclusion, including a physical radius of $10^{-21}$ and a canonical radius of $7\cdot10^{-24}$.
+
+[Generate.lean](Generate.lean) is a small example. For a sustained run one can check many files independently. [Step](SJSUFull/PackedInput/Step.lean) proves that the packed checks agree with the original integer tests. [Blocks](SJSUFull/PackedInput/Blocks.lean) enforces the correct comparison bounds at each step index and joins adjacent proofs at **identical** vertices. [Full](SJSUFull/PackedInput/Full.lean) combines two prefixes from the epoch and shows that a full pair supplies `SJSUPacked.FullTest`. The package does not include those large generated files.
 
 ## Errata and deviations
 
