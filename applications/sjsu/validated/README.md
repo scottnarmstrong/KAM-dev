@@ -66,6 +66,7 @@ The adjacent annuli are separated by at least 3.06284 and 7.24913 AU. The two lo
 | Jupiter | [5.18, 5.23] | [0.023, 0.066] |
 | Saturn | [9.45, 9.66] | [0.001, 0.096] |
 | Uranus | [18.96, 19.47] | [0, 0.075] |
+
 [NoCrossing.lean](SJSUFull/Kepler/NoCrossing.lean) gives a componentwise version of the proposed conclusion. It states the lower bounds directly on `bodyVector` and on differences of these vectors. `shortNoCrossing` uses the built-in proof. In [FromQuadratic.lean](SJSUFull/Kepler/FromQuadratic.lean), `SJSULP.thousand` and `SJSULP.million` use the **same** numerical premise for the two complete million-year paths and the canonical radius $10^{-17}$. The 1,000-year theorem there uses a much smaller box than the separate external experiment at $10^{-7}$.
 
 ## Replaying a planar calculation
@@ -75,6 +76,10 @@ The adjacent annuli are separated by at least 3.06284 and 7.24913 AU. The two lo
 * [The proposer](SJSUFull/Taylor/Step.lean) uses integer Taylor recurrences. It also suggests a rounded inverse and the orbital readings. The acceptance theorem applies to any proposer. A faulty proposal can fail, and a successful proposal has to satisfy the same tests regardless of its origin.
 * [The checker](SJSUFull/Replay/Test.lean) uses integer products to multiply polynomials and a weighted sum of absolute coefficients to bound each residual on the entire step. [Score](SJSUFull/Replay/Score.lean) proves the packed sum formula. [Form](SJSUFull/Replay/Form.lean) proves that the reduced widths suffice for the products. [PrefixResult](SJSUFull/Replay/PrefixResult.lean) handles every positive number of steps up to four million.
 * [Parallel](SJSUFull/Taylor/Parallel.lean) also accepts two sequences of small checkpoints. Each job takes 10,000 steps. The first state of the next job is the prescribed end of this one. [Checkpoints](SJSUFull/Replay/Checkpoints.lean) tests the displacement from the generated end, [Boundary](SJSUFull/Replay/Boundary.lean) converts it to a norm estimate, and [Charges](SJSUFull/Replay/Charges.lean) counts that cost at most 400 times per direction. The result `parallel_million` requires all 800 checks. This route permits independent rounding at block boundaries.
+* [Mixed](SJSUFull/Flex/Mixed.lean) allows the choice of proposal algorithm to vary from block to block. [Adaptive](SJSUFull/Flex/Adaptive.lean) and [Proposals](SJSUFull/Columns/Proposals.lean) stop early when the last coefficients are small, fill the rest with zeros and submit the entire list for testing. [Acceptance](SJSUFull/Columns/Acceptance.lean) proves agreement with the original tests. [Flow](SJSUFull/Flex/Flow.lean) recovers the orbit when all required blocks pass.
+* [Block](SJSUFull/Replace/Block.lean) and [Head](SJSUFull/Replace/Head.lean) let a proof using explicit polynomials replace a checked run. [Resume](SJSUFull/Replace/Resume.lean) checks the first interval against the common vertex, independently of the algorithm's internal state. [Conclusion](SJSUFull/Replace/Conclusion.lean) proves the same statements about both trajectories for any admissible combination of blocks.
+* [Caps](SJSUFull/Links/Caps.lean) checks a block's two local bounds against its actual time index. [Cover](SJSUFull/Links/Cover.lean) concatenates sequences of blocks using just the exterior vertices. Each append requires equality of the entire common vertex and of its time index. [Result](SJSUFull/Links/Result.lean) gives the physical bound and no-crossing statements for a pair of complete covers.
+* [Run](SJSUFull/Schedule/Run.lean) defines `SJSUSchedule.passes` for two checkpoint strings and a plan that selects one algorithm per block. [Range](SJSUFull/Schedule/Range.lean) joins completed subranges. The [soundness theorems](SJSUFull/Schedule/Bridge.lean) apply to any strings, any plan and any prefix of one through 400 blocks in each direction. The full example uses 401 records per direction, each containing 2,592 bytes in lowercase hexadecimal, for 2,078,784 characters per string. The numerical premise includes all intermediate checks.
 * For externally generated polynomials, [Application](SJSUFull/Replay/Application.lean) gives an alternative using a finite family of byte records. That route uses equality of the shared records. It makes no assumption about the software that produced them.
 
 All proofs in this package, including the implications for executable tests, use at most the three standard axioms. The [research note](../../../docs/explorations/sjsu-full-validated-integration.md) reports a separate native experiment. Its proof files and compiled artifacts are outside this package, in keeping with [D77](../../../docs/DECISIONS.md).
@@ -109,7 +114,59 @@ lake env lean -j1 "$scratch/Sample.lean"
 
 The argument counts **quarter years per direction**. Try 1 for the smallest case. The command above gives a full year on each side. Expect about half a minute of CPU time and several GB of memory for the second command with 4. The example accepts 1 through 10. At 10 the peak resident memory was about 6.1 GiB. Large integer literals make the output unsuitable for browsing. The expected report for `SJSUWords.Sample.checked` lists `propext`, `Classical.choice` and `Quot.sound`. [Result](SJSUFull/PackedInput/Result.lean) defines the conclusion, including a physical radius of $10^{-21}$ and a canonical radius of $7\cdot10^{-24}$.
 
-[Generate.lean](Generate.lean) is a small example. For a sustained run one can check many files independently. [Step](SJSUFull/PackedInput/Step.lean) proves that the packed checks agree with the original integer tests. [Blocks](SJSUFull/PackedInput/Blocks.lean) enforces the correct comparison bounds at each step index and joins adjacent proofs at **identical** vertices. [Full](SJSUFull/PackedInput/Full.lean) combines two prefixes from the epoch and shows that a full pair supplies `SJSUPacked.FullTest`. The package does not include those large generated files.
+For a sustained run one can check many files independently. [Step](SJSUFull/PackedInput/Step.lean) proves that the packed checks agree with the original integer tests. [Blocks](SJSUFull/PackedInput/Blocks.lean) enforces the correct comparison bounds at each step index and joins adjacent proofs at **identical** vertices. [Full](SJSUFull/PackedInput/Full.lean) combines two prefixes from the epoch and shows that a full pair supplies `SJSUPacked.FullTest`. The package does not include those large generated files.
+
+## The arithmetic for a specific pair of million-year paths
+
+[Input](SJSUFull/Schedule/Input.lean) embeds the [forward](SJSUFull/Schedule/forward-5bbf63cc.hex) and [backward](SJSUFull/Schedule/backward-696d8b15.hex) numerical literals. This gives a closed arithmetic question with the inputs fixed by this checkout.
+
+```lean
+SJSUSchedule.Million.test 400 = true
+```
+
+[Confinement](SJSUFull/Schedule/Confinement.lean) proves that this equality is equivalent to the 800 separate block equalities. From it, `exactOrbit`, `physical`, `canonical` and `noCrossing` in that namespace give the two-sided results at the exact planar center, within $10^{-21}$ per physical coordinate, or within $7\cdot10^{-24}$ per canonical coordinate of the rounded anchor, as appropriate. For a shorter test `test n` uses the first `n` blocks in each direction and spans $2500n$ years each way. The regular build checks these implications. **It leaves the Boolean equality as a hypothesis.**
+
+Each record contains 12 signed state words of 24 bytes each followed by 144 signed matrix entries of 16 bytes each in row order. The two formats use 160 and 96 fractional bits respectively. Bytes are little-endian, written as lowercase hexadecimal without spaces or a final newline. The backward data use reversed velocities and reversed velocity rows of the variation, so the arithmetic can advance in positive time. There are 401 records per table. Record `k+1` is the terminal target for block `k`. A block checks the discrepancy from that target and the next block starts from it.
+
+The full SHA-256 digests of the two literal files are
+
+| File | SHA-256 |
+|---|---|
+| `forward-5bbf63cc.hex` | `5bbf63cc78e657217414b61cbf45926b7cb6e42966fb62387f697432819d4005` |
+| `backward-696d8b15.hex` | `696d8b15da2a4416b952e8031240a7777bb3f26fc85406149a006507104d8ca8` |
+
+After the build, try the [diagnostic command](RunBlock.lean) from this directory. The first call compares both files against the embedded strings. The others run one interval at a time with each of the three procedures, including an interval near the end of the backward calculation. A sample does **not** make the terminal comparison.
+
+```sh
+nice -n 19 lake env lean -j1 --run RunBlock.lean inputs
+nice -n 19 lake env lean -j1 --run RunBlock.lean sample forward 0 1
+nice -n 19 lake env lean -j1 --run RunBlock.lean sample forward 14 1
+nice -n 19 lake env lean -j1 --run RunBlock.lean sample backward 399 1
+```
+
+For the complete Boolean of a single block use e.g. `block backward 399` in place of `sample backward 399 1`. This runs 10,000 quarter years including the last comparison. **It can take considerable time** in the interpreter. The command returns a nonzero exit status on failure. Its printed output is diagnostic. A Lean proof has to supply the equalities in `iff_blocks` or prove the full equality directly.
+
+## Reproducing a longer proof in pieces
+
+[Generate.lean](Generate.lean) can also produce a sequence of modules to check one at a time. This example proves three years in each direction and includes the Kepler elements and distance bounds. Start with the same completed build and a fresh directory.
+
+```sh
+set -eu
+scratch=$(mktemp -d)
+lake env lean -j1 --run Generate.lean modules 12 "$scratch"
+export LEAN_PATH="$(lake env printenv LEAN_PATH):$scratch"
+while IFS= read -r name; do
+  file="$scratch/Orbits/$name"
+  nice -n 19 lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false \
+    -R "$scratch" -o "$file.olean" "$file.lean"
+done < "$scratch/order"
+```
+
+Read all the axiom reports. In this example the final two files give six conclusions including `SJSUWords.Orbits.center12`, `joint12` and `separation12`. The ordered list covers four groups of local checks, two compositions and three final modules. It is necessary to check all the dependencies. Each composition requires identical endpoints.
+
+This mode accepts 1 through 10,000 quarter years **per direction**. It uses the first 2,500-year block of the comparison. The largest example takes several CPU hours and several GB of temporary storage. Extending it beyond this block would require changing the comparison row at the prescribed times. The package supplies the composition lemmas and keeps generated proofs out of the build.
+
+[Speed](SJSUFull/Fast/Speed.lean) recovers both value and derivative at a step endpoint using arithmetic on the integer representing a polynomial. [RowNorm](SJSUFull/Fast/RowNorm.lean) groups the inverse tests by row. [Result](SJSUFull/Fast/Result.lean) proves that the faster check is equivalent to the original tests. A small or inaccurate coefficient proposal still has to pass all the checks.
 
 ## Errata and deviations
 

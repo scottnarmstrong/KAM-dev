@@ -13,6 +13,11 @@ public import SJSUFull.PackedInput.Expand
 public import SJSUFull.PackedInput.Full
 public import SJSUFull.Quadratic.Application
 public import SJSUFull.Kepler.FromQuadratic
+public import SJSUFull.Fast.Result
+public import SJSUFull.Schedule.Confinement
+public import SJSUFull.Columns.Acceptance
+public import SJSUFull.Replace.Conclusion
+public import SJSUFull.Links.Result
 
 /-! Validated integration of the Sun, Jupiter, Saturn and Uranus. -/
 
