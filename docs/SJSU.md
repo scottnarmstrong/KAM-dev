@@ -1,9 +1,9 @@
 # SJSU HQ · Sun, Jupiter, Saturn and Uranus
 
-**Updated 21 Dec 2026 at 19:41 UTC** · [Update history](https://github.com/scottnarmstrong/KAM-dev/commits/main/docs/SJSU.md) · [Research note](explorations/sjsu-full-validated-integration.md) · [Lean application](../applications/sjsu/validated/README.md) · [Native proofs and cluster guide](../applications/sjsu/native/README.md) · [Campaign HQ](../README.md)
+**Updated 21 Dec 2026 at 19:48 UTC** · [Update history](https://github.com/scottnarmstrong/KAM-dev/commits/main/docs/SJSU.md) · [Research note](explorations/sjsu-full-validated-integration.md) · [Lean application](../applications/sjsu/validated/README.md) · [Native proofs and cluster guide](../applications/sjsu/native/README.md) · [Campaign HQ](../README.md)
 
 **Can the four bodies stay in separated orbits for a million years each way?**
-For specified initial data and fixed masses, an external calculation has passed all the local tests over that interval in both the planar and spatial models. The saved planar records now also pass the global checks from **−8,025,000 to +10,000,000 years** at a smaller starting radius. The Lean replay is checking the first million years each way. The next cluster targets are **10 million and 100 million years**. For one billion years the [first timing comparisons](#what-rust-changes-at-one-billion-years) point to roughly **52,000 CPU-hours** for proof blocks, provided all the tests succeed.
+For specified initial data and fixed masses, an external calculation has passed all the local tests over that interval in both the planar and spatial models. The saved planar records now also pass the global checks from **−8,025,000 to +10,000,000 years** at a smaller starting radius. The Lean replay is checking the first million years each way. The next cluster targets are **10 million and 100 million years**. For one billion years the [latest paired measurements](#what-rust-changes-at-one-billion-years) suggest **36,600 CPU-hours** for the linear proof blocks, or **48,100** with a particular checkpoint preparation schedule. This assumes every test passes.
 
 The [sealed five-billion-year theorem](results/SJSU.md) concerns a different system. It controls the eccentricity variables of a polynomial in which the fast orbital motions have been averaged out. Here the Sun moves and all six Newtonian pair interactions remain in the equations.
 
@@ -113,6 +113,21 @@ At 300 million years the pilot used 15,601 sample dates to evaluate the refitted
 
 At the two worst sampled dates and the ends of that interval, Lean also checked [four isolated 64-year segments](../applications/sjsu/native/bench/README.md#four-later-starting-states). Both direct and Rust-assisted calculations passed from the proposed inputs. The intervening years, the connection to the epoch and the backward trajectory remain open.
 
+### Could we enlarge the box at one billion years?
+
+**Yes, conditionally.** Lean has checked the [implication from a quadratic chart to the physical bounds](../applications/sjsu/validated/SJSUFull/LongQuadratic/Result.lean). Write the displacement from the center as $Fw+Z(w,w)$, where $F$ is the moving frame and $Z$ is a quadratic correction. If the second variation is accurate enough, this cancels the leading quadratic error. The main remaining term in the estimate is cubic.
+
+| Years each way | Target physical radius | Frame limit | True inverse limit divided by years | Curvature limit | Second-variation residual |
+|---|---:|---:|---:|---:|---:|
+| 10 million | $10^{-17}$ | 2.5 | 10 | 0.5 | $10^{-8}$ |
+| 100 million | $10^{-19}$ | 2.5 | 10 | 0.5 | $10^{-9}$ |
+| 1 billion | $10^{-21}$ | 2.5 | 10 | 0.5 | $10^{-10}$ |
+| 1 billion, larger norm limits | $2\cdot10^{-22}$ | 6 | 11.1 | 3 | $10^{-9}$ |
+
+At a billion years the first option gives **ten orders of magnitude more width per coordinate** than the $10^{-31}$ linear design. It uses 92.97% of the growth allowance. The alternative retains the frame and inverse thresholds of the original linear test and uses 96.00%. See the [designs and calculator](../applications/sjsu/native/quadratic/README.md).
+
+The new result still requires a frame and a quadratic chart satisfying the tests on the **same trajectory** in each direction. The curvature limit covers the velocity rows as well as the positions. The differential residuals must hold between the vertices. Even a successful pilot on every grid point would leave those tests open. The first-order cluster code and the timing estimates below cover only the linear design.
+
 ### What a cluster could do
 
 The [cluster driver](../applications/sjsu/native/README.md#prepare-a-longer-run) can generate Lean proofs and Slurm arrays for 10, 100, 1,000 and 10,000 million years. The [small test](../applications/sjsu/native/test.py) joins C-assisted and direct proofs, rejects incomplete or corrupted records and checks each assumption. We tested the array worker locally with simulated scheduling. The [sample command](../applications/sjsu/native/bench/README.md#try-selected-blocks-first) selects endpoints, intermediate blocks and optionally the neighbors of the largest recorded row sums. It reuses any successful jobs in the full plan. No full cluster run has taken place.
@@ -145,7 +160,18 @@ The [driver option](../applications/sjsu/native/README.md#faster-interval-tests)
 
 ### What Rust changes at one billion years
 
-**The cost of checking the blocks looks manageable.** The [comparison at the billion-year settings](../applications/sjsu/native/bench/README.md#one-billion-years-with-rust) uses the same symmetric formulas and checks the first 2,500 years in each direction three ways. All six final statements and their lists of assumptions matched. The two outside generators supplied identical coefficients, and neither is part of the trusted Lean checker.
+**The fastest measured combination is a Rust/C proposal followed by a Lean check that handles four coefficients at once.** The [proof of equivalence](../applications/sjsu/validated/SJSUFull/Batched/Equivalence.lean) covers acceptance and rejection. We [timed the first 2,500 years each way](../applications/sjsu/native/bench/README.md#packing-four-coefficients) at the billion-year settings, with a starting physical radius of $10^{-31}$. We kept the proposal algorithm fixed and reversed the order of the two Lean methods for the backward trial.
+
+| Lean arithmetic with Rust/C proposals | Forward CPU s | Backward CPU s | Estimated CPU h for all 800,000 blocks |
+|---|---:|---:|---:|
+| Symmetric | 195.32 | 216.94 | 45,806 |
+| Four coefficients at once | 164.30 | 165.44 | 36,638 |
+
+That saves **20.0%** in the paired test. With [one derivative pass and three corrections](../applications/sjsu/native/bench/README.md#what-changes-in-checkpoint-preparation), add **11,472 CPU-hours**. The resulting **48,110 CPU-hours** correspond to roughly **17 hours on 4,096 workers** or **4.2 hours on 16,384** at 70% speed during the parallel stages. The [single-allocation driver](../applications/sjsu/native/allocation/README.md) can use that many workers. We tested the scheduling logic locally. No cluster run has taken place.
+
+The actual number of corrections is open. The estimate leaves out the initial pilot, basis fitting, serial merges, queues, transfers, retries, proof joins and final audit. It covers the linear proof only. An earlier run of the same symmetric formulas averaged 234.32 seconds on this shared machine. Applying the same percentage saving to that run gives about 53,100 CPU-hours with the same preparation. These are two scenarios from a very small sample.
+
+**How much of the saving comes from Rust?** The [comparison at the billion-year settings](../applications/sjsu/native/bench/README.md#one-billion-years-with-rust) uses the same symmetric formulas and checks the first 2,500 years in each direction three ways. All six final statements and their lists of assumptions matched. The two outside generators supplied identical coefficients, and neither is part of the trusted Lean checker.
 
 | Method | Measured CPU s/block | Projected CPU h for all 800,000 blocks |
 |---|---:|---:|
@@ -155,9 +181,7 @@ The [driver option](../applications/sjsu/native/README.md#faster-interval-tests)
 
 [The Rust code](../applications/sjsu/native/rust/README.md) saved **25.4% of proposal time**. The total measured savings against direct Lean were **26.8%**. The difference between C and Rust was much smaller. Rust saved 5.71 CPU seconds per block in generation, then the identical Lean work took 6.83 seconds longer per block in that run. With Lean time held fixed, the change in generation alone would save **2.4%**, or roughly 1,270 CPU-hours. The raw totals were within 0.5% on this shared machine.
 
-The [single-allocation driver](../applications/sjsu/native/allocation/README.md) avoids the array-size limit in the earlier table. At 70% of measured speed, the Rust-assisted block projection takes **18.2 hours on 4,096 workers** or **4.6 hours on 16,384**. That is a model of successful blocks near the epoch. It omits checkpoint preparation and correction, retries, extra I/O, joins and the final audit. We tested the scheduling logic locally. No cluster run has taken place.
-
-**Rust can also help prepare checkpoints.** In a [scenario with three corrections](../applications/sjsu/native/bench/README.md#what-changes-in-checkpoint-preparation), the projected total for generating endpoints and checking the proof blocks falls from 68,331 to 62,784 CPU-hours at a common Lean speed. The endpoint timings are short samples. We do not yet know how many corrections will suffice. The initial pilot and serial merges add time.
+**Rust can also help prepare checkpoints.** Using the earlier symmetric arithmetic in a [scenario with three corrections](../applications/sjsu/native/bench/README.md#what-changes-in-checkpoint-preparation), the projected total for generating endpoints and checking the proof blocks falls from 68,331 to 62,784 CPU-hours at a common Lean speed. The endpoint timings are short samples. We do not yet know how many corrections will suffice. The initial pilot and serial merges add time.
 
 **Preparing a run.** The 10-million-year backward table is missing 790 blocks. At an assumed 18 seconds per block, serial continuation takes 3.95 CPU hours. The [parallel continuation](../applications/sjsu/native/checkpoints/README.md#parallel-continuation-of-a-saved-prefix) can preserve the saved prefix and distribute corrections over the missing duration. The [parallel setup example](../applications/sjsu/native/bench/README.md#cost-of-preparing-checkpoints) estimates the cost if a serial pilot and three corrections suffice. The conversions between CPU time and wall time remain untested on a cluster.
 
@@ -173,6 +197,8 @@ The first pair used 5.53 GB of local scratch space. Lean rebuilt the three final
 
 ## Milestones
 
+- **21 Dec 2026, 19:48 UTC** · [Proved what a quadratic calculation would need](https://github.com/scottnarmstrong/KAM-dev/commit/3c7e5bfc9e8d58664901298f8f22e0447ee6d283) to reach larger boxes over 10 million, 100 million and one billion years. The trajectory and curvature tests remain open.
+- **21 Dec 2026, 19:43 UTC** · [Proved that the batched arithmetic gives the same answer](https://github.com/scottnarmstrong/KAM-dev/commit/f85ef3386c003955a1fcf8e366fc81724b517790) and measured a 20.0% saving with Rust/C proposals at the billion-year settings.
 - **21 Dec 2026, 19:41 UTC** · Joined ±750,000 years using 600 compiled decisions. The same proof allows 4,400,002 starting dates for intervals of ±100,000 years. The larger correlated starting region uses 601 compiled decisions.
 - **21 Dec 2026, 19:16 UTC** · Added [parallel restart from sparse pilot data](../applications/sjsu/native/checkpoints/README.md#parallel-restart-from-sparse-pilot-data). The first two test jobs recovered the saved samples at their endpoints.
 - **21 Dec 2026, 19:08 UTC** · [Proved a second inverse bound](https://github.com/scottnarmstrong/KAM-dev/commit/855e5a6e14291543a8f7266431095eff7f2e95ff) at the billion-year settings, with a way to reuse completed blocks at a smaller starting radius.
