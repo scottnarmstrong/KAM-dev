@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline tests. Constructs a few years of proposals and simulates Slurm locally."""
+"""Offline pilot, checkpoint and recovery tests with a simulated Slurm scheduler."""
 from __future__ import annotations
 
 import argparse
@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import arrays
 import coarse
 import resume
+import suffix
 from shooting import Pass
 from tools import HERE, ROW, Tools, need, pack, read_row, sha
 from demo import example
@@ -112,6 +113,41 @@ def restart_test(e, t, root):
     need(new["sha"] == first["sha"] and mock.calls == 4, "failed to extend a prefix")
 
 
+def extension(e, tools, root, side, finish=False):
+    """Continue an existing checkpoint and exercise the restart on both sides."""
+    source = HERE.parent/"bench"/f"10-{side}.hex"
+    prefix = root/f"{side}.bin"
+    plan = root/f"{side}-tail"
+    prefix.write_bytes(bytes.fromhex(source.read_text(encoding="ascii")))
+    need(prefix.stat().st_size == 2*ROW, "expected the first two checkpoints")
+    args = (e, tools, plan, side, 10, prefix, 3)
+    info = suffix.prepare(*args, chunk=1)
+    need(info == suffix.prepare(*args, chunk=1), "different pilot on restart")
+    need(info["remaining"] == 2 and info["preserved"] == 1, "wrong sample size")
+    need((plan/"rough/epoch.bin").read_bytes() == prefix.read_bytes()[ROW:], "boundary")
+    rejects(lambda: suffix.prepare(*args, chunk=2))
+    rejects(lambda: suffix.inspect(prefix, 1))
+    other = "B" if side == "F" else "F"
+    rejects(lambda: suffix.prepare(e, tools, root/"opposite", other, 10, prefix, 3))
+    change(prefix, lambda: suffix.prepare(*args, chunk=1))
+    change(plan/"coarse/from-000001/samples", lambda: suffix.prepare(*args, chunk=1))
+    current = Pass(plan, tools, 0, 1)
+    current.verify_inputs()
+    rejects(lambda: suffix.join(tools, plan, prefix, 1))
+    if finish:
+        schedule(current)
+        result = suffix.join(tools, plan, prefix, 1)
+        need(result == suffix.join(tools, plan, prefix, 1), "nonrepeatable join")
+        need(result["new"] == 2 and result["pieces"] == 3, "unexpected size")
+        data = Path(result["path"]).read_bytes()
+        need(data[:2*ROW] == prefix.read_bytes() and
+             data[ROW:] == (plan/"proposed/table.bin").read_bytes(), "changed table")
+        change(prefix, lambda: suffix.join(tools, plan, prefix, 1))
+        change(Path(result["path"]), lambda: suffix.join(tools, plan, prefix, 1))
+        rejects(lambda: suffix.join(tools, plan, prefix, 2))
+    print("PASS suffix pilot and restart", side, "completed" if finish else "pilot only")
+
+
 def signed_records(e):
     from plan import WIDTHS
     from tools import signed_seed
@@ -188,6 +224,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--tools", type=Path, required=True)
     p.add_argument("--engine", type=Path, required=True)
+    p.add_argument("--finish-suffix", action="store_true",
+                   help="also generate and join two full new blocks each way, several minutes")
     a = p.parse_args()
     sizing()
     engine = Engine(a.engine, audit=True)
@@ -196,6 +234,7 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory(prefix="sjsu offline ") as temp:
         restart_test(engine, tools, Path(temp))
         for side in "FB":
+            extension(engine, tools, Path(temp), side, a.finish_suffix)
             for length in (10, 100, 1000):
                 trial(engine, tools, Path(temp)/f"{side}-{length}", side, length, length == 100)
     print("PASS checkpoints, corrections, mutations, arrays and offsets")

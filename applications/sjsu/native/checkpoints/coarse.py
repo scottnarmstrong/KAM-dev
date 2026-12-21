@@ -23,7 +23,19 @@ def snap(line, year):
     return x, [float.fromhex(a) for a in f[14:158]]
 
 
-def rough(tools, directory, side, epoch, count, span, chunk):
+def restart_line(offset, raw):
+    """The pilot wants ordinary velocity signs and 96-bit positions and velocities."""
+    need(offset > 0 and len(raw) == 156, "invalid pilot restart")
+    state = [(x >> 64).to_bytes(16, "big", signed=True).hex() for x in raw[:12]]
+    heads = [float(x) for x in raw[12:]]
+    tails = [float(x-int(a)) for x, a in zip(raw[12:], heads, strict=True)]
+    need(all(int(a)+int(b) == x for x, a, b in zip(raw[12:], heads, tails, strict=True)),
+         "frame outside the two-part pilot precision")
+    frame = [(a * 2.0**-96).hex() for a in heads + tails]
+    return " ".join(["SNAP", str(offset), *state, *frame]) + "\n"
+
+
+def rough(tools, directory, side, epoch, count, span, chunk, offset=0):
     """Emit the sample at each block start and one at the end. Preserve rounding carries."""
     sign = 1 if side == "F" else -1
     last = None
@@ -31,8 +43,11 @@ def rough(tools, directory, side, epoch, count, span, chunk):
         base = Path(tmp)
         restart = base/"start"
         raw = signed_seed(epoch, side)
-        need(all(x % (1 << 36) == 0 for x in raw[12:]), "pilot expects 60-bit initial frame")
-        restart.write_text(" ".join(str(a >> 36) for a in raw[12:])+"\n")
+        if offset:
+            restart.write_text(restart_line(offset, raw), encoding="ascii")
+        else:
+            need(all(x % (1 << 36) == 0 for x in raw[12:]), "pilot expects 60-bit initial frame")
+            restart.write_text(" ".join(str(a >> 36) for a in raw[12:])+"\n")
         for i in range(0, count, chunk):
             n = min(chunk, count-i)
             d = directory/f"from-{i:06d}"
@@ -40,7 +55,7 @@ def rough(tools, directory, side, epoch, count, span, chunk):
             if not d.exists():
                 stage = base/"new"
                 stage.mkdir()
-                cmd = [tools.pilot, str(sign), str(i*span), str(n*span), str(span), restart]
+                cmd = [tools.pilot, str(sign), str(offset+i*span), str(n*span), str(span), restart]
                 with (stage/"samples").open("xb") as out:
                     subprocess.run(cmd, check=True, stdout=out)
                 put(stage/"record.json", dict(**key, sha=sha(stage/"samples")))
@@ -48,15 +63,15 @@ def rough(tools, directory, side, epoch, count, span, chunk):
             f = d/"samples"
             need(get(d/"record.json") == dict(**key, sha=sha(f)), "different pilot segment")
             lines = f.read_text(encoding="ascii").splitlines()
-            start = i*span
-            end = (i+n)*span
+            start = offset+i*span
+            end = start+n*span
             header = lines[0].split()
             need(len(lines) == n+3 and header[:5] == ["PILOT", str(sign), str(start),
                  str(end), str(span)] and header[-2:] == ["4", "1"], "wrong pilot interval")
             need(lines[-1].split()[:2] == ["END", str(end)], "wrong terminal time")
             need(last is None or last == lines[1], "pilot continuation mismatch")
             for j in range(1 if i else 0, n+1):
-                yield i+j, snap(lines[1+j], (i+j)*span)
+                yield i+j, snap(lines[1+j], start+j*span)
             last = lines[-2]
             restart.write_text(last+"\n", encoding="ascii")
 

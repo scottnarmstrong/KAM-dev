@@ -9,11 +9,11 @@ python3 -I checkpoints/tools.py --out "$work/propose"
 python3 -I checkpoints/test.py --engine "$work/engine" --tools "$work/propose"
 ```
 
-Set `GMP_CFLAGS` and `GMP_LIBS` if needed. The test uses three one-year pieces per direction at each of the 10, 100 and 1,000 million-year settings. It simulates arrays locally, including out-of-order batches, omissions, restarts, altered rows, the wrong velocity sign and a failed terminal comparison. It has no scheduler access requirement.
+Set `GMP_CFLAGS` and `GMP_LIBS` if needed. The test uses three one-year pieces per direction at each of the 10, 100 and 1,000 million-year settings. It also runs the fast pilot for 5,000 years each way from existing checkpoints. It simulates arrays locally, including out-of-order batches, omissions, restarts, altered rows, the wrong velocity sign and a failed terminal comparison. It has no scheduler access requirement.
 
 ## Choose a starting point
 
-- **Saved prefix.** Continue a [binary table](../README.md#checkpoint-format) serially using [resume.py](resume.py). This is the simplest way to fill a missing suffix. An existing complete table can go straight to the [row check](#inspect-the-data).
+- **Saved prefix.** Continue a [binary table](../README.md#checkpoint-format) serially using [resume.py](resume.py). For parallel workers, [continue the same table with corrections](#parallel-continuation-of-a-saved-prefix). An existing complete table can go straight to the [row check](#inspect-the-data).
 - **New long calculation.** Run a [coarse pilot and fit](#pilot-and-parallel-corrections) in each direction and then correct pieces concurrently. The number of passes needed at large durations is unknown.
 
 ### Serial continuation
@@ -27,6 +27,37 @@ python3 -I checkpoints/resume.py --engine "$work/engine" --tools "$work/propose"
 ```
 
 The prefix must start at the epoch, include exactly one copy of each endpoint and have the [worker's velocity signs](../README.md#checkpoint-format). [translate.py](translate.py) converts complete 160/96-bit `SJSU1` text logs, including the backward change of signs. Without `--prefix`, continuation starts from the published [ten-million-year epoch](../../validated/SJSUFull/Ten/Examples.lean). That frame may be unsuitable for longer durations. Reusing the same arguments resumes completed chunks. The C/GMP generator's endpoint rounding can differ from other generators. Check each resulting piece in Lean.
+
+### Parallel continuation of a saved prefix
+
+Use [suffix.py](suffix.py) to keep an existing fitted basis and propose just the missing 2,500-year blocks. This requires at least one complete block in the supplied file. Set `prefix` to the absolute path of the saved prefix. The following example would finish a backward table for ten million years on a cluster. It performs a serial pilot over **only the missing duration** and writes a script for the parallel corrections.
+
+```sh
+d="$work/negative-tail"
+python3 -I checkpoints/suffix.py plan --engine "$work/engine" --tools "$work/propose" \
+    --out "$d" --side B --million-years 10 --pieces 4000 --prefix "$prefix"
+python3 -I checkpoints/arrays.py --tools "$work/propose" --out "$d" \
+    --passes 3 --group 1 --capacity 1000 --throttle 256 > "$work/negative-tail.sh"
+```
+
+Review the proposed batch sizes and the resource requirements with your site. Run `bash "$work/negative-tail.sh"` on the cluster with the site options for `sbatch`. Wait for the final job to succeed. Use the same `--group` and, if selected, `--full-degree` flags for the join.
+
+```sh
+python3 -I checkpoints/suffix.py join --tools "$work/propose" \
+    --out "$d" --prefix "$prefix" --group 1
+python3 -I checkpoints/diagnose.py --engine "$work/engine" --side B \
+    --million-years 10 --pieces 4000 --table "$d/backward.bin"
+```
+
+`--pieces` includes the existing prefix. For instance, if it contains 3,211 records, then 3,210 blocks already have proposed inputs. The plan above prepares 790 new blocks. The pilot converts the last supplied checkpoint to its own lower precision. The corrections start at the **exact supplied integer row**. The join checks the prefix digest and the common row, includes that row once, and places the full table in `backward.bin` or `forward.bin`. The file `proposed/table.bin` inside the work directory holds just the suffix, starting at the shared row. Only the complete table is suitable for the proof driver. Different continuations may give different records at the same date. Keep the regenerated suffix together. Splicing it into another table requires the corresponding Lean segment checks at the prescribed boundary.
+
+The [cost example](../bench/README.md#cost-of-preparing-checkpoints) compares the two continuation methods. If the corrections fail, inspect the reported gaps, allow more passes or try serial continuation in a fresh directory. If the fixed basis is unsuitable, fit a new one and regenerate the whole table.
+
+The optional test below performs real proposal work on two new blocks per side, starting from the first [benchmark checkpoint pair](../bench/README.md#repeat-a-small-calibration). It checks the preserved bytes, the completed suffix and rejection of changed files with a simulated scheduler. Allow several minutes. It submits no jobs.
+
+```sh
+python3 -I checkpoints/test.py --engine "$work/engine" --tools "$work/propose" --finish-suffix
+```
 
 ## Pilot and parallel corrections
 
