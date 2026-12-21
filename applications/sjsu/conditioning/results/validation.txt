@@ -1,0 +1,13 @@
+1. Map against DOP853 on the Sun-relative equations, 200 years
+   SABA4  h = 1      max |difference| 2.376e-06   max relative energy error 2.5e-11
+   SABA4  h = 0.5    max |difference| 5.940e-07   max relative energy error 2.0e-11
+   SABA4  h = 0.25   max |difference| 1.485e-07   max relative energy error 4.9e-12
+   SABA2  h = 0.25   max |difference| 4.857e-07   max relative energy error 1.5e-11
+   SABA1  h = 0.125  max |difference| 3.439e-05   max relative energy error 1.0e-08
+2. Tangent map against central differences of the map, 100 years, h = 1/2
+   relative mismatch 7.91e-09 (largest entry of the derivative 280)
+   max |F^{-1} F - I| 9.38e-11
+3. Eccentricities of the validated planar run (physical elements)
+   e_J at +577072 yr: h=1 0.025992738  h=1/2 0.025992195  h=1/4 0.025992077  limit 0.025992038  validated [0.0259920, 0.0259921]  inside: True
+   e_S at -17500 yr: h=1 0.085344318  h=1/2 0.085343869  h=1/4 0.085343757  limit 0.085343720  validated [0.0853437, 0.0853438]  inside: True
+   e_U at -500000 yr: h=1 0.003938973  h=1/2 0.003939968  h=1/4 0.003940218  limit 0.003940301  validated [0.0039403, 0.0039404]  inside: True
