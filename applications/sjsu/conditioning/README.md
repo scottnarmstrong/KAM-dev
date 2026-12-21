@@ -113,4 +113,5 @@ One pass over $10^9$ years with a frame costs about 0.6 CPU hours at a one-year 
 | `curvature_*.json` | The quadratic chart on those bases: the norm $H$ of each pass and the fitted initial tensor. |
 | `axes_*.txt` | The same bases as plain matrices for `checkpoints/axes.py`. |
 | `watch_fwd_1e8.json` | The forward basis of $10^8$ years on the 13 gaps of the gap monitor, with the two stored bases and the symplectic flow over the same years. |
+| `watch_fwd_1e9.json` | The forward basis of $10^9$ years on the same 13 gaps, with $T=10^9$ years in $C/T$. |
 | `chart_*.pin` | The frames and charts for $10^7$ and $10^8$ years as starting points for the quadratic driver. Proposals only. |

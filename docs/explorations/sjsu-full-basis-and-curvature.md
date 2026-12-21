@@ -95,7 +95,7 @@ The last column is the largest entry of $F^{-1}F-I$ for the transported pair. It
 
 ### On the gap monitor of SJSU HQ
 
-The [monitor](../../applications/sjsu/native/checkpoints/basis/watch/README.md) restarts the forward Taylor pilot of $10^8$ years inside 13 gaps of 25,000 years. It reports the largest frame and inverse row sums over every quarter-year vertex of a gap, with a direct inverse, for any supplied basis. The gaps were chosen at difficult dates: the first, the last, and the neighbours of the sampled maxima. [watchcheck.py](../../applications/sjsu/conditioning/watchcheck.py) runs it for `axes_fwd_1e8.txt` and for the two bases of that page.
+The [monitor](../../applications/sjsu/native/checkpoints/basis/watch/README.md) restarts the forward Taylor pilot of $10^8$ years inside 13 gaps of 25,000 years. It reports the largest frame and inverse row sums over every quarter-year vertex of a gap, with a direct inverse, for any supplied basis. The selection there emphasizes difficult dates, among them the first and last gaps and the neighbours of the sampled maxima. [watchcheck.py](../../applications/sjsu/conditioning/watchcheck.py) runs it for `axes_fwd_1e8.txt` and for the two bases of that page.
 
 | Gaps | Basis | $B$ | $C/T$ | $BC/T$ |
 |---|---|---:|---:|---:|
@@ -116,6 +116,8 @@ The [monitor](../../applications/sjsu/native/checkpoints/basis/watch/README.md) 
 **Gap by gap the two programs agree.** Over the same years the symplectic flow at a quarter-year step gives the same $B$ to $5\cdot10^{-4}$ and the same $C$ to $3.4\cdot10^{-4}$ in every gap. At a half-year step $C$ is lower by up to 0.3%, since that flow visits half the vertices. The Taylor pilot thus confirms the values of $C$ between samples wherever it was restarted.
 
 **The gaps do not contain the largest frame norm.** Over the whole run $B$ is 2.399, reached at 2.67 million years, and $C$ is $9.132\,T$, reached at 99.9 million years. The product over the whole run is 21.91. The 13 gaps cover 0.325% of the run. The every-step pass of the symplectic flow covers all of it, in both directions.
+
+**The billion-year forward basis on the same gaps.** The gaps lie in the first tenth of its run. The monitor gives a frame of at most 3.039 and an inverse of at most $6.092\cdot10^9$ there. The half-year pass of this note records its maxima over blocks of 50,000 years, twice the length of a gap. The maximum of the block around a gap is never more than 0.2% below the monitor's value for that gap.
 
 **At $10^9$ years the comparisons are unfinished.** The quarter-year flow agrees with the half-year flow to four digits over the first 220 million years, which contain the largest values so far. The Taylor pilot, run from the two bases, had covered 50 million years each way. Its largest frame row sums over all quarter-year ticks are 3.2965 forward and 3.3034 backward, the same four digits as here at a quarter-year step.
 
