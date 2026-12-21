@@ -184,6 +184,10 @@ The assumptions include the central physical orbit and its element bands, $Q=1$,
 
 ## Larger initial sets in the plane
 
+**Correlated displacements with the original linear proof.** [The region](SJSUFull/Directions/Region.lean) contains the original physical cube and a parallelotope with over $10^{47}$ times that volume. The [determinant](SJSUFull/Directions/Determinant.lean) and [volume comparison](SJSUFull/Directions/Volume.lean) use only standard Lean axioms. The [orbital conclusion](SJSUFull/Directions/Conclusion.lean) uses two Boolean hypotheses, acceptance of the original path and alignment with both starting frames. [One additional compiled decision](../native/region/README.md) checks the alignment. The result does not give a comparably enlarged independent radius in every coordinate.
+
+**The quadratic method.**
+
 [Application.lean](SJSUFull/Quadratic/Application.lean) gives an alternative million-year theorem for the same Newtonian system. It uses a quadratic change of coordinates for the displacement. Its **one numerical hypothesis**, `SJSUQuadratic.Planar.Validated`, requires two sequences of local records, one per time direction. The records must meet the specified tests for the polynomials, inverses, joins, observations and block bounds. The kernel checks the scalar argument and the tests at the initial time for the starting sets. Supplying records for all the local tests remains separate.
 
 | Declaration relative to `SJSUQuadratic.Planar` | Starting set, with the same physical conclusions as `PlanarBridge.fullMillion` |

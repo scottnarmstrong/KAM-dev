@@ -6,6 +6,8 @@ Each numerical piece has a Lean proof by `native_decide`. It adds one assumption
 
 See [the recorded calculation](recorded/README.md) for the final Lean module of a longer run, the exact source and input digests, the axiom reports and commands for an independent replay. Use the [timing data and calculator](bench/README.md) to estimate the CPU hours and wall time of a proposed run.
 
+For any completed prefix of the original planar schedule, [one extra check](region/README.md) enlarges the initial region by allowing correlated position and velocity changes. The proof of the volume factor uses only standard axioms.
+
 ## Start with a short test
 
 Use Linux with a shared filesystem, Python 3.10 or later, elan and the repository's Lean 4.35.0 toolchain. Build [the opt-in application](../validated/README.md#build-and-audit) once. A cold build takes time. From the repository root, choose a **new shared scratch directory outside the checkout**. Keep the checkout, build and toolchain at identical absolute paths for all workers.

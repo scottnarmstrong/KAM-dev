@@ -28,6 +28,7 @@ public import SJSUFull.Shear.Examples
 public import SJSUFull.Scaled.Choices
 public import SJSUFull.Scaled.Bounds
 public import SJSUFull.Schedule.Confinement
+public import SJSUFull.Directions.Conclusion
 public import SJSUFull.Basis.PlanarBackward
 public import SJSUFull.Basis.PlanarForward
 public import SJSUFull.Basis.SpatialBackward
