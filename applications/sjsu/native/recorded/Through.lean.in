@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 public import SJSUFull.Schedule.Confinement
-import SJSUNative.GroupF000To200
-import SJSUNative.GroupB000To200
+import SJSUNative.GroupF000To400
+import SJSUNative.GroupB000To400
 
 /-!
 Join both time directions at the epoch. All compiler assumptions enter
@@ -14,31 +14,54 @@ through the individual block results. This file introduces none.
 
 public section
 noncomputable section
-namespace SJSUNative.Through500000
+namespace SJSUNative.Through1000000
 open SJSUSchedule SJSUSchedule.Million SJSUReplay.Method
 open SJSUAnalysis SJSUAnalysis.PlanarModel SJSUAnalysis.PlanarBridge
 
-theorem completed : test 200 = true :=
-  assemble (p := measured) (n := 200) (x := forwardData) (y := backwardData)
-    (by decide) (by decide) SJSUNative.GroupF000To200.valid SJSUNative.GroupB000To200.valid
+theorem completed : test 400 = true :=
+  assemble (p := measured) (n := 400) (x := forwardData) (y := backwardData)
+    (by decide) (by decide) SJSUNative.GroupF000To400.valid SJSUNative.GroupB000To400.valid
 
-theorem exactOrbit : Result (2500*(200 : Nat)) (fromPhysical l ν c center) :=
+theorem exactOrbit : Result (2500*(400 : Nat)) (fromPhysical l ν c center) :=
   initialSpan completed
 
 theorem physical {z : Canonical.Phase 2}
-    (hx : ‖Canonical.input l μ ν z-center‖ ≤ 1/10^21) : Result (2500*(200 : Nat)) z :=
-  SJSUSchedule.physical (p := measured) (n := 200) (x := forwardData)
+    (hx : ‖Canonical.input l μ ν z-center‖ ≤ 1/10^21) : Result (2500*(400 : Nat)) z :=
+  SJSUSchedule.physical (p := measured) (n := 400) (x := forwardData)
     (y := backwardData) completed hx
 
 theorem canonical {z : Canonical.Phase 2}
-    (hx : ‖z-anchor‖ ≤ 7/10^24) : Result (2500*(200 : Nat)) z :=
-  SJSUSchedule.canonical (p := measured) (n := 200) (x := forwardData)
+    (hx : ‖z-anchor‖ ≤ 7/10^24) : Result (2500*(400 : Nat)) z :=
+  SJSUSchedule.canonical (p := measured) (n := 400) (x := forwardData)
     (y := backwardData) completed hx
+
+theorem eachBlock (rev : Bool) (k : Nat) (hk : k < 400) : block rev k = true :=
+  iff_blocks.mp completed rev k hk
+
+theorem millionCenter : FullMillion (fromPhysical l ν c center) :=
+  SJSUSchedule.Million.exactOrbit completed
+
+theorem physicalCube {z : Canonical.Phase 2}
+    (hx : ‖Canonical.input l μ ν z-center‖ ≤ 1/10^21) : FullMillion z :=
+  SJSUSchedule.Million.physical completed hx
+
+theorem canonicalCube {z : Canonical.Phase 2} (hx : ‖z-anchor‖ ≤ 7/10^24) :
+    FullMillion z :=
+  SJSUSchedule.Million.canonical completed hx
+
+theorem separation {z : Canonical.Phase 2} (hz : SJSULP.Cube z (7/10^24)) :
+    SJSULP.NoCrossing z (l*1000000) :=
+  SJSUSchedule.Million.noCrossing completed hz
 
 #print axioms completed
 #print axioms exactOrbit
 #print axioms physical
 #print axioms canonical
+#print axioms eachBlock
+#print axioms millionCenter
+#print axioms physicalCube
+#print axioms canonicalCube
+#print axioms separation
 
-end SJSUNative.Through500000
+end SJSUNative.Through1000000
 end
