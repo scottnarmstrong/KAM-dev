@@ -58,7 +58,7 @@ def branches():
                 need(argv[argv.index("--out")+1] == str(demo.home), "worker path")
     rejected(lambda: cluster.Tree("1000", 3, 10, 4))
     rejected(lambda: cluster.Tree("10", 2, 6, 2))
-    print("PASS odd joins, all four horizons and shell syntax")
+    print("PASS odd joins, four horizons and eight designs and shell syntax")
 
 
 def arithmetic():

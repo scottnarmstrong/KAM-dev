@@ -24,15 +24,22 @@ def settings(key):
                 radius=Q(1, 1000*t*t))
 
 
-def compute(*, years, state, first, join, frame, peak, inverse, bend, second, start, cap, radius):
+def compute(*, years, **settings):
+    if type(years) != int or years not in [n*10**6 for n in HORIZONS]:
+        raise ValueError("unsupported duration")
+    return window(steps=4*years, **settings)
+
+
+def window(*, steps, state, first, join, frame, peak, inverse, bend, second, start, cap, radius):
+    """Charge a whole number of 10,000-quarter blocks at one upper radius."""
     args = locals().copy()
     if any(type(x) not in (int, Q) or x < 0 for x in args.values()):
         raise ValueError("nonnegative exact rational inputs required")
-    if type(years) != int or years not in [n*10**6 for n in HORIZONS]:
-        raise ValueError("unsupported duration")
+    if type(steps) != int or steps <= 0 or steps % 10000:
+        raise ValueError("require a positive whole number of blocks")
     if type(peak) != int or not 0 < start < cap:
         raise ValueError("require integer peak and 0 < start < cap")
-    t, b, c, h, r = years, Q(frame), Q(inverse), Q(bend), Q(cap)
+    b, c, h, r = Q(frame), Q(inverse), Q(bend), Q(cap)
     slope = 4*b/3 + Q(first)/30
     curve = 4*h/3 + (second + slope**2)/30
     size = slope*r + curve*r*r
@@ -42,7 +49,6 @@ def compute(*, years, state, first, join, frame, peak, inverse, bend, second, st
     rate = 2*c*h*r
     enter = c*(radius + Q(1, 2**160) + bend*start**2)
     inverse_error = Q(1, 2**12) + Q(18*peak, 2**60)
-    steps = 4*t
     cost = {k: steps*c*4*v/15 for k, v in terms.items()}
     cost["rounding"] = steps*c*(Q(2, 2**160) + Q(24, 2**96)*r)
     cost["chart joins"] = steps*c*join*r*r

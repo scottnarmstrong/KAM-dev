@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import budget
+import stages
 
 
 def check(ok, msg):
@@ -42,6 +43,23 @@ def main():
         lo, hi, sq, ok = budget.scaling(frame=Q(49, 20), inverse=9200000000, bend=h, target=p)
         check((lo, hi, sq, ok) == (Q(23, 25), Q(50, 49), Q(1, 2)/h, passes), "scale")
     print("PASS four scalar comparisons, failed tolerances and rescaling")
+    peaks = (925207361, 928665102, 980344333, 980358050)
+    for key, peak in zip(stages.SCHEDULES, peaks, strict=True):
+        years, nodes, limits = stages.settings(key)
+        records = stages.check(years, nodes, limits)
+        check(all(all(z["tests"].values()) for z in records), key)
+        check(math.ceil(10**9*max(z["used"] for z in records)) == peak, "staged growth")
+        single = stages.check(years, (nodes[0], nodes[-1]), limits)[0]
+        check(not single["tests"]["growth"], "using the final radius throughout")
+        check((stages.linear_floor(years, limits) > 1) == (key == "10000staged"), "linear")
+        for t, path in [(years-1, nodes), (years, nodes[:1]), (years, nodes[::-1]),
+                        (years, (nodes[0], nodes[0], nodes[-1])), (years, (0., nodes[-1]))]:
+            try:
+                stages.check(t, path, limits)
+            except ValueError:
+                continue
+            raise ValueError("invalid schedule accepted")
+    print("PASS four staged comparisons, including ten billion years")
 
 
 if __name__ == "__main__":

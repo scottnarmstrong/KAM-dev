@@ -52,7 +52,7 @@ python3 -I tensor/parallel.py audit --out "$run" --regenerate
 
 ## Preparing a larger run
 
-Supply two first-order [tables](../README.md#checkpoint-format) of equal length. Both must start at the epoch, using reversed velocities and velocity rows for the backward calculation. All four quadratic settings use the stricter Giga polynomials and joins, even for ten million years. A table prepared with the looser linear ten-million-year tolerances can fail. The tighter designs require a frame norm at most 2.5 and a proposed inverse norm at most $9.99T$. See [all four designs](../quadratic/README.md#four-designs). Choosing the duration sets limits. The conclusion always covers the actual input length.
+Supply two first-order [tables](../README.md#checkpoint-format) of equal length. Both must start at the epoch, using reversed velocities and velocity rows for the backward calculation. All eight quadratic settings use the stricter Giga polynomials and joins, even for ten million years. A table prepared with the looser linear ten-million-year tolerances can fail. The [original tight designs](../quadratic/README.md#four-designs) require a frame norm at most 2.5 and a proposed inverse norm at most $9.99T$. The [staged designs](STAGES.md#four-schedules) allow the same inverse norm and raise the frame and chart limits to 3 and 1. Use `--design 1000staged` for the staged billion-year bounds or `10000staged` for ten billion years. Choosing the duration sets limits. The conclusion always covers the actual input length.
 
 ```sh
 run="$work/plan"
@@ -75,7 +75,7 @@ Review the script before running it inside an existing allocation. Follow the [s
 | 2 | Each job checks its piece with the required initial and terminal values. A piece can contain several compiled decisions. |
 | Later stages | Join neighboring segments in a balanced tree, carry unpaired segments forward, then join the two directions and audit. |
 
-For stages 0 and 2, job `2*k` is forward piece `k` and `2*k+1` is backward. Each stage must finish before the next starts. As in the [first-order launcher](../allocation/README.md#splitting-a-run-into-shorter-reservations), use `--first` and `--last` to reserve fewer cores for the fit and joins. Within one stage, select a range with `--start` inclusive and `--stop` exclusive. A failed stage stops the script. Repeating the same stage rechecks and reuses previously accepted jobs. Use a new plan if the inputs or build change.
+For stages 0 and 2, job `2*k` is forward piece `k` and `2*k+1` is backward. Each stage must finish before the next starts. As in the [first-order launcher](../allocation/README.md#splitting-a-run-into-shorter-reservations), use `--first` and `--last` to reserve fewer cores for the fit and joins. Within one stage, select a range with `--start` inclusive and `--stop` exclusive. A failed stage stops the script. Repeating a stage rechecks saved jobs. The fit stage recomputes the fit and compares it with any saved result. Use a new plan if the inputs or build change.
 
 ## Limits of this method
 

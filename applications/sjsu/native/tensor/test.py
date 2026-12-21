@@ -69,7 +69,17 @@ def small(work):
                   y.replace("To6", "To7")+","+x, y.replace("Q10", "Q100")+","+x]:
         log.write_text(start + extra + "]\n")
         rejected(lambda: batch.check_report(log, ab, 3))
-    print("PASS integer inputs, four designs, segment indices, joins and assumption names")
+    # The last tick of ten billion years has an eleven-digit start index.
+    a, b = [Span("10000staged", "F", i, i+1) for i in (39999999998, 39999999999)]
+    ab = generate.union(a, b)
+    start = f"'{ab.tag}.valid' depends on axioms: [propext, Classical.choice, Quot.sound,\n"
+    x, y = [render.root_of(i.tag) for i in (a, b)]
+    log.write_text(start + x + ",\n" + y + "]\n")
+    batch.check_report(log, ab, 1)
+    for wrong in ("F039999999999", "B39999999999", "F39999999998"):
+        log.write_text(start + x + ",\n" + y.replace("F39999999999", wrong) + "]\n")
+        rejected(lambda: batch.check_report(log, ab, 1))
+    print("PASS integer inputs, eight designs, segment indices, joins and assumption names")
 
 
 def change(b, start):
@@ -80,7 +90,7 @@ def change(b, start):
 
 
 def designs(rt, work):
-    """Prove a quarter year each way for each of the four physical conclusions."""
+    """Prove a quarter year each way under each of the eight designs."""
     root = work / "designs"
     for design in generate.DESIGNS:
         segs = []
@@ -93,6 +103,26 @@ def designs(rt, work):
         costs = batch.audit(rt, root, generate.union(*segs))
         need(costs["leaves"] == 2 and costs["joins"] == 1, "wrong calculation")
         print("PASS one quarter each way and six conclusions under", design, flush=True)
+
+
+def larger(rt, work):
+    """Use a chart of norm 5/8 with an identity frame to exercise the new limits."""
+    out = work / "larger"
+    for side in "FB":
+        row = inputs.base(side)[:12]+[int(i == j)*2**96 for i in range(12) for j in range(12)]
+        values = [0]*inputs.ENTRIES
+        values[0] = 5*2**93
+        x = inputs.Pin(plan.pack(row), inputs.encode(values))
+        rejected(lambda: batch.leaf(rt, out, Span("1000", side, 0, 1), x), "is false")
+        for design in ("1000staged", "10000staged"):
+            s = proof.series(rt, out, design, side, 0, x, 2, 1)
+            batch.audit(rt, out, s, regenerate=True)
+    for design in ("1000staged", "10000staged"):
+        a, b = [Span(design, d, 0, 2) for d in "FB"]
+        batch.join(rt, out, a, b)
+        cost = batch.audit(rt, out, generate.union(a, b))
+        need(cost["leaves"] == 4 and cost["joins"] == 3, "missing half-year proof")
+        print("PASS 5/8 chart rejected under tight limits and accepted under", design, flush=True)
 
 
 def live(rt, work):
@@ -161,5 +191,6 @@ if __name__ == "__main__":
             rt = Runtime(args.runtime, audit=True)
             if args.designs:
                 designs(rt, Path(tmp))
+                larger(rt, Path(tmp))
             else:
                 live(rt, Path(tmp))

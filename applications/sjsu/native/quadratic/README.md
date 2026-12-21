@@ -4,6 +4,8 @@
 
 **The numerical hypotheses are open.** These theorems do not establish that the required frame and chart exist along a billion-year orbit. The [quadratic driver](../tensor/README.md) checks both orders in short examples. To use these results over the target duration we must verify the [second-variation hypotheses](../../validated/SJSUFull/LongQuadratic/Evidence.lean) on the same trajectory, on all steps in both directions. A separate pilot, a small sampled curvature or a second computation on different polynomials will not suffice.
 
+[Four additional schedules](../tensor/STAGES.md) carry the coordinate radius forward in stages. They allow larger frame and chart norms and give a target for ten billion years. The [staged calculator](stages.py) tests their scalar inequalities.
+
 ## Four designs
 
 Let $T$ be the number of years in one direction. The bounds $B,C,H$ control the frame, its true inverse and the bilinear map $Z$ at every vertex. $H$ covers positions and velocities. For a symmetric array stored by upper triangle, count each off-diagonal term twice in the absolute row sum. The second-variation residual bound $L$ must hold at **all real times within each quarter year**. Each radius below is a half-width in every physical coordinate at the epoch, using AU and AU/year.

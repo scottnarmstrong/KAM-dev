@@ -114,6 +114,8 @@ An alternative [plan](SJSUFull/Reserve/Plan.lean) allows a proposed inverse norm
 
 The [proved scalar comparisons](SJSUFull/LongQuadratic/Cases.lean) allow physical radii of $10^{-17}$, $10^{-19}$ and $10^{-21}$ at ten million, one hundred million and one billion years each way respectively. The fourth design retains the original billion-year inverse and frame limits at radius $2\cdot10^{-22}$. These results require additional curvature and residual checks. **The numerical hypotheses remain open for all four designs.** See the [limits and sensitivity calculation](../native/quadratic/README.md).
 
+The [staged bounds](SJSUFull/Stages/Result.lean) allow frame norms up to 3 and curvature up to 1 at the first three radii. They also give a conditional target of $10^{-24}$ at ten billion years each way. [Joining the stages](SJSUFull/Stages/Append.lean) carries all accumulated error forward. The same integer test is used throughout. See the [schedules and calculator](../native/tensor/STAGES.md).
+
 The [quadratic integer checker](SJSUFull/Tensor/Scan.lean) reads two streams in lockstep. It verifies the first variation and all mixed columns of the quadratic correction, with full-interval residual bounds. [Soundness](SJSUFull/Tensor/Sound.lean) produces a segment, [composition](SJSUFull/Tensor/Path.lean) uses matching endpoints and [the final implications](SJSUFull/Tensor/Result.lean) give the physical region for the number of quarters covered in both directions. The [native example](../native/tensor/README.md) checks 128 quarters each way under the tight billion-year bounds.
 
 ## Integer checks for ten billion years

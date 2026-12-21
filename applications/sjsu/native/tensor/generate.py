@@ -12,6 +12,14 @@ DESIGNS = {
     "1000": ("(tight 1000000000)", "billion", 1, 21, 4000000000),
     "broad": ("wide", "widerLimits", 2, 22, 4000000000),
 }
+STAGED = {"10": ("Ten", 17), "100": ("Hundred", 19),
+          "1000": ("Billion", 21), "10000": ("TenBillion", 24)}
+for duration, (name, exponent) in STAGED.items():
+    years = int(duration)*10**6
+    # Keep compiled arithmetic in the existing tensor checker. The final theorem
+    # unfolds Stages.limits to the same structure at the chosen duration.
+    limits = "({ tight " + str(years) + " with frame := 3*2^96, bend := 2^96 } : Limits)"
+    DESIGNS[duration+"staged"] = (limits, "staged"+name, 1, exponent, 4*years)
 CONCLUSIONS = ["checked", "physical", "exactOrbit", "canonical", "joint", "separated"]
 
 
@@ -130,7 +138,8 @@ def root(a, b):
     need(span.side == "both", "a two-sided proof is required")
     rule, result, num, exp, _ = DESIGNS[span.design]
     n = span.end
-    code = render.HEADER + f"""public import SJSUFull.Tensor.Result
+    family = "Stages" if span.design.endswith("staged") else "Tensor"
+    code = render.HEADER + f"""public import SJSUFull.{family}.Result
 import Mathlib.Tactic.NormNum
 import {a.tag}
 import {b.tag}

@@ -18,7 +18,7 @@ import reports
 from engine import PURE, get, need, put, sha
 from compare import propose
 
-PRIVATE = re.compile(r"_private\.SJSUNative\.Q(10|100|1000|broad)([FB])([0-9]{1,10})To")
+PRIVATE = re.compile(r"_private\.SJSUNative\.Q(10|100|1000|10{1,4}staged|broad)([FB])([0-9]{1,11})To")
 ZERO = {"cpu": 0.0, "wall": 0.0}
 
 
@@ -156,6 +156,8 @@ def verify(rt, root, span, regenerate=False):
                  "different polynomials or endpoint from generator")
     jobs.check_code(folder / "Proof.lean", code)
     return r
+
+
 def save(rt, root, span, unit, work, parents, x, y, code, proposals, first, second):
     folder, tag = root / span.tag, span.tag
     need(not root.resolve().is_relative_to(rt.engine.kam), "use a result directory outside KAM")

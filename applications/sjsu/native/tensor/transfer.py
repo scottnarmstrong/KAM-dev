@@ -180,6 +180,8 @@ class Transfer:
                     z = affine.values(matrix)
                     peak = max(peak, inputs.magnitude(z))
                     cap = 3*2**96 if self.design == "broad" else 2**95
+                    if self.design.endswith("staged"):
+                        cap = 2**96
                     need(peak <= cap, f"chart too large at boundary {i}, norm {peak/2**96:.8g}")
                     pin = inputs.Pin(self.base(i), inputs.encode(z))
                     data.write(pin.data())
