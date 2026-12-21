@@ -202,3 +202,26 @@ python3 -I bench/preparation.py --blocks 790 --seconds 18 --pilot-us 110 \
 Under **these assumptions** a 790-block continuation costs 3.95 CPU hours in serial. The parallel scenario spends about 15.86 CPU hours including the pilot, for about 12 minutes of elapsed computation at 70% speed on 256 workers. It assumes equal job times, three corrections and all passes succeeding. It excludes queues, fitting, the merges between passes, job startup, data transfer and the Lean replay.
 
 For a new 100-million-year run, set `--blocks 40000` for each direction. At the example speed the pilot alone would need 3.06 CPU hours per direction. The two directions can run concurrently if you allocate separate workers to each. Neither the pilot nor the correction passes prove any statement about the orbit.
+
+## Lean assembly with many compiled assumptions
+
+How expensive is it to combine large dependency lists and print the final reports? [The benchmark](joins.py) proves natural-number inequalities `i < i+1` by `native_decide` and joins them by transitivity. It uses two equal halves, groups of at most 16 children and the same immediate public interface import method as the proof driver. Each leaf file holds 250 independent decisions. The last join prints `#print axioms` on the conclusion and five aliases. The parser checks every expected private compiler name exactly once in each report.
+
+| Decisions | Modules | Final Lean job, CPU s | Check final log, CPU s | Peak final Lean RSS, KiB | Final report, bytes |
+|---:|---:|---:|---:|---:|---:|
+| 8,000 | 35 | 1.53 | 0.12 | 313,212 | 5,513,710 |
+| 80,000 | 343 | 12.93 | 1.46 | 425,876 | 55,613,710 |
+
+The [two records](joins.json) give the final jobs on Linux with Lean 4.35.0. CPU times and resident sizes are per process. The columns for checking the log count the name parser only. The final job imports two modules and includes the time to write its interface and print six lists. The table excludes the earlier jobs, which generated and joined all the inputs.
+
+These sizes match the number of linear orbit decisions planned for 10 million and 100 million years. The arithmetic, declarations, names, number of modules and imported libraries differ. The measurements say nothing about the time to check one orbit block, total filesystem load or whether the orbit tests will pass. The 800,000-decision billion-year join remains untested.
+
+Run from `applications/sjsu/native` on Linux. Use a fresh path for each run. The first command checks the published root sources and report hashes and exercises the parser on malformed inputs. The last command reconstructs every source and dependency log in the new run.
+
+```sh
+python3 -I bench/test_joins.py
+python3 -I bench/joins.py --count 128 --batch 32 --out "$work/small-joins.json"
+python3 -I bench/test_joins.py "$work/small-joins.json"
+```
+
+For the larger measurements use `--count 8000 --batch 250` or `--count 80000 --batch 250`. Allow several minutes for the latter. Only the synthetic leaf modules disable asynchronous elaboration to keep many independent evaluations in one file within the thread budget. The driver uses one Lean thread, writes temporary modules under the system scratch directory and discards them after checking. The JSON file retains their digests and timings.
