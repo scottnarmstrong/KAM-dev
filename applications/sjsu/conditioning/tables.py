@@ -63,6 +63,20 @@ def main():
                     c['samples'], c['B'], c['C'] / d['years'], c['BC_over_T']))
                 if c.get('B_every_quarter_year_tick'):
                     print(tag + '| Taylor pilot | every quarter-year tick | %.4f | | |' % c['B_every_quarter_year_tick'])
+    adjusted = load('adjusted_*.json')
+    if adjusted:
+        print('\nColumn lengths adjusted on the every-step row maxima of the inverse (adjust.py)\n')
+        print('| Years | Direction | Column factors | Before: $B$ | $C/T$ | $BC/T$ | After: $B$ | $C/T$ | $BC/T$ | After, quarter-year step |')
+        print('|---|---|---|---:|---:|---:|---:|---:|---:|---:|')
+        for d in adjusted:
+            a, T = d['adjusted'], d['years']
+            half = [c for c in d['checks'] if c['h'] == 0.5]
+            quarter = [c for c in d['checks'] if c['h'] == 0.25]
+            after = ('%.4f | %.4f | **%.2f**' % (half[0]['B'], half[0]['C'] / T, half[0]['BC_over_T']) if half
+                     else 'not finished | %.4f expected | ' % (a['C_expected'] / T))
+            print('| $10^{%d}$ | %s | %.3f to %.3f | %.4f | %.4f | %.2f | %s | %s |' % (
+                d['log10_years'], NAME[d['direction']], min(a['factors']), max(a['factors']), a['B_before'],
+                a['C_before'] / T, a['BC_over_T_before'], after, '%.2f' % quarter[0]['BC_over_T'] if quarter else ''))
     print('\nQuadratic chart: one fitted initial tensor per horizon, norms at every step of the last pass\n')
     print('| Years | Direction | $B$ | $C/T$ | $H$ every step | $H/B^2$ | Sampled $H$ the fit predicted | $H$ by tenths of the run |')
     print('|---|---|---:|---:|---:|---:|---:|---|')

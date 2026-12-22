@@ -65,6 +65,10 @@ def main():
             out = os.path.join(args.all, 'axes_' + os.path.basename(p)[len('basis_'):-len('.json')] + '.txt')
             write(json.load(open(p)), out)
             print('wrote', out)
+        for p in sorted(glob.glob(os.path.join(args.all, 'adjusted_*.json'))):      # from adjust.py
+            out = os.path.join(args.all, 'axes_' + os.path.basename(p)[len('adjusted_'):-len('.json')] + '_adjusted.txt')
+            write(json.load(open(p)), out)
+            print('wrote', out)
     basis = json.load(open(args.basis)) if args.basis else None
     if basis and args.out:
         write(basis, args.out)

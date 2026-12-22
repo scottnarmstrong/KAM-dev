@@ -75,9 +75,12 @@ python3 curvature.py --work $W/Z --basis results/basis_fwd_1e8.json --init resul
 python3 curvature.py --work $W/Z --basis results/basis_fwd_1e9.json --init results/curvature_fwd_1e8.json --out results/curvature_fwd_1e9.json --blocks 20000 --segments 40 --jobs 4
 python3 tables.py
 python3 designs.py
+python3 adjust.py --basis results/basis_fwd_1e8.json --out results/adjusted_fwd_1e8.json
+python3 basis.py --work $W/GA --seed results/fwd_h0.5.json --k 8 --out results/adjusted_fwd_1e8.json --also 864:0.25
 python3 export_axes.py --all results
 python3 export_axes.py --check ../native --basis results/basis_fwd_1e8.json
 python3 watchcheck.py --native ../native --work $W/watch --axes results/axes_fwd_1e8.txt --out results/watch_fwd_1e8.json
+python3 watchcheck.py --native ../native --work $W/watch --axes results/axes_fwd_1e8_adjusted.txt --out results/watch_fwd_1e8_adjusted.json
 python3 export_pin.py --selftest ../native
 python3 export_pin.py --basis results/basis_fwd_1e8.json --chart results/curvature_fwd_1e8.json --table ../native/bench/1000-F.hex --out results/chart_fwd_1e8.pin
 ```
@@ -115,4 +118,7 @@ One pass over $10^9$ years with a frame costs about 0.6 CPU hours at a one-year 
 | `axes_*.txt` | The same bases as plain matrices for `checkpoints/axes.py`. |
 | `watch_fwd_1e8.json` | The forward basis of $10^8$ years on the 13 gaps of the gap monitor, with the two stored bases and the symplectic flow over the same years. |
 | `watch_fwd_1e9.json` | The forward basis of $10^9$ years on the same 13 gaps, with $T=10^9$ years in $C/T$. |
+| `adjusted_*.json` | Bases with column lengths rescaled by `adjust.py`, in the format of the basis files, with the factors under `adjusted` and their own checks at every step. |
+| `axes_*_adjusted.txt` | The adjusted bases as plain matrices for `checkpoints/axes.py`. |
+| `watch_fwd_1e8_adjusted.json` | The adjusted forward basis of $10^8$ years on the 13 gaps of the gap monitor. |
 | `chart_*.pin` | The frames and charts for $10^7$ and $10^8$ years as starting points for the quadratic driver. Proposals only. |
