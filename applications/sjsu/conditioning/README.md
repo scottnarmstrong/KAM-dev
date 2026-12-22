@@ -19,6 +19,7 @@ Floating-point experiments for [the conditioning note](../../../docs/exploration
 | [resonance.py](resonance.py) | Follows the three-body critical angle along a stored orbit. |
 | [summarize.py](summarize.py) | Prints the tables of the note from the ladder results. |
 | [basis.py](basis.py) | Proposes an epoch basis for one horizon with the fitting routine of the checkpoint tools and tests it at every step. |
+| [adjust.py](adjust.py) | Rescales the columns of a tested basis so that every row of the inverse has the same largest row sum over every step. |
 | [crosscheck.py](crosscheck.py) | Runs the Taylor pilot of the checkpoint tools from a proposed basis and evaluates the basis on its samples. |
 | [sjsu_curvature.cpp](sjsu_curvature.cpp) | The same map with its second derivative, for the quadratic chart. |
 | [curvature.py](curvature.py) | Fits the initial curvature tensor of the quadratic chart and measures its norm at every step. |
@@ -83,7 +84,7 @@ python3 export_pin.py --basis results/basis_fwd_1e8.json --chart results/curvatu
 
 The bases at $10^6$ and $10^7$ years use the same commands with `--k 6` and `--k 7`, and the backward charts the backward basis files. With `--segments` the first pass of `curvature.py` leaves restart records, and with `--jobs` every later pass runs as that many pieces side by side. A test with an unchanged chart reproduced the sequential pass bit for bit. A basis file holds the frame as integers times $2^{60}$ in the coordinates $(q,v)$, which is the `axes` array of `coarse.py`, and a second copy with the velocity rows negated for the backward direction as the checkpoint tables store it. `export_axes.py` writes the first form as 12 rows of 12 integers.
 
-**The quarter-year checks at $10^9$ years are unfinished.** `basis_fwd_1e9.json` and `basis_bwd_1e9.json` hold the fitted frames and the finished check at every half-year step of the whole run. Under `checks_unfinished` they hold the norms at every quarter-year step of the first 270 million years. That run continues. `tables.py` and `designs.py` mark such rows.
+Each check in a basis file holds the largest row sum of every row of the frame and of the inverse over every step, as `frame_row_max` and `inverse_row_max`. `adjust.py` reads the second list. It multiplies column $j$ of the frame by the maximum of row $j$ of the inverse, divided by the geometric mean of the twelve maxima. Every row of the inverse then has the same maximum, which is the smallest $C$ for the given column directions and frame scale. The new frame needs its own run of `basis.py` for $B$.
 
 The ladder deletes the stored samples of each pass. For the lower bound, keep the samples file of a second pass (a hard link made while the pass runs is enough) and run `lowerbound.py` on it.
 

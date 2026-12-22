@@ -6,7 +6,7 @@ Research note, 21 December 2026. Project baseline `c5d613edf`. It continues [the
 
 ## Summary
 
-1. **A proposed basis for each direction at $10^9$ years.** Fitted with `balance.fit` on the whole run. At every half-year step of the whole run the frame row sum is at most 3.30 in both directions. The exact inverse is at most $7.05\cdot10^9$ forward and $6.71\cdot10^9$ backward. So $BC/T$ is **23.2 forward and 22.2 backward**. The Lean plan allows 6, $1.1\cdot10^{10}$ and 66. The quarter-year check has covered the first 270 million years and the Taylor pilot the first 60 million, both in agreement. These two runs continue.
+1. **A proposed basis for each direction at $10^9$ years.** Fitted with `balance.fit` on the whole run. At every half-year step of the whole run the frame row sum is at most 3.30 in both directions. The exact inverse is at most $7.05\cdot10^9$ forward and $6.71\cdot10^9$ backward. So $BC/T$ is **23.2 forward and 22.2 backward**. The Lean plan allows 6, $1.1\cdot10^{10}$ and 66. A quarter-year step over the whole run gives the same two products to 0.05%. The Taylor pilot has covered the first 340 million years and agrees. That run continues.
 2. **The proposal does not depend on the flow once the flow is accurate.** At $10^8$ years a basis fitted with a half-year step gives the same $B$ and $C$ to four digits at a quarter-year step. The Taylor pilot of the checkpoint tools, run from the same basis, gives the same largest frame row sum over all its quarter-year ticks: 2.3994 forward and 2.4216 backward, against 2.3994 and 2.4224 here.
 3. **One initial chart serves a whole run.** With a single fitted tensor per horizon, the curvature norm $H$ at every step is 0.15 over $10^6$ years, 0.28 forward and 0.47 backward over $10^7$, and 0.28 and 0.32 over $10^8$. In the scale-free form $H/B^2$ it does not grow with the horizon.
 4. **The measured norms fit the quadratic designs.** The tight designs `10` and `100` cap the frame at 2.5, the proposed inverse at $9.99\,T$ and the curvature at 0.5. The bases and charts for $10^7$ and $10^8$ years meet all three as they stand, in both directions. So they also meet the staged designs, whose caps are 3 and 1. At $10^9$ years the frame exceeds both frame caps. A scalar factor between 0.71 and 0.91 brings frame and inverse under the caps of `1000staged` in both directions, which then allow a curvature between 1.2 and 2.0 in the unscaled frame. For `1000` the factor is 0.71 to 0.76 and the curvature allowed 0.87 to 1.0. The billion-year chart is not measured yet.
@@ -90,19 +90,19 @@ The last column is the largest entry of $F^{-1}F-I$ for the transported pair. It
 | $10^{8}$ | backward | Taylor pilot | 20001 samples | 2.3845 | 8.0068 | 19.09 |
 | $10^{8}$ | backward | Taylor pilot | every quarter-year tick | 2.4216 | | |
 | $10^{9}$ | forward | ABA(8,6,4), half a year | every step | 3.2960 | 7.0522 | 23.24 |
-| $10^{9}$ | forward | ABA(8,6,4), quarter of a year | every step of the first 272 million years | 3.2965 | 6.7632 | 22.29 |
+| $10^{9}$ | forward | ABA(8,6,4), quarter of a year | every step | 3.2965 | 7.0478 | 23.23 |
 | $10^{9}$ | forward | ABA(8,6,4), half a year | 20001 samples | 3.1943 | 6.0000 | 19.17 |
 | $10^{9}$ | backward | ABA(8,6,4), half a year | every step | 3.3033 | 6.7047 | 22.15 |
-| $10^{9}$ | backward | ABA(8,6,4), quarter of a year | every step of the first 272 million years | 3.3034 | 6.7055 | 22.15 |
+| $10^{9}$ | backward | ABA(8,6,4), quarter of a year | every step | 3.3034 | 6.7055 | 22.15 |
 | $10^{9}$ | backward | ABA(8,6,4), half a year | 20001 samples | 3.1922 | 6.0000 | 19.15 |
 
-**A quarter-year step changes nothing.** At $10^8$ years the frame norm agrees to six digits forward and to $2\cdot10^{-4}$ backward, and the inverse norm to $10^{-4}$ and $7\cdot10^{-4}$.
+**A quarter-year step changes nothing.** At $10^8$ years the frame norm agrees to six digits forward and to $2\cdot10^{-4}$ backward, and the inverse norm to $10^{-4}$ and $7\cdot10^{-4}$. At $10^9$ years, over the whole run, the frame norm agrees to $2\cdot10^{-4}$ forward and $4\cdot10^{-5}$ backward, and the inverse norm to $6\cdot10^{-4}$ and $1.3\cdot10^{-4}$. The late forward peak of the inverse is there at both steps, near 983.5 million years.
 
 **A one-year step does.** The same bases give products of 30.9 and 27.5 on the one-year flow of the same scheme. The one-year map has a slightly different torus through the same point, and the frame must follow the tangent space of the torus to a relative accuracy far below $1/T$. A basis should be fitted on a flow at least as accurate as the half-year one. Rounding does not have this effect: it perturbs the orbit along the way and leaves the map unchanged.
 
 **The Taylor pilot agrees.** Run from the same basis for $10^8$ years, it reports the largest frame row sum over all $4\cdot10^8$ quarter-year ticks: 2.399391 forward and 2.421577 backward. This program gives 2.399391 and 2.422409 at a quarter-year step. The backward difference, $3\cdot10^{-4}$, occurs at the end of the run and has the size of the binary64 defect there. On the pilot's 20,001 samples the exact inverse of the frame, computed from the sampled matrices in 60-digit arithmetic, has norm $8.0025\cdot10^8$ forward and $8.0068\cdot10^8$ backward. The fit had placed it at $8.0000\cdot10^8$ on the samples of the symplectic flow. The pilot transports no inverse, so it gives no value of $C$ between samples. The gap monitor below does.
 
-**At $10^9$ years two comparisons are still running.** The quarter-year flow agrees with the half-year flow to four digits over the first 270 million years. The Taylor pilot, run from the two bases, has covered 60 million years each way. Its largest frame row sums over all quarter-year ticks are 3.2965 forward and 3.3034 backward, the same four digits as here at a quarter-year step. Neither has reached the late forward peak of the inverse.
+**At $10^9$ years the comparison with the Taylor pilot is still running.** The pilot, run from the two bases, has covered 340 million years each way. Its largest frame row sums over all quarter-year ticks are 3.2965 forward and 3.3034 backward, the same four digits as here at a quarter-year step.
 
 ### On the gap monitor of SJSU HQ
 
@@ -230,9 +230,9 @@ The measured ratio $H/B^2$ of 0.05 to 0.10 would put the billion-year $H$ betwee
 
 ## Proposed next work
 
-1. **Finish the runs under way**: the quarter-year checks of the billion-year bases, the Taylor pilot from both, and the billion-year chart in both directions with a confirmation pass at every step.
+1. **Finish the runs under way**: the Taylor pilot from both billion-year bases, and the billion-year chart in both directions with a confirmation pass at every step.
 2. **Test the billion-year bases on the saved Taylor pilots of SJSU HQ** with `axes.py inspect`, then prepare correction runs from them with `--cache`. The norms leave a factor of 1.5 below the caps of `Giga.billion`.
 3. **Try the exported starting points in the Lean replay** of the quadratic driver, first over a short interval under the designs for $10^7$ and $10^8$ years.
 4. **Fit the chart by its largest row sum** in the parallel driver, or test the least-squares chart against the cap before a long run.
-5. **Adjust the column lengths on every-step maxima.** The forward billion-year inverse is 18% above its sampled value. The adjustment of the [gap monitor](../../applications/sjsu/native/checkpoints/basis/watch/README.md) page, applied to the row maxima of the inverse over every step, should lower it.
+5. **Adjust the column lengths on every-step maxima.** The forward billion-year inverse is 18% above its sampled value. [`adjust.py`](../../applications/sjsu/conditioning/adjust.py) applies the adjustment of the [gap monitor](../../applications/sjsu/native/checkpoints/basis/watch/README.md) page to the row maxima of the inverse over every step of the whole run. The inverse norm after the adjustment is known exactly from the old run: $6.53\cdot10^9$ forward and $6.50\cdot10^9$ backward. The frame norm needs a new run at every step, which is under way. If it stayed the same, the products would be 21.5 in both directions.
 6. **For ten billion years, improve the arithmetic of the tangent map** before fitting a basis.

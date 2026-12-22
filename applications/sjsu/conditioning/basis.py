@@ -51,6 +51,7 @@ def summary(pre, T, secs, scheme, h):
     return {'scheme': scheme, 'h': h, 'steps': int(s['steps']), 'B': s['B'], 'C': s['C'],
             'BC_over_T': s['B'] * s['C'] / T, 'defect': s['defect'], 'dE_max': s['dE'],
             'B_by_tenth_of_run': tenths, 'planets': s['planet'].tolist(), 'pair_min': s['pairs'].tolist(),
+            'frame_row_max': s['Frowmax'].tolist(), 'inverse_row_max': s['Growmax'].tolist(),
             'seconds': secs}
 
 
