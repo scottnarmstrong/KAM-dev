@@ -1,0 +1,84 @@
+{
+  "assumptions": {
+    "adaptive": 4,
+    "columns": 768,
+    "fixed": 28,
+    "per_direction": 400,
+    "total": 800
+  },
+  "inputs": {
+    "backward-696d8b15.hex": "696d8b15da2a4416b952e8031240a7777bb3f26fc85406149a006507104d8ca8",
+    "forward-5bbf63cc.hex": "5bbf63cc78e657217414b61cbf45926b7cb6e42966fb62387f697432819d4005"
+  },
+  "programs": {
+    "SJSUNative/InspectDecisions.lean": "842857323a8cdf32442e53980db7e56ad17df09d8bbb75553d267fd76c806029",
+    "kernel/decisions.py": "b90de9dffc2a79c7338d2ee5962ff422ea3e4c19e272b0dcb7b14f69152243a1",
+    "kernel/test_decisions.py": "40f6c9b2d156b5abd70693003d97854aeb3fc209a006ef51ef87d6a64729bae5"
+  },
+  "runs": {
+    "cli": {
+      "exit": 0,
+      "max_RSS_KiB": 854340,
+      "stdout": [
+        "Matched 800 decision types, block proofs, both input tables and test 400 = true.",
+        "Compared expressions only. No kernel replay in this pass.",
+        "Numerical decisions have not been recomputed."
+      ],
+      "system": 0.9,
+      "user": 2.5,
+      "wall": 2.59
+    },
+    "negative": {
+      "exit": 0,
+      "max_RSS_KiB": 6435712,
+      "stdout": [
+        "Matched 800 decision types, block proofs, both input tables and test 400 = true.",
+        "Replaying 2466 additions against SJSUFull.Schedule.Confinement.",
+        "Kernel accepted SJSUNative.Through1000000.completed with the 3 standard axioms and 800 decisions.",
+        "Kernel accepted SJSUDecisionAudit.Result.exactOrbit with the 3 standard axioms and 800 decisions.",
+        "Kernel accepted SJSUDecisionAudit.Result.physical with the 3 standard axioms and 800 decisions.",
+        "Kernel accepted SJSUDecisionAudit.Result.canonical with the 3 standard axioms and 800 decisions.",
+        "Kernel accepted SJSUDecisionAudit.Result.noCrossing with the 3 standard axioms and 800 decisions.",
+        "Numerical decisions have not been recomputed.",
+        "Rejected: unexpected decision type SJSUAdaptive.blockB014",
+        "Rejected: unexpected decision type SJSUAdaptive.blockB399",
+        "Rejected: unexpected block proof SJSUAdaptive.blockB016",
+        "Rejected: unexpected theorem type SJSUNative.Through1000000.completed",
+        "Rejected: unexpected definition SJSUProof.forwardData",
+        "Rejected: unexpected definition SJSUColumns.checkBlock",
+        "Rejected: declaration type mismatch",
+        "PASS exact decisions and negative tests"
+      ],
+      "system": 9.65,
+      "user": 18.27,
+      "wall": 26.98
+    },
+    "project": {
+      "exit": 0,
+      "max_RSS_KiB": 6450372,
+      "stdout": [
+        "Matched 800 decision types, block proofs, both input tables and test 400 = true.",
+        "Replaying 2466 additions against SJSUFull.Schedule.Confinement.",
+        "Kernel accepted SJSUNative.Through1000000.completed with the 3 standard axioms and 800 decisions.",
+        "Kernel accepted SJSUDecisionAudit.Result.exactOrbit with the 3 standard axioms and 800 decisions.",
+        "Kernel accepted SJSUDecisionAudit.Result.physical with the 3 standard axioms and 800 decisions.",
+        "Kernel accepted SJSUDecisionAudit.Result.canonical with the 3 standard axioms and 800 decisions.",
+        "Kernel accepted SJSUDecisionAudit.Result.noCrossing with the 3 standard axioms and 800 decisions.",
+        "Numerical decisions have not been recomputed."
+      ],
+      "system": 2.87,
+      "user": 9.64,
+      "wall": 11.61
+    }
+  },
+  "segment": {
+    "compressed_bytes": 4174274,
+    "compressed_sha256": "a95955e750250f09b0cf609d1b5abb3a975c330c0e288308a2c112d2ca9eddd0",
+    "file": "1-decision.ndjson.gz",
+    "final_claim": "SJSUNative.Through1000000.completed",
+    "prefix_bytes": 16952404,
+    "prefix_lines": 259312,
+    "prefix_sha256": "3817101e0f58d9b0fe94268d80000e15d7647c647c16efcd398bd0c2cb00a441",
+    "prefix_theorems": 2744
+  }
+}

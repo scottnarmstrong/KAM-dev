@@ -35,7 +35,35 @@ sha256sum --check SHA256SUMS
 python3 -I check.py motion --leanchecker "$(elan which leanchecker)"
 ```
 
-A fresh extraction passed the `motion` check in 94.91 seconds. Change `motion` to `decision` or `region` to select a different stopping point. To reproduce the result from public sources without this archive, use the next section. A new job tree gives [different names](../recorded/README.md#independently-check-the-same-conclusion) to its compiler assumptions.
+A fresh extraction passed the `motion` check in 94.91 seconds. Change `motion` to `decision` or `region` to select a different stopping point. To reproduce the result from public sources without this archive, see [how to keep terms on a new run](#keep-the-proof-terms-on-a-new-run). A new job tree gives [different names](../recorded/README.md#independently-check-the-same-conclusion) to its compiler assumptions.
+
+## What do the 800 assumptions say?
+
+The public [Lean inspector](../SJSUNative/InspectDecisions.lean) uses one 4.17 MB file from the proof package, `1-decision.ndjson.gz`. It checks all 800 propositions in the [historical run](../recorded/README.md). Each one asserts that the compiled decision of a particular block equality was true. The inspector constructs the expected Lean expression for each direction and index. It checks both the type of the assumption and the term deriving the block equality from it. It also checks the actual input strings against both [public tables](../../validated/SJSUFull/Schedule/Input.lean) and the statement `SJSUSchedule.Million.test 400 = true`.
+
+| Indices each way | Function in the proposition | Decisions both ways |
+|---|---|---:|
+| 0–13 | `SJSUTaylor.checkBlock` | 28 |
+| 14–15 | `SJSUFlex.Adaptive.checkBlock` | 4 |
+| 16–399 | `SJSUColumns.checkBlock` | 768 |
+
+From `applications/sjsu/native`, set `segment` to the path of that file. The [command](decisions.py) first checks the compressed and uncompressed bytes against the original [fingerprints](record.json). It builds the inspector using `lean` and `leanc` from the pinned 4.35.0 toolchain. This takes about 120 MB of temporary space on Linux.
+
+```sh
+python3 -I kernel/decisions.py "$segment"
+```
+
+This first command compares expressions only. With [the application built](../../validated/README.md#build-and-audit), use the next command to check those terms against the local definitions of the equations and the proof of the [mathematical implications](../../validated/SJSUFull/Schedule/Confinement.lean).
+
+```sh
+python3 -I kernel/decisions.py "$segment" --project
+```
+
+The local build supplies every declaration already present in `SJSUFull.Schedule.Confinement` and its imports. Lean compares the three standard assumptions, the [test](../../validated/SJSUFull/Schedule/Input.lean#L29-L32), tables and three block checkers. It accounts for [metadata and let expressions](https://github.com/leanprover/lean4/blob/v4.35.0/src/LeanExport/Basic.lean#L147-L170) in the export format. It checks the remaining 2,466 declarations with [kernel replay](https://github.com/leanprover/lean4/blob/v4.35.0/src/Lean/Replay.lean#L164-L192). The only new definitions are the six historical table and decoder definitions. The kernel confirms that the two decoded inputs agree with the local ones.
+
+The command then applies the four local theorems `exactOrbit`, `physical`, `canonical` and `noCrossing` to the checked equality. It checks each resulting term in memory. All five dependency lists had exactly the three standard axioms and the same 800 compiled decisions. The arithmetic remains trusted. This check is relative to the installed library. The [separate replay above](#the-million-year-replay) checks all nine historical conclusions from an empty kernel environment.
+
+[In one trial](decisions.json), inspection took 2.59 seconds and the full command with `--project` took 11.61 seconds using 6.2 GiB peak memory. Those times include compiling the inspector and exclude building the mathematical library. The [negative tests](test_decisions.py) also checked rejection of changed directions, indices, definitions, tables and proof terms. Run them with `python3 -I kernel/test_decisions.py "$segment" --project`.
 
 ## Keep the proof terms on a new run
 
