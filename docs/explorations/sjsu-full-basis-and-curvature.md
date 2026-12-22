@@ -12,8 +12,8 @@ Research note, 21 December 2026. Project baseline `c5d613edf`. It continues [the
 4. **The measured norms fit the quadratic designs.** The tight designs `10` and `100` cap the frame at 2.5, the proposed inverse at $9.99\,T$ and the curvature at 0.5. The bases and charts for $10^7$ and $10^8$ years meet all three as they stand, in both directions. So they also meet the staged designs, whose caps are 3 and 1. At $10^9$ years the frame exceeds both frame caps. A scalar factor between 0.71 and 0.91 brings frame and inverse under the caps of `1000staged` in both directions, which then allow a curvature between 1.2 and 2.0 in the unscaled frame. For `1000` the factor is 0.71 to 0.76 and the curvature allowed 0.87 to 1.0. The billion-year chart is not measured yet.
 5. **Starting points in the format of the quadratic driver.** The frames and charts are exported as `.pin` files. The exporter reproduces the recorded hashes of the driver's 32-year example. The second-variation program reproduces the saved curvature of that example, 19.975320108 forward, to 13 digits.
 6. **On the gap monitor of SJSU HQ the $10^8$ basis gives 20.6.** The [monitor](../../applications/sjsu/native/checkpoints/basis/watch/README.md) restarts the forward Taylor pilot inside 13 gaps at difficult dates and inspects every quarter-year vertex. The basis stored there gives $BC/T=25.05$, above the 24.975 that the tight designs allow for a common scale. Adjusted by column lengths it gives 21.64. The forward basis of this note, unchanged, gives **20.60**, and **19.17** after the adjustment of item 8. In every gap the monitor and the symplectic flow agree on $B$ and $C$ to $5\cdot10^{-4}$.
-7. **The bases as matrices for `axes.py`.** The files `results/axes_*.txt` have the format of the [supplied-basis test](../../applications/sjsu/native/checkpoints/basis/README.md). **With a saved pilot, SJSU HQ can test the billion-year bases this way without integrating again.**
-8. **Column lengths adjusted on every-step maxima lower the product further.** Rescaling the columns so that every row of the inverse has the same largest row sum over every step brings $BC/T$ at $10^8$ years from 21.9 and 22.3 to **20.5 in both directions**, confirmed at every step. At $10^9$ years the same rule fixes the inverse at $6.53\cdot10^9$ forward and $6.50\cdot10^9$ backward. If the frame norm holds, as it did at $10^8$ years, the products become 21.5. Those runs are under way.
+7. **The bases as matrices for `axes.py`.** The files `results/axes_*.txt` have the format of the [supplied-basis test](../../applications/sjsu/native/checkpoints/basis/README.md). SJSU HQ [applied the billion-year bases](../../applications/sjsu/native/checkpoints/basis/billion/README.md) to its saved Taylor calculations and restarted its pilot near the peaks found here. The forward and backward frame peaks and the backward inverse peak agree with the quarter-year values of this note to within 10 parts per million. **Lean then checked the first 2,500 years in each direction from the two bases.**
+8. **Column lengths adjusted on every-step maxima lower the product further.** Rescaling the columns so that every row of the inverse has the same largest row sum over every step brings $BC/T$ at $10^8$ years from 21.9 and 22.3 to **20.5 in both directions**, confirmed at every step. At $10^9$ years it brings the product from 23.2 and 22.2 to **21.5 forward and 21.6 backward**, at every half-year step of the whole run.
 
 ## A more accurate symplectic pilot
 
@@ -103,7 +103,7 @@ The last column is the largest entry of $F^{-1}F-I$ for the transported pair. It
 
 **The Taylor pilot agrees.** Run from the same basis for $10^8$ years, it reports the largest frame row sum over all $4\cdot10^8$ quarter-year ticks: 2.399391 forward and 2.421577 backward. This program gives 2.399391 and 2.422409 at a quarter-year step. The backward difference, $3\cdot10^{-4}$, occurs at the end of the run and has the size of the binary64 defect there. On the pilot's 20,001 samples the exact inverse of the frame, computed from the sampled matrices in 60-digit arithmetic, has norm $8.0025\cdot10^8$ forward and $8.0068\cdot10^8$ backward. The fit had placed it at $8.0000\cdot10^8$ on the samples of the symplectic flow. The pilot transports no inverse, so it gives no value of $C$ between samples. The gap monitor below does.
 
-**At $10^9$ years the comparison with the Taylor pilot is still running.** The pilot, run from the two bases, has covered 340 million years each way. Its largest frame row sums over all quarter-year ticks are 3.2965 forward and 3.3034 backward, the same four digits as here at a quarter-year step.
+**At $10^9$ years the comparison with the Taylor pilot is still running.** The pilot, run from the two bases, has covered 450 million years each way. Its largest frame row sums over all quarter-year ticks are 3.2965 forward and 3.3034 backward, the same four digits as here at a quarter-year step. SJSU HQ [restarted its own pilot](../../applications/sjsu/native/checkpoints/basis/billion/README.md#direct-checks-near-the-predicted-peaks) near the dates of these peaks, with a direct inverse at every quarter year. It finds the forward frame peak within 9.3 parts per million of the value here, the backward frame peak within 0.6 and the backward inverse peak within 3.1. The forward inverse peak near 983 million years lies beyond its saved calculations.
 
 ### On the gap monitor of SJSU HQ
 
@@ -141,6 +141,8 @@ The fit bounds the inverse on the samples: at $8.00\,T$ for $10^8$ years. Betwee
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | $10^{8}$ | forward | 0.961 to 1.068 | 2.3994 | 9.1320 | 21.91 | 2.3972 | 8.5481 | **20.49** | 20.50 |
 | $10^{8}$ | backward | 0.960 to 1.078 | 2.4224 | 9.1884 | 22.26 | 2.4085 | 8.5251 | **20.53** | 20.53 |
+| $10^{9}$ | forward | 0.938 to 1.079 | 3.2965 | 7.0522 | 23.25 | 3.2891 | 6.5418 | **21.52** | not run |
+| $10^{9}$ | backward | 0.963 to 1.031 | 3.3034 | 6.7055 | 22.15 | 3.3155 | 6.5148 | **21.60** | not run |
 
 **At $10^8$ years the product falls to 20.5 in both directions.** The inverse falls by 6.4% and 7.2%, to the values the rule predicted: $8.5481\,T$ forward and $8.5239\,T$ backward. The frame norm does not rise. It falls by 0.1% and 0.6%.
 
@@ -156,11 +158,13 @@ The fit bounds the inverse on the samples: at $8.00\,T$ for $10^8$ years. Betwee
 
 **The monitor finds the predicted inverse.** Its largest inverse row sum is $8.5488\,T$. The symplectic flow gave $8.5481\,T$ at a half-year step and $8.5496\,T$ at a quarter-year step for the whole run. The frame norm on the gaps is the same as that of the stored basis after its adjustment, and the inverse is 11% lower. No gap was used here: the factors come from the every-step maxima of the symplectic flow over the whole run.
 
-**At $10^9$ years the rule fixes the inverse at $6.53\cdot10^9$ forward and $6.50\cdot10^9$ backward**, against 7.05 and 6.71. The column factors lie between 0.94 and 1.08. The every-step runs for the frame norm are under way.
+**At $10^9$ years the product falls to 21.5 forward and 21.6 backward**, from 23.2 and 22.2, at every half-year step of the whole run. The inverse falls by 7.2% forward and 2.8% backward, to $6.542\cdot10^9$ and $6.515\cdot10^9$. The rule predicted $6.533\cdot10^9$ and $6.502\cdot10^9$. The twelve rows of the inverse now peak within 0.8% of one another, where the rule makes them equal. Differences of that size are expected: the binary64 defect of these two runs is $1.5\cdot10^{-2}$ and $1.3\cdot10^{-2}$. The frame norm falls by 0.2% forward and rises by 0.4% backward.
 
-**The chart of an adjusted basis.** In the new coordinates each entry of the curvature tensor is multiplied by its two column factors. So $H$ changes by at most the square of the largest factor, 1.14 forward at $10^8$ years. Charts fitted for the adjusted bases are being computed.
+**On the gap monitor the adjusted billion-year forward basis gives 19.47**: a frame of at most 3.009 and an inverse of at most $6.469\cdot10^9$. The unadjusted basis gives 3.039 and $6.092\cdot10^9$ on the same gaps, a product of 18.51. The 13 gaps lie in the first tenth of the run. The adjustment raises the inverse there and lowers it at the late peak near 983 million years, which no gap covers. No gap value exceeds the every-step maximum of the 50,000-year block around it in the run of this note by more than 0.2%.
 
-The adjusted bases are `results/adjusted_*.json`, in the format of the basis files with the factors under `adjusted`, and `results/axes_*_adjusted.txt` as matrices for `axes.py`.
+**The chart of an adjusted basis.** In the new coordinates each entry of the curvature tensor is multiplied by its two column factors. So $H$ changes by at most the square of the largest factor, 1.14 forward at $10^8$ years. [refit.py](../../applications/sjsu/conditioning/refit.py) rewrites the kept samples of a first chart pass in the adjusted frame and fits the tensor there, without integrating again. At $10^8$ years the fitted chart has a sampled $H$ of 0.276 forward and 0.292 backward on the adjusted bases, against 0.274 and 0.301 on the unadjusted ones. A pass at every step gave 3% and 5% more than the sampled value for the unadjusted bases. The product $C^2H$, which a common scale leaves unchanged, falls by 12% forward and 16% backward. The charts of the adjusted billion-year bases are not measured yet.
+
+The adjusted bases are `results/adjusted_*.json`, in the format of the basis files with the factors under `adjusted`, and `results/axes_*_adjusted.txt` as matrices for `axes.py`. The refitted charts are in `results/refit_*.json`.
 
 ### The proposals
 
@@ -227,14 +231,24 @@ The designs cap three norms at every quarter-year vertex: the frame, the propose
 | $10^{7}$ | backward | 2.170 | 8.532 | 0.466 | `10staged` | 3, 9.99, 1 | 0.854 to 1.382 | 1.37 | yes | $1\cdot10^{-17}$ |  |
 | $10^{8}$ | forward | 2.399 | 9.132 | 0.282 | `100` | 2.5, 9.99, 0.5 | 0.914 to 1.042 | 0.60 | yes | $1\cdot10^{-19}$ | $1.3\cdot10^{-19}$ |
 | $10^{8}$ | forward | 2.399 | 9.132 | 0.282 | `100staged` | 3, 9.99, 1 | 0.914 to 1.250 | 1.20 | yes | $1\cdot10^{-19}$ |  |
+| $10^{8}$ | forward, adjusted | 2.397 | 8.550 | not measured | `100` | 2.5, 9.99, 0.5 | 0.856 to 1.043 | 0.68 | open | $1\cdot10^{-19}$ |  |
+| $10^{8}$ | forward, adjusted | 2.397 | 8.550 | not measured | `100staged` | 3, 9.99, 1 | 0.856 to 1.251 | 1.37 | open | $1\cdot10^{-19}$ |  |
 | $10^{8}$ | backward | 2.422 | 9.188 | 0.316 | `100` | 2.5, 9.99, 0.5 | 0.920 to 1.032 | 0.59 | yes | $1\cdot10^{-19}$ | $1.3\cdot10^{-19}$ |
 | $10^{8}$ | backward | 2.422 | 9.188 | 0.316 | `100staged` | 3, 9.99, 1 | 0.920 to 1.238 | 1.18 | yes | $1\cdot10^{-19}$ |  |
+| $10^{8}$ | backward, adjusted | 2.408 | 8.525 | not measured | `100` | 2.5, 9.99, 0.5 | 0.853 to 1.038 | 0.69 | open | $1\cdot10^{-19}$ |  |
+| $10^{8}$ | backward, adjusted | 2.408 | 8.525 | not measured | `100staged` | 3, 9.99, 1 | 0.853 to 1.246 | 1.37 | open | $1\cdot10^{-19}$ |  |
 | $10^{9}$ | forward | 3.296 | 7.052 | not measured | `1000` | 2.5, 9.99, 0.5 | 0.706 to 0.758 | 1.00 | open | $1\cdot10^{-21}$ |  |
 | $10^{9}$ | forward | 3.296 | 7.052 | not measured | `1000staged` | 3, 9.99, 1 | 0.706 to 0.910 | 2.01 | open | $1\cdot10^{-21}$ |  |
 | $10^{9}$ | forward | 3.296 | 7.052 | not measured | `broad` | 6, 11, 3 | 0.641 to 1.820 | 7.30 | open | $2\cdot10^{-22}$ |  |
+| $10^{9}$ | forward, adjusted | 3.289 | 6.542 | not measured | `1000` | 2.5, 9.99, 0.5 | 0.655 to 0.760 | 1.17 | open | $1\cdot10^{-21}$ |  |
+| $10^{9}$ | forward, adjusted | 3.289 | 6.542 | not measured | `1000staged` | 3, 9.99, 1 | 0.655 to 0.912 | 2.33 | open | $1\cdot10^{-21}$ |  |
+| $10^{9}$ | forward, adjusted | 3.289 | 6.542 | not measured | `broad` | 6, 11, 3 | 0.595 to 1.824 | 8.48 | open | $2\cdot10^{-22}$ |  |
 | $10^{9}$ | backward | 3.303 | 6.706 | not measured | `1000` | 2.5, 9.99, 0.5 | 0.671 to 0.757 | 1.11 | open | $1\cdot10^{-21}$ |  |
 | $10^{9}$ | backward | 3.303 | 6.706 | not measured | `1000staged` | 3, 9.99, 1 | 0.671 to 0.908 | 2.22 | open | $1\cdot10^{-21}$ |  |
 | $10^{9}$ | backward | 3.303 | 6.706 | not measured | `broad` | 6, 11, 3 | 0.610 to 1.816 | 8.07 | open | $2\cdot10^{-22}$ |  |
+| $10^{9}$ | backward, adjusted | 3.315 | 6.515 | not measured | `1000` | 2.5, 9.99, 0.5 | 0.652 to 0.754 | 1.18 | open | $1\cdot10^{-21}$ |  |
+| $10^{9}$ | backward, adjusted | 3.315 | 6.515 | not measured | `1000staged` | 3, 9.99, 1 | 0.652 to 0.905 | 2.35 | open | $1\cdot10^{-21}$ |  |
+| $10^{9}$ | backward, adjusted | 3.315 | 6.515 | not measured | `broad` | 6, 11, 3 | 0.592 to 1.810 | 8.55 | open | $2\cdot10^{-22}$ |  |
 
 **The designs for $10^7$ and $10^8$ years are met as the bases stand, in both directions.** At $10^8$ years the product $BC/T$ is 21.9 forward and 22.3 backward at every step, below the 24.975 that the tight designs need. The basis stored with the gap monitor exceeds that number on two saved matrices. Against the tight caps the frame is 3% to 16% below, the inverse 8% to 15% and the curvature 7% to 44%. The staged caps leave 19% to 30% on the frame and a factor of 2.1 to 3.6 on the curvature. The scale window shows how far a common factor can trade these margins.
 
@@ -243,6 +257,8 @@ The designs cap three norms at every quarter-year vertex: the frame, the propose
 - **`1000staged`**: any factor between 0.71 and 0.91 brings the frame under 3 and the inverse under $9.99\,T$ in both directions. The cap on the curvature then reads $H\le1/s^2$ in the unscaled frame, between 1.2 and 2.0.
 - **`1000`**: the factor lies between 0.71 and 0.76, and the curvature allowed is between 0.87 and 1.0.
 - **`broad`** leaves a factor of 1.5 on the inverse and 1.8 on the frame, and allows $H$ up to 7.3.
+- **With the adjusted bases** the product is 21.5 and 21.6. The factor for `1000staged` lies between 0.66 and 0.90 and the curvature allowed between 1.2 and 2.3. For `1000` the factor is 0.66 to 0.75 and the curvature allowed 0.88 to 1.17.
+- **The choice of SJSU HQ.** For its [short Lean test](../../applications/sjsu/native/checkpoints/basis/billion/README.md#why-the-staged-design) of `1000staged` it scaled the unadjusted bases by $55/64$, with a guard of 15% on the inverse. That scale allows a curvature of about 1.35 in the unscaled frame.
 
 The measured ratio $H/B^2$ of 0.05 to 0.10 would put the billion-year $H$ between 0.5 and 1.1. **That range lies inside what `1000staged` allows and straddles what `1000` allows.** It is an extrapolation. The billion-year chart runs for both directions are under way. In an earlier forward attempt, with the chart of $10^8$ years carried over and not refitted, $H$ stayed between 0.51 and 0.62 over the first 73 million years.
 
@@ -250,7 +266,7 @@ The measured ratio $H/B^2$ of 0.05 to 0.10 would put the billion-year $H$ betwee
 
 ### Starting points for the driver
 
-[export_pin.py](../../applications/sjsu/conditioning/export_pin.py) writes a frame and its chart as a `.pin` file: the epoch row of the checkpoint tables with the proposed frame at scale $2^{96}$, then the 936 chart entries. Its self-test rebuilds the two starting points of the driver's example from the driver's stored integers and obtains the recorded hashes. The files `results/chart_*.pin` hold the charts measured above. **They are proposals from binary64 experiments.** Only the Lean replay can accept them, and this machine has no Lean build to try even a short interval.
+[export_pin.py](../../applications/sjsu/conditioning/export_pin.py) writes a frame and its chart as a `.pin` file: the epoch row of the checkpoint tables with the proposed frame at scale $2^{96}$, then the 936 chart entries. Its self-test rebuilds the two starting points of the driver's example from the driver's stored integers and obtains the recorded hashes. The files `results/chart_*.pin` hold the charts measured above. **They are proposals from binary64 experiments.** Only the Lean replay can accept them, and this machine has no Lean build to try even a short interval. SJSU HQ has since [tried them](../../applications/sjsu/native/checkpoints/basis/billion/README.md#what-lean-checked). The charts for $10^7$ and $10^8$ years passed the first 32 years each way under their designs. Carried to the scaled billion-year frames, the charts of $10^8$ years passed 125 years each way under `1000staged`.
 
 ## Limits of these experiments
 
@@ -263,8 +279,8 @@ The measured ratio $H/B^2$ of 0.05 to 0.10 would put the billion-year $H$ betwee
 ## Proposed next work
 
 1. **Finish the runs under way**: the Taylor pilot from both billion-year bases, and the billion-year chart in both directions with a confirmation pass at every step.
-2. **Test the billion-year bases on the saved Taylor pilots of SJSU HQ** with `axes.py inspect`, then prepare correction runs from them with `--cache`. The norms leave a factor of 1.5 below the caps of `Giga.billion`.
-3. **Try the exported starting points in the Lean replay** of the quadratic driver, first over a short interval under the designs for $10^7$ and $10^8$ years.
+2. **Prepare correction runs from the billion-year bases** with `--cache` on the saved Taylor pilots of SJSU HQ, which has inspected the bases there. The norms leave a factor of 1.5 below the caps of `Giga.billion`.
+3. **Supply a chart fitted over the whole billion years** for the Lean trial of `1000staged`, which so far uses the charts of $10^8$ years.
 4. **Fit the chart by its largest row sum** in the parallel driver, or test the least-squares chart against the cap before a long run.
-5. **Finish the adjusted bases at $10^9$ years**: the every-step runs for the frame norm, then the chart for each.
+5. **Measure the charts of the adjusted billion-year bases** at every step, and test those bases at a quarter-year step.
 6. **For ten billion years, improve the arithmetic of the tangent map** before fitting a basis.

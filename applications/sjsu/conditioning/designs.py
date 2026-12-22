@@ -12,6 +12,7 @@ For each result it prints
   the largest physical radius the same scalar test admits when the measured norms, with a
   stated safety factor, replace the caps (residual bounds of the design unchanged). This
   column is left empty for the staged designs, whose test has several stages.
+Bases whose column lengths adjust.py changed (results/adjusted_*.json) get rows of their own.
 
 Usage: python3 designs.py [--results results] [--budget ../native/quadratic/budget.py] [--safety 1.02]
 """
@@ -109,8 +110,10 @@ def main():
     args = ap.parse_args()
     budget, stages = load_budget(args.budget)
     load = lambda pat: [json.load(open(f)) for f in sorted(glob.glob(os.path.join(args.results, pat)))]
-    curv = {(d['log10_years'], d['direction']): d['rounds'][-1]['H'] for d in load('curvature_*.json')}
-    bases = sorted(load('basis_*.json'), key=lambda d: (d['log10_years'], -d['direction']))
+    key = lambda rows: tuple(int(x) for row in rows for x in row)       # a chart belongs to one basis
+    curv = {key(d['basis_integers']): d['rounds'][-1]['H'] for d in load('curvature_*.json')}
+    bases = sorted(load('basis_*.json') + load('adjusted_*.json'),
+                   key=lambda d: (d['log10_years'], -d['direction'], 'adjusted' in d))
     print('Measured norms against the designs of native/quadratic (safety factor %.2f in the radius column)\n'
           % args.safety)
     print('| Years | Direction | $B$ | $C/T$ | $H$ | Design | Caps $B$, $C/T$, $H$ | Scale window | Largest $H$ the caps allow '
@@ -123,7 +126,7 @@ def main():
             continue
         fine = [c for c in checks if c['h'] <= 0.5]            # every step, accurate flows only
         B, C = max(c['B'] for c in fine), max(c['C'] for c in fine)
-        H = curv.get((k, d['direction']))
+        H = curv.get(key(d['integers']))
         assumed = H is None and args.assume_ratio is not None
         if assumed:
             H = args.assume_ratio * B * B
@@ -134,7 +137,8 @@ def main():
             p = stages.settings(case)[2] if staged else budget.settings(case)
             lo, hi = Q(rational(C)) / Q(p['peak']), p['frame'] / rational(B)
             hmax = float(p['bend']) / float(lo) ** 2
-            cells = ['$10^{%d}$' % k, NAME[d['direction']] + ('' if d['checks'] else ' (part of the run)'),
+            cells = ['$10^{%d}$' % k, NAME[d['direction']] + (', adjusted' if 'adjusted' in d else '')
+                     + ('' if d['checks'] else ' (part of the run)'),
                      '%.3f' % B, '%.3f' % (C / d['years']),
                      ('%.3f%s' % (H, ' (assumed)' if assumed else '')) if H else 'not measured', '`%s`' % case,
                      '%g, %g, %g' % (float(p['frame']), p['peak'] / d['years'], float(p['bend'])),
