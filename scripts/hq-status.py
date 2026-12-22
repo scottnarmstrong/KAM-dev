@@ -1413,7 +1413,7 @@ def section_updated(rows, est):
     gen = lean_stats(LIB, generated=True)[1]
     open_ = [(n, sub_progress(k, rows)) for k, _, n, _ in SUBPROJECTS]
     open_ = [f'{n} {p:.0f} %' if p is not None else f'{n} (no meter)' for n, p in open_ if p is None or p < 99.95]
-    return (f'> **Last updated: {NOW}** (automatic: every 20 minutes and after every commit) · '
+    return (f'> **Campaign statistics as of {NOW}** · '
             f'**frozen statements proved: {sealed} / {len(rows)}** · '
             f'**{total:,} lines of hand-written Lean**' +
             (f' (plus {gen:,} lines of generated certificate data)' if gen else '') + ' · '
@@ -1422,28 +1422,44 @@ def section_updated(rows, est):
 
 
 def with_sjsu_link(status):
-    """Keep the live four-body research page separate from the sealed theorem count."""
-    return (status + '\n\n**[SJSU HQ](docs/SJSU.md)** · Sun, Jupiter, Saturn and Uranus · '
-            'Latest full four-body results, Lean proofs and next targets.')
+    """Report the full planar certificate separately from the sealed theorem count."""
+    return """**[SJSU HQ](docs/SJSU.md) · Million-year certificate for the full planar four-body system** (21 Dec 2026)
+
+Lean has [proved confinement](applications/sjsu/native/recorded/README.md) for the Sun, Jupiter, Saturn and
+Uranus under the unaveraged Newtonian equations for **one million years in each direction**. The proof
+covers a small box of initial conditions at fixed masses and uses `native_decide`.""" + '\n\n' + status
 
 
 def section_sjsu_native():
     """State the two computational trust levels alongside the sealed secular result."""
-    return """**Compiled SJSU certificates.** [D78](docs/DECISIONS.md#L679-L691) places `native_decide` proofs in
-an opt-in library in this repository. [SJSU HQ](docs/SJSU.md#the-million-year-run) tracks the full Newtonian four-body proofs,
-their numerical inputs and the duration reached at each trust level. The sealed result above is unchanged.
+    return """## Full planar SJSU certificate
 
-Jaume's [experiment on the secular model](https://github.com/lemma-farm/KAM-dev/tree/codex/sjsu-native-certificate-20261107)
-reported about 25 minutes on one machine for the same statement, against roughly 10 hours of kernel checking here.
+**The Sun, Jupiter, Saturn and Uranus stay separated for one million years in each direction.**
+The Sun moves and all six pairs of bodies interact under Newton’s law of gravitation. For every
+starting point in the [specified box](docs/SJSU.md#what-stability-means-here), the solution exists
+and is unique throughout the interval. Each planet’s semimajor axis and eccentricity stay within
+explicit bounds. The [Lean theorem](applications/sjsu/native/recorded/Through.lean.in#L41-L50)
+allows each initial Sun-relative position component to vary by up to 10⁻²¹ AU and each velocity
+component by up to 10⁻²¹ AU/year from the reference state, with the masses fixed.
+
+The [certificate](applications/sjsu/native/recorded/README.md) covers eight million quarter-year intervals.
+Lean’s kernel checks the [mathematical argument](applications/sjsu/validated/README.md) and joins the
+800 blocks. Each block uses one `native_decide` computation, which relies on the Lean and C compilers
+and runtime arithmetic. Under [D78](docs/DECISIONS.md#L679-L691) this proof lives in the opt-in library
+`SJSUNative` and is outside the sealed count. A [separate proof](docs/SJSU.md#the-million-year-run) using
+only the standard axioms reaches 2,500 years each way.
+
+[How the proof works](docs/explorations/sjsu-full-validated-integration.md) ·
+[How to replay it](applications/sjsu/native/recorded/README.md#independently-check-the-same-conclusion) ·
+[Longer numerical experiments](docs/explorations/sjsu-full-basis-and-curvature.md)
+
+## Compiled checks for the secular model
+
+Jaume reported about 25 minutes on one machine for a compiled check of the [secular theorem in item 18](docs/results/SJSU.md),
+against roughly 10 hours of kernel checking here. [D77](docs/DECISIONS.md#L665-L677) records his original branch.
 The `numerical_certificate` interface specifies a rotation, a periodic torus shift, three near-integrals and
 bounds on drift, faces and derivatives. Its soundness proof uses the standard axioms. The finite arithmetic
-can then be checked separately by compiled code. The timings refer to that secular experiment alone.
-
-The independent [full-system calculation](docs/explorations/sjsu-full-validated-integration.md) applies the same
-division of work to direct integration of Newton's equations. The [implications](applications/sjsu/validated/README.md)
-use the standard axioms. A proof by `native_decide` also trusts the Lean and C compilers and the runtime's
-large-integer arithmetic. Each compiled decision can contribute its own compiler assumption. These proofs
-are excluded from the sealed count."""
+can then be checked separately by compiled code. The timings refer to that secular experiment alone."""
 
 
 def section_sjsu_decisions():

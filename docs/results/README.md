@@ -30,6 +30,10 @@ accounts are written from them. Progress meters are in the [README](../../README
 
 ## Certified numerics: planetary systems
 
+- [Full planar SJSU](../SJSU.md#what-stability-means-here) · The Sun, Jupiter, Saturn and Uranus remain
+  separated for **one million years in each direction** under the unaveraged Newtonian equations.
+  The [Lean certificate](../../applications/sjsu/native/recorded/README.md) covers a small box of initial
+  states at fixed masses and uses 800 `native_decide` checks.
 - [SJSU gate 2](SJSU.md): the secular Sun–Jupiter–Saturn–Uranus model keeps its eccentricities in fixed bands for
   5·10⁹ years.
 - [LG00](LG00.md) (side project): a kernel-checked KAM torus of a secular Sun–Jupiter–Saturn model.

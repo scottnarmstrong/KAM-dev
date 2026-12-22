@@ -1,10 +1,12 @@
 # SJSU native proofs
 
-This opt-in library checks finite calculations for the planar, unaveraged Sun–Jupiter–Saturn–Uranus equations. See [SJSU HQ](../../../docs/SJSU.md) for the latest verified duration, [the research note](../../../docs/explorations/sjsu-full-validated-integration.md) for the mathematics and [D78](../../../docs/DECISIONS.md#L679-L691) for the trust policy.
+**The [million-year Lean certificate](recorded/README.md) covers the full planar Newtonian equations of the Sun, Jupiter, Saturn and Uranus.** It proves confinement for one million years in each direction for a specified initial state and a small box around it, at fixed masses. The Sun moves and the equations retain all six gravitational interactions. See [SJSU HQ](../../../docs/SJSU.md#what-stability-means-here) for the bounds, [the research note](../../../docs/explorations/sjsu-full-validated-integration.md) for the mathematics and [D78](../../../docs/DECISIONS.md#L679-L691) for the trust policy.
 
 Each numerical piece has a Lean proof by `native_decide`. It adds one assumption about compiled evaluation, including the Lean and C compilers, runtime and large-integer arithmetic. The [mathematical implications](../validated/README.md) require at most `propext`, `Classical.choice` and `Quot.sound`. Joining pieces introduces no further compiler assumptions. The final audit checks the names of all expected assumptions for every reported conclusion. Neither core nor sealed proofs import this library.
 
-See [the recorded calculation](recorded/README.md) for the **planar proof through ±1,000,000 years**. All nine final conclusions use the same 800 compiled decisions. The record includes the final Lean module, source and input digests, the axiom reports and commands for an independent replay. Use the [timing data and calculator](bench/README.md) to estimate the CPU hours and wall time of a proposed run.
+All nine [final conclusions](recorded/Through.lean.in) use the same 800 compiled decisions, one for each 2,500-year block. The record includes the final Lean module, source and input digests, the axiom reports and commands for an independent replay. Use the [timing data and calculator](bench/README.md) to estimate the CPU hours and wall time of a proposed run.
+
+For longer targets, [Zohar’s numerical experiments](../conditioning/README.md) supply candidate starting coordinates. Our [Lean tests with the billion-year inputs](checkpoints/basis/billion/README.md) cover the first 2,500 years each way with the linear method and 125 years each way with a quadratic correction. A billion-year certificate remains open.
 
 [Kernel replay](kernel/README.md) passed for the million-year proof and the larger region, including their imported declarations. The guide explains how to keep proof terms on new jobs, export them and verify them with Lean 4.35.0. Kernel replay retains all the compiled numerical assumptions.
 

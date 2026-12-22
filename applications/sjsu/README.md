@@ -9,10 +9,13 @@ and Sansottera ([GLS17](https://doi.org/10.1134/S156035471701004X), §2;
 [arXiv:1702.04894v1](https://arxiv.org/abs/1702.04894v1)), together with its generator, the
 averaged reference semi-major axes, and validation tables against the published numbers.
 
-This page describes the secular dataset. See the [sealed secular theorem](../../docs/results/SJSU.md)
-for the Lean result in that model. For the unaveraged Newtonian equations, start at
-[SJSU HQ](../../docs/SJSU.md) or inspect the [planar million-year proof](native/recorded/README.md)
-and its [mathematical reduction](validated/README.md).
+**The [full planar four-body certificate](native/recorded/README.md) reaches one million years in each
+direction.** It uses the unaveraged Newtonian equations and `native_decide`. See [SJSU HQ](../../docs/SJSU.md)
+for the initial conditions and bounds, [the Lean application](validated/README.md) for the mathematical
+argument and [the numerical experiments](conditioning/README.md) for work on longer intervals.
+
+The dataset on this page is the averaged polynomial used in the separate
+[sealed five-billion-year theorem](../../docs/results/SJSU.md).
 
 The dataset is a *reconstruction*. The authors' coefficient file was unavailable, and the
 published description leaves several choices open. Every known difference from the

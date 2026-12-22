@@ -2,7 +2,7 @@
 
 **Zohar’s two proposed bases pass the first 2,500 years in each direction in Lean.** A separate quadratic test covers the first 125 years each way with a larger initial box. Both start at the epoch of the unaveraged planar Sun–Jupiter–Saturn–Uranus model. A billion-year proof remains open.
 
-The [six input files](https://github.com/zkomargo/KAM-dev/tree/cdec63e53f6e90e44a434437543660c256be6e2d/applications/sjsu/conditioning/results) come from [Zohar’s branch](https://github.com/zkomargo/KAM-dev/blob/cdec63e53f6e90e44a434437543660c256be6e2d/docs/explorations/sjsu-full-basis-and-curvature.md). His [follow-up](https://github.com/zkomargo/KAM-dev/blob/8d7e742c48778be2c751baebf54735cbfa4c5347/docs/explorations/sjsu-full-basis-and-curvature.md) measures the moving frame and inverse over a billion years with both half-year and quarter-year steps. The six files have identical hashes at both revisions.
+The [six input files](../../../../conditioning/README.md#result-files) come from [Zohar’s work on the billion-year bases](../../../../../../docs/explorations/sjsu-full-basis-and-curvature.md). His numerical study measures the moving frame and inverse over a billion years with both half-year and quarter-year steps. The inputs have identical hashes at [the original revision](https://github.com/scottnarmstrong/KAM-dev/commit/cdec63e53f6e90e44a434437543660c256be6e2d) and [the merged revision](https://github.com/scottnarmstrong/KAM-dev/commit/8d7e742c48778be2c751baebf54735cbfa4c5347).
 
 ## What Lean checked
 
@@ -39,7 +39,7 @@ We restarted the Taylor pilot at selected dates and evaluated the inverse direct
 | Backward $B$ | 3.30344372 | 3.30344165 | 0.63 ppm |
 | Backward $C/T$ | 6.70556353 | 6.70554297 | 3.07 ppm |
 
-Here ppm means parts per million relative to Zohar’s [forward](https://github.com/zkomargo/KAM-dev/blob/8d7e742c48778be2c751baebf54735cbfa4c5347/applications/sjsu/conditioning/results/basis_fwd_1e9.json) and [backward](https://github.com/zkomargo/KAM-dev/blob/8d7e742c48778be2c751baebf54735cbfa4c5347/applications/sjsu/conditioning/results/basis_bwd_1e9.json) results. His inverse comes from the symplectic form. The forward inverse peak near 983 million years lies outside our archive.
+Here ppm means parts per million relative to Zohar’s [forward](../../../../conditioning/results/basis_fwd_1e9.json) and [backward](../../../../conditioning/results/basis_bwd_1e9.json) results. His inverse comes from the symplectic form. The forward inverse peak near 983 million years lies outside our archive.
 
 We started the backward probes from [saved higher precision checkpoints](backward.txt). The four windows cover 6.20–6.25, 6.35–6.40, 6.55–6.60 and 6.60–6.65 million years before the epoch. The largest $B$ was at −6,583,709.25 years and the largest $C$ at −6,203,736.75 years. At the ends of the windows, the difference from the stored state was below $10^{-16}$ per entry on this machine. For the original frame we compared the leading binary64 values, omitting the pilot’s rounding carries. They differed from the saved entries rounded to binary64 by less than $3\times10^{-10}$ per entry. These comparisons are numerical.
 
@@ -59,22 +59,12 @@ The two linear proof jobs took 148.62 and 145.45 CPU seconds with Rust/C proposa
 
 ## Replay the comparisons
 
-From `applications/sjsu/native` use a fresh absolute scratch directory `work` outside the checkout. The following commands fetch only the six proposed inputs. The first test checks the two saved witnesses by rational arithmetic. The second also builds the C++ gap monitor and replays two forward and four backward intervals from their saved starts.
+Run these commands from `applications/sjsu/native`. The six inputs are in this repository. The first test checks their hashes and verifies the two saved witnesses by rational arithmetic. The second builds the C++ gap monitor and replays two forward and four backward intervals from their saved starts.
 
 ```sh
 set -eu
 work=$(mktemp -d)
-revision=cdec63e53f6e90e44a434437543660c256be6e2d
-url="https://raw.githubusercontent.com/zkomargo/KAM-dev/$revision/applications/sjsu/conditioning/results"
-z="$work/results"
-mkdir "$z"
-for direction in fwd bwd
-do
-    for name in "axes_${direction}_1e9.txt" "chart_${direction}_1e7.pin" "chart_${direction}_1e8.pin"
-    do
-        curl -fsSL "$url/$name" -o "$z/$name"
-    done
-done
+z=$(cd ../conditioning/results && pwd)
 python3 -I checkpoints/test_trial.py --results "$z"
 python3 -I checkpoints/test_trial.py --results "$z" --replay
 ```

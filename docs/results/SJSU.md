@@ -7,6 +7,11 @@ with frozen data `KAM.EffectiveStability.sjsu18O2` · axioms: standard only (`pr
 `Quot.sound`) · independent kernel replay: every module replayed and accepted except the parent module `Ham.Hw`, whose
 submodules all pass (see below)
 
+> **Looking for the full four-body result?** The [million-year Lean certificate](../../applications/sjsu/native/recorded/README.md)
+> treats the unaveraged planar Newtonian equations for one million years in each direction. It uses
+> `native_decide`. [SJSU HQ](../SJSU.md#what-stability-means-here) gives its initial conditions and orbital bounds.
+> The five-billion-year theorem below concerns the averaged polynomial.
+
 ## In brief
 
 Secular models of the planets average out the fast orbital motion and keep the slow evolution of eccentricities.
@@ -77,8 +82,8 @@ The only premise is z₀ in the ball. Everything else (the tube, the observables
   restricted to four bodies, and truncated: strictly second order in the planetary masses, expanded to degree 18 in the
   secular variables, built along the published recipe (first-order expansion, two Kolmogorov-like steps, a resonant
   normalization step). It is a reconstruction published in
-  [`applications/sjsu/`](../../applications/sjsu/), not the original authors' file. Nothing is asserted about the
-  osculating elements of the full Newtonian problem, about the effect of the neglected terms, or about the inner planets.
+  [`applications/sjsu/`](../../applications/sjsu/), not the original authors' file. This secular theorem makes no claim about the
+  osculating elements of the full Newtonian problem, the effect of the neglected terms or the inner planets.
 - **Meaning of e_j.** e_j is a fixed-reference secular-model observable computed from Γ_j with constant Λ*_j (at fast
   action L = 0), as the frozen docstring states.
 - **Model of record** (D75): the 7,941-term rotation-invariant complex form. The 38,466-term real form was not chosen

@@ -1,5 +1,10 @@
 # SJSU-FULL: from the secular theorem to the full planar Newtonian problem (scoping)
 
+> **Update, 22 Dec 2026.** The [million-year certificate](../../applications/sjsu/native/recorded/README.md)
+> now proves confinement in Lean with `native_decide` for the full planar Newtonian equations, one million
+> years in each direction. See [SJSU HQ](../SJSU.md) for the initial conditions, bounds and longer targets.
+> The November assessment below records the earlier work.
+
 6 November 2026, branch `sjsu-full-scope` (off `main` at `5b61de513`). Scoping only: no Lean, no `lake build`, no
 `.lake`, nothing frozen. The computations are float64/mpmath explorations under `nice` (each under 1 CPU-min, under
 1 GB); their scripts and JSON outputs are in the worktree's uncommitted `.drafts/sjsu-full/`. Appendix A gives

@@ -1,16 +1,16 @@
 # Validated integration of the Sun, Jupiter, Saturn and Uranus
 
-This opt-in Lean application proves a way to control errors along the **unaveraged Newtonian four-body flow**. It contains a complete planar calculation for a quarter year on each side of the epoch. The million-year theorems in this library reduce the question to finite arithmetic tests. The kernel checks these implications, the initial data and the reduction of the supplied block summaries.
+**Lean has proved confinement through ±1,000,000 years for the full planar Newtonian four-body system.** The [completed certificate](../native/recorded/README.md) covers the specified orbit and a physical box of half-width $10^{-21}$ per initial position and velocity coordinate, at fixed masses.
 
-For the planar linear calculation, the separate [native library](../native/recorded/README.md) **proves the numerical premise** on these exact inputs. It uses 800 compiled decisions for eight million quarter-year steps, including the joins between blocks. The spatial and longer calculations still have outstanding numerical premises in Lean.
+This library proves the mathematical implications from local arithmetic tests to continuous motion using only the standard axioms. The [native library](../native/README.md) proves `SJSUSchedule.Million.test 400 = true` with 800 `native_decide` computations. Together they give the [planar four-body conclusions](../native/recorded/Through.lean.in#L41-L50). The spatial and longer calculations still have outstanding numerical premises in Lean.
 
 See [SJSU HQ](../../../docs/SJSU.md) and [the recorded native proof](../native/recorded/README.md) for the duration reached under each trust convention. Start with [the research note](../../../docs/explorations/sjsu-full-validated-integration.md) for the numerical experiments. Read [FullSJSU.lean](SJSUFull/Bridge/FullSJSU.lean) for the exact statements and [BarycentricResult.lean](SJSUFull/Bridge/BarycentricResult.lean) for the meaning of `FourBody`. This package imports a small part of the KAM library. It is separate from the [sealed theorem for the secular polynomial](../../../docs/results/SJSU.md).
 
 ## Results
 
-The following names are relative to `SJSUAnalysis`. A physical box bounds each component of the Sun-relative positions in AU and velocities in AU/year. A canonical box uses the project's scaled positions and momenta. The masses are fixed.
+The table lists the statements in `SJSUAnalysis` and the premises of each particular proof. The completed [million-year calculation](#the-arithmetic-for-a-specific-pair-of-million-year-paths) uses the separate block test in `SJSUSchedule.Million`. A physical box bounds each component of the Sun-relative positions in AU and velocities in AU/year. A canonical box uses the project's scaled positions and momenta. The masses are fixed.
 
-| Declaration | Years | Starting set | Remaining numerical premise |
+| Declaration | Years | Starting set | Numerical hypothesis of this declaration |
 |---|---:|---|---|
 | `PlanarBridge.shortExact` | ±¼ | Exact planar center | None |
 | `PlanarBridge.shortPhysical` | ±¼ | Physical radius $10^{-22}$ | None |
@@ -248,7 +248,7 @@ The assumptions include the central physical orbit and its element bands, $Q=1$,
 * [Run](SJSUFull/Schedule/Run.lean) defines `SJSUSchedule.passes` for two checkpoint strings and a plan that selects one algorithm per block. [Range](SJSUFull/Schedule/Range.lean) joins completed subranges. The [soundness theorems](SJSUFull/Schedule/Bridge.lean) apply to any strings, any plan and any prefix of one through 400 blocks in each direction. The full example uses 401 records per direction, each containing 2,592 bytes in lowercase hexadecimal, for 2,078,784 characters per string. The numerical premise includes all intermediate checks.
 * For externally generated polynomials, [Application](SJSUFull/Replay/Application.lean) gives an alternative using a finite family of byte records. That route uses equality of the shared records. It makes no assumption about the software that produced them.
 
-All proofs in this package, including the implications for executable tests, use at most the three standard axioms. The [research note](../../../docs/explorations/sjsu-full-validated-integration.md) reports a separate native experiment. [D78](../../../docs/DECISIONS.md#L679-L691) places compiled proofs in a separate opt-in library in KAM-dev.
+All proofs in this package, including the implications for executable tests, use at most the three standard axioms. The [million-year proof record](../native/recorded/README.md) lists the additional compiler assumptions for the numerical checks. [D78](../../../docs/DECISIONS.md#L679-L691) places compiled proofs in a separate opt-in library in KAM-dev.
 
 ## Equivalent interval tests
 
@@ -300,7 +300,9 @@ For a sustained run one can check many files independently. [Step](SJSUFull/Pack
 SJSUSchedule.Million.test 400 = true
 ```
 
-[Confinement](SJSUFull/Schedule/Confinement.lean) proves that this equality is equivalent to the 800 separate block equalities. From it, `exactOrbit`, `physical`, `canonical` and `noCrossing` in that namespace give the two-sided results at the exact planar center, within $10^{-21}$ per physical coordinate, or within $7\cdot10^{-24}$ per canonical coordinate of the rounded anchor, as appropriate. For a shorter test `test n` uses the first `n` blocks in each direction and spans $2500n$ years each way. The regular build checks these implications. **It leaves the Boolean equality as a hypothesis.**
+[Confinement](SJSUFull/Schedule/Confinement.lean) proves that this equality is equivalent to the 800 separate block equalities. From it, `exactOrbit`, `physical`, `canonical` and `noCrossing` in that namespace give the two-sided results at the exact planar center, within $10^{-21}$ per physical coordinate, or within $7\cdot10^{-24}$ per canonical coordinate of the rounded anchor, as appropriate. For a shorter test `test n` uses the first `n` blocks in each direction and spans $2500n$ years each way. The regular build checks these implications with the equality as a hypothesis.
+
+**The [native proof](../native/recorded/Through.lean.in#L21-L23) establishes this equality.** The theorem `SJSUNative.Through1000000.completed` combines 400 forward and 400 backward blocks of 2,500 years each. Applying the implications above gives `millionCenter`, `physicalCube`, `canonicalCube` and `separation`. Each conclusion retains the 800 assumptions about compiled evaluation.
 
 Each record contains 12 signed state words of 24 bytes each followed by 144 signed matrix entries of 16 bytes each in row order. The two formats use 160 and 96 fractional bits respectively. Bytes are little-endian, written as lowercase hexadecimal without spaces or a final newline. The backward data use reversed velocities and reversed velocity rows of the variation, so the arithmetic can advance in positive time. There are 401 records per table. Record `k+1` is the terminal target for block `k`. A block checks the discrepancy from that target and the next block starts from it.
 

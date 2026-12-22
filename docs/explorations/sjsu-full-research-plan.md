@@ -1,5 +1,10 @@
 # SJSU-FULL research plan: long-time stability of the full planar Sun–Jupiter–Saturn–Uranus problem
 
+> **Update, 22 Dec 2026.** The [million-year certificate](../../applications/sjsu/native/recorded/README.md)
+> now proves confinement in Lean with `native_decide` for the full planar Newtonian equations, one million
+> years in each direction. See [SJSU HQ](../SJSU.md) for the initial conditions, bounds and longer targets.
+> The November assessment below records the earlier work.
+
 8 November 2026, written against `main` at `cc725a791`. Research only: no Lean, no `lake build`, nothing frozen. The
 experiments of §5 are float64/mpmath scratch computations under `nice -n 10` (each ≤ 30 CPU-min, ≤ 2 GB; total
 about 1.5 CPU-h). Their scripts and JSON outputs are in the uncommitted `.drafts/sjsu-full-research/`; Appendix A

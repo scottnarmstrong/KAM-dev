@@ -1,6 +1,6 @@
 # Following the full SJSU orbit in a moving basis
 
-Research note, 20 December 2026. Updated 21 December 2026. Project baseline `b6af80d73`. [SJSU HQ](../SJSU.md) tracks the [Lean proofs](../../applications/sjsu/validated/README.md), the [compiled checks](../../applications/sjsu/native/README.md) and the plans for longer intervals. The original external trajectory checker and long traces are kept separately. Under [D78](../DECISIONS.md#L679-L691), compiler-assisted proofs live in this repository in an opt-in library. The frozen statements and sealed proof standard are unchanged.
+Research note, 20 December 2026. Updated 22 December 2026. Project baseline `b6af80d73`. [SJSU HQ](../SJSU.md) tracks the [Lean proofs](../../applications/sjsu/validated/README.md), the [compiled checks](../../applications/sjsu/native/README.md) and the plans for longer intervals. The original external trajectory checker and long traces are kept separately. Under [D78](../DECISIONS.md#L679-L691), compiler-assisted proofs live in this repository in an opt-in library. The frozen statements and sealed proof standard are unchanged.
 
 ## Why reconsider direct integration?
 
@@ -228,7 +228,7 @@ The physical columns give a Jupiter–Saturn distance above 3.427 AU. The last t
 
 ## Checking the planar calculation in Lean
 
-Jaume's [experiment on the secular model](../../README.md#L245-L266) suggests a useful division of labor. Prove once that any accepted data imply the dynamical conclusion. Then choose how to check the arithmetic, keeping track of which components have to be trusted. The full-system implementation here was developed independently. It uses a moving basis and residuals along the trajectory. The secular calculation uses near-integrals on a torus neighborhood.
+Jaume's [experiment on the secular model](../../README.md#compiled-checks-for-the-secular-model) suggests a useful division of labor. Prove once that any accepted data imply the dynamical conclusion. Then choose how to check the arithmetic, keeping track of which components have to be trusted. The full-system implementation here was developed independently. It uses a moving basis and residuals along the trajectory. The secular calculation uses near-integrals on a torus neighborhood.
 
 The [sequential version](../../applications/sjsu/validated/SJSUFull/Taylor/Analysis.lean) reduces the planar center theorem to `SJSUTaylor.verifyBoth 4000000 = true`. Starting with two small matrices, Lean generates and tests one pair of polynomials at a time. It checks products by evaluating at a large power of two. A [proved integer identity](../../applications/sjsu/validated/SJSUFull/Replay/Score.lean) sums the absolute values of the coefficients with the quarter-year weights. There is no need to store the roughly 800 GB of uncompressed step records. The generator's accuracy is not a hypothesis. If a candidate polynomial is poor, the test can fail.
 
@@ -293,6 +293,8 @@ The [change-of-epoch theorem](../../applications/sjsu/validated/SJSUFull/Shift/S
 Under the ten-million-year integer condition above, [the corresponding conclusion](../../applications/sjsu/validated/SJSUFull/Ten/Restarts.lean) gives one million years each way, at physical radius $2.8\cdot10^{-25}$, from every quarter-year date between one and nine million years away. This would give 64,000,002 new starting dates. The times overlap and all of them refer to the same original trajectory.
 
 ## Is a billion years plausible?
+
+**The longest completed planar Lean certificate remains [one million years each way](../../applications/sjsu/native/recorded/README.md).** Zohar Komargodski’s [numerical experiments](sjsu-full-conditioning-ladder.md) now reach a billion years both ways. His [proposed bases](sjsu-full-basis-and-curvature.md) kept the frame and inverse within the linear design limits at the simulation steps. With these bases, the [first Lean tests](../../applications/sjsu/native/checkpoints/basis/billion/README.md) cover 2,500 years each way. They leave the later blocks and their joins open.
 
 There is a concrete conditional calculation. Suppose that a single appropriately scaled basis on a time interval of length $T$ years has $B=O(1)$ and $C=O(T)$. The quadratic cost over $O(T)$ steps is $O(T^2 R^2)$. Keeping this small compared with $R$ suggests $R=O(T^{-2})$ and physical starting radius $O(T^{-3})$. The corresponding state and variation defect targets scale as $T^{-4}$ and $T^{-2}$. These are sufficient scales for this particular estimate.
 
@@ -360,7 +362,7 @@ The [ten-billion-year Lean test](../../applications/sjsu/validated/SJSUFull/TenG
 
 1. **Replicate the million-year computation.** Run the public generator on an independent machine and audit all 800 decisions and the final statements. Compare with the cost of replacing further blocks by kernel proofs.
 2. **Prepare a cluster run at ten and one hundred million years.** Generate candidate checkpoints, test discontinuities, and assign independent ranges to workers. Reject failed joins and audit the exact list of compiler decisions at assembly. The kernel method remains an option for selected blocks.
-3. **Test conditioning over successive decades of time.** Use high-accuracy trajectories for basis selection. At each horizon record the worst frame, inverse and accumulated comparison, and the complete trajectory checks. If conditioning grows rapidly, more precision alone may not recover the estimate at the desired radius.
+3. **Check the proposed bases on the proof trajectory.** Compare against the [numerical peaks](sjsu-full-basis-and-curvature.md#bases-fitted-with-the-checkpoint-routine), especially the forward inverse near year 983 million. Check the residuals and inverse errors along the entire trajectory. A numerical maximum alone cannot establish the required uniform bound.
 4. **Keep the large-region question separate.** A wider family over a million years will need further control of the nonlinear terms or a different argument. For an averaging proof, verify divisors on the transformed action domain and include the inverse change to physical observables. A pointwise estimate of the full pulled-back bracket, with all retained terms included, is a useful early test.
 
 The new evidence changes the cost of following a specified orbit. Control of a large region of initial conditions for a million years remains open.

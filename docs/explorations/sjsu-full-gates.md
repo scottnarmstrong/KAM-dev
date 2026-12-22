@@ -1,5 +1,10 @@
 # SJSU-FULL go/no-go gates G1–G6 (research plan §4.3)
 
+> **Update, 22 Dec 2026.** The [million-year certificate](../../applications/sjsu/native/recorded/README.md)
+> now proves confinement in Lean with `native_decide` for the full planar Newtonian equations, one million
+> years in each direction. See [SJSU HQ](../SJSU.md) for the initial conditions, bounds and longer targets.
+> The November assessment below records the earlier work.
+
 8 November 2026, branch `sjsu-full-gates` (off `main` at `8b8611000`). Research and measurement only: no KAM Lean,
 nothing frozen. Scripts: [`scripts/sjsu/full/`](../../scripts/sjsu/full/). The large runs (G1, G3, G5, the G6
 confirmation) ran on the owner's workstation (lam) through the package
