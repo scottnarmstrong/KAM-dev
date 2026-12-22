@@ -24,6 +24,17 @@ chart since the first pass. This is the same solution, because the equation for 
 a forcing that does not depend on Z. `--efficiency-jobs` adds workers on the efficiency cores
 of an Apple machine.
 
+`--records PREFIX --records-result FILE` takes the restart records of another run of the same
+orbit and flow instead of a first pass. The basis here may differ from the basis of that run:
+with new frame = old frame times M, a record's frame becomes Y M and its chart Z[M., M.]. This
+serves a basis whose columns were rescaled by `adjust.py`. The first pass here starts from the
+last tensor of that run, rewritten in the new frame. With `--records-samples FILE`, a kept copy
+of the samples of that first pass, the tensor is fitted to those samples in the new frame instead.
+(`run` deletes the samples of a pass; a hard link made while the pass runs keeps them.)
+
+The pieces inherit the rounding errors of the first pass, which are proportional to the size of
+its chart. Start the first pass from a fitted tensor of a shorter horizon (`--init`), not from zero.
+
 Usage: python3 curvature.py --work DIR --basis results/basis_fwd_1e7.json --out results/curvature_fwd_1e7.json
 """
 import argparse
@@ -154,22 +165,28 @@ def fit_tensor(F, Z, rounds=30):
     return best, first, bestH
 
 
-def change_frame(P_old, old_integers, new_integers):
-    """The same quadratic chart at the epoch in the coordinates of another frame: w = M w'."""
+def frame_change(old_integers, new_integers):
+    """M with new frame = old frame times M, so that old coordinates are w = M w'."""
     mp.mp.dps = 60
     A = mp.matrix([[mp.mpf(int(x)) for x in row] for row in old_integers])
     Bn = mp.matrix([[mp.mpf(int(x)) for x in row] for row in new_integers])
     Mm = (A ** -1) * Bn
-    M = np.array([[float(Mm[i, j]) for j in range(K)] for i in range(K)])
-    P_new = np.zeros((K, NPAIR))
-    for r in range(K):
-        S = np.zeros((K, K))
-        for p, (a, b) in enumerate(PAIRS):
-            S[a, b] = S[b, a] = P_old[r][p]
-        S2 = M.T @ S @ M
-        for p, (a, b) in enumerate(PAIRS):
-            P_new[r, p] = S2[a, b]
-    return P_new
+    return np.array([[float(Mm[i, j]) for j in range(K)] for i in range(K)])
+
+
+def pairs_change(P_old, M):
+    """Quadratic forms stored on pairs a <= b along the last axis, in the coordinates w = M w'."""
+    P_old = np.asarray(P_old, dtype=np.float64)
+    ia, ib = np.array(PAIRS).T
+    S = np.zeros(P_old.shape[:-1] + (K, K))
+    S[..., ia, ib] = P_old
+    S[..., ib, ia] = P_old
+    return (M.T @ S @ M)[..., ia, ib]
+
+
+def change_frame(P_old, old_integers, new_integers):
+    """The same quadratic chart at the epoch in the coordinates of another frame: w = M w'."""
+    return pairs_change(P_old, frame_change(old_integers, new_integers))
 
 
 def main():
@@ -187,6 +204,10 @@ def main():
     ap.add_argument('--segments', type=int, default=0, help='restart records left by the first pass')
     ap.add_argument('--jobs', type=int, default=1, help='pieces of a later pass that run side by side')
     ap.add_argument('--efficiency-jobs', type=int, default=0, help='further pieces through `taskpolicy -c utility`')
+    ap.add_argument('--records', default=None,
+                    help='prefix of the first pass of another run; its restart records replace a first pass here')
+    ap.add_argument('--records-result', default=None, help='result file of that run')
+    ap.add_argument('--records-samples', default=None, help='kept samples file of that first pass, to fit the tensor from')
     args = ap.parse_args()
     os.makedirs(args.work, exist_ok=True)
     with open(args.basis) as f:
@@ -216,6 +237,43 @@ def main():
         out['init'] = os.path.basename(args.init)
     predicted = None
     restart, shift = None, np.zeros((K, NPAIR))      # records of the first pass, and the change of W since
+    if args.records:
+        assert args.jobs + args.efficiency_jobs > 1 and not args.init
+        with open(args.records_result) as f:
+            other = json.load(f)
+        assert (other['direction'], other['years'], other['scheme'], other['h']) == (direction, T, args.scheme, args.h)
+        first = other.get('first_pass_tensor_physical')
+        if first is None:                       # a file written after the first pass only
+            assert len(other['rounds']) == 1
+            first = other['initial_tensor_physical']
+        M = frame_change(other['basis_integers'], basis['integers'])
+        restart = np.fromfile(args.records + '.restart.bin').reshape(-1, 13 + K * K + K * NPAIR).copy()
+        for r in restart:
+            r[13 + K * K:] = pairs_change(r[13 + K * K:].reshape(K, NPAIR), M).ravel()
+            r[13:13 + K * K] = (r[13:13 + K * K].reshape(K, K) @ M).ravel()
+        args.segments = len(restart)
+        P_first = pairs_change(first, M)        # the chart the records hold, in the new coordinates
+        out['records'] = {'result': os.path.basename(args.records_result), 'basis': other['basis'],
+                          'segments': len(restart)}
+        if args.records_samples:
+            a = np.fromfile(args.records_samples).reshape(-1, 1 + K * K + K * NPAIR)
+            assert len(a) == nblocks + 1 and abs(abs(a[-1, 0]) - T) < 1e-6 * T
+            Fs = a[:, 1:1 + K * K].reshape(-1, K, K) @ M
+            Zs = np.concatenate([pairs_change(a[i:i + 500, 1 + K * K:].reshape(-1, K, NPAIR), M)
+                                 for i in range(0, len(a), 500)])
+            del a
+            H_first = float(row_sums(Zs).max())
+            shift, Hls, predicted = fit_tensor(Fs, Zs)
+            del Fs, Zs
+            P = P_first + F0 @ shift
+            out['records'].update(first_pass_sampled_H=H_first, fit_sampled_H_least_squares=float(Hls),
+                                  fit_sampled_H=float(predicted))
+            print('%s 1e%d records: sampled H %.4f in the new frame -> fit sampled H %.4f (least squares %.4f)' % (
+                side, basis['log10_years'], H_first, predicted, Hls), flush=True)
+        else:
+            P = pairs_change(other.get('next_tensor_physical') or other['initial_tensor_physical'], M)
+            shift = np.linalg.solve(F0, P - P_first)
+        out['first_pass_tensor_physical'] = P_first.tolist()
     assert not args.segments or nblocks % args.segments == 0
     for rnd in range(args.passes):
         t0 = time.time()
@@ -230,6 +288,7 @@ def main():
             if args.segments:
                 restart = np.fromfile(os.path.join(args.work, '%s_r%d.restart.bin' % (tag, rnd))).reshape(args.segments, -1)
                 shift = np.zeros((K, NPAIR))
+                out['first_pass_tensor_physical'] = P.tolist()      # the chart the restart records hold
         secs = time.time() - t0
         n = len(blocks)
         rec = {'round': rnd, 'B': summ['B'], 'H': summ['H'], 'H_rows': summ['Hrow'],
