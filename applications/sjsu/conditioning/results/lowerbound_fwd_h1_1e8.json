@@ -1,0 +1,10 @@
+{
+ "samples": 20001,
+ "grid": 20001,
+ "years": 100000000.0,
+ "max_norm": 1717014602.832034,
+ "max_norm_over_T": 17.170146028320342,
+ "t_at_max": 2070000.0,
+ "s_at_max": 97555000.0,
+ "flow_derivative_norm_at_end": 1352048395.2438939
+}

@@ -1,0 +1,43 @@
+1. Map against DOP853 on the Sun-relative equations, 200 years
+   SABA4  h = 1      max |difference| 2.376e-06   max relative energy error 2.5e-11
+   SABA4  h = 0.5    max |difference| 5.940e-07   max relative energy error 2.0e-11
+   SABA4  h = 0.25   max |difference| 1.485e-07   max relative energy error 4.9e-12
+   SABA2  h = 0.25   max |difference| 4.857e-07   max relative energy error 1.5e-11
+   SABA1  h = 0.125  max |difference| 3.439e-05   max relative energy error 1.0e-08
+   ABA864 h = 1      max |difference| 2.759e-09   max relative energy error 5.1e-11
+   ABA864 h = 0.5    max |difference| 7.149e-10   max relative energy error 1.5e-15
+   ABA864 h = 0.25   max |difference| 1.825e-10   max relative energy error 4.6e-15
+2. Tangent map against central differences of the map, 100 years, h = 1/2
+   relative mismatch 7.91e-09 (largest entry of the derivative 280)
+   max |F^{-1} F - I| 9.38e-11
+3. Eccentricities of the validated planar run (physical elements)
+   e_J at +577072 yr: h=1 0.025992738  h=1/2 0.025992195  h=1/4 0.025992077  limit 0.025992038  validated [0.0259920, 0.0259921]  inside: True
+      ABA864 h=1/2 0.025992039  inside: True
+   e_S at -17500 yr: h=1 0.085344318  h=1/2 0.085343869  h=1/4 0.085343757  limit 0.085343720  validated [0.0853437, 0.0853438]  inside: True
+      ABA864 h=1/2 0.085343720  inside: True
+   e_U at -500000 yr: h=1 0.003938973  h=1/2 0.003939968  h=1/4 0.003940218  limit 0.003940301  validated [0.0039403, 0.0039404]  inside: True
+      ABA864 h=1/2 0.003940301  inside: True
+4. Second variation against central differences of the tangent map, 200 years, ABA864, h = 1/2
+   relative mismatch 1.31e-08 (largest entry of the second derivative 4.74e+04)
+5. Map and derivative against the Taylor pilot (quarter-year steps, 96-bit low orders)
+   initial state: max |difference| 4.4e-16
+   1000 yr  SABA4  h = 1      state 6.615e-06   derivative (relative) 2.022e-06
+   1000 yr  SABA4  h = 0.5    state 1.614e-06   derivative (relative) 4.864e-07
+   1000 yr  SABA4  h = 0.25   state 4.035e-07   derivative (relative) 1.216e-07
+   1000 yr  ABA864 h = 1      state 1.423e-07   derivative (relative) 1.189e-07
+   1000 yr  ABA864 h = 0.5    state 2.522e-09   derivative (relative) 4.236e-10
+   1000 yr  ABA864 h = 0.25   state 5.424e-10   derivative (relative) 9.485e-11
+   2000 yr  SABA4  h = 1      state 1.476e-05   derivative (relative) 2.122e-06
+   2000 yr  SABA4  h = 0.5    state 3.611e-06   derivative (relative) 5.278e-07
+   2000 yr  SABA4  h = 0.25   state 9.030e-07   derivative (relative) 1.319e-07
+   2000 yr  ABA864 h = 1      state 2.749e-07   derivative (relative) 1.960e-08
+   2000 yr  ABA864 h = 0.5    state 5.369e-09   derivative (relative) 5.676e-10
+   2000 yr  ABA864 h = 0.25   state 1.091e-09   derivative (relative) 1.189e-10
+6. Second variation against the saved diagnostics of the quadratic driver, 32 years, ABA864
+   forward   h = 0.25   H from zero 19.97532011 (6.9e-14)   H fitted 0.2435225105 (2.8e-09)   frame 2.154540262 (7.2e-15)   inverse 9185413596 (2.6e-12)
+             fitted chart at the epoch against the stored integers: max |difference| 3.2e-08, largest entry 0.071
+   forward   h = 0.125  H from zero 19.97532011 (2.6e-14)   H fitted 0.2435225119 (3.2e-09)   frame 2.154540262 (6.7e-16)   inverse 9185413596 (6.6e-13)
+   backward  h = 0.25   H from zero 18.82600582 (3.7e-14)   H fitted 0.2748323189 (1.0e-08)   frame 2.344683272 (8.5e-13)   inverse 8680198352 (8.7e-13)
+             fitted chart at the epoch against the stored integers: max |difference| 1.3e-08, largest entry 0.067
+   backward  h = 0.125  H from zero 18.82600582 (7.3e-15)   H fitted 0.2748323284 (2.5e-08)   frame 2.344683272 (1.9e-13)   inverse 8680198352 (2.6e-13)
+   (in brackets: relative difference from the saved value)

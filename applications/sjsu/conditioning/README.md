@@ -1,0 +1,124 @@
+# Frame conditioning pilot for the planar SJSU orbit
+
+Floating-point experiments for [the conditioning note](../../../docs/explorations/sjsu-full-conditioning-ladder.md) and for [the note on bases and the quadratic chart](../../../docs/explorations/sjsu-full-basis-and-curvature.md). They ask one question about the [moving-frame method](../../../docs/explorations/sjsu-full-validated-integration.md): over a given time interval, how small can one initial frame keep the transported matrix and its inverse?
+
+**Nothing here is validated arithmetic and nothing is a Lean claim.** The programs use binary64. They are independent of the external trajectory checker behind the [validated application](../validated/README.md). A few scripts read files of the native tools: the frame-fitting routine [balance.py](../native/checkpoints/balance.py), the output of the [Taylor pilot](../native/checkpoints/pilot.cpp), the calculators of the [tight](../native/quadratic/budget.py) and [staged](../native/quadratic/stages.py) quadratic designs, the [test of a supplied basis](../native/checkpoints/basis/README.md) and its [gap monitor](../native/checkpoints/basis/watch/README.md), and the stored 32-year example of the [quadratic driver](../native/tensor/README.md). Nothing else is shared.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| [sjsu_tangent.cpp](sjsu_tangent.cpp) | Symplectic map for the four-body problem with its exact derivative. Records frame norms, element ranges and distances at every step. |
+| [pilot.py](pilot.py) | Initial data, input files, frame fitting. |
+| [validate.py](validate.py) | Checks the map, its first and second derivatives and three validated eccentricities against independent computations. |
+| [ladder.py](ladder.py) | Fits one frame per horizon $10^3,\dots,10^9$ years and measures it in a second pass. |
+| [lowerbound.py](lowerbound.py) | Lower bound for $BC$ that holds for every frame, from the stored samples of one pass. |
+| [transfer.py](transfer.py) | Transports a frame fitted at one step size with another step size. |
+| [growth.py](growth.py) | Norm of the flow derivative and of its inverse along the orbit. |
+| [orbit.py](orbit.py) | Orbit without a frame: stored states and element extremes. |
+| [resonance.py](resonance.py) | Follows the three-body critical angle along a stored orbit. |
+| [summarize.py](summarize.py) | Prints the tables of the note from the ladder results. |
+| [basis.py](basis.py) | Proposes an epoch basis for one horizon with the fitting routine of the checkpoint tools and tests it at every step. |
+| [adjust.py](adjust.py) | Rescales the columns of a tested basis so that every row of the inverse has the same largest row sum over every step. |
+| [crosscheck.py](crosscheck.py) | Runs the Taylor pilot of the checkpoint tools from a proposed basis and evaluates the basis on its samples. |
+| [sjsu_curvature.cpp](sjsu_curvature.cpp) | The same map with its second derivative, for the quadratic chart. |
+| [curvature.py](curvature.py) | Fits the initial curvature tensor of the quadratic chart and measures its norm at every step. |
+| [designs.py](designs.py) | Compares the measured norms with the tight, staged and broad quadratic designs, using their own calculators. |
+| [export_axes.py](export_axes.py) | Writes a proposed basis as the plain matrix that `checkpoints/axes.py` reads, and runs the exact test of that tool on its stored samples. |
+| [watchcheck.py](watchcheck.py) | Runs the [gap monitor](../native/checkpoints/basis/watch/README.md) of the checkpoint tools on a proposed basis and on the two bases stored there. |
+| [export_pin.py](export_pin.py) | Writes a proposed frame and chart in the input format of the quadratic driver. |
+| [tables.py](tables.py) | Prints the tables of the second note from the result files. |
+| [results/](results) | Result files of the runs quoted in the note. |
+
+## Model and method
+
+The initial point is the planar centre of [Table.lean](../validated/SJSUFull/Analysis/Table.lean): the printed decimals of Sansottera, Locatelli and Giorgilli, Table 1, in the Poincaré reading, with $Gm_0=4\pi^2$ in AU and years. The program integrates in canonical heliocentric variables $(q_i,w_i)$, where $w_i$ is the Kepler velocity. The Sun-relative velocity is $v_i=w_i/(1+c_i)+\sum_j c_j w_j/(1+c_j)$. Norms are taken in the physical coordinates $(q,v)$: maximum absolute row sum.
+
+The integrator is a symmetric splitting for Kepler motion plus the planetary interaction: $\mathrm{SABA}_4$ of Laskar and Robutel (scheme 4) in the ladders, and $\mathrm{ABA}(8,6,4)$ of Blanes, Casas, Farrés, Laskar, Makazaga and Murua (scheme 864) for the proposed bases and the quadratic chart. Each factor is an exact flow. The derivative of each factor is computed by the same formulas, so the tangent map is the exact derivative of the numerical map up to rounding and is symplectic. The inverse of a transported frame comes from the symplectic form. No matrix is inverted during a run.
+
+For each horizon the ladder makes a pass with the previous frame, refits the frame to 20,000 samples, and makes a second pass with the new frame. **The reported $B$ and $C$ are maxima over every step of the second pass**, not over samples.
+
+## Reproduce
+
+Python 3 with NumPy, SciPy and mpmath, and a C++17 compiler. The drivers compile the program into the work directory. `W` is any scratch directory.
+
+```sh
+python3 validate.py --work $W/V
+python3 ladder.py --work $W/C --out results/fwd_h1.json --h 1 --kmax 9 --search
+python3 ladder.py --work $W/E --out results/bwd_h1.json --h 1 --kmax 9 --dir -1 --search
+python3 ladder.py --work $W/S --out results/control_fwd_h1.json --h 1 --kmax 8 --search --a-uranus 19.2232635458410572
+python3 summarize.py results/fwd_h1.json results/bwd_h1.json
+python3 transfer.py --work $W/X --frames results/fwd_h1.json --k 8 --h 0.5 --out results/transfer.jsonl
+python3 transfer.py --work $W/X --frames results/fwd_h0.5.json --k 9 --h 0.25 --out results/transfer.jsonl
+python3 growth.py --work $W/X --frames results/fwd_h1.json --k 8 --out results/growth_table1_1e8.csv
+python3 orbit.py --work $W/R --tag orbit_fwd_h1 --years 1e9
+python3 resonance.py --states $W/R/orbit_fwd_h1.states.bin --out results/resonance_fwd_h1.json
+python3 orbit.py --work $W/R --tag orbit_fwd_hq_1e8 --years 1e8 --h 0.25
+python3 resonance.py --states $W/R/orbit_fwd_hq_1e8.states.bin --out results/resonance_fwd_h0.25_1e8.json
+python3 orbit.py --work $W/R --tag orbit_control_h1_1e8 --years 1e8 --a-uranus 19.2232635458410572
+python3 resonance.py --states $W/R/orbit_control_h1_1e8.states.bin --out results/resonance_control_fwd_h1_1e8.json
+```
+
+The proposed bases and the quadratic chart of the second note. `P` holds a build of the [Taylor pilot](../native/checkpoints/pilot.cpp).
+
+```sh
+python3 validate.py --work $W/V --taylor-pilot $P/pilot --native ../native > results/validation.txt
+python3 basis.py --work $W/G --seed results/fwd_h0.5.json --k 8 --out results/basis_fwd_1e8.json --also 864:1 864:0.25
+python3 basis.py --work $W/G --seed results/bwd_h1.json --k 8 --out results/basis_bwd_1e8.json --also 864:1 864:0.25
+python3 basis.py --work $W/G --seed results/fwd_h0.5.json --k 9 --out results/basis_fwd_1e9.json --inverse-ratio 6 --also 864:0.25
+python3 basis.py --work $W/G --seed results/bwd_h1.json --k 9 --out results/basis_bwd_1e9.json --inverse-ratio 6 --also 864:0.25
+python3 crosscheck.py run --pilot $P/pilot --basis results/basis_fwd_1e9.json --dir $W/P/fwd9 --pieces 100
+python3 crosscheck.py check --snaps $W/P/fwd9 --seed $W/P/fwd9/frame.txt --basis results/basis_fwd_1e9.json --out results/crosscheck_fwd_1e9.json
+python3 curvature.py --work $W/Z --basis results/basis_fwd_1e6.json --out results/curvature_fwd_1e6.json
+python3 curvature.py --work $W/Z --basis results/basis_fwd_1e7.json --out results/curvature_fwd_1e7.json
+python3 curvature.py --work $W/Z --basis results/basis_fwd_1e8.json --init results/curvature_fwd_1e7.json --out results/curvature_fwd_1e8.json
+python3 curvature.py --work $W/Z --basis results/basis_fwd_1e9.json --init results/curvature_fwd_1e8.json --out results/curvature_fwd_1e9.json --blocks 20000 --segments 40 --jobs 4
+python3 tables.py
+python3 designs.py
+python3 adjust.py --basis results/basis_fwd_1e8.json --out results/adjusted_fwd_1e8.json
+python3 basis.py --work $W/GA --seed results/fwd_h0.5.json --k 8 --out results/adjusted_fwd_1e8.json --also 864:0.25
+python3 export_axes.py --all results
+python3 export_axes.py --check ../native --basis results/basis_fwd_1e8.json
+python3 watchcheck.py --native ../native --work $W/watch --axes results/axes_fwd_1e8.txt --out results/watch_fwd_1e8.json
+python3 watchcheck.py --native ../native --work $W/watch --axes results/axes_fwd_1e8_adjusted.txt --out results/watch_fwd_1e8_adjusted.json
+python3 export_pin.py --selftest ../native
+python3 export_pin.py --basis results/basis_fwd_1e8.json --chart results/curvature_fwd_1e8.json --table ../native/bench/1000-F.hex --out results/chart_fwd_1e8.pin
+```
+
+The bases at $10^6$ and $10^7$ years use the same commands with `--k 6` and `--k 7`, and the backward charts the backward basis files. With `--segments` the first pass of `curvature.py` leaves restart records, and with `--jobs` every later pass runs as that many pieces side by side. A test with an unchanged chart reproduced the sequential pass bit for bit. With `--records`, `--records-result` and `--records-samples` a run takes the restart records and the kept samples of the first pass of another run, also for a basis whose columns were rescaled by `adjust.py`. Over $10^6$ years the pieces for a rescaled basis agreed with a sequential pass of the same tensor to $2\cdot10^{-7}$ in $H$. That holds when the first pass started from a fitted tensor. When it started from zero, where its chart reaches $3\cdot10^5$, the pieces differed from the sequential pass by up to 6% in $H$ over a tenth of the run. The pieces inherit the rounding errors of the first pass, which grow with the size of its chart. A basis file holds the frame as integers times $2^{60}$ in the coordinates $(q,v)$, which is the `axes` array of `coarse.py`, and a second copy with the velocity rows negated for the backward direction as the checkpoint tables store it. `export_axes.py` writes the first form as 12 rows of 12 integers.
+
+Each check in a basis file holds the largest row sum of every row of the frame and of the inverse over every step, as `frame_row_max` and `inverse_row_max`. `adjust.py` reads the second list. It multiplies column $j$ of the frame by the maximum of row $j$ of the inverse, divided by the geometric mean of the twelve maxima. Every row of the inverse then has the same maximum, which is the smallest $C$ for the given column directions and frame scale. The new frame needs its own run of `basis.py` for $B$.
+
+The ladder deletes the stored samples of each pass. For the lower bound, keep the samples file of a second pass (a hard link made while the pass runs is enough) and run `lowerbound.py` on it.
+
+One pass over $10^9$ years with a frame costs about 0.6 CPU hours at a one-year step on an Apple M5 core when the machine is otherwise idle. With $\mathrm{ABA}(8,6,4)$ at a half-year step it costs about 2.5 hours, and one sequential pass of the quadratic chart about 15 hours. A ladder to $10^9$ years makes two such passes for the last decade. The orbit without a frame takes about 15 minutes.
+
+## Result files
+
+| File | Content |
+|---|---|
+| `fwd_h1.json`, `fwd_h0.5.json`, `fwd_h0.25.json` | Forward ladders at steps of 1, ½ and ¼ year. Each decade stores $B$, $C$, the fitted frame, the element extremes and the defects. |
+| `bwd_h1.json`, `bwd_h0.5.json` | Backward ladders. |
+| `control_fwd_h1.json` | Forward ladder for the control orbit with the axis of Uranus raised by $10^{-4}$ AU. |
+| `tables.md` | Output of `summarize.py` for the five ladders on the Table 1 orbit. |
+| `lowerbound_fwd_h1_1e8.json`, `lowerbound_fwd_h1_1e9.json`, `lowerbound_fwd_h0.5_1e9.json`, `lowerbound_bwd_h1_1e9.json` | Frame-independent lower bounds. |
+| `transfer.jsonl` | Frames transported with a step other than their own. |
+| `rounding.jsonl` | The same frame and step with fused multiply-add disabled (`SJSU_CXXFLAGS=-ffp-contract=off`). |
+| `growth_table1_1e8.csv`, `growth_table1_1e9.csv`, `growth_table1_bwd_1e9.csv`, `growth_control_1e8.csv` | Norms of the flow derivative and its inverse, every tenth of 20,000 samples. |
+| `resonance_fwd_h1.json` | Critical angle and pendulum comparison over $10^9$ years. |
+| `resonance_fwd_h1_1e8.json`, `resonance_fwd_h0.5_1e8.json`, `resonance_fwd_h0.25_1e8.json` | The same over the first $10^8$ years at three steps. |
+| `resonance_control_fwd_h1_1e8.json` | The control orbit, whose critical angle circulates. |
+| `resonance_*.series.csv` | About 2,000 points of the critical angle and of the running-mean axes for each of these runs. |
+| `orbit_fwd_h1_1e9.summary.txt` | Element extremes over every step of the $10^9$-year orbit. |
+| `validation.txt` | Output of `validate.py`. |
+| `basis_fwd_1e*.json`, `basis_bwd_1e*.json` | Proposed bases: the frame as integers, the sampled fit, and the norms at every step on each flow tested. |
+| `crosscheck_*.json` | The same bases on the Taylor pilot of the checkpoint tools. |
+| `crosscheck_fwd_1e8_seedframe.json` | An earlier run of the Taylor pilot from another frame, on whose samples the same basis was evaluated. |
+| `curvature_*.json` | The quadratic chart on those bases: the norm $H$ of each pass and the fitted initial tensor. |
+| `axes_*.txt` | The same bases as plain matrices for `checkpoints/axes.py`. |
+| `watch_fwd_1e8.json` | The forward basis of $10^8$ years on the 13 gaps of the gap monitor, with the two stored bases and the symplectic flow over the same years. |
+| `watch_fwd_1e9.json` | The forward basis of $10^9$ years on the same 13 gaps, with $T=10^9$ years in $C/T$. |
+| `adjusted_*.json` | Bases with column lengths rescaled by `adjust.py`, in the format of the basis files, with the factors under `adjusted` and their own checks at every step. |
+| `axes_*_adjusted.txt` | The adjusted bases as plain matrices for `checkpoints/axes.py`. |
+| `watch_fwd_1e8_adjusted.json` | The adjusted forward basis of $10^8$ years on the 13 gaps of the gap monitor. |
+| `chart_*.pin` | The frames and charts for $10^7$ and $10^8$ years as starting points for the quadratic driver. Proposals only. |
