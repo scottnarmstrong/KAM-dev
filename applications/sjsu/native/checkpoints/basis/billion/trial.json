@@ -1,0 +1,229 @@
+{
+  "forward100": {
+    "BC_over_T": 204.87009525927468,
+    "axes": "31c504c1d52518ca3109d396d734dcef4f9dba9d0db61a914b7728057b87f9c6",
+    "peaks": {
+      "B": {
+        "denominator": "600402343656142553176901258291936146123423804933905809591195491572892249143906768913481329120433797844473240688756453907452458779147763245145591003830870690172955246063831651198487280863936512",
+        "numerator": "1943459210814593710650374803601741182782785981098086529633367206098468870354498157568249277139381581593349050308224651425270480911834750507994961666189802564877798685581855098153485127987012237",
+        "value": 3.2369280888877334,
+        "year": 14175000
+      },
+      "C": {
+        "denominator": "9753869124753919767860910271543589892572022501697382679082110301088396789443678045467972591584574061375088950929441544524142452443383506065351211064678899483546229684964871390382717575817473592092285947445649913335456845691926665039158119752090433519651968248616064402583553954881962705399100885286134298946689809439970840711291833528479337567923",
+        "numerator": "61733719188722454179879355602599577399186877210846503988942288231710032823274886859856809039416811239976520017175208688542973764327011742520653386677991671018195005651033037396588536425069858635824706893404485121370187464896950146577051290717770744998700937231670737231617639590196868075693658408155595480431469775216973196340140506366999177842111968968704",
+        "value": 6329151888.254389,
+        "year": 13375000
+      }
+    },
+    "samples": 4001,
+    "side": "F",
+    "snapshots": "2aa2178b7e37ba9b3aaa53f49cdaab00d5fc5c62ba1985879a16360a7396e024",
+    "years": 100000000
+  },
+  "gaps": {
+    "B": {
+      "B": 3.2965255687162855,
+      "C": 4314364805.975957,
+      "gap": "31a69993a99a8563eb5accb3a88639dc5fc6772f4fe788921f9bd1572b3ef234",
+      "index": 509,
+      "quarter": 50910677,
+      "record": "eefe6a0cca53cf25ac0f78aa61062c91d4cc8527bd125e9483257a90ffc6abd3"
+    },
+    "C": {
+      "B": 2.593499496267336,
+      "C": 6726913031.444964,
+      "gap": "b9fe067633ba8ae05190c03200d4f33ce369ac82596eb5bd12671f4c736ab4fd",
+      "index": 518,
+      "quarter": 51801264,
+      "record": "1dc3ac84b0e743e39ec70fcd46411b0417228d13f79e2c86ffefa7cd67cf4612"
+    }
+  },
+  "guard": [
+    23,
+    20
+  ],
+  "inputs": {
+    "axes_bwd_1e9.txt": "0a923c9a530abb041fbbc3541bcb1a639bf4b47372813ab63423b0ea9b48a165",
+    "axes_fwd_1e9.txt": "31c504c1d52518ca3109d396d734dcef4f9dba9d0db61a914b7728057b87f9c6",
+    "chart_bwd_1e7.pin": "67089ff16250ffe0119edc60a213dd84fc3d0a2a214aa44e7ee98580d5ea7c6a",
+    "chart_bwd_1e8.pin": "5084b1d4814f2f7727535d25a37a7372cc18d153deaac842dee7ead58dd5ac02",
+    "chart_fwd_1e7.pin": "9eb19d6ac918a3aced511e03fb28e26e4a3734ed96c0e08fd57e4fe2807fc86f",
+    "chart_fwd_1e8.pin": "ec839dce8760e67ace8dd8d22934300cf55b6f78c92afc8ad43205e4b712506b"
+  },
+  "other_samples": {
+    "bwd": {
+      "B": 3.2696488854074697,
+      "BC_over_target": 21.584158366423466,
+      "C": 6601368869.530346,
+      "dates": [
+        5885000,
+        6147500
+      ],
+      "samples": 4001,
+      "source": "a35b30be056f4e39ef99882c47eb29f138380b46b6a6e717c3ef4231b2c54c25",
+      "years": 10000000
+    },
+    "fwd": {
+      "B": 3.2369231220749124,
+      "BC_over_target": 20.486972557080573,
+      "C": 6329150178.873615,
+      "dates": [
+        14175000,
+        13375000
+      ],
+      "samples": 19081,
+      "source": "d1b485fc38f7c48691d9ece82011d213a013c993a253e6dc8714427ae52532de",
+      "years": 387000000
+    }
+  },
+  "reverse": {
+    "intervals": [
+      {
+        "B": 3.1747802424935596,
+        "C": 6705563528.812624,
+        "frame_error": 2.2172003122378214e-10,
+        "peak_ticks": [
+          24876398,
+          24814947
+        ],
+        "start": 6200000,
+        "state_error": 9.042490833117767e-18,
+        "stop": 6250000
+      },
+      {
+        "B": 3.244361336169568,
+        "C": 6704695190.62465,
+        "frame_error": 1.5610290837742014e-10,
+        "peak_ticks": [
+          25597849,
+          25426114
+        ],
+        "start": 6350000,
+        "state_error": 6.09971991995891e-18,
+        "stop": 6400000
+      },
+      {
+        "B": 3.303443721419985,
+        "C": 6646026734.86367,
+        "frame_error": 1.0278433659749453e-10,
+        "peak_ticks": [
+          26334837,
+          26292296
+        ],
+        "start": 6550000,
+        "state_error": 7.873696279081153e-18,
+        "stop": 6600000
+      },
+      {
+        "B": 3.279597316199295,
+        "C": 6610135482.407603,
+        "frame_error": 1.2371195734495188e-10,
+        "peak_ticks": [
+          26463860,
+          26517242
+        ],
+        "start": 6600000,
+        "state_error": 7.675062250819212e-18,
+        "stop": 6650000
+      }
+    ],
+    "samples": "a8afededf51e2cd6e839ef9b98950f975e34a9efd7f9197629cdab995d06d11a",
+    "source": "c15ea030f78c7278304feba27487608179ec9880d0095ec382cb0378e3a064c2"
+  },
+  "revision": "cdec63e53f6e90e44a434437543660c256be6e2d",
+  "runs": {
+    "10": {
+      "assumptions": [
+        "_private.SJSUNative.Q10B0To128.0.SJSUNative.Q10B0To128.passed._native.native_decide.ax_1_1",
+        "_private.SJSUNative.Q10F0To128.0.SJSUNative.Q10F0To128.passed._native.native_decide.ax_1_1"
+      ],
+      "cpu": {
+        "first": 0.37383299999999997,
+        "join": 14.627156,
+        "joins": 1,
+        "lean": 36.579049,
+        "leaves": 2,
+        "second": 6.175918
+      },
+      "design": "10",
+      "name": "SJSUNative.Q10both0To128",
+      "report": "b86d2a4bb65fee82d21b55c84ba9e5b16f645bf905a455b58e6d14ca3a1e082e",
+      "years": 32
+    },
+    "100": {
+      "assumptions": [
+        "_private.SJSUNative.Q100B0To128.0.SJSUNative.Q100B0To128.passed._native.native_decide.ax_1_1",
+        "_private.SJSUNative.Q100F0To128.0.SJSUNative.Q100F0To128.passed._native.native_decide.ax_1_1"
+      ],
+      "cpu": {
+        "first": 0.391456,
+        "join": 4.502382,
+        "joins": 1,
+        "lean": 35.680439,
+        "leaves": 2,
+        "second": 6.0700520000000004
+      },
+      "design": "100",
+      "name": "SJSUNative.Q100both0To128",
+      "report": "669d632d869a404e111a4a74a2d40aed3ac5808e222383a3b1f7eb3289df64e7",
+      "years": 32
+    },
+    "linear": {
+      "assumptions": [
+        "_private.SJSUNative.SB0To10000.0.SJSUNative.SB0To10000.passed._native.native_decide.ax_1_1",
+        "_private.SJSUNative.SF0To10000.0.SJSUNative.SF0To10000.passed._native.native_decide.ax_1_1"
+      ],
+      "design": "1000",
+      "join_cpu": 4.375977,
+      "leaf_cpu": [
+        148.619421,
+        145.453238
+      ],
+      "name": "SJSUNative.Bound1000At10000",
+      "report": "a86b7d42ca3bc60d8275834c401327c337405cf1781af452a52fc045d4611417",
+      "tables": {
+        "B": "1a7f36b78187523aa0b5f516e81e18e0cb22e0803d657a7f878600d57df1f479",
+        "F": "284ce0be635abb63aee7d9504a1e1483425b11caa3f4495f8e64a359b62d0093"
+      },
+      "years": 2500
+    },
+    "transformed": {
+      "assumptions": [
+        "_private.SJSUNative.Q1000stagedB0To500.0.SJSUNative.Q1000stagedB0To500.passed._native.native_decide.ax_1_1",
+        "_private.SJSUNative.Q1000stagedF0To500.0.SJSUNative.Q1000stagedF0To500.passed._native.native_decide.ax_1_1"
+      ],
+      "chart_pins": {
+        "B": "7f31ac8a232b81f1f4ecc42eb5f30da517bf74955bda6771ff246626218ead65",
+        "F": "5b12c6e678bea41321446d044252d1767a7667d3f4029f893a79a0fde1440a00"
+      },
+      "cpu": {
+        "first": 1.351325,
+        "join": 3.735418,
+        "joins": 1,
+        "lean": 110.89264,
+        "leaves": 2,
+        "second": 22.213078
+      },
+      "design": "1000staged",
+      "maps": {
+        "B": {
+          "first": 0.693311,
+          "second": 11.399869
+        },
+        "F": {
+          "first": 0.708379,
+          "second": 11.263794
+        }
+      },
+      "name": "SJSUNative.Q1000stagedboth0To500",
+      "report": "f9aac4edeb4238f41b4426f3d7b3687649db111a05c07478f51675c92f5ff792",
+      "years": 125
+    }
+  },
+  "scale": [
+    55,
+    64
+  ],
+  "target_years": 1000000000
+}

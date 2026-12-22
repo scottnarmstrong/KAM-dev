@@ -95,9 +95,16 @@ open SJSUTaylor SJSUQuadratic.Tensor
     code += f"""private def x : String := include_str "../proposal.txt"
 private def y : String := include_str "../extra"
 
-private theorem passed :
-    {prefix}
-      x.toUTF8 y.toUTF8 = true := by
+"""
+    check = f"{prefix}\n      x.toUTF8 y.toUTF8"
+    if span.design.endswith("staged"):
+        # With the staged record update, elaborating the full equality after native
+        # evaluation can hit the default heartbeat limit on a 500-quarter piece.
+        code += f"private def candidate : Bool :=\n  {check}\n\n"
+        goal = " candidate"
+    else:
+        goal = "\n    " + check
+    code += f"""private theorem passed :{goal} = true := by
   native_decide
 
 theorem valid : {span.claim} :=

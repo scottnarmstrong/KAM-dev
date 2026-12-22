@@ -13,6 +13,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import parallel
+import plan
 import affine
 import cluster
 import inputs
@@ -111,6 +112,75 @@ def simulate(command, valid=True):
     return p.stdout
 
 
+def prescribed(runtime, home):
+    """Use one fixed and one fitted direction. No proof jobs needed for negative tests."""
+    f, b = [home / side / "base.bin" for side in "FB"]
+    source = home / "input.pin"
+    target = home / "mixed"
+    original = inputs.example("F")
+    source.write_bytes(original.data())
+    cluster.prepare(target, runtime, "1000", f, b, 2, 2, 1, 1, forward_pin=source)
+    c = cluster.Cluster(target)
+    source.unlink()
+    need(c.initial("F") == original and c.initial("B") is None, "wrong directions")
+    copied = target / "F/initial.pin"
+    data = copied.read_bytes()
+    changed = inputs.Pin(original.tick, inputs.encode([0]*936))
+    copied.write_bytes(changed.data())
+    rejected(lambda: c.job(1, 0), "changed initial pin")
+    copied.write_bytes(data)
+    for i in range(c.tree.jobs[0]):
+        c.job(0, i)
+    fixed, fitted = [c.job(1, i) for i in range(2)]
+    need(fixed["samples"] == 0 and fixed["fixed"] == original.digest() and
+         c.sides["F"].pin(0) == original, "prescribed chart was replaced")
+    need(fitted["samples"] == 7 and fitted["fixed"] is None, "backward fit changed")
+    need(c.job(1, 0) == fixed, "could not resume fixed chart")
+    # Change the chart without changing the state or the first variation.
+    pins = target / "F/chart/pins.bin"
+    old = pins.read_bytes()
+    pins.write_bytes(changed.data()+old[len(data):])
+    rejected(lambda: c.receipt("F"), "changed row")
+    pins.write_bytes(old)
+    need(c.receipt("F", audit=True) == fixed, "wrong receipt")
+    print("PASS one supplied and one fitted chart, copied input, changed pins and restart")
+
+
+def pin_inputs():
+    """Reject invalid inputs before scheduling any workers."""
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        f = inputs.example("F")
+        original = folder / "initial.pin"
+        (folder / "base.bin").write_bytes(f.tick)
+        (folder / "base.idx").write_bytes(plan.digest(f.tick))
+
+        def accept(design="1000"):
+            return cluster.read_initial(original, folder, design)
+
+        original.write_bytes(f.data())
+        need(accept() == f, "changed pin")
+        original.write_bytes(f.data()[:-1])
+        rejected(accept, "size")
+        original.write_bytes(inputs.example("B").data())
+        rejected(accept, "state or frame")
+        row = f.frame()
+        row[-1] += 1
+        original.write_bytes(inputs.Pin(plan.pack(row), f.chart).data())
+        rejected(accept, "state or frame")
+        # A symmetric pair above the diagonal counts twice in the row norm.
+        chart = [0]*inputs.ENTRIES
+        chart[1] = 2**94
+        original.write_bytes(inputs.Pin(f.tick, inputs.encode(chart)).data())
+        accept()
+        chart[1] += 1
+        original.write_bytes(inputs.Pin(f.tick, inputs.encode(chart)).data())
+        rejected(accept, "chart too large")
+        accept("1000staged")
+        accept("broad")
+        print("PASS epoch, signs, exact frame, chart size and off-diagonal weights")
+
+
 def live(runtime, home):
     tree = parallel.demo(runtime, home)
     c = cluster.Cluster(home)
@@ -138,6 +208,7 @@ def live(runtime, home):
     rejected(lambda: c.job(2, 0), "changed row")
     pins.write_bytes(raw)
     print("PASS missing jobs, changed maps, conflicting fits and damaged pins", flush=True)
+    prescribed(runtime, home)
     stats = simulate(source)
     need(tree.root.tag in stats and '"leaves": 6' in stats, "missing final audit")
     result = c.audit(regenerate=True)
@@ -152,6 +223,7 @@ if __name__ == "__main__":
     opt = p.parse_args()
     branches()
     arithmetic()
+    pin_inputs()
     if opt.runtime:
         with tempfile.TemporaryDirectory() as tmp:
             live(opt.runtime, Path(tmp) / "run ' $() example")

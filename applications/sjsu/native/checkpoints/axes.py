@@ -151,6 +151,15 @@ def screen(records, seed, axes, side, count, span, scale, starts=None):
                 peak_years={k: t for k, (_, t) in peaks.items()})
 
 
+def target(report, length):
+    """Express prefix measurements in units of the requested design duration."""
+    years = length*10**6
+    need(0 < report["years"] <= years, "bad sample duration")
+    b, c = report["B"], report["C"]
+    return dict(years=years, sampled_through=report["years"], C_over_target=c/years,
+                BC_over_target=b*c/years)
+
+
 def scales(report, length, guard):
     """Intervals of uniform rescalings allowed by two sampled norm estimates."""
     b, c = report["B"], report["C"]
@@ -255,6 +264,7 @@ def main():
         results = evaluate(opt.axes, opt.side, opt.million_years, snapshots_file=opt.snapshots,
                            cache_dir=opt.cache, engine=e, tools=t, out=opt.out,
                            scale=opt.scale, guard=opt.guard)
+        results["target"] = target(results["rounded"], opt.million_years)
         print("Floating-point samples only. No interval or orbit proof.", file=sys.stderr)
         print(json.dumps(results, indent=2, allow_nan=False))
 

@@ -7,6 +7,8 @@ import tempfile
 
 import batch
 import generate
+import inputs
+import plan
 import proof
 from generate import Span
 from runtime import HERE, Runtime, need, get, put, sha, stamp
@@ -38,7 +40,7 @@ class Tree:
 
     @property
     def jobs(self):
-        # Transfers, two fits, proof pieces, successive pairs, two-sided conclusion.
+        # Transfers, two chart passes, proof pieces, successive pairs, two-sided conclusion.
         counts = [2*self.count, 2, 2*self.count]
         size = self.count
         while size > 1:
@@ -76,8 +78,27 @@ class Tree:
                     native_decisions=n, joins=n-1, jobs=self.jobs, final=self.root.tag)
 
 
+def read_initial(path, table, design):
+    """Match the whole signed epoch row, including the 144 first variations."""
+    need(path.stat().st_size == transfer.PIN, "wrong initial pin size")
+    pin = inputs.Pin.read(path)
+    need(pin.tick == transfer.indexed(table, "base", plan.ROW, 0),
+         "initial state or frame mismatch")
+    # Use integer grid units, including half-integer caps in the tight designs.
+    frame, bend = (5, 1)
+    if design == "broad":
+        frame, bend = (12, 6)
+    elif design.endswith("staged"):
+        frame, bend = (6, 2)
+    y = pin.frame()[12:]
+    need(max(sum(map(abs, y[k:k+12])) for k in range(0, 144, 12)) <= frame*2**95,
+         "initial frame too large")
+    need(inputs.magnitude(inputs.decode(pin.chart)) <= bend*2**95, "initial chart too large")
+    return pin
+
+
 def prepare(home, runtime, design, forward, backward, span, unit, stride, every,
-            terms=28, order=13, retry=False):
+            terms=28, order=13, retry=False, *, forward_pin=None, backward_pin=None):
     rt = Runtime(runtime, audit=True)
     home = home.resolve()
     need(not home.exists() and not home.is_relative_to(rt.engine.kam),
@@ -95,6 +116,12 @@ def prepare(home, runtime, design, forward, backward, span, unit, stride, every,
         spec = dict(design=design, count=tree.count, span=span, unit=unit, every=every,
                     runtime=str(rt.home), engine=rt.key, driver=sources(),
                     sides={s: stamp(table[s]) for s in "FB"})
+        spec["initial"] = {}
+        for side, source in zip("FB", (forward_pin, backward_pin), strict=True):
+            if source is not None:
+                pin = read_initial(source, dst / side, design)
+                (dst / side / "initial.pin").write_bytes(pin.data())
+                spec["initial"][side] = pin.digest()
         put(dst / "cluster.json", spec)
         dst.rename(home)
     return tree
@@ -109,6 +136,7 @@ class Cluster:
         self.runtime = Runtime(Path(s["runtime"]), audit=audit)
         self.root = self.home / "proofs"
         need(self.runtime.key == s["engine"] and s["driver"] == sources(), "changed build or driver")
+        need(set(s["initial"]) <= set("FB"), "invalid initial pin side")
         self.sides = {}
         for side in "FB":
             part = transfer.Transfer(self.home / side, runtime=self.runtime, audit=audit)
@@ -116,13 +144,35 @@ class Cluster:
                  (part.design, part.count, part.span, part.side) ==
                  (s["design"], s["count"], s["span"], side), "wrong input plan")
             self.sides[side] = part
+            if audit:
+                self.initial(side)
+
+    def initial(self, side):
+        if side not in self.spec["initial"]:
+            return None
+        folder = self.sides[side].home
+        pin = read_initial(folder / "initial.pin", folder, self.tree.design)
+        need(pin.digest() == self.spec["initial"][side], "changed initial pin")
+        return pin
+
+    def receipt(self, side, *, audit=False):
+        part = self.sides[side]
+        report = part.receipt(audit=audit)
+        key = self.spec["initial"].get(side)
+        need(report["sample_every"] == self.spec["every"] and report["fixed"] == key,
+             "different chart selection")
+        if key is not None:
+            need(report["samples"] == 0 and part.pin(0).digest() == key, "wrong prescribed chart")
+            if audit:
+                self.initial(side)
+        return report
 
     def interval(self, side, index, create):
         s = self.tree.interval(side, index, index+1)
         data = self.sides[side]
         x, y = data.pin(index), data.pin(index+1)
         if create:
-            data.receipt()
+            self.receipt(side)
             opts = {k: data.spec[k] for k in ("terms", "order", "retry")}
             proof.series(self.runtime, self.root, s.design, s.side, s.start, x, s.end,
                          self.tree.unit, target=y, **opts)
@@ -138,7 +188,8 @@ class Cluster:
         if stage == 0:
             return t.job(index//2)
         if stage == 1:
-            return t.merge(self.spec["every"])
+            t.merge(self.spec["every"], initial=self.initial(side))
+            return self.receipt(side)
         if stage == 2:
             return self.interval(side, index//2, True)
         a, b = self.tree.parents(stage, index)
@@ -150,10 +201,9 @@ class Cluster:
         costs = batch.audit(self.runtime, self.root, self.tree.root, regenerate)
         need(costs["leaves"] == 2*self.tree.end//self.tree.unit, "wrong decision count")
         fit = {}
-        for side, t in self.sides.items():
-            r = t.receipt(audit=True)
-            need(r["sample_every"] == self.spec["every"] and r["fixed"] is None, "different fit")
+        for side in self.sides:
+            r = self.receipt(side, audit=True)
             fit[side] = r["cpu"]
             for i in range(self.tree.count):
                 self.interval(side, i, False)
-        return dict(tree=self.tree.describe(), proof=costs, maps=fit)
+        return dict(tree=self.tree.describe(), proof=costs, maps=fit, initial=self.spec["initial"])

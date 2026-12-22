@@ -127,7 +127,11 @@ def main():
     parser.add_argument("--snapshots", type=Path, required=True)
     a = parser.parse_args()
     print("Rational arithmetic on stored samples only. No orbit proof.", file=sys.stderr)
-    print(json.dumps(compare(a.snapshots, a.axes, a.million_years, a.side), indent=2))
+    result = compare(a.snapshots, a.axes, a.million_years, a.side)
+    result["target"] = axes.target(dict(years=result["years"],
+                                       B=result["peaks"]["B"]["value"],
+                                       C=result["peaks"]["C"]["value"]), a.million_years)
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

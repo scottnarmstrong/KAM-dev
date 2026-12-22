@@ -4,6 +4,8 @@ A pilot can be expensive to repeat. If its samples include a moving frame, you c
 
 The [reader](../axes.py) uses a plain matrix of 144 signed decimal integers in row order, on 12 rows of 12 or a single line. Each entry is the physical value multiplied by $2^{60}$. **Columns** are the initial directions. **Rows** are Jupiter, Saturn and Uranus with two coordinates each, first the positions and then the velocities. Use ordinary physical velocity signs for both directions. The importer reverses the last six rows once when constructing a backward proof checkpoint. It takes the initial state from Lean's [example](../../../validated/SJSUFull/Ten/Examples.lean), independently of the supplied matrix.
 
+See [the billion-year basis trial](billion/README.md) for a comparison against archived Taylor samples, short proofs using both directions and a way to import a fitted quadratic chart.
+
 ## An example you can run
 
 From `applications/sjsu/native` run
@@ -31,6 +33,8 @@ Here $T=10^8$ years. In the denser file the largest frame norm occurred at year 
 ## What the two calculations check
 
 Write $X(t)$ for the saved frame, $A=X(0)$ and $D$ for the candidate initial matrix in physical units. Along the same linearized equation the candidate frame is $Y(t)=X(t)A^{-1}D$. Its inverse is $D^{-1}A X(t)^{-1}$. The comparison reports maximum absolute row sums.
+
+When the data cover a prefix, the two ratios have different denominators. `BC_over_T` uses the duration of the samples. In the command-line output, `target.BC_over_target` uses the duration selected by `--million-years`. For 100 million years of data and a billion-year target the first ratio is ten times the second. The same convention applies to `C_over_T` and `target.C_over_target`. Neither ratio includes the inverse guard.
 
 * [The exact calculation](../axes_exact.py) adds the two parts of each stored binary64 entry as rational numbers. It checks every matrix inverse by integer multiplication and selects each maximum before rounding for display. This is exact for **the parsed samples**. The orbit and variational data in the pilot have numerical errors.
 * [The faster comparison](../axes.py) uses the leading binary64 values as in the original fit. It reports $B$, $C$, their dates and the maximum computed inverse residual $\|I-Y^{-1}Y\|_\infty$. The optional `--guard` multiplies $C$ by a chosen factor $g$ **only** for the sensitivity calculation. A factor of 1.15 tests a hypothetical 15% increase. It supplies no interpolation or error bound.

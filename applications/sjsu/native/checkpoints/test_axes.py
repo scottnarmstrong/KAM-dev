@@ -58,7 +58,13 @@ def small(work):
          not axes.scales(values, 100, 1.5)["tight"]["overlap"], "scale interval")
     need("reserve" in axes.scales(values, 1000, 1) and
          "tight" not in axes.scales(values, 10000, 1), "wrong target")
-    print("PASS exact norms, 60-bit frame orientation, shape and scale intervals", flush=True)
+    prefix = dict(years=10**8, B=3.25, C=6.5e9)
+    need(axes.target(prefix, 1000) == dict(years=10**9, sampled_through=10**8,
+                                           C_over_target=6.5, BC_over_target=21.125),
+         "normalized a prefix by the wrong duration")
+    need(axes.target(prefix, 100)["BC_over_target"] == 211.25, "full duration")
+    rejects(lambda: axes.target(prefix, 10))
+    print("PASS exact norms, frame orientation, scale intervals and prefix normalization", flush=True)
 
 
 def samples():
