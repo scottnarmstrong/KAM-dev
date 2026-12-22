@@ -6,6 +6,8 @@ Each numerical piece has a Lean proof by `native_decide`. It adds one assumption
 
 See [the recorded calculation](recorded/README.md) for the **planar proof through ±1,000,000 years**. All nine final conclusions use the same 800 compiled decisions. The record includes the final Lean module, source and input digests, the axiom reports and commands for an independent replay. Use the [timing data and calculator](bench/README.md) to estimate the CPU hours and wall time of a proposed run.
 
+[Kernel replay](kernel/README.md) passed for the million-year proof and the larger region, including their imported declarations. The guide explains how to keep proof terms on new jobs, export them and verify them with Lean 4.35.0. Kernel replay retains all the compiled numerical assumptions.
+
 For any completed prefix of the original planar schedule, [one extra check](region/README.md) enlarges the initial region by allowing correlated position and velocity changes. The geometric volume comparison uses only standard axioms. The [full orbit conclusion for this region](region/Region1000000.lean.in) uses 801 compiled decisions.
 
 An optional [quadratic checker](tensor/README.md) verifies a second variation on the same polynomial data as the first variation. See the [limits](quadratic/README.md) for what this would buy at long times. The [longer example](tensor/block/README.md) covers 2,500 years in each direction with the billion-year bounds. The [parallel quadratic driver](tensor/CLUSTER.md) can generate chart checkpoints and check the resulting pieces inside a Slurm allocation.

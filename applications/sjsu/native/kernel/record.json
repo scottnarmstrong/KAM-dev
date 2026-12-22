@@ -1,0 +1,267 @@
+{
+  "block": {
+    "capture_job": {
+      "exit": 0,
+      "max_RSS_KiB": 2803636,
+      "system": 8.56,
+      "user": 145.56,
+      "wall": 155.18
+    },
+    "check_time": {
+      "exit": 0,
+      "max_RSS_KiB": 2953756,
+      "system": 8.29,
+      "user": 17.45,
+      "wall": 26.47
+    },
+    "job": {
+      "compiler": {
+        "cpu": 135.022328,
+        "wall": 135.689895
+      },
+      "cpu": 151.601724,
+      "dependencies": {},
+      "files": {
+        "Proof.lean": "f80263ef6b92e27eb4f66b2ba51082a2b35fad5813a7a1fde4d2300b134ea623",
+        "proof.olean": "debd6ec83ea08c1bc7ca3e4677ba812b82c71b8dbc91c6965c5720b85b07c8bf",
+        "report.log": "4c8bd5d9e8619deeaaa877016278216c7eb7117782488efe021dc5f99b4bbfda"
+      },
+      "generator": {
+        "cpu": 16.579396,
+        "wall": 16.964299
+      },
+      "method": "c",
+      "name": "SJSUNative.SF0To10000",
+      "plan": "025faeeeea888f1f3c063da84f95a9d6017d29a9cee71a4dde1e2c77bc246922",
+      "wall": 152.65419400000002,
+      "witness": "9667b74c01ff371cc6626b0ef72e791c1f2e4e5bfd68d28b49d06442a1238389"
+    },
+    "private": {
+      "bytes": 783152752,
+      "offset": 336,
+      "original": "24724d9dde34180423ab7fb75011d96a3aadc1958cf70b0f8a040012cd95817a",
+      "proposal": "9667b74c01ff371cc6626b0ef72e791c1f2e4e5bfd68d28b49d06442a1238389",
+      "removed": 782420600
+    },
+    "replay": {
+      "checker_sha256": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "compiled_decisions": 1,
+      "fresh": false,
+      "message": "replaying SJSUNative.SF0To10000",
+      "module": "SJSUNative.SF0To10000",
+      "plan": "025faeeeea888f1f3c063da84f95a9d6017d29a9cee71a4dde1e2c77bc246922",
+      "private_sha256": "24724d9dde34180423ab7fb75011d96a3aadc1958cf70b0f8a040012cd95817a"
+    },
+    "shape": {
+      "batched": true,
+      "count": 1,
+      "fan": 16,
+      "length": 100,
+      "method": "c",
+      "refined": false,
+      "reserve": false,
+      "symmetric": false,
+      "unit": 10000
+    },
+    "stored": {
+      "private.gz": 185120,
+      "private.json": 230,
+      "proof.olean.server": 2320,
+      "terms.json": 403
+    }
+  },
+  "million": {
+    "archive": "SJSU-lean-kernel.tar.gz",
+    "bytes": 60141214,
+    "measurements": {
+      "checker_sha256": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "export_command": "leanexport SJSUNative.Region1000000 -- SJSUNative.Through1000000.completed SJSUNative.Through1000000.exactOrbit SJSUNative.Through1000000.physical SJSUNative.Through1000000.canonical SJSUNative.Through1000000.eachBlock SJSUNative.Through1000000.millionCenter SJSUNative.Through1000000.physicalCube SJSUNative.Through1000000.canonicalCube SJSUNative.Through1000000.separation SJSUNative.Region1000000.physical SJSUNative.Region1000000.exampleOrbit SJSUNative.Region1000000.volume",
+      "lean": "4.35.0",
+      "leanexport_sha256": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "raw_bytes": 357641585,
+      "raw_sha256": "426c568277a3ae946c018e77699ce9006181a3faa342606aa89561bfde72575d",
+      "runs": {
+        "decision": {
+          "exit": 0,
+          "max_RSS_KiB": 150732,
+          "output": "Through SJSUNative.Through1000000.completed: 1 requested conclusions, 2744 theorems, 800 compiled decisions and 3 standard axioms.\nLean default kernel accepts the solution\nThe compiled numerical tests were not repeated.\n",
+          "system": 0.26,
+          "user": 1.36,
+          "wall": 1.74
+        },
+        "fresh": {
+          "exit": 0,
+          "max_RSS_KiB": 6773264,
+          "output": "replaying SJSUNative.Region1000000 with --fresh\n",
+          "system": 88.37,
+          "user": 1820.7,
+          "wall": 2140.54
+        },
+        "import": {
+          "exit": 0,
+          "max_RSS_KiB": 6367148,
+          "output": "replaying SJSUNative.Through1000000\n",
+          "system": 12.72,
+          "user": 2.8,
+          "wall": 34.34
+        },
+        "motion": {
+          "exit": 0,
+          "max_RSS_KiB": 600844,
+          "output": "Through SJSUNative.Through1000000.completed: 1 requested conclusions, 2744 theorems, 800 compiled decisions and 3 standard axioms.\nThrough SJSUNative.Through1000000.separation: 9 requested conclusions, 38263 theorems, 800 compiled decisions and 3 standard axioms.\nLean default kernel accepts the solution\nThe compiled numerical tests were not repeated.\n",
+          "system": 4.44,
+          "user": 81.54,
+          "wall": 87.73
+        },
+        "parse": {
+          "exit": 0,
+          "max_RSS_KiB": 727276,
+          "output": "Lean default kernel accepts the solution\n",
+          "system": 4.36,
+          "user": 62.83,
+          "wall": 67.47
+        },
+        "region": {
+          "exit": 0,
+          "max_RSS_KiB": 722584,
+          "output": "Through SJSUNative.Through1000000.completed: 1 requested conclusions, 2744 theorems, 800 compiled decisions and 3 standard axioms.\nThrough SJSUNative.Through1000000.separation: 9 requested conclusions, 38263 theorems, 800 compiled decisions and 3 standard axioms.\nThrough SJSUNative.Region1000000.volume: 12 requested conclusions, 39777 theorems, 801 compiled decisions and 3 standard axioms.\nLean default kernel accepts the solution\nThe compiled numerical tests were not repeated.\n",
+          "system": 7.26,
+          "user": 93.87,
+          "wall": 105.7
+        }
+      }
+    },
+    "parts": [
+      {
+        "compressed_bytes": 4174274,
+        "compressed_sha256": "a95955e750250f09b0cf609d1b5abb3a975c330c0e288308a2c112d2ca9eddd0",
+        "file": "1-decision.ndjson.gz",
+        "final_claim": "SJSUNative.Through1000000.completed",
+        "prefix_bytes": 16952404,
+        "prefix_lines": 259312,
+        "prefix_sha256": "3817101e0f58d9b0fe94268d80000e15d7647c647c16efcd398bd0c2cb00a441",
+        "prefix_theorems": 2744
+      },
+      {
+        "compressed_bytes": 53055332,
+        "compressed_sha256": "7e51ffb4ace1d0b9c1da490d241f728ede9d5d7558760b435bad4914bd720bb6",
+        "file": "2-motion.ndjson.gz",
+        "final_claim": "SJSUNative.Through1000000.separation",
+        "prefix_bytes": 339256127,
+        "prefix_lines": 6231724,
+        "prefix_sha256": "6a7f61726cf90a7cb8bb4bb39c316e7e0a885512235da0786eb2f518e86b046f",
+        "prefix_theorems": 38263
+      },
+      {
+        "compressed_bytes": 3017477,
+        "compressed_sha256": "16ca51878ae85d64388eacfed23ed1f568af201981c235f7bad71e893dbbc89f",
+        "file": "3-region.ndjson.gz",
+        "final_claim": "SJSUNative.Region1000000.volume",
+        "prefix_bytes": 357641585,
+        "prefix_lines": 6576107,
+        "prefix_sha256": "426c568277a3ae946c018e77699ce9006181a3faa342606aa89561bfde72575d",
+        "prefix_theorems": 39777
+      }
+    ],
+    "second_motion_run": {
+      "exit": 0,
+      "max_RSS_KiB": 601312,
+      "system": 4.7,
+      "user": 87.23,
+      "wall": 94.91
+    },
+    "sha256": "c0d10bda3cb57ff82a9afea8b4ca3b4abd7517b4050476428717a114eb51b15e"
+  },
+  "short": {
+    "bundles": {
+      "first": {
+        "claims": [
+          "SJSUNative.Bound10At6.checked"
+        ],
+        "compressed_bytes": 3470714,
+        "export": {
+          "bytes": 18613669,
+          "lines": 349073,
+          "sha256": "5da55b57e38fe95734382a6f6797a831aec626202ab410939c0bc5a580fc6228",
+          "theorems": 2484
+        },
+        "kernel": {
+          "exit": 0,
+          "max_RSS_KiB": 123820,
+          "system": 0.41,
+          "user": 2.79,
+          "wall": 3.3
+        },
+        "receipt": "0766eb1049acb52e602f4547603c9d5c446daf6c7856d71c9f664834bb978400"
+      },
+      "full": {
+        "claims": [
+          "SJSUNative.Bound10At6.checked",
+          "SJSUNative.Bound10At6.physical",
+          "SJSUNative.Bound10At6.exactOrbit",
+          "SJSUNative.Bound10At6.canonical",
+          "SJSUNative.Bound10At6.joint",
+          "SJSUNative.Bound10At6.separated"
+        ],
+        "compressed_bytes": 56734376,
+        "export": {
+          "bytes": 327806430,
+          "lines": 6086437,
+          "sha256": "7e53fe70e27d0fb2c7629f591887f5129ccbb47f44c054b6c13622f54d9ccb82",
+          "theorems": 36416
+        },
+        "kernel": {
+          "exit": 0,
+          "max_RSS_KiB": 582484,
+          "system": 3.74,
+          "user": 81.6,
+          "wall": 87.34
+        },
+        "receipt": "72cce5fbc5bd4947163b47e70a3ccfe906a9fb3be635e214e4f14b8cd82036e8"
+      },
+      "part": {
+        "claims": [
+          "SJSUNative.SF0To4.valid"
+        ],
+        "compressed_bytes": 3253190,
+        "export": {
+          "bytes": 18035514,
+          "lines": 343262,
+          "sha256": "c6cb9448a4d0a948ea6a4ad10989085fd9c87b68a632d96ab66dd48fe3ba85ef",
+          "theorems": 2472
+        },
+        "kernel": {
+          "exit": 0,
+          "max_RSS_KiB": 117708,
+          "system": 0.28,
+          "user": 2.57,
+          "wall": 2.92
+        },
+        "receipt": "5d505cb8da8ce8e665aedfe8a37fa7493dccc5ee5824f88b7e7c98b0a0a30e01"
+      }
+    },
+    "negative": [
+      "Lean default kernel rejects the solution: while replaying declaration 'SJSUNative.Bound10At6.checked':",
+      "(kernel) declaration type mismatch, 'SJSUNative.Bound10At6.checked' has type"
+    ],
+    "plan": {
+      "compiled_decisions": 6,
+      "conclusion": "SJSUNative.Bound10At6",
+      "cpu_seconds": 26.5468,
+      "first_missing": [],
+      "key": "c81ff1921844f6452423ec8c07c9102f2c0b0449b72d7991c7cce44bc903ffa7",
+      "methods": {
+        "c": 3,
+        "direct": 3,
+        "join": 5
+      },
+      "missing": 0,
+      "omitted_proposal_bytes": 435972,
+      "present": 11,
+      "private_and_server_bytes": 7863968,
+      "restored": true,
+      "retained_bytes": 1895188,
+      "years_each_way": 1.5
+    }
+  }
+}
