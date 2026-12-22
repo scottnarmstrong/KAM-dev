@@ -1,12 +1,14 @@
 # SJSU HQ · Sun, Jupiter, Saturn and Uranus
 
-**Updated 22 Dec 2026 at 02:06 UTC** · [Update history](https://github.com/scottnarmstrong/KAM-dev/commits/main/docs/SJSU.md) · [Research note](explorations/sjsu-full-validated-integration.md) · [Lean application](../applications/sjsu/validated/README.md) · [Native proofs and cluster guide](../applications/sjsu/native/README.md) · [Campaign HQ](../README.md)
+**Updated 22 Dec 2026 at 02:35 UTC** · [Update history](https://github.com/scottnarmstrong/KAM-dev/commits/main/docs/SJSU.md) · [Research note](explorations/sjsu-full-validated-integration.md) · [Lean application](../applications/sjsu/validated/README.md) · [Native proofs and cluster guide](../applications/sjsu/native/README.md) · [Campaign HQ](../README.md)
 
 **Lean has proved confinement for one million years in each direction in the planar, unaveraged Sun–Jupiter–Saturn–Uranus model.** The [final theorem](../applications/sjsu/native/recorded/Through.lean.in) covers the specified orbit and every initial condition within $10^{-21}$ in each physical position and velocity coordinate at fixed masses. The proof uses `native_decide` for 800 integer calculations. The kernel checks the mathematical argument and all joins. A separate proof using only the three standard axioms reaches ±2,500 years.
 
 The [external calculations](explorations/sjsu-full-validated-integration.md#scope-and-status) also cover a larger planar box and a separate inclined example for a million years each way. At a smaller initial radius the planar calculation reaches **−8,025,000 to +10,000,000 years**. The next cluster targets are **10 million and 100 million years**. For one billion years the [paired measurements](#current-cluster-estimates) suggest **36,600 CPU-hours** for the linear proof blocks, or **48,100** with a particular checkpoint preparation schedule. This assumes every test passes.
 
 The [sealed five-billion-year theorem](results/SJSU.md) concerns a different system. It controls the eccentricity variables of a polynomial in which the fast orbital motions have been averaged out. Here the Sun moves and all six Newtonian pair interactions remain in the equations.
+
+[Stability bounds](#what-stability-means-here) · [Lean proofs](#what-is-formalized-in-lean) · [Moving frames](#why-direct-integration-now-looks-plausible) · [Open targets](#outlook) · [Cluster costs](#current-cluster-estimates) · [Rust and C](#what-rust-changes-at-one-billion-years) · [Milestones](#milestones)
 
 ## The million-year run
 
@@ -29,6 +31,8 @@ Each direction has 400 blocks of 2,500 years each. The two sides together compri
 **What is trusted.** Under [D78](DECISIONS.md#L679-L691), [native proofs](../applications/sjsu/native/README.md) live in this repository in the opt-in library `SJSUNative`. Standard axioms means `propext`, `Classical.choice` and `Quot.sound`. The kernel checks the mathematical argument and the joins. Each `native_decide` block adds one assumption about compiled evaluation, including Lean's compiler, the C compiler and runtime arithmetic. The kernel does not recompute the block's integer tests. These results are separate from the sealed count. The full four-body problem has **no sealed result**.
 
 **Replaying the proof.** Lean 4.35.0 [checked the saved proof terms](../applications/sjsu/native/kernel/README.md#the-million-year-replay) from an empty kernel environment. The nine main conclusions took about 90 seconds to replay from a separate 60 MB archive. A fresh check of the original Lean modules, including their imports and the larger correlated region, took 35 minutes 41 seconds. Both checks retain the compiler assumptions. To repeat the arithmetic, use the [800-block procedure](../applications/sjsu/native/recorded/README.md#independently-check-the-same-conclusion).
+
+**What do the 800 assumptions say?** A [Lean program](../applications/sjsu/native/kernel/README.md#what-do-the-800-assumptions-say) checked the exact type of each assumption and the proof of its block equality. The direction, index, input table and checker all matched. The schedule uses 28 fixed-order checks, 4 with the first adaptive method and 768 with the column method. With the mathematical library already built, the kernel replayed the 4.17 MB decision segment against that build and checked four consequences for the exact orbit, the two boxes and no crossing. The [command](../applications/sjsu/native/kernel/decisions.py) with `--project` took 11.61 seconds, including compilation of the inspector. It retains all 800 assumptions.
 
 **A kernel proof for a whole block in each direction.** Lean checked 20,000 quarter-year intervals using explicit integer polynomials and the standard axioms. The [generator and commands](../applications/sjsu/validated/README.md#reproducing-a-longer-proof-in-pieces) reproduce a small example. For a full pair use `modules 10000`. Allow several CPU hours and about 6 GB of temporary space. At this proof standard we can also start on any of 4,002 dates between 1,000 and 1,500 years on either side of the epoch and obtain 1,000 years each way at physical radius $2\cdot10^{-22}$ about the true position and velocity.
 
@@ -176,6 +180,9 @@ The [allocation model](../applications/sjsu/native/allocation/README.md) assumes
 
 ### Earlier timing comparisons
 
+<details>
+<summary>Show the original Lean, C/GMP and symmetric checker measurements</summary>
+
 **Compiled Lean replay in both directions.** We compared complete 2,500-year block proofs using the standard axioms plus `native_decide`. We tested the first block in each direction for the 10-million, one-billion and ten-billion-year settings, and the first two in each direction for the 100-million-year settings. Both methods proved the same six conclusions for each short interval, with identical lists of assumptions. The [calculator and measured inputs](../applications/sjsu/native/bench/README.md) let you change the worker count, array size or speed.
 
 | Target each way | Blocks | Lean only, CPU h | With C/GMP, CPU h | 256 cores with C | 1,024 cores with C |
@@ -197,6 +204,8 @@ At Jaume's suggestion we also tried a separate C/GMP program. It proposes coeffi
 | 100 million years | 284.30 | 243.98 | 14.2% | 5,422 |
 
 The [driver option](../applications/sjsu/native/README.md#faster-interval-tests) works for all four longer settings. The fixed million-year schedule uses its own checker.
+
+</details>
 
 ### What Rust changes at one billion years
 
@@ -225,18 +234,23 @@ The actual number of corrections is open. The estimate leaves out the initial pi
 
 **Preparing a run.** The 10-million-year backward table is missing 790 blocks. At an assumed 18 seconds per block, serial continuation takes 3.95 CPU hours. The [parallel continuation](../applications/sjsu/native/checkpoints/README.md#parallel-continuation-of-a-saved-prefix) can preserve the saved prefix and distribute corrections over the missing duration. The [parallel setup example](../applications/sjsu/native/bench/README.md#cost-of-preparing-checkpoints) estimates the cost if a serial pilot and three corrections suffice. The conversions between CPU time and wall time remain untested on a cluster.
 
+### Ten billion years
+
 **Ten billion years is an exploratory target.** The [new Lean checker](../applications/sjsu/validated/SJSUFull/TenGyr/Result.lean) keeps the 160-bit state and 96-bit frame grids. It increases precision for the inverse-cube forces and tightens the residual and join tests. At physical radius $10^{-34}$, the normalized error charge is at most 0.839830 against a budget of 0.9. This requires all 40 billion quarter-year tests in each direction and a proposed inverse norm of at most $10^{11}$. The [earlier bound of 0.854776](../applications/sjsu/validated/SJSUFull/Long/HighTrace.lean) concerns a different set of tolerances.
 
 At these settings the two proofs cover **±2,500 years**. They took 458 and 413 CPU seconds with the original C-assisted method and 314 and 348 CPU seconds with Rust/C proposals and the batched checker. We know little yet about how those costs or the conditioning will change at late times. Both the mathematics and the timing refer to a fixed-mass Newtonian model.
 
 **Why the checkpoint tolerance matters.** The 224/104-bit prototype passed 10,000 individual steps and failed its original terminal comparison. The matrix discrepancy was $5.16\cdot10^{-22}$, about 9.75 times that limit. The same trial passed a separate test that allows a larger discrepancy once every 10,000 steps. The proof must charge each such boundary.
 
-**A kernel replay on a cluster.** For the first pair of 2,500-year blocks, input generation and kernel checking took 7.03 CPU hours in total. At this rate a million years each way would take about 2,813 CPU hours. That is roughly **16 hours on 256 cores or 4 hours on 1,024 cores** at 70% utilization, before final assembly and any retries. With only 800 blocks, the slowest worker matters.
+### Arithmetic with the standard axioms only
+
+**A kernel replay on a cluster.** For the first pair of 2,500-year blocks, input generation and kernel checking took 7.03 CPU hours in total. At this rate a million years each way would take about 2,813 CPU hours. With 800 equal jobs at 70% of the measured speed, the 256-core case needs four rounds and the 1,024-core case needs one. That gives **20 hours on 256 cores or 5 hours on 1,024 cores**, before final assembly and retries. The current generator covers the first block each way. A longer kernel proof would need to check the later bounds and joins too.
 
 The first pair used 5.53 GB of local scratch space. Lean rebuilt the three final modules from just 2.98 MB of proof interfaces for 200 checked groups. All three public objects and the axiom lists were byte-identical to the original build. This test assumes trusted workers and transfer. An independent proof check would still have to repeat the computation.
 
 ## Milestones
 
+- **22 Dec 2026, 02:35 UTC** · [Checked the types of all 800 compiled decisions](https://github.com/scottnarmstrong/KAM-dev/commit/165cf92734d015f76dee0096e6699532cb72fd19) and applied the local confinement theorems to the replayed proof.
 - **22 Dec 2026, 02:06 UTC** · [Added kernel replay and an optional proof storage worker](https://github.com/scottnarmstrong/KAM-dev/commit/c6a3886e609f82f3a063cb0a0737e5f6351aff19). The saved terms passed both replay methods.
 - **21 Dec 2026, 23:58 UTC** · [Published the million-year proof](../applications/sjsu/native/recorded/README.md). All nine final conclusions have exactly 800 compiler decisions. The separate correlated region has 801 and the mixed replay has 798.
 - **21 Dec 2026, 23:37 UTC** · [Added prefix reuse](https://github.com/scottnarmstrong/KAM-dev/commit/1c24ad3780dc8d5009c64686b069f516406f6481) for matching checkpoint tables.
