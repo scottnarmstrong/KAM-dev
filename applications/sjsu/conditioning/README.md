@@ -126,7 +126,7 @@ One pass over $10^9$ years with a frame costs about 0.6 CPU hours at a one-year 
 | `axes_*_adjusted.txt` | The adjusted bases as plain matrices for `checkpoints/axes.py`. |
 | `watch_fwd_1e8_adjusted.json` | The adjusted forward basis of $10^8$ years on the 13 gaps of the gap monitor. |
 | `watch_fwd_1e9_adjusted.json` | The adjusted forward basis of $10^9$ years on the same gaps, with $T=10^9$ years in $C/T$. |
-| `refit_*.json` | Sampled $H$ of the chart fitted by `refit.py` for the unadjusted and the adjusted basis, from the samples of one first pass. |
+| `refit_*.json` | Sampled $H$ of the chart fitted by `refit.py` for the unadjusted and the adjusted basis, from the samples of one first pass. Those for $10^9$ years use 20,001 samples, one per 50,000 years. |
 | `curvature_*_adjusted.json`, `chart_*_adjusted.pin` | The chart of an adjusted basis measured at every step, in pieces from the first pass of the unadjusted basis, and the same chart for the quadratic driver. |
 | `pieces_check_1e8.json` | The chart runs of $10^8$ years repeated with the second pass in 40 pieces, beside the stored sequential runs. |
-| `chart_*.pin` | The frames and charts for $10^7$ and $10^8$ years as starting points for the quadratic driver. Proposals only. |
+| `chart_*.pin` | The frames and charts for $10^7$, $10^8$ and $10^9$ years as starting points for the quadratic driver. Proposals only. The two for $10^9$ years hold the tensor fitted on the samples of the first pass. The pass that measures it at every step was still running when they were written. |
