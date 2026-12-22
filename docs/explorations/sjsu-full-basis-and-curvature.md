@@ -162,9 +162,11 @@ The fit bounds the inverse on the samples: at $8.00\,T$ for $10^8$ years. Betwee
 
 **On the gap monitor the adjusted billion-year forward basis gives 19.47**: a frame of at most 3.009 and an inverse of at most $6.469\cdot10^9$. The unadjusted basis gives 3.039 and $6.092\cdot10^9$ on the same gaps, a product of 18.51. The 13 gaps lie in the first tenth of the run. The adjustment raises the inverse there and lowers it at the late peak near 983 million years, which no gap covers. No gap value exceeds the every-step maximum of the 50,000-year block around it in the run of this note by more than 0.2%.
 
-**The chart of an adjusted basis.** In the new coordinates each entry of the curvature tensor is multiplied by its two column factors. So $H$ changes by at most the square of the largest factor, 1.14 forward at $10^8$ years. [refit.py](../../applications/sjsu/conditioning/refit.py) rewrites the kept samples of a first chart pass in the adjusted frame and fits the tensor there, without integrating again. At $10^8$ years the fitted chart has a sampled $H$ of 0.276 forward and 0.292 backward on the adjusted bases, against 0.274 and 0.301 on the unadjusted ones. A pass at every step gave 3% and 5% more than the sampled value for the unadjusted bases. The product $C^2H$, which a common scale leaves unchanged, falls by 12% forward and 16% backward. The charts of the adjusted billion-year bases are not measured yet.
+**The chart of an adjusted basis.** In the new coordinates each entry of the curvature tensor is multiplied by its two column factors. So $H$ changes by at most the square of the largest factor, 1.14 forward at $10^8$ years, and the tensor has to be fitted again. [refit.py](../../applications/sjsu/conditioning/refit.py) rewrites the kept samples of a first chart pass in the adjusted frame and fits the tensor there, without integrating. A pass at every step then starts from the restart records of that first pass, rewritten in the same way.
 
-The adjusted bases are `results/adjusted_*.json`, in the format of the basis files with the factors under `adjusted`, and `results/axes_*_adjusted.txt` as matrices for `axes.py`. The refitted charts are in `results/refit_*.json`.
+**At $10^8$ years the adjusted bases have the same curvature: 0.284 forward and 0.307 backward at every step**, against 0.282 and 0.316. The fit on the samples had predicted 0.276 and 0.292. The product $C^2H$, which a common scale leaves unchanged, falls by 12% forward and 16% backward. The largest radius that the scalar test of design `100` admits rises from $1.3\cdot10^{-19}$ to $1.5\cdot10^{-19}$ in both directions. The charts of the adjusted billion-year bases are not measured yet.
+
+The adjusted bases are `results/adjusted_*.json`, in the format of the basis files with the factors under `adjusted`, and `results/axes_*_adjusted.txt` as matrices for `axes.py`. The sampled fits are in `results/refit_*.json`, the charts measured at every step in `results/curvature_*_adjusted.json` and, for the quadratic driver, `results/chart_*_adjusted.pin`.
 
 ### The proposals
 
@@ -209,15 +211,19 @@ The [quadratic designs](../../applications/sjsu/native/quadratic/README.md) writ
 | $10^{7}$ | forward | 2.093 | 8.628 | **0.278** | 0.0634 | 0.244 | 0.25 0.24 0.22 0.21 0.22 0.24 0.23 0.24 0.24 0.28 |
 | $10^{7}$ | backward | 2.170 | 8.532 | **0.466** | 0.0990 | 0.437 | 0.47 0.45 0.41 0.38 0.36 0.40 0.41 0.41 0.39 0.37 |
 | $10^{8}$ | forward | 2.399 | 9.131 | **0.282** | 0.0489 | 0.274 | 0.27 0.24 0.19 0.21 0.19 0.22 0.18 0.21 0.24 0.28 |
+| $10^{8}$ | forward, adjusted | 2.397 | 8.548 | **0.284** | 0.0494 | 0.276 | 0.27 0.24 0.19 0.21 0.19 0.22 0.19 0.21 0.24 0.28 |
 | $10^{8}$ | backward | 2.422 | 9.182 | **0.316** | 0.0538 | 0.301 | 0.26 0.23 0.20 0.18 0.17 0.17 0.17 0.19 0.23 0.32 |
+| $10^{8}$ | backward, adjusted | 2.408 | 8.525 | **0.307** | 0.0529 | 0.292 | 0.26 0.23 0.20 0.18 0.17 0.16 0.16 0.18 0.22 0.31 |
 
-**$H$ stays below 0.5 at every step of all six runs.** It varies little along a run. Over $10^8$ years the maxima of successive tenths lie between 0.17 and 0.32.
+**$H$ stays below 0.5 at every step of all eight runs.** The rows marked adjusted are the bases with [adjusted column lengths](#column-lengths-adjusted-on-every-step-maxima). It varies little along a run. Over $10^8$ years the maxima of successive tenths lie between 0.17 and 0.32.
 
 **The fit matters, the horizon hardly does.** From $Z(0)=0$ the norm reaches $3\cdot10^5$ over $10^6$ years and $7\cdot10^6$ over $10^7$. A chart fitted over $10^7$ years and continued to $10^8$ reaches 13 forward and 6 backward. Refitted over $10^8$ years it gives 0.28 and 0.32. The scale-free ratio $H/B^2$ is 0.09 at $10^6$ years and 0.05 at $10^8$.
 
 **Least squares alone is not always enough.** At $10^7$ years backward the least-squares chart has a sampled $H$ of 0.92. Reweighting toward the largest row sums brings it to 0.44 on the same samples, and the next pass measured 0.47 at every step. In the other five runs the two fits differ by less than 6%. The fit of the [parallel driver](../../applications/sjsu/native/tensor/CLUSTER.md) minimizes the sum of squares.
 
 **Every step against samples.** The fit predicts $H$ on 10,001 samples. The next pass found 3% to 20% more at every step.
+
+**A pass in pieces reproduces a sequential pass.** For $10^9$ years every pass after the first runs as 40 pieces that start from restart records of the first pass. The $10^8$ runs were repeated that way. The second pass gave $H=0.28179$ forward and $0.31574$ backward, against 0.28178 and 0.31574 from the sequential runs of the table: within $3\cdot10^{-5}$. The maxima of single tenths of the run differ by up to 0.7% and those of single rows by up to 1.6%. The first passes of the two runs are both sequential, come from two builds of the program, and already differ by $10^{-5}$ in $H$. So the differences reflect the rounding of the first pass, which the fit carries into the second, and not the cutting into pieces. At $10^6$ years, with one build and one tensor, pieces and a sequential pass agreed to $2\cdot10^{-7}$. The comparison is in `results/pieces_check_1e8.json`.
 
 ### Against the designs
 
@@ -231,12 +237,12 @@ The designs cap three norms at every quarter-year vertex: the frame, the propose
 | $10^{7}$ | backward | 2.170 | 8.532 | 0.466 | `10staged` | 3, 9.99, 1 | 0.854 to 1.382 | 1.37 | yes | $1\cdot10^{-17}$ |  |
 | $10^{8}$ | forward | 2.399 | 9.132 | 0.282 | `100` | 2.5, 9.99, 0.5 | 0.914 to 1.042 | 0.60 | yes | $1\cdot10^{-19}$ | $1.3\cdot10^{-19}$ |
 | $10^{8}$ | forward | 2.399 | 9.132 | 0.282 | `100staged` | 3, 9.99, 1 | 0.914 to 1.250 | 1.20 | yes | $1\cdot10^{-19}$ |  |
-| $10^{8}$ | forward, adjusted | 2.397 | 8.550 | not measured | `100` | 2.5, 9.99, 0.5 | 0.856 to 1.043 | 0.68 | open | $1\cdot10^{-19}$ |  |
-| $10^{8}$ | forward, adjusted | 2.397 | 8.550 | not measured | `100staged` | 3, 9.99, 1 | 0.856 to 1.251 | 1.37 | open | $1\cdot10^{-19}$ |  |
+| $10^{8}$ | forward, adjusted | 2.397 | 8.550 | 0.284 | `100` | 2.5, 9.99, 0.5 | 0.856 to 1.043 | 0.68 | yes | $1\cdot10^{-19}$ | $1.5\cdot10^{-19}$ |
+| $10^{8}$ | forward, adjusted | 2.397 | 8.550 | 0.284 | `100staged` | 3, 9.99, 1 | 0.856 to 1.251 | 1.37 | yes | $1\cdot10^{-19}$ |  |
 | $10^{8}$ | backward | 2.422 | 9.188 | 0.316 | `100` | 2.5, 9.99, 0.5 | 0.920 to 1.032 | 0.59 | yes | $1\cdot10^{-19}$ | $1.3\cdot10^{-19}$ |
 | $10^{8}$ | backward | 2.422 | 9.188 | 0.316 | `100staged` | 3, 9.99, 1 | 0.920 to 1.238 | 1.18 | yes | $1\cdot10^{-19}$ |  |
-| $10^{8}$ | backward, adjusted | 2.408 | 8.525 | not measured | `100` | 2.5, 9.99, 0.5 | 0.853 to 1.038 | 0.69 | open | $1\cdot10^{-19}$ |  |
-| $10^{8}$ | backward, adjusted | 2.408 | 8.525 | not measured | `100staged` | 3, 9.99, 1 | 0.853 to 1.246 | 1.37 | open | $1\cdot10^{-19}$ |  |
+| $10^{8}$ | backward, adjusted | 2.408 | 8.525 | 0.307 | `100` | 2.5, 9.99, 0.5 | 0.853 to 1.038 | 0.69 | yes | $1\cdot10^{-19}$ | $1.5\cdot10^{-19}$ |
+| $10^{8}$ | backward, adjusted | 2.408 | 8.525 | 0.307 | `100staged` | 3, 9.99, 1 | 0.853 to 1.246 | 1.37 | yes | $1\cdot10^{-19}$ |  |
 | $10^{9}$ | forward | 3.296 | 7.052 | not measured | `1000` | 2.5, 9.99, 0.5 | 0.706 to 0.758 | 1.00 | open | $1\cdot10^{-21}$ |  |
 | $10^{9}$ | forward | 3.296 | 7.052 | not measured | `1000staged` | 3, 9.99, 1 | 0.706 to 0.910 | 2.01 | open | $1\cdot10^{-21}$ |  |
 | $10^{9}$ | forward | 3.296 | 7.052 | not measured | `broad` | 6, 11, 3 | 0.641 to 1.820 | 7.30 | open | $2\cdot10^{-22}$ |  |
