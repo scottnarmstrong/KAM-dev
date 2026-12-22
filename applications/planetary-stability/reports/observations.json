@@ -1,0 +1,557 @@
+{
+  "model": "SS9-1969",
+  "source": "67c6c1743fbaba48786cdafce554d14813924e991a9f8ebbdf297a9b11766e9e",
+  "diagnostic": "c840c26ae8b7470d148be08640690bc2f261c89170f434875fb5d953dad27863",
+  "type": "uninterrupted numerical trajectory, sampled values only",
+  "start": 0,
+  "through": 1000000,
+  "samples": 1000001,
+  "knots": 4001,
+  "ticks": 256000000,
+  "observations": 256000001,
+  "ticks_per_year": 256,
+  "blocks": 40000,
+  "min_inner_AU": 0.30673376638976674,
+  "nearest_pair": "Venus / Earth-Moon",
+  "min_pair_AU": 0.23172223758582708,
+  "np_min_AU": 16.637145385547694,
+  "np_min_year": 658817.32421875,
+  "outermost_AU": 49.437176647137825,
+  "margin_AU": 0.010254824873230373,
+  "constraint": "Sun / Venus",
+  "side": "lower",
+  "axis_tests": [
+    {
+      "body": "Mercury",
+      "reference_AU": 0.387,
+      "minimum_AU": 0.3870961098071404,
+      "maximum_AU": 0.3871021226184001,
+      "min_relative": 1.0002483457548847,
+      "max_relative": 1.000263882734884
+    },
+    {
+      "body": "Venus",
+      "reference_AU": 0.723,
+      "minimum_AU": 0.7233170125181889,
+      "maximum_AU": 0.7233565840211871,
+      "min_relative": 1.0004384682132628,
+      "max_relative": 1.0004932005825549
+    },
+    {
+      "body": "Earth-Moon",
+      "reference_AU": 1.0,
+      "minimum_AU": 0.9999679283495936,
+      "maximum_AU": 1.0000352184556116,
+      "min_relative": 0.9999679283495936,
+      "max_relative": 1.0000352184556116
+    },
+    {
+      "body": "Mars",
+      "reference_AU": 1.524,
+      "minimum_AU": 1.5235391227895425,
+      "maximum_AU": 1.5238637950230713,
+      "min_relative": 0.9996975871322458,
+      "max_relative": 0.9999106266555586
+    },
+    {
+      "body": "Jupiter",
+      "reference_AU": 5.203,
+      "minimum_AU": 5.20122098114395,
+      "maximum_AU": 5.205065702385025,
+      "min_relative": 0.9996580782517682,
+      "max_relative": 1.0003970214078464
+    },
+    {
+      "body": "Saturn",
+      "reference_AU": 9.553,
+      "minimum_AU": 9.51267695813365,
+      "maximum_AU": 9.592923420389992,
+      "min_relative": 0.9957790179141264,
+      "max_relative": 1.004179150046058
+    },
+    {
+      "body": "Uranus",
+      "reference_AU": 19.22,
+      "minimum_AU": 19.09741508054038,
+      "maximum_AU": 19.335625874179563,
+      "min_relative": 0.9936220125151083,
+      "max_relative": 1.006015914369384
+    },
+    {
+      "body": "Neptune",
+      "reference_AU": 30.115,
+      "minimum_AU": 29.91007692360748,
+      "maximum_AU": 30.32482269738954,
+      "min_relative": 0.9931953154111732,
+      "max_relative": 1.006967381616787
+    },
+    {
+      "body": "Pluto",
+      "reference_AU": 39.485,
+      "minimum_AU": 38.97931530823145,
+      "maximum_AU": 40.01977826223602,
+      "min_relative": 0.9871929924840179,
+      "max_relative": 1.0135438334110678
+    }
+  ],
+  "maximum_reference_over_axis_deviation": 0.01336284920750419,
+  "maximum_axis_over_reference_deviation": 0.013543833411067796,
+  "all_radii_in_bands": true,
+  "all_energies_in_test_range": true,
+  "all_prograde": true,
+  "radial_switches": 4212,
+  "invariant_drift_at_250_year_intervals": {
+    "relative_energy": 7.589415207398531e-19,
+    "angular_momentum": 1.854833293819174e-19,
+    "center_position_AU": 1.7815294055010193e-21,
+    "center_speed_AUyr": 7.407034495609184e-22
+  },
+  "maximum_local_step_comparison_scaled": 1.99471e-27,
+  "maximum_local_iteration_comparison_scaled": 8.0849e-29,
+  "records": {
+    "Sun / Mercury": {
+      "low": 0.30673376638976674,
+      "high": 0.4674605884372781,
+      "first_low_year": 16485.0546875,
+      "first_high_year": 16456.2734375
+    },
+    "Sun / Venus": {
+      "low": 0.6802548248732304,
+      "high": 0.7663946099614902,
+      "first_low_year": 959101.26171875,
+      "first_high_year": 958614.9453125
+    },
+    "Sun / Earth-Moon": {
+      "low": 0.9443596275113231,
+      "high": 1.055640855735235,
+      "first_low_year": 999990.859375,
+      "first_high_year": 999991.359375
+    },
+    "Sun / Mars": {
+      "low": 1.3343414776367561,
+      "high": 1.712945576209046,
+      "first_low_year": 206620.5859375,
+      "first_high_year": 206525.6015625
+    },
+    "Sun / Jupiter": {
+      "low": 4.881228895282054,
+      "high": 5.522894658586947,
+      "first_low_year": 282890.25390625,
+      "first_high_year": 282825.01171875
+    },
+    "Sun / Saturn": {
+      "low": 8.713884268980465,
+      "high": 10.37545940556179,
+      "first_low_year": 255683.8125,
+      "first_high_year": 255669.13671875
+    },
+    "Sun / Uranus": {
+      "low": 17.83188385974499,
+      "high": 20.55141693478833,
+      "first_low_year": 902464.57421875,
+      "first_high_year": 851074.3359375
+    },
+    "Sun / Neptune": {
+      "low": 29.605895578423382,
+      "high": 30.562069071998174,
+      "first_low_year": 765186.43359375,
+      "first_high_year": 765269.6640625
+    },
+    "Sun / Pluto": {
+      "low": 29.619048061713162,
+      "high": 49.437176647137825,
+      "first_low_year": 11904.6640625,
+      "first_high_year": 2876.7421875
+    },
+    "Mercury / Venus": {
+      "low": 0.23991205399099744,
+      "high": 1.2092813942146512,
+      "first_low_year": 801793.4140625,
+      "first_high_year": 798455.03125
+    },
+    "Mercury / Earth-Moon": {
+      "low": 0.5097214017211832,
+      "high": 1.4908446385055272,
+      "first_low_year": 748927.03125,
+      "first_high_year": 748131.51171875
+    },
+    "Mercury / Mars": {
+      "low": 0.900172963251576,
+      "high": 2.147039156431471,
+      "first_low_year": 192846.76953125,
+      "first_high_year": 192432.03125
+    },
+    "Mercury / Jupiter": {
+      "low": 4.460876956860387,
+      "high": 5.943492875324394,
+      "first_low_year": 388975.84375,
+      "first_high_year": 389895.15625
+    },
+    "Mercury / Saturn": {
+      "low": 8.29609702165371,
+      "high": 10.794481103313265,
+      "first_low_year": 309183.05078125,
+      "first_high_year": 309197.7421875
+    },
+    "Mercury / Uranus": {
+      "low": 17.383179548652066,
+      "high": 20.99869863716288,
+      "first_low_year": 902464.30859375,
+      "first_high_year": 907044.4921875
+    },
+    "Mercury / Neptune": {
+      "low": 29.182133917849306,
+      "high": 30.98293550845059,
+      "first_low_year": 718546.8203125,
+      "first_high_year": 714014.56640625
+    },
+    "Mercury / Pluto": {
+      "low": 29.206835150793353,
+      "high": 49.86758693718867,
+      "first_low_year": 11904.94921875,
+      "first_high_year": 2877.0546875
+    },
+    "Venus / Earth-Moon": {
+      "low": 0.23172223758582708,
+      "high": 1.7683194244221236,
+      "first_low_year": 999431.7890625,
+      "first_high_year": 999792.3046875
+    },
+    "Venus / Mars": {
+      "low": 0.6367982367910902,
+      "high": 2.4107815080714476,
+      "first_low_year": 304865.38671875,
+      "first_high_year": 302586.6796875
+    },
+    "Venus / Jupiter": {
+      "low": 4.150536578946602,
+      "high": 6.253835154727838,
+      "first_low_year": 444361.65625,
+      "first_high_year": 444296.44921875
+    },
+    "Venus / Saturn": {
+      "low": 7.9889578429623755,
+      "high": 11.10226969968482,
+      "first_low_year": 417095.4375,
+      "first_high_year": 417110.20703125
+    },
+    "Venus / Uranus": {
+      "low": 17.105110057778624,
+      "high": 21.280201746581827,
+      "first_low_year": 851031.5625,
+      "first_high_year": 851074.01171875
+    },
+    "Venus / Neptune": {
+      "low": 28.89325558050991,
+      "high": 31.271388602329118,
+      "first_low_year": 735520.40234375,
+      "first_high_year": 731154.34765625
+    },
+    "Venus / Pluto": {
+      "low": 28.922876467544377,
+      "high": 50.138569689162985,
+      "first_low_year": 11904.50390625,
+      "first_high_year": 2877.1015625
+    },
+    "Earth-Moon / Mars": {
+      "low": 0.35981647686202256,
+      "high": 2.688056282330308,
+      "first_low_year": 23725.859375,
+      "first_high_year": 297143.3828125
+    },
+    "Earth-Moon / Jupiter": {
+      "low": 3.8756564926194472,
+      "high": 6.528671385979312,
+      "first_low_year": 390743.40234375,
+      "first_high_year": 389883.38671875
+    },
+    "Earth-Moon / Saturn": {
+      "low": 7.717951790420381,
+      "high": 11.372948852826998,
+      "first_low_year": 470536.04296875,
+      "first_high_year": 471435.078125
+    },
+    "Earth-Moon / Uranus": {
+      "low": 16.809240838122808,
+      "high": 21.576554460766133,
+      "first_low_year": 902548.44921875,
+      "first_high_year": 907044.54296875
+    },
+    "Earth-Moon / Neptune": {
+      "low": 28.600781981488755,
+      "high": 31.564871732604963,
+      "first_low_year": 769304.2265625,
+      "first_high_year": 769718.24609375
+    },
+    "Earth-Moon / Pluto": {
+      "low": 28.653242611099014,
+      "high": 50.40822269460714,
+      "first_low_year": 11905.0625,
+      "first_high_year": 2876.90625
+    },
+    "Mars / Jupiter": {
+      "low": 3.2404101366026423,
+      "high": 7.16563724909752,
+      "first_low_year": 67978.67578125,
+      "first_high_year": 66086.515625
+    },
+    "Mars / Saturn": {
+      "low": 7.097284646285804,
+      "high": 11.99177898133031,
+      "first_low_year": 255624.5078125,
+      "first_high_year": 255727.98046875
+    },
+    "Mars / Uranus": {
+      "low": 16.203793304659868,
+      "high": 22.175887503216316,
+      "first_low_year": 902464.37109375,
+      "first_high_year": 903011.73046875
+    },
+    "Mars / Neptune": {
+      "low": 28.009191987509592,
+      "high": 32.14757108328335,
+      "first_low_year": 209200.28515625,
+      "first_high_year": 765269.86328125
+    },
+    "Mars / Pluto": {
+      "low": 28.01542958210329,
+      "high": 51.03095061924901,
+      "first_low_year": 14608.27734375,
+      "first_high_year": 22648.8984375
+    },
+    "Jupiter / Saturn": {
+      "low": 3.6830621728040818,
+      "high": 15.358966913129693,
+      "first_low_year": 308240.04296875,
+      "first_high_year": 255226.984375
+    },
+    "Jupiter / Uranus": {
+      "low": 12.402376115600822,
+      "high": 25.975308504183943,
+      "first_low_year": 881118.78515625,
+      "first_high_year": 876705.84765625
+    },
+    "Jupiter / Neptune": {
+      "low": 24.21261313982384,
+      "high": 35.925893751799805,
+      "first_low_year": 226668.15625,
+      "first_high_year": 226751.24609375
+    },
+    "Jupiter / Pluto": {
+      "low": 24.31762574268155,
+      "high": 54.71793837594366,
+      "first_low_year": 12397.04296875,
+      "first_high_year": 3868.17578125
+    },
+    "Saturn / Uranus": {
+      "low": 7.517471497418229,
+      "high": 30.836146479529113,
+      "first_low_year": 850528.00390625,
+      "first_high_year": 902171.078125
+    },
+    "Saturn / Neptune": {
+      "low": 19.381727475881345,
+      "high": 40.76607003174957,
+      "first_low_year": 201286.8125,
+      "first_high_year": 204999.3828125
+    },
+    "Saturn / Pluto": {
+      "low": 19.856398410138436,
+      "high": 59.30017011945303,
+      "first_low_year": 33890.92578125,
+      "first_high_year": 303658.54296875
+    },
+    "Uranus / Neptune": {
+      "low": 9.148700129246688,
+      "high": 51.03010863395424,
+      "first_low_year": 795184.19140625,
+      "first_high_year": 743838.54296875
+    },
+    "Uranus / Pluto": {
+      "low": 11.43172881484535,
+      "high": 68.65876928144037,
+      "first_low_year": 191828.83984375,
+      "first_high_year": 684005.63671875
+    },
+    "Neptune / Pluto": {
+      "low": 16.637145385547694,
+      "high": 79.24051439097751,
+      "first_low_year": 658817.32421875,
+      "first_high_year": 22897.6171875
+    },
+    "reference / a Mercury": {
+      "low": 0.9997361868808434,
+      "high": 0.9997517159054162,
+      "first_low_year": 793180.0,
+      "first_high_year": 793012.90234375
+    },
+    "reference / a Venus": {
+      "low": 0.9995070425443495,
+      "high": 0.9995617239568508,
+      "first_low_year": 910519.05859375,
+      "first_high_year": 995526.4921875
+    },
+    "reference / a Earth-Moon": {
+      "low": 0.9999647827846844,
+      "high": 1.0000320726790302,
+      "first_low_year": 999561.109375,
+      "first_high_year": 942062.0
+    },
+    "reference / a Mars": {
+      "low": 1.00008938133275,
+      "high": 1.000302504348962,
+      "first_low_year": 71561.84375,
+      "first_high_year": 179711.7734375
+    },
+    "reference / a Jupiter": {
+      "low": 0.9996031361555958,
+      "high": 1.0003420386987016,
+      "first_low_year": 884820.125,
+      "first_high_year": 204045.4140625
+    },
+    "reference / a Saturn": {
+      "low": 0.9958382425627278,
+      "high": 1.0042388742983512,
+      "first_low_year": 188987.27734375,
+      "first_high_year": 151126.8984375
+    },
+    "reference / a Uranus": {
+      "low": 0.9940200604349732,
+      "high": 1.0064189273230244,
+      "first_low_year": 900110.26171875,
+      "first_high_year": 846830.7109375
+    },
+    "reference / a Neptune": {
+      "low": 0.9930808269026548,
+      "high": 1.0068513055621993,
+      "first_low_year": 761218.9453125,
+      "first_high_year": 882834.66796875
+    },
+    "reference / a Pluto": {
+      "low": 0.9866371507924958,
+      "high": 1.0129731548071026,
+      "first_low_year": 402867.6953125,
+      "first_high_year": 12403.18359375
+    },
+    "eccentricity Mercury": {
+      "low": 0.09378398851352651,
+      "high": 0.2076087462894345,
+      "first_low_year": 456356.9453125,
+      "first_high_year": 16598.25390625
+    },
+    "eccentricity Venus": {
+      "low": 0.0023859568916317275,
+      "high": 0.05954612328342912,
+      "first_low_year": 50707.75,
+      "first_high_year": 959101.24609375
+    },
+    "eccentricity Earth-Moon": {
+      "low": 0.002237643349664337,
+      "high": 0.05565493845015915,
+      "first_low_year": 26938.48046875,
+      "first_high_year": 999990.9453125
+    },
+    "eccentricity Mars": {
+      "low": 0.017493893238590047,
+      "high": 0.12428493794411788,
+      "first_low_year": 955672.19140625,
+      "first_high_year": 206193.70703125
+    },
+    "eccentricity Jupiter": {
+      "low": 0.02524640905318457,
+      "high": 0.06180950078915686,
+      "first_low_year": 850461.33984375,
+      "first_high_year": 281911.125
+    },
+    "eccentricity Saturn": {
+      "low": 0.0073865010756185,
+      "high": 0.08949765044857116,
+      "first_low_year": 282403.9453125,
+      "first_high_year": 309211.77734375
+    },
+    "eccentricity Uranus": {
+      "low": 1.4844238067013594e-05,
+      "high": 0.07636975161149537,
+      "first_low_year": 286638.18359375,
+      "first_high_year": 851202.0078125
+    },
+    "eccentricity Neptune": {
+      "low": 8.499541882499253e-07,
+      "high": 0.023059197764878043,
+      "first_low_year": 939287.75,
+      "first_high_year": 773591.953125
+    },
+    "eccentricity Pluto": {
+      "low": 0.20939726162273653,
+      "high": 0.257492468141072,
+      "first_low_year": 993906.3828125,
+      "first_high_year": 2255.03125
+    },
+    "specific angular momentum z Mercury": {
+      "low": 3.7888197518092683,
+      "high": 3.865369359610267,
+      "first_low_year": 164630.3984375,
+      "first_high_year": 525695.1796875
+    },
+    "specific angular momentum z Venus": {
+      "low": 5.32607516352581,
+      "high": 5.342941891298957,
+      "first_low_year": 956750.32421875,
+      "first_high_year": 518465.9609375
+    },
+    "specific angular momentum z Earth-Moon": {
+      "low": 6.268420463576848,
+      "high": 6.282826106111446,
+      "first_low_year": 918182.46484375,
+      "first_high_year": 960025.4609375
+    },
+    "specific angular momentum z Mars": {
+      "low": 7.640422743245669,
+      "high": 7.7451507594020255,
+      "first_low_year": 402063.671875,
+      "first_high_year": 947068.0390625
+    },
+    "specific angular momentum z Jupiter": {
+      "low": 14.301438240455566,
+      "high": 14.332971265898621,
+      "first_low_year": 175043.1171875,
+      "first_high_year": 741300.5859375
+    },
+    "specific angular momentum z Saturn": {
+      "low": 19.299590822973027,
+      "high": 19.45624373442944,
+      "first_low_year": 148266.8046875,
+      "first_high_year": 175105.81640625
+    },
+    "specific angular momentum z Uranus": {
+      "low": 27.375471824988843,
+      "high": 27.607287863186826,
+      "first_low_year": 739553.24609375,
+      "first_high_year": 411526.64453125
+    },
+    "specific angular momentum z Neptune": {
+      "low": 34.33323512354795,
+      "high": 34.57817039083902,
+      "first_low_year": 484823.265625,
+      "first_high_year": 988562.58203125
+    },
+    "specific angular momentum z Pluto": {
+      "low": 36.30865843067757,
+      "high": 37.0503025240154,
+      "first_low_year": 172663.61328125,
+      "first_high_year": 984074.38671875
+    },
+    "Pluto r\u00b2 \u2212 Neptune r\u00b2": {
+      "low": -43.719695155779846,
+      "high": 1556.3826872756097,
+      "first_low_year": 133487.484375,
+      "first_high_year": 22648.01171875
+    },
+    "maximum component velocity / 32": {
+      "low": 0.18076415001893792,
+      "high": 0.38878354951454563,
+      "first_low_year": 38881.046875,
+      "first_high_year": 71504.1171875
+    }
+  }
+}

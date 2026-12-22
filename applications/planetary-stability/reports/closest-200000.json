@@ -1,0 +1,113 @@
+{
+  "model": "SS9-1969",
+  "years": 200000,
+  "rho": "1/1000000000000000000000000000",
+  "method": "mean",
+  "annual_test": {
+    "model": "SS9-1969",
+    "files": [
+      {
+        "path": "main",
+        "start": 0,
+        "through": 125000,
+        "target": 125000,
+        "complete": true,
+        "digest": "e6726dc83c0bd7b4c80e912161675f6b857aa4a699b366214f550fc8172001ed",
+        "scheme": "SS9",
+        "end_sha256": "20cce94ad8e43611821e66e2d286780b871e93ce151e55ce3d9c9a2cdc6820fb",
+        "annual_sha256": "1264deccb4dabd5a5464f668e9d296698c91b47bfc4010f20b76e6410c269c3f"
+      },
+      {
+        "path": "to150000",
+        "start": 125000,
+        "through": 150000,
+        "target": 150000,
+        "complete": true,
+        "digest": "6ce1ac126aa1f7db402b632f46b9728228831ff4de5aba3467ec6dd04e01e9f8",
+        "scheme": "SS9A",
+        "end_sha256": "0adee1791f1c7f6b8d6cfaf521f991ad942bca01eb4ad6024a033b007e4c0f3c",
+        "annual_sha256": "dcbb5938a4e9d97c5fd7fafec59e15641d375a6b1c9e1f4f6d3ccdbb13ad9e72"
+      },
+      {
+        "path": "to200000",
+        "start": 150000,
+        "through": 200000,
+        "target": 200000,
+        "complete": true,
+        "digest": "3b7aaf0c226a513759fa6c9c530e33800f36bdf068da672c2bc7ec2a29d3d66b",
+        "scheme": "SS9A",
+        "end_sha256": "d1261741555ccb848532f244aa47a5feaac890ed219fcc3e262b55f26c66c52d",
+        "annual_sha256": "73d9ac67da6dc1a3e243b46daef2c1212422ed85b4cdd89aa376b7e1d9e6c881"
+      }
+    ],
+    "years": 200000,
+    "annual_best_year": 177382,
+    "annual_upper_AU": "173112105352611/10000000000000",
+    "scaled_bounds": {
+      "d": "495253219765479/6250000000000",
+      "v": "7690378239442076969/100000000000000000000",
+      "a": "43952900184156859443/500000000000000000000000",
+      "jerk": "28748618356136917/125000000000000000000000",
+      "snap": "61460177101071/50000000000000000000000",
+      "s2": "25759785307046859557981/1000000000000000000000000",
+      "s4": "1913330908109191/5000000000000000000000"
+    },
+    "screened_years": 18,
+    "linear_error_AU2": "1648626259651/500000000000",
+    "cubic_error_AU2": "52246689331/50000000000000",
+    "depth": 7,
+    "possible_years": [
+      177382
+    ],
+    "time_intervals_years": [
+      [
+        "22704897/128",
+        "22704913/128"
+      ]
+    ],
+    "minimum_AU": [
+      "173111015558789/10000000000000",
+      "865558096382181/50000000000000"
+    ]
+  },
+  "extractions": [
+    {
+      "type": "identical segment",
+      "run": "to200000",
+      "start": 177250,
+      "end": 177500,
+      "blocks": 10,
+      "steps": 32002,
+      "scheme": "SS9A",
+      "executable": "7d062dee1f97c605ea377ae34bc4a970d5a4fefa23f500f7c9375191110ae9f2",
+      "left": "76ec8ba13f744cd780f66a6e9b9453a0cfc43cf8f1307aaf191ef0201029390f",
+      "right": "f9e586655992b256e1484ece2ff1ba6d56dc9e51f481ffe698aabcd6659d9961",
+      "summaries": "9a53990194ad0e51d0d9f344322b048147effc1efe893f1ddb6826a8b21c399f",
+      "annual": "20e036199405ca55ffcf965c46cb30c3b9bf88e50a1a0236cac7745eba2fc922",
+      "years": [
+        177382
+      ],
+      "sha256": "874fd3beaa304dbf570410e442bb42f4cd6feb2b874d3f4826fad769853214c7"
+    }
+  ],
+  "pieces": 128,
+  "intersecting": 18,
+  "relative_coordinate_slacks": [
+    "211751875/154742504910672534362390528",
+    "1137640965/309485009821345068724781056",
+    "3388029997/309485009821345068724781056"
+  ],
+  "minimum_unique": true,
+  "interior": true,
+  "domains_retained": 1,
+  "distance_min_AU": [
+    "17311131737275641353/1000000000000000000",
+    "8655565868637820679/500000000000000000"
+  ],
+  "time_years": [
+    "12189603062897019/68719476736",
+    "48758412251588077/274877906944"
+  ],
+  "time_width_seconds": "114805881/1000000000000",
+  "squared_distance_curvature_scaled_lower": "166099037102971621727879/154742504910672534362390528"
+}

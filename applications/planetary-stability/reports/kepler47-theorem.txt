@@ -1,0 +1,21 @@
+module
+public import Shells
+import K47Certified
+
+public section
+namespace K47Five
+open K47 K47N
+
+theorem at_table : FiveBodies Table7.state (256000/1024) := by
+  rw [Table7.at_epoch]
+  exact K47Certified.epoch.five
+
+theorem nearby (x : State 3) (box : ‖x - Table7.state‖ ≤ 1/10^24) :
+    FiveBodies x (256000/1024) := by
+  rw [Table7.at_epoch] at box
+  exact (K47Certified.orbit x box).five
+
+#print axioms at_table
+#print axioms nearby
+end K47Five
+end

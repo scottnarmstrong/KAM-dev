@@ -1,0 +1,58 @@
+[
+  {
+    "year": 0,
+    "steps": 130,
+    "native_decisions": 1,
+    "origin": "initial",
+    "user_s": 31.47,
+    "system_s": 0.87
+  },
+  {
+    "year": 100000,
+    "steps": 130,
+    "native_decisions": 1,
+    "origin": "LocalCertified.origin",
+    "user_s": 34.45,
+    "system_s": 1.78
+  },
+  {
+    "year": 124750,
+    "steps": 130,
+    "native_decisions": 1,
+    "origin": "LocalCertified.origin",
+    "user_s": 34.75,
+    "system_s": 1.72
+  },
+  {
+    "year": 125000,
+    "steps": 129,
+    "native_decisions": 1,
+    "origin": "LocalCertified.origin",
+    "user_s": 32.96,
+    "system_s": 0.89
+  },
+  {
+    "year": 150000,
+    "steps": 128,
+    "native_decisions": 1,
+    "origin": "LocalCertified.origin",
+    "user_s": 30.33,
+    "system_s": 0.83
+  },
+  {
+    "year": 177250,
+    "steps": 128,
+    "native_decisions": 1,
+    "origin": "LocalCertified.origin",
+    "user_s": 29.28,
+    "system_s": 0.9
+  },
+  {
+    "year": 187000,
+    "steps": 128,
+    "native_decisions": 1,
+    "origin": "LocalCertified.origin",
+    "user_s": 30.46,
+    "system_s": 0.79
+  }
+]

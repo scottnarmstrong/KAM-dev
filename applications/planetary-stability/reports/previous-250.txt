@@ -1,0 +1,7 @@
+Tue Dec 22 05:55:16 PM UTC 2026
+{"start": 0, "stop": 32000, "ticks": 32000, "years": 250.0, "unit": 128, "fanout": 16, "jobs": [250, 16, 1], "anchored": true, "steps": 32351, "native_decisions": 250, "theorem": true, "detailed": false, "recorded_cpu": 8687.452, "max_rss_KiB": 1732568, "max_scratch_bytes": 265877750}
+{"assertions": ["SS9Certified.accepted", "SS9Certified.orbit", "SS9Certified.epoch"], "axioms_sha256": "327f1b6d7a15169fbc41e1a51b946ac8f6aec26ba408a3730cea0a0be4d707c1", "cpu": 1.254, "imported": "SS9Certified", "native_decisions": 250, "olean": "09bd2cd29702d4e9af8a897ab7f55ee17e985fb5d605973ca63428515b0cb121", "plan": "0c6631935fdf1bd966c88a7921fdd00867957a47096041d3a36c54f8d1a0846f", "steps": 32351, "ticks": [0, 32000], "wall": 1.2809}
+Regenerated 250 leaves to tick 32000 21553252575 bytes so far
+{"already": 0, "copied": 250, "destination": "d66503debc977d914bdea7037a597664a2742083273bbbc7c4adb61dd05e332f", "dry_run": false, "first_index": 0, "leaves": 250, "regenerated_bytes": 21553252575, "source": "0c6631935fdf1bd966c88a7921fdd00867957a47096041d3a36c54f8d1a0846f", "ticks": [0, 32000]}
+level 0 task 9 first 225 count 25
+Tue Dec 22 06:00:15 PM UTC 2026

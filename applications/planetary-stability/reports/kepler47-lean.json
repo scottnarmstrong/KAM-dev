@@ -1,0 +1,39 @@
+{
+  "decisions": 500,
+  "files": {
+    "FiveImport.lean": "0dbc3af2d2be93bc62c98638a51eac1ca9da921734d6b67e9832be28bcc36b8e",
+    "FiveImport.log": "f8b48183ff7ebfb81388d7240850d034761509c07383cc0874785ec446473772",
+    "FiveImport.olean": "289070fa10206a1998619965715de8136cb4f96a258806a9070dee25f1715338",
+    "K47Five.lean": "d0a3ff7a4c0a1a307a124da046dd05047f17b121329c4027cbe53404ba64015e",
+    "K47Five.log": "f8b48183ff7ebfb81388d7240850d034761509c07383cc0874785ec446473772",
+    "K47Five.olean": "60884808b859c044401ede908f8eb44f626e66b574ff820934afb294b43f042a",
+    "Shells.lean": "1155e30a51964664bed8d8f7f841f953a7897cae4455bda6532d02cf99b4139e",
+    "Shells.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Shells.olean": "215340c996642019537cb66f9a64fea87cff97a005545471313ae02b965b1469",
+    "Table7.lean": "dee5862d3a4873bf32bed1474c5e71ef023238c0c52eeac456c8f05f8fbf2a06",
+    "Table7.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Table7.olean": "9c4a38514c0ca931ded64f1b188d1a792a072f798f726cf2d1f51687580617d8"
+  },
+  "imported": "603001ba7766e1bb42a14552e0565b0a6baad9d2fcd111cc5787d319925f61b0",
+  "plan": "4f93f90ea23885427199e40ba820c51037187b9d980a2b70337e4ed324211494",
+  "steps": 256000,
+  "ticks": 256000,
+  "timing": {
+    "FiveImport": {
+      "cpu": 2.1607,
+      "wall": 2.8257
+    },
+    "K47Five": {
+      "cpu": 2.0635,
+      "wall": 2.5662
+    },
+    "Shells": {
+      "cpu": 6.1111,
+      "wall": 7.656
+    },
+    "Table7": {
+      "cpu": 9.7573,
+      "wall": 13.1935
+    }
+  }
+}

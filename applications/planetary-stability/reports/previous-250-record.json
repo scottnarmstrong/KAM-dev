@@ -1,0 +1,19 @@
+{
+  "artifacts": {
+    "SS9Certified.lean": "bbfac09fbd6309ea4112c2bc96819e0e1b0183dd8d596ad246265d4db8800a9f",
+    "SS9Certified.log": "327f1b6d7a15169fbc41e1a51b946ac8f6aec26ba408a3730cea0a0be4d707c1",
+    "SS9Certified.olean": "09bd2cd29702d4e9af8a897ab7f55ee17e985fb5d605973ca63428515b0cb121"
+  },
+  "children": [
+    "SS9From0To32000"
+  ],
+  "name": "SS9Certified",
+  "plan": "0c6631935fdf1bd966c88a7921fdd00867957a47096041d3a36c54f8d1a0846f",
+  "stats": {
+    "cpu": 1.3876,
+    "scratch_bytes": 162762,
+    "wall": 1.5533,
+    "worker_peak_KiB": 1732568
+  },
+  "steps": 32351
+}

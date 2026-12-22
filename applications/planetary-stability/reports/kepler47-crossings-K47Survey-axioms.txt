@@ -1,0 +1,12 @@
+'K47Survey.nearby' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.K47SurveyFrom0To1024.0.K47SurveyFrom0To1024.passed._native.native_decide.ax_1_1]
+'K47Survey.epoch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.K47SurveyFrom0To1024.0.K47SurveyFrom0To1024.passed._native.native_decide.ax_1_1]
+'K47Survey.separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.K47SurveyFrom0To1024.0.K47SurveyFrom0To1024.passed._native.native_decide.ax_1_1]

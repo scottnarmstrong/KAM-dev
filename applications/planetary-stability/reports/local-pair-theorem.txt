@@ -1,0 +1,23 @@
+module
+public import TwoOrbit
+import LongFrom73616640To73616689
+import LongFrom73616689To73616690
+import LongFrom73616690To73616767
+import LongFrom73616767To73616768
+
+public section
+namespace TwoAt575130
+open SS9 SS9L
+@[expose] noncomputable def origin : State 3 := localInitial (decode (include_str "left.txt"))
+
+theorem nearby (x : State 3) (box : ‖x - origin‖ ≤ 1/10^32) : Two.Episode x 0 :=
+  Two.episode (i := 73616640) (y := 0)
+    LongFrom73616640To73616689.valid.1 LongFrom73616689To73616690.valid.1 LongFrom73616690To73616767.valid.1 LongFrom73616767To73616768.valid.1 (by decide)
+    LongFrom73616640To73616689.valid.2 LongFrom73616689To73616690.valid.2 LongFrom73616690To73616767.valid.2 LongFrom73616767To73616768.valid.2 x box
+
+theorem nominal : Two.Episode origin 0 := nearby origin (by simp)
+
+#print axioms nearby
+#print axioms nominal
+end TwoAt575130
+end

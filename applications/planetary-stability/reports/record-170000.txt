@@ -1,0 +1,18 @@
+Tue Dec 22 05:20:31 PM UTC 2026
+Append125 2998735 bytes
+Record125 6677 bytes
+Append150 2998956 bytes
+Record150 6798 bytes
+Append170 2406516 bytes
+Record170 6228 bytes
+Checked SS9/Record170.lean
+'SS9.Log.Record170.complete' does not depend on any axioms
+'SS9.Log.Record170.lengths' does not depend on any axioms
+'SS9.Log.Record170.limits' does not depend on any axioms
+'SS9.Log.Record170.matrices' does not depend on any axioms
+'SS9.Log.Record170.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS9.Log.Record170.forward' depends on axioms: [propext]
+SS9.Log.Record170.complete :
+  SS9.Log.Ledger SS9.Log.Record170.envelope SS9.Log.Record170.record 0 0 0 21760000 21922591 325182
+Checked build/probe.lean
+Tue Dec 22 05:20:49 PM UTC 2026

@@ -1,0 +1,31 @@
+Tue Dec 22 09:24:27 PM UTC 2026
+{"engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459", "through": 200000, "early": 601, "later": 201, "local_trials": ["t150250.bin"]}
+{"stage": 0, "level": 0, "slot": 1, "begin": 25, "end": 50, "first": 25, "count": 25}
+LongFrom3200To3328 128 {"cpu": 42.0059, "wall": 54.7964, "worker_peak_KiB": 548516, "scratch_bytes": 274999789}
+LongFrom3328To3456 131 {"cpu": 44.5231, "wall": 71.5818, "worker_peak_KiB": 548516, "scratch_bytes": 280010144}
+LongFrom3456To3584 131 {"cpu": 45.2381, "wall": 64.349, "worker_peak_KiB": 548516, "scratch_bytes": 280425636}
+LongFrom3584To3712 131 {"cpu": 45.338, "wall": 58.8437, "worker_peak_KiB": 548940, "scratch_bytes": 281636916}
+LongFrom3712To3840 129 {"cpu": 43.4552, "wall": 58.1679, "worker_peak_KiB": 548940, "scratch_bytes": 276615130}
+LongFrom3840To3968 128 {"cpu": 42.6017, "wall": 54.2786, "worker_peak_KiB": 553624, "scratch_bytes": 275847537}
+LongFrom3968To4096 130 {"cpu": 44.6621, "wall": 56.3244, "worker_peak_KiB": 553624, "scratch_bytes": 278794711}
+LongFrom4096To4224 131 {"cpu": 43.7486, "wall": 57.3107, "worker_peak_KiB": 553624, "scratch_bytes": 279451476}
+LongFrom4224To4352 129 {"cpu": 43.2687, "wall": 57.8988, "worker_peak_KiB": 553624, "scratch_bytes": 278017236}
+LongFrom4352To4480 130 {"cpu": 42.6606, "wall": 55.7308, "worker_peak_KiB": 553624, "scratch_bytes": 279522203}
+LongFrom4480To4608 129 {"cpu": 43.0844, "wall": 55.769, "worker_peak_KiB": 553624, "scratch_bytes": 276809504}
+LongFrom4608To4736 128 {"cpu": 42.6998, "wall": 49.268, "worker_peak_KiB": 554216, "scratch_bytes": 274504549}
+LongFrom4736To4864 130 {"cpu": 43.168, "wall": 51.9107, "worker_peak_KiB": 554216, "scratch_bytes": 275675629}
+LongFrom4864To4992 130 {"cpu": 42.7852, "wall": 56.692, "worker_peak_KiB": 554216, "scratch_bytes": 275388537}
+LongFrom4992To5120 130 {"cpu": 43.027, "wall": 54.8496, "worker_peak_KiB": 554216, "scratch_bytes": 276383671}
+LongFrom5120To5248 130 {"cpu": 42.3763, "wall": 50.6366, "worker_peak_KiB": 554216, "scratch_bytes": 275593549}
+LongFrom5248To5376 128 {"cpu": 42.2051, "wall": 48.1966, "worker_peak_KiB": 554928, "scratch_bytes": 274559791}
+LongFrom5376To5504 130 {"cpu": 41.6207, "wall": 46.4983, "worker_peak_KiB": 565948, "scratch_bytes": 275991683}
+LongFrom5504To5632 130 {"cpu": 39.7483, "wall": 43.9019, "worker_peak_KiB": 565948, "scratch_bytes": 276394909}
+LongFrom5632To5760 128 {"cpu": 40.5945, "wall": 45.6165, "worker_peak_KiB": 565948, "scratch_bytes": 273691231}
+LongFrom5760To5888 130 {"cpu": 38.7606, "wall": 42.6981, "worker_peak_KiB": 565948, "scratch_bytes": 276806843}
+LongFrom5888To6016 129 {"cpu": 40.1777, "wall": 44.7305, "worker_peak_KiB": 565948, "scratch_bytes": 276490622}
+LongFrom6016To6144 128 {"cpu": 41.4759, "wall": 48.5771, "worker_peak_KiB": 565948, "scratch_bytes": 276206843}
+LongFrom6144To6272 129 {"cpu": 40.7298, "wall": 46.3044, "worker_peak_KiB": 565948, "scratch_bytes": 274886744}
+LongFrom6272To6400 131 {"cpu": 42.5038, "wall": 46.6253, "worker_peak_KiB": 565948, "scratch_bytes": 278186770}
+Saved 25 records in 1879732 bytes
+{"stage": 0, "level": 0, "slot": 1, "begin": 25, "end": 50, "first": 25, "count": 25}
+Reused slot00001.xz

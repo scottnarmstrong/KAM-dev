@@ -1,0 +1,8 @@
+LongFrom3200To3328 128 {"cpu": 42.0059, "wall": 54.7964, "worker_peak_KiB": 548516, "scratch_bytes": 274999789}
+LongFrom3328To3456 131 {"cpu": 44.5231, "wall": 71.5818, "worker_peak_KiB": 548516, "scratch_bytes": 280010144}
+LongFrom3456To3584 131 {"cpu": 45.2381, "wall": 64.349, "worker_peak_KiB": 548516, "scratch_bytes": 280425636}
+LongFrom3584To3712 131 {"cpu": 45.338, "wall": 58.8437, "worker_peak_KiB": 548940, "scratch_bytes": 281636916}
+LongFrom3712To3840 129 {"cpu": 43.4552, "wall": 58.1679, "worker_peak_KiB": 548940, "scratch_bytes": 276615130}
+LongFrom3840To3968 128 {"cpu": 42.6017, "wall": 54.2786, "worker_peak_KiB": 553624, "scratch_bytes": 275847537}
+LongFrom3968To4096 130 {"cpu": 44.6621, "wall": 56.3244, "worker_peak_KiB": 553624, "scratch_bytes": 278794711}
+LongFrom4096To4224 131 {"cpu": 43.7486, "wall": 57.3107, "worker_peak_KiB": 553624, "scratch_bytes": 279451476}

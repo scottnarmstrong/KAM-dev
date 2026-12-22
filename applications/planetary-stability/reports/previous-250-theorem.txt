@@ -1,0 +1,25 @@
+module
+public import SS9N.Observed
+import SS9From0To32000
+import Mathlib.Tactic.NormNum
+
+public section
+namespace SS9Certified
+open SS9 SS9N
+
+theorem accepted : Verified 32351 64000 :=
+  SS9From0To32000.valid.path.verified Bulk.correct
+
+theorem orbit (x : State 3) (box : ‖x - initial‖ ≤ 2/10^26) :
+    Motion x (32000/128) :=
+  SS9From0To32000.valid.path.orbit Bulk.correct (by decide) x box
+
+theorem epoch : Motion initial (32000/128) :=
+  SS9From0To32000.valid.path.epoch Bulk.correct (by decide)
+
+
+#print axioms accepted
+#print axioms orbit
+#print axioms epoch
+end SS9Certified
+end

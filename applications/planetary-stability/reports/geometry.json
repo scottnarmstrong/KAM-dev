@@ -1,0 +1,432 @@
+{
+  "model": "SS9-1969",
+  "evidence": "floating point, endpoints of numerical steps only",
+  "result": "1a3097e68540d0b6143543eb0fc10bc4beeb54435791a9a514c9a52e4978d8c8",
+  "monitor": "c14a6e4a9a3061cfe9b8464c7fa449f0cf0eaed82d8d2f0166cc066159ce64d2",
+  "start": 150000,
+  "through": 1000000,
+  "tick_per_year": 128,
+  "times_examined": 108800001,
+  "minimum_distance_margin_AU": 0.01026028593594197,
+  "critical_pair": "Sun / Venus",
+  "critical_side": "lower",
+  "bands_passed": true,
+  "frame": {
+    "forward": {
+      "value": 0.9649861393042398,
+      "year": 984148.875
+    },
+    "inverse": {
+      "value": 562248171.0588053,
+      "year": 963496.296875
+    },
+    "ratios": [
+      0.43863006332010895,
+      0.8649971862443159
+    ]
+  },
+  "jacobi_max_relative_change": 0.0059861038132310584,
+  "most_variable": "Pluto",
+  "changes": {
+    "Mercury": 8.177394474340183e-06,
+    "Venus": 3.959885678228581e-05,
+    "Earth-Moon": 3.476383455636167e-05,
+    "Mars": 0.00016042217452705287,
+    "Jupiter": 0.0003451974974744143,
+    "Saturn": 0.0014305947911059658,
+    "Uranus": 0.0007915277316983271,
+    "Neptune": 0.0005378403717438696,
+    "Pluto": 0.0059861038132310584
+  },
+  "order_switches": 3084,
+  "order_first_and_last_years": [
+    150060.8125,
+    795094.484375
+  ],
+  "ranges": {
+    "Sun / Mercury": {
+      "minimum": 0.30974842886267395,
+      "maximum": 0.46444717739228797,
+      "first_min_year": 904747.875,
+      "first_max_year": 904629.2578125
+    },
+    "Sun / Venus": {
+      "minimum": 0.680260285935942,
+      "maximum": 0.7663946099612252,
+      "first_min_year": 958674.3125,
+      "first_max_year": 958614.9453125
+    },
+    "Sun / Earth-Moon": {
+      "minimum": 0.9443596275028678,
+      "maximum": 1.0556408557411947,
+      "first_min_year": 999990.859375,
+      "first_max_year": 999991.359375
+    },
+    "Sun / Mars": {
+      "minimum": 1.3343414776368274,
+      "maximum": 1.7129455762089665,
+      "first_min_year": 206620.5859375,
+      "first_max_year": 206525.6015625
+    },
+    "Sun / Jupiter": {
+      "minimum": 4.881229635969473,
+      "maximum": 5.5228941225440895,
+      "first_min_year": 282890.25,
+      "first_max_year": 282825.015625
+    },
+    "Sun / Saturn": {
+      "minimum": 8.713884268980523,
+      "maximum": 10.375459224555811,
+      "first_min_year": 255683.8125,
+      "first_max_year": 255669.140625
+    },
+    "Sun / Uranus": {
+      "minimum": 17.831883878570533,
+      "maximum": 20.551416934786495,
+      "first_min_year": 902464.578125,
+      "first_max_year": 851074.3359375
+    },
+    "Sun / Neptune": {
+      "minimum": 29.60589558461541,
+      "maximum": 30.562069071998053,
+      "first_min_year": 765186.4296875,
+      "first_max_year": 765269.6640625
+    },
+    "Sun / Pluto": {
+      "minimum": 29.71431646673222,
+      "maximum": 49.35551211566242,
+      "first_min_year": 151293.8671875,
+      "first_max_year": 162037.5859375
+    },
+    "Mercury / Venus": {
+      "minimum": 0.23991205472720123,
+      "maximum": 1.2092813911539113,
+      "first_min_year": 801793.4140625,
+      "first_max_year": 798455.03125
+    },
+    "Mercury / Earth-Moon": {
+      "minimum": 0.5097214045875806,
+      "maximum": 1.4908298274087068,
+      "first_min_year": 748927.03125,
+      "first_max_year": 746540.4765625
+    },
+    "Mercury / Mars": {
+      "minimum": 0.900217334403524,
+      "maximum": 2.147039156441058,
+      "first_min_year": 193320.7578125,
+      "first_max_year": 192432.03125
+    },
+    "Mercury / Jupiter": {
+      "minimum": 4.460876957462692,
+      "maximum": 5.94349287319574,
+      "first_min_year": 388975.84375,
+      "first_max_year": 389895.15625
+    },
+    "Mercury / Saturn": {
+      "minimum": 8.296241977455802,
+      "maximum": 10.794481104241145,
+      "first_min_year": 308269.515625,
+      "first_max_year": 309197.7421875
+    },
+    "Mercury / Uranus": {
+      "minimum": 17.383738901669005,
+      "maximum": 20.998698657251538,
+      "first_min_year": 902548.125,
+      "first_max_year": 907044.4921875
+    },
+    "Mercury / Neptune": {
+      "minimum": 29.182133913809615,
+      "maximum": 30.98288608844706,
+      "first_min_year": 718546.8203125,
+      "first_max_year": 714014.0859375
+    },
+    "Mercury / Pluto": {
+      "minimum": 29.28495626832597,
+      "maximum": 49.782676491579416,
+      "first_min_year": 193296.9140625,
+      "first_max_year": 183297.9296875
+    },
+    "Venus / Earth-Moon": {
+      "minimum": 0.23172223794353075,
+      "maximum": 1.7683194244323122,
+      "first_min_year": 999431.7890625,
+      "first_max_year": 999792.3046875
+    },
+    "Venus / Mars": {
+      "minimum": 0.6369234325416622,
+      "maximum": 2.4107815080693507,
+      "first_min_year": 305160.6796875,
+      "first_max_year": 302586.6796875
+    },
+    "Venus / Jupiter": {
+      "minimum": 4.150536578939883,
+      "maximum": 6.253758267931912,
+      "first_min_year": 444361.65625,
+      "first_max_year": 444296.4453125
+    },
+    "Venus / Saturn": {
+      "minimum": 7.988957842935004,
+      "maximum": 11.101931573595143,
+      "first_min_year": 417095.4375,
+      "first_max_year": 417110.203125
+    },
+    "Venus / Uranus": {
+      "minimum": 17.10511005776304,
+      "maximum": 21.27998675731775,
+      "first_min_year": 851031.5625,
+      "first_max_year": 851074.015625
+    },
+    "Venus / Neptune": {
+      "minimum": 28.89330445009495,
+      "maximum": 31.27086580949795,
+      "first_min_year": 735520.3984375,
+      "first_max_year": 731154.34375
+    },
+    "Venus / Pluto": {
+      "minimum": 29.02089928359739,
+      "maximum": 50.05146938603053,
+      "first_min_year": 272143.3515625,
+      "first_max_year": 242608.3515625
+    },
+    "Earth-Moon / Mars": {
+      "minimum": 0.3601569649638657,
+      "maximum": 2.6880562823300864,
+      "first_min_year": 292692.234375,
+      "first_max_year": 297143.3828125
+    },
+    "Earth-Moon / Jupiter": {
+      "minimum": 3.875750274317978,
+      "maximum": 6.528590554080223,
+      "first_min_year": 390743.40625,
+      "first_max_year": 389883.390625
+    },
+    "Earth-Moon / Saturn": {
+      "minimum": 7.718216498648174,
+      "maximum": 11.372948852821358,
+      "first_min_year": 470536.0390625,
+      "first_max_year": 471435.078125
+    },
+    "Earth-Moon / Uranus": {
+      "minimum": 16.809504391267026,
+      "maximum": 21.57654109978117,
+      "first_min_year": 902464.4453125,
+      "first_max_year": 907044.5390625
+    },
+    "Earth-Moon / Neptune": {
+      "minimum": 28.600781981459296,
+      "maximum": 31.564726820597937,
+      "first_min_year": 769304.2265625,
+      "first_max_year": 769718.2421875
+    },
+    "Earth-Moon / Pluto": {
+      "minimum": 28.738144680702423,
+      "maximum": 50.33224628414147,
+      "first_min_year": 250649.171875,
+      "first_max_year": 242608.03125
+    },
+    "Mars / Jupiter": {
+      "minimum": 3.2648095674899777,
+      "maximum": 7.14083619607902,
+      "first_min_year": 446983.1953125,
+      "first_max_year": 446134.9140625
+    },
+    "Mars / Saturn": {
+      "minimum": 7.097284646286032,
+      "maximum": 11.991758539287027,
+      "first_min_year": 255624.5078125,
+      "first_max_year": 255727.9765625
+    },
+    "Mars / Uranus": {
+      "minimum": 16.203887495316717,
+      "maximum": 22.175864883726078,
+      "first_min_year": 902464.3671875,
+      "first_max_year": 903011.7265625
+    },
+    "Mars / Neptune": {
+      "minimum": 28.009269991326867,
+      "maximum": 32.14750558929855,
+      "first_min_year": 209200.28125,
+      "first_max_year": 765269.8671875
+    },
+    "Mars / Pluto": {
+      "minimum": 28.148356956169753,
+      "maximum": 50.92330567809636,
+      "first_min_year": 231859.34375,
+      "first_max_year": 162038.5234375
+    },
+    "Jupiter / Saturn": {
+      "minimum": 3.6830634031736516,
+      "maximum": 15.3589669131297,
+      "first_min_year": 308240.0390625,
+      "first_max_year": 255226.984375
+    },
+    "Jupiter / Uranus": {
+      "minimum": 12.402381783687968,
+      "maximum": 25.97530468033173,
+      "first_min_year": 881118.7890625,
+      "first_max_year": 876705.84375
+    },
+    "Jupiter / Neptune": {
+      "minimum": 24.212613139823937,
+      "maximum": 35.925891718019855,
+      "first_min_year": 226668.15625,
+      "first_max_year": 226751.25
+    },
+    "Jupiter / Pluto": {
+      "minimum": 24.49648993219205,
+      "maximum": 54.63607342315241,
+      "first_min_year": 289456.3046875,
+      "first_max_year": 282149.3671875
+    },
+    "Saturn / Uranus": {
+      "minimum": 7.517471850401487,
+      "maximum": 30.836146479507214,
+      "first_min_year": 850528.0,
+      "first_max_year": 902171.078125
+    },
+    "Saturn / Neptune": {
+      "minimum": 19.381727475881576,
+      "maximum": 40.76607003174929,
+      "first_min_year": 201286.8125,
+      "first_max_year": 204999.3828125
+    },
+    "Saturn / Pluto": {
+      "minimum": 19.95578130971723,
+      "maximum": 59.30016889016628,
+      "first_min_year": 308489.6171875,
+      "first_max_year": 303658.5390625
+    },
+    "Uranus / Neptune": {
+      "minimum": 9.148700168601339,
+      "maximum": 51.03010862661978,
+      "first_min_year": 795184.1875,
+      "first_max_year": 743838.5390625
+    },
+    "Uranus / Pluto": {
+      "minimum": 11.431729242039562,
+      "maximum": 68.65876897006073,
+      "first_min_year": 191828.84375,
+      "first_max_year": 684005.6328125
+    },
+    "Neptune / Pluto": {
+      "minimum": 16.63714557377346,
+      "maximum": 78.97101790386566,
+      "first_min_year": 658817.328125,
+      "first_max_year": 161793.3828125
+    },
+    "a Mercury": {
+      "minimum": 0.38709611459444765,
+      "maximum": 0.38710212261763177,
+      "first_min_year": 793012.90625,
+      "first_max_year": 793180.0
+    },
+    "a Venus": {
+      "minimum": 0.7233173063144764,
+      "maximum": 0.7233559578705674,
+      "first_min_year": 995526.4921875,
+      "first_max_year": 910519.0546875
+    },
+    "a Earth-Moon": {
+      "minimum": 0.9999629686627075,
+      "maximum": 1.0000256724328698,
+      "first_min_year": 997519.7578125,
+      "first_max_year": 999561.09375
+    },
+    "a Mars": {
+      "minimum": 1.5235545041909435,
+      "maximum": 1.5238557582918073,
+      "first_min_year": 281063.6015625,
+      "first_max_year": 173756.4140625
+    },
+    "a Jupiter": {
+      "minimum": 5.201332589506608,
+      "maximum": 5.204895996722546,
+      "first_min_year": 259431.515625,
+      "first_max_year": 165991.53125
+    },
+    "a Saturn": {
+      "minimum": 9.532026997441715,
+      "maximum": 9.555068379161803,
+      "first_min_year": 506728.4296875,
+      "first_max_year": 191844.6328125
+    },
+    "a Uranus": {
+      "minimum": 19.180378261899037,
+      "maximum": 19.207108291708654,
+      "first_min_year": 799495.578125,
+      "first_max_year": 844733.9453125
+    },
+    "a Neptune": {
+      "minimum": 30.057970311553387,
+      "maximum": 30.0872584133903,
+      "first_min_year": 896160.6328125,
+      "first_max_year": 795323.984375
+    },
+    "a Pluto": {
+      "minimum": 39.24613820186729,
+      "maximum": 39.571355377816616,
+      "first_min_year": 774199.875,
+      "first_max_year": 724592.8828125
+    },
+    "e Mercury": {
+      "minimum": 0.09378398851329312,
+      "maximum": 0.1998247469678374,
+      "first_min_year": 456356.9453125,
+      "first_max_year": 904510.40625
+    },
+    "e Venus": {
+      "minimum": 0.006024027728669875,
+      "maximum": 0.05954553357230944,
+      "first_min_year": 507920.078125,
+      "first_max_year": 959101.2578125
+    },
+    "e Earth-Moon": {
+      "minimum": 0.002940989568906322,
+      "maximum": 0.05565327753156527,
+      "first_min_year": 405211.890625,
+      "first_max_year": 999990.890625
+    },
+    "e Mars": {
+      "minimum": 0.017498530341701263,
+      "maximum": 0.12426897406819244,
+      "first_min_year": 955498.984375,
+      "first_max_year": 206810.4921875
+    },
+    "e Jupiter": {
+      "minimum": 0.02526088776265898,
+      "maximum": 0.061791162497647836,
+      "first_min_year": 850461.015625,
+      "first_max_year": 282956.03125
+    },
+    "e Saturn": {
+      "minimum": 0.009267793791147148,
+      "maximum": 0.08733600873139935,
+      "first_min_year": 282426.234375,
+      "first_max_year": 255692.6015625
+    },
+    "e Uranus": {
+      "minimum": 0.005006709240427986,
+      "maximum": 0.07084080518572997,
+      "first_min_year": 282106.0,
+      "first_max_year": 902386.6640625
+    },
+    "e Neptune": {
+      "minimum": 0.0032884201097201477,
+      "maximum": 0.015748494021337135,
+      "first_min_year": 979796.609375,
+      "first_max_year": 765311.40625
+    },
+    "e Pluto": {
+      "minimum": 0.21626144036769632,
+      "maximum": 0.2474938967302283,
+      "first_min_year": 993734.2578125,
+      "first_max_year": 162041.6171875
+    },
+    "Pluto r\u00b2 \u2212 Neptune r\u00b2": {
+      "minimum": -43.06830840940643,
+      "maximum": 1538.7606007905993,
+      "first_min_year": 154243.9375,
+      "first_max_year": 183299.640625
+    }
+  }
+}

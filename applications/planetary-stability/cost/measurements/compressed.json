@@ -1,0 +1,24 @@
+{
+  "axioms": "6af3b49cd4e41daadeb4b30670282ece809f6ca35e97011885e9561f2ce50c32",
+  "engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459",
+  "import_stats": {
+    "cpu": 2.1178,
+    "wall": 2.4341
+  },
+  "native_decisions": 25,
+  "olean": "3ab16756bc760c5111e374223dfbadaae2493621a6549c0251b7a59299d42ea3",
+  "roots": [
+    {
+      "first": 0,
+      "last": 3200,
+      "olean": "a978c021a365aea6dc7e4af7e23132d23aba4a27ad6d291e944ec428ec11ce9b",
+      "steps": 3230
+    }
+  ],
+  "steps": 3230,
+  "theorems": [
+    "LongCertified.nearby",
+    "LongCertified.epoch"
+  ],
+  "years": 25
+}

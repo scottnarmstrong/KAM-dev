@@ -1,0 +1,15 @@
+Tue Dec 22 06:22:10 PM UTC 2026
+Generation complete through 150250. This alone proves no motion statement.
+All 10 sets of state and frame summaries agree apart from inverse estimates 3.4669578319324046e-10 1.589420115521989e-07
+Fused multiplication reproduces both estimates at year 150025.
+{"start": 0, "stop": 64, "ticks": 64, "years": 0.5, "unit": 64, "fanout": 2, "jobs": [1], "anchored": true}
+LongFrom0To64 64 {"cpu": 16.0142, "wall": 16.672, "worker_peak_KiB": 471536, "scratch_bytes": 135744558}
+{"start": 0, "stop": 64, "ticks": 64, "years": 0.5, "unit": 64, "fanout": 2, "jobs": [1], "anchored": true, "steps": 64, "records": 1, "native_decisions": 1, "shortened": 1, "recorded_cpu": 16.0142, "max_rss_KiB": 471536, "max_scratch_bytes": 135744558, "plan": "0246ac1b9ccbc0d56622dc792b2d4f31dd9b4ffd3b2a75ebf925461cfd2025f1"}
+{"start": 64, "stop": 128, "ticks": 64, "years": 0.5, "unit": 64, "fanout": 2, "jobs": [1], "anchored": false}
+LongFrom64To128 66 {"cpu": 17.675, "wall": 18.8762, "worker_peak_KiB": 477344, "scratch_bytes": 139774510}
+{"start": 64, "stop": 128, "ticks": 64, "years": 0.5, "unit": 64, "fanout": 2, "jobs": [1], "anchored": false, "steps": 66, "records": 1, "native_decisions": 1, "shortened": 1, "recorded_cpu": 17.675, "max_rss_KiB": 477344, "max_scratch_bytes": 139774510, "plan": "d6e278901500d21c1bc1d218241b1fea56afc499f3707b1d7947f5ce6e4e60a1"}
+{"years": 1, "steps": 130, "engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459", "native_decisions": 2, "roots": [{"first": 0, "last": 128, "steps": 130, "olean": "e847e353dad78585ebdfbb7a67b62a47a5f6365529533a099f775d2b2d852b6f"}], "theorems": ["LongCertified.nearby", "LongCertified.epoch"], "import_stats": {"cpu": 1.3986, "wall": 1.5095}, "axioms": "3cdaf85b9476fceed5fa6cb93dcc31f07b7f3963a1ae6127d51cd33199c29852", "olean": "fca0d6037c736239b12f2d625c9685b0a596a739cdf8a8ab8770059b087652fa"}
+{"years": 1, "steps": 130, "engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459", "native_decisions": 2, "roots": [{"first": 0, "last": 128, "steps": 130, "olean": "e847e353dad78585ebdfbb7a67b62a47a5f6365529533a099f775d2b2d852b6f"}], "theorems": ["LongCertified.nearby", "LongCertified.epoch"], "import_stats": {"cpu": 2.2476, "wall": 2.4596}, "axioms": "3cdaf85b9476fceed5fa6cb93dcc31f07b7f3963a1ae6127d51cd33199c29852", "olean": "fca0d6037c736239b12f2d625c9685b0a596a739cdf8a8ab8770059b087652fa"}
+Passed two separate parts, restart and checked join
+{"engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459", "through": 150000, "early": 601, "later": 1, "local_trials": ["t150250.bin"]}
+Tue Dec 22 06:23:18 PM UTC 2026

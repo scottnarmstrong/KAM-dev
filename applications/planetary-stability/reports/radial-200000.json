@@ -1,0 +1,34 @@
+{
+  "years": 200000,
+  "steps": 25763427,
+  "model": "SS9-1969",
+  "method": "mean",
+  "rho": 1e-27,
+  "curvature": {
+    "abs_global": 1.10141511681816,
+    "local": [
+      0.30156589141542,
+      0.94379066890014
+    ],
+    "outer_force": [
+      0.00225733700894,
+      0.00225972447604
+    ],
+    "pluto_local_max": 30.48159106508589
+  },
+  "integer_dates_by_sign": [
+    11575,
+    188426
+  ],
+  "annual_sign_changes": 1462,
+  "additional_pairs": 0,
+  "at_least": 1462,
+  "transverse_roots": 1462,
+  "unresolved_intervals": [],
+  "pairs": [],
+  "positive_years_tested": [
+    77868,
+    114945,
+    134716
+  ]
+}

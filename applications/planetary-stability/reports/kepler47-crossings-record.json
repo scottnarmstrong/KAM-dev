@@ -1,0 +1,29 @@
+{
+  "children": [
+    "K47SurveyFrom0To1024"
+  ],
+  "counts": [
+    49,
+    7,
+    2,
+    1
+  ],
+  "files": {
+    "K47Survey.lean": "b770e03be08c887a902c1d8808a93b3107cc62aebac9860306105ff1609aecd6",
+    "K47Survey.log": "2b7c9676acca788420f09c476c1dc6faf77d2f95f2be571a6fa24907a4542766",
+    "K47Survey.olean": "5844e95daf5d1039bc21a36ad16bec361e3a0a548e441c42bb7fa525aa934a1b"
+  },
+  "hi": 1024,
+  "leaves": [
+    "K47SurveyFrom0To1024"
+  ],
+  "lo": 0,
+  "module": "K47Survey",
+  "n": 1024,
+  "plan": "1794857f545d3380959d565d16c59f94a7caeafccb16666a89337ed9c210bc0e",
+  "time": {
+    "cpu": 3.6831,
+    "wall": 4.0904,
+    "with_input_cpu": 3.6831
+  }
+}

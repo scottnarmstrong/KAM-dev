@@ -1,0 +1,127 @@
+{
+  "source": "67c6c1743fbaba48786cdafce554d14813924e991a9f8ebbdf297a9b11766e9e",
+  "reference": "1a3097e68540d0b6143543eb0fc10bc4beeb54435791a9a514c9a52e4978d8c8",
+  "start": 150000,
+  "through": 1000000,
+  "common_points": 170001,
+  "position_AU": {
+    "year": 999945,
+    "maximum": 1.4551474877197695e-06
+  },
+  "velocity_AUyr": {
+    "year": 998340,
+    "maximum": 4.733451677729761e-05
+  },
+  "at_last_year": {
+    "position_AU": 9.038892638812968e-07,
+    "velocity_AUyr": 2.3539120742377406e-05
+  },
+  "components": [
+    {
+      "body": "Mercury",
+      "position_AU": {
+        "year": 999945,
+        "maximum": 1.4551474877197695e-06
+      },
+      "velocity_AUyr": {
+        "year": 998340,
+        "maximum": 4.733451677729761e-05
+      }
+    },
+    {
+      "body": "Venus",
+      "position_AU": {
+        "year": 413605,
+        "maximum": 1.5844310433978104e-09
+      },
+      "velocity_AUyr": {
+        "year": 413605,
+        "maximum": 1.6545395074840652e-08
+      }
+    },
+    {
+      "body": "Earth-Moon",
+      "position_AU": {
+        "year": 995065,
+        "maximum": 2.072616804571492e-08
+      },
+      "velocity_AUyr": {
+        "year": 996255,
+        "maximum": 1.306403147882662e-07
+      }
+    },
+    {
+      "body": "Mars",
+      "position_AU": {
+        "year": 903385,
+        "maximum": 3.243284113496614e-09
+      },
+      "velocity_AUyr": {
+        "year": 901775,
+        "maximum": 1.1689038972861887e-08
+      }
+    },
+    {
+      "body": "Jupiter",
+      "position_AU": {
+        "year": 998185,
+        "maximum": 3.8379993072545915e-09
+      },
+      "velocity_AUyr": {
+        "year": 999205,
+        "maximum": 2.1267226035792675e-09
+      }
+    },
+    {
+      "body": "Saturn",
+      "position_AU": {
+        "year": 999165,
+        "maximum": 1.1974049529683839e-09
+      },
+      "velocity_AUyr": {
+        "year": 999195,
+        "maximum": 2.637856044707121e-10
+      }
+    },
+    {
+      "body": "Uranus",
+      "position_AU": {
+        "year": 643115,
+        "maximum": 2.5163404693273606e-10
+      },
+      "velocity_AUyr": {
+        "year": 681280,
+        "maximum": 2.2162612023368666e-11
+      }
+    },
+    {
+      "body": "Neptune",
+      "position_AU": {
+        "year": 994570,
+        "maximum": 6.741472935445358e-10
+      },
+      "velocity_AUyr": {
+        "year": 994735,
+        "maximum": 3.4880681676341396e-11
+      }
+    },
+    {
+      "body": "Pluto",
+      "position_AU": {
+        "year": 999950,
+        "maximum": 7.118282630003137e-10
+      },
+      "velocity_AUyr": {
+        "year": 872695,
+        "maximum": 2.875111260181029e-11
+      }
+    }
+  ],
+  "direct_switches": 3084,
+  "comparison_switches": 3084,
+  "counts_agree": true,
+  "directions_agree": true,
+  "max_right_endpoint_difference_days": 1.4267578125,
+  "maximum_finer_grid_shortfall_AU": 0.0026109951025290457,
+  "largest_change_of_block_extremum_AU": 0.02218871638071107
+}

@@ -1,0 +1,14 @@
+{
+  "cpu": "AMD Ryzen 7 7700",
+  "platform": "x86-64 Linux",
+  "engine_sha256": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459",
+  "lean": "9244f5f7eb0c96b858b9b17e3136edc6e7f38aa8788a8a6ead9cd2af1efce410",
+  "library": "efef27df56f2197139afe12f1a2b63913a05f1aba81ce88824c44100431ed8c4",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "compressed_slot_bytes": 1857168,
+  "compressed_join_bytes": 127040,
+  "checkpoint_years": 200000,
+  "checkpoint_at_150000": "71ffd5bbbf847a0dc529a6074efdc10082e671d5f6d7ac1bd30adbb73d0f4c47",
+  "checkpoint_at_150250": "58bb4914d6721870fa84d388d02e59b23fd794d9dd092bfe789e0f937f68ee97"
+}

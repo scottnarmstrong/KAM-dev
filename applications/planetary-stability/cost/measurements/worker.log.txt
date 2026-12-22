@@ -1,0 +1,36 @@
+Tue Dec 22 06:33:44 PM UTC 2026
+{"engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459", "through": 150000, "early": 601, "later": 1, "local_trials": ["t150250.bin"]}
+{"stage": 0, "level": 0, "slot": 0, "begin": 0, "end": 25, "first": 0, "count": 25}
+LongFrom0To128 130 {"cpu": 32.2922, "wall": 33.8026, "worker_peak_KiB": 607696, "scratch_bytes": 274353556}
+LongFrom128To256 128 {"cpu": 31.9299, "wall": 33.4479, "worker_peak_KiB": 607924, "scratch_bytes": 275030452}
+LongFrom256To384 128 {"cpu": 31.9184, "wall": 33.4318, "worker_peak_KiB": 607924, "scratch_bytes": 274081696}
+LongFrom384To512 130 {"cpu": 32.9617, "wall": 34.6642, "worker_peak_KiB": 607924, "scratch_bytes": 276102616}
+LongFrom512To640 128 {"cpu": 31.8405, "wall": 33.382, "worker_peak_KiB": 607924, "scratch_bytes": 273800296}
+LongFrom640To768 130 {"cpu": 31.6298, "wall": 32.9672, "worker_peak_KiB": 607924, "scratch_bytes": 276943096}
+LongFrom768To896 130 {"cpu": 31.9218, "wall": 33.1912, "worker_peak_KiB": 611560, "scratch_bytes": 279254776}
+LongFrom896To1024 128 {"cpu": 35.764, "wall": 38.0698, "worker_peak_KiB": 613648, "scratch_bytes": 278264811}
+LongFrom1024To1152 128 {"cpu": 32.7603, "wall": 33.9312, "worker_peak_KiB": 613648, "scratch_bytes": 277525591}
+LongFrom1152To1280 130 {"cpu": 32.8827, "wall": 34.6613, "worker_peak_KiB": 613648, "scratch_bytes": 279378177}
+LongFrom1280To1408 130 {"cpu": 31.98, "wall": 33.6057, "worker_peak_KiB": 613648, "scratch_bytes": 276807923}
+LongFrom1408To1536 130 {"cpu": 33.4208, "wall": 35.3365, "worker_peak_KiB": 613648, "scratch_bytes": 276192109}
+LongFrom1536To1664 128 {"cpu": 32.3291, "wall": 33.6683, "worker_peak_KiB": 613648, "scratch_bytes": 274138069}
+LongFrom1664To1792 128 {"cpu": 31.7967, "wall": 33.1955, "worker_peak_KiB": 613648, "scratch_bytes": 275824471}
+LongFrom1792To1920 130 {"cpu": 31.6455, "wall": 32.9521, "worker_peak_KiB": 613648, "scratch_bytes": 279959963}
+LongFrom1920To2048 128 {"cpu": 33.1943, "wall": 34.5972, "worker_peak_KiB": 613648, "scratch_bytes": 276277163}
+LongFrom2048To2176 131 {"cpu": 33.5845, "wall": 35.2496, "worker_peak_KiB": 613648, "scratch_bytes": 278959142}
+LongFrom2176To2304 130 {"cpu": 33.3212, "wall": 35.1706, "worker_peak_KiB": 613648, "scratch_bytes": 276687443}
+LongFrom2304To2432 128 {"cpu": 33.2478, "wall": 34.8354, "worker_peak_KiB": 613648, "scratch_bytes": 274301749}
+LongFrom2432To2560 128 {"cpu": 32.8835, "wall": 34.4464, "worker_peak_KiB": 613648, "scratch_bytes": 274253989}
+LongFrom2560To2688 130 {"cpu": 32.3025, "wall": 33.5567, "worker_peak_KiB": 613648, "scratch_bytes": 279602337}
+LongFrom2688To2816 131 {"cpu": 33.4299, "wall": 34.8452, "worker_peak_KiB": 613648, "scratch_bytes": 281022250}
+LongFrom2816To2944 131 {"cpu": 31.3646, "wall": 32.5379, "worker_peak_KiB": 613976, "scratch_bytes": 280672090}
+LongFrom2944To3072 128 {"cpu": 30.7052, "wall": 32.034, "worker_peak_KiB": 613976, "scratch_bytes": 275563283}
+LongFrom3072To3200 129 {"cpu": 30.0789, "wall": 31.2732, "worker_peak_KiB": 613976, "scratch_bytes": 276235862}
+{"stage": 0, "level": 0, "slot": 0, "begin": 0, "end": 25, "first": 0, "count": 25}
+{"stage": 0, "level": 1, "slot": 0, "begin": 0, "end": 16, "first": 0, "count": 1}
+LongFrom0To2048 2064 {"cpu": 0.2427, "wall": 0.2547, "worker_peak_KiB": 324844, "scratch_bytes": 806813}
+{"stage": 0, "level": 1, "slot": 0, "begin": 0, "end": 16, "first": 0, "count": 1}
+{"years": 25, "steps": 3230, "engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459", "native_decisions": 25, "roots": [{"first": 0, "last": 3200, "steps": 3230, "olean": "a978c021a365aea6dc7e4af7e23132d23aba4a27ad6d291e944ec428ec11ce9b"}], "theorems": ["LongCertified.nearby", "LongCertified.epoch"], "import_stats": {"cpu": 1.4258, "wall": 1.5654}, "axioms": "6af3b49cd4e41daadeb4b30670282ece809f6ca35e97011885e9561f2ce50c32", "olean": "3ab16756bc760c5111e374223dfbadaae2493621a6549c0251b7a59299d42ea3"}
+{"years": 25, "steps": 3230, "engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459", "native_decisions": 25, "roots": [{"first": 0, "last": 3200, "steps": 3230, "olean": "a978c021a365aea6dc7e4af7e23132d23aba4a27ad6d291e944ec428ec11ce9b"}], "theorems": ["LongCertified.nearby", "LongCertified.epoch"], "import_stats": {"cpu": 1.3206, "wall": 1.3636}, "axioms": "6af3b49cd4e41daadeb4b30670282ece809f6ca35e97011885e9561f2ce50c32", "olean": "3ab16756bc760c5111e374223dfbadaae2493621a6549c0251b7a59299d42ea3"}
+{"engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459", "through": 150000, "early": 601, "later": 1, "local_trials": ["t150250.bin"]}
+Tue Dec 22 06:48:32 PM UTC 2026

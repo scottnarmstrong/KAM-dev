@@ -1,0 +1,9 @@
+StepBodies elapsed 96.18 user 88.35 rss 614720 exit 0
+StepFrames elapsed 55.22 user 50.11 rss 479548 exit 0
+StepColumns0 elapsed 246.71 user 218.23 rss 1182060 exit 0
+StepColumns1 elapsed 264.01 user 228.27 rss 1183432 exit 0
+StepColumns2 elapsed 259.54 user 227.55 rss 1179564 exit 0
+StepColumns3 elapsed 264.01 user 227.17 rss 1163584 exit 0
+StepColumns4 elapsed 223.04 user 195.69 rss 1169932 exit 0
+StepColumns5 elapsed 234.05 user 203.07 rss 1177092 exit 0
+StepAll elapsed 0.25 user 0.14 rss 317796 exit 0

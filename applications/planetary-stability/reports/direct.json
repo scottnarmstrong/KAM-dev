@@ -1,0 +1,15 @@
+{
+  "through": 1000000,
+  "frequency": 256,
+  "steps": 256000000,
+  "files": {
+    "extrema.f64": "5ddb3192435cf830bbc435f81036defe5d434705ae039baea5259e2d4ab44c14",
+    "inertial.f64": "3536334a334c88275059478e29cd9f5c922fc3aae8171b816ee085f451425563",
+    "progress.log": "a5f5d5a49aa9f9a61b4e56b96a88c230be0a54da5893f260e102f0fee876d06b",
+    "start.json": "185942a65094e94557c541939889dc6f1964853a565df584997cf5fd7d34ab8c",
+    "annual.f64": "2b11ca021fca26bdcb8dbdbcb14a21d2aa1c5523180ddf4e702dea8d866cf9e8",
+    "events.f64": "b9e9636bb97dd07f864d86d8cd2935ad8276b422615c130c998fe2a20fa19903"
+  },
+  "wall_seconds": 6927.803103526123,
+  "cpu_seconds": 6096.286952
+}

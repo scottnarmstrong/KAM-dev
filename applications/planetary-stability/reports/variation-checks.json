@@ -1,0 +1,47 @@
+{
+  "type": "floating point differential diagnostics on selected samples",
+  "survey": "1a3097e68540d0b6143543eb0fc10bc4beeb54435791a9a514c9a52e4978d8c8",
+  "diagnostic": "df5f042f7f8500c317927e54c7030f5bf359a6f93d839b8fcb15dc9409116957",
+  "initial": "71ffd5bbbf847a0dc529a6074efdc10082e671d5f6d7ac1bd30adbb73d0f4c47",
+  "start": 150000,
+  "through": 1000000,
+  "checked": 9400,
+  "maxima": {
+    "forward": {
+      "maximum": 0.9649861393042397,
+      "year": 984148.875
+    },
+    "direct_inverse": {
+      "maximum": 562248171.0474757,
+      "year": 963496.296875
+    },
+    "symplectic_inverse": {
+      "maximum": 562248383.9485564,
+      "year": 963496.296875
+    },
+    "relative_inverse_difference": {
+      "maximum": 0.0004596135373536977,
+      "year": 996985.234375
+    },
+    "relative_norm_difference": {
+      "maximum": 0.0003654953790782769,
+      "year": 994000.0
+    },
+    "symplectic_defect": {
+      "maximum": 7.075890609574655e-11,
+      "year": 640250.0
+    },
+    "inverse_residual": {
+      "maximum": 0.003551067538311431,
+      "year": 958674.3125
+    },
+    "energy_derivative_relative": {
+      "maximum": 1.0685140381817228e-06,
+      "year": 997896.0390625
+    },
+    "momentum_derivative_relative": {
+      "maximum": 3.1996292912939455e-10,
+      "year": 838736.3515625
+    }
+  }
+}

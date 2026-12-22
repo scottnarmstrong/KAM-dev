@@ -1,0 +1,80 @@
+{
+  "model": "SS9-1969",
+  "direction": "forward",
+  "years": 170000,
+  "complete": false,
+  "production": false,
+  "method": "mean",
+  "steps": 21922591,
+  "half_steps": 325182,
+  "radius": 1e-27,
+  "spans": [
+    [
+      "SS9",
+      0,
+      125000
+    ],
+    [
+      "SS9A",
+      125000,
+      150000
+    ],
+    [
+      "SS9A",
+      150000,
+      170000
+    ]
+  ],
+  "basis_changes": [
+    150000
+  ],
+  "frame_bounds": [
+    2.0773979613726183,
+    515993590.49455726
+  ],
+  "uniform_comparison_also_passed": false,
+  "vertex_error": 4.569553695871313e-19,
+  "position_error_AU": 6.658638299250618e-19,
+  "final_position_derivative_gain": [
+    13411019.822089,
+    14339768.079275
+  ],
+  "final_position_amplification": [
+    0.0,
+    46491616.092133
+  ],
+  "resonance_implies_ten_AU": true,
+  "max_percent_from_initial_jacobi_axis": 0.614011436,
+  "max_percent_full_jacobi_range": 0.847385871,
+  "min_pair_AU": 0.24245133917478,
+  "min_radii_AU": 0.3014395053437,
+  "min_interplanet_AU": 0.24245133917478,
+  "phi_deg": [
+    92.927,
+    263.931
+  ],
+  "omega_deg": [
+    110.129,
+    116.984
+  ],
+  "swings_at_least": 8,
+  "crossings_pi_at_least": 17,
+  "radial_reversals": 1254,
+  "radial_count_exact": false,
+  "projected_alignments": 344,
+  "closest_planet_to_pluto": "Uranus",
+  "min_osculating_ellipse_separation_AU": 0.21583248096701,
+  "neptune_pluto_ellipse_separation_AU": 1.4648494199186,
+  "longitude_difference_deg_when_inside": 43.781,
+  "radial_gap_at_alignment_AU": 16.63195642720461,
+  "closest_distance_AU": [
+    17.49262935559618,
+    17.49268916909762
+  ],
+  "closest_time_years": [
+    [
+      117572.828125,
+      117572.953125
+    ]
+  ]
+}

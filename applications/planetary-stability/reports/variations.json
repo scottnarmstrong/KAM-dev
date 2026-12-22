@@ -1,0 +1,52 @@
+{
+  "model": "SS9-1969",
+  "evidence": "numerical screening, no interval guarantee",
+  "start": 150000,
+  "through": 1000000,
+  "frequency": 128,
+  "steps": 108800000,
+  "inverse_stride": 1,
+  "extrema": {
+    "forward": {
+      "value": 0.9649861393042398,
+      "year": 984148.875
+    },
+    "inverse": {
+      "value": 562248171.0588053,
+      "year": 963496.296875
+    },
+    "sun_AU": {
+      "value": 0.30974842886267395,
+      "year": 904747.875
+    },
+    "pair_AU": {
+      "value": 0.23172223794353075,
+      "year": 999431.7890625
+    },
+    "outer_AU": {
+      "value": 49.35551211566242,
+      "year": 162037.5859375
+    },
+    "speed": {
+      "value": 0.38535198326114267,
+      "year": 914065.0390625
+    },
+    "NP_AU": {
+      "value": 16.63714557377346,
+      "year": 658817.328125
+    }
+  },
+  "wall": 13518.831629111897,
+  "data": {
+    "blocks.f64": "1e7cbdb0f676c6dafc80a07e793d9b7a381e0b1c78a187543765bee07cad8bd6",
+    "critical.f64": "6efdd1636e63a804b73cbf6c145a37e939601618786ebb564d82dfd04b71b911",
+    "extremes.f64": "1467953c4ef179f82017d087375d76a43d44b4ba61e5d12f9900fc08134b1d77",
+    "frames.f64": "e4c25f0ce481349ab7b8e48e9ccf72ae555ef22b4f196262e19f275c21c27440",
+    "orbit.f64": "5ca6e3c9f466f913363fa887990951c5ca602063ada2155d8abb5ced98063882",
+    "progress.log": "b2d04231b229166320091d565cae526522a275bf1d411b6e176a9f226389e3d4",
+    "ranges.f64": "2ef400a77cba1a5a5fa61c30d0aff3bc64f5f38799fbeba0a186c2d9363807ee",
+    "start.json": "2a17724ea2fc48acbaa16b98b47a206299476dede78f8168e09c3c459f8d3582",
+    "start.txt": "26b5b55480e210be99f615d30a7418837ada3253d2968e36fcd155275c2eeb4d",
+    "switches.f64": "0f2cf2dccd029f01e0459ffb2abb9135db13d763ccbeb322c8ab8f77c546c822"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "command": "python3 -B k47/certify.py INPUT OUTPUT --stop 256000 --unit 512",
+  "user": 16814.6,
+  "system": 611.89,
+  "wall": "5:30:00",
+  "status": 0,
+  "conclusion": [
+    "Completed K47Certified 256000 500",
+    "Audited K47Certified 256000 500",
+    "Independent import passed 256000 steps, 256000 ticks, 500 native decisions {'cpu': 2.7483, 'wall': 3.6327}"
+  ]
+}

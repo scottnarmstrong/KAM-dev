@@ -1,0 +1,14 @@
+{
+  "adaptive": "e265cd2c8ca5d9e79c10437505222a2a8ffc874b953e723415e8368346e79b98",
+  "cpu": 285.686,
+  "failed": [],
+  "fixed": "1446833e30eb6dc141ccd66482e3df9a592d76fe35903d4324a48b3bdfde560c",
+  "library": "82d92a7a9cad71286a631000c0c32b514b1ee425939d8ecc6c52895b41e4e3b5",
+  "recovered": [],
+  "rust": "659e3ebb962a80fa84863c993b83ef1a5bd35e535cd1a506515fdf22de22e2fe",
+  "steps": 687,
+  "ticks": 681,
+  "type": "separate native decisions, no implication across omitted intervals",
+  "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "windows": 681
+}
