@@ -164,7 +164,9 @@ The fit bounds the inverse on the samples: at $8.00\,T$ for $10^8$ years. Betwee
 
 **The chart of an adjusted basis.** In the new coordinates each entry of the curvature tensor is multiplied by its two column factors. So $H$ changes by at most the square of the largest factor, 1.14 forward at $10^8$ years, and the tensor has to be fitted again. [refit.py](../../applications/sjsu/conditioning/refit.py) rewrites the kept samples of a first chart pass in the adjusted frame and fits the tensor there, without integrating. A pass at every step then starts from the restart records of that first pass, rewritten in the same way.
 
-**At $10^8$ years the adjusted bases have the same curvature: 0.284 forward and 0.307 backward at every step**, against 0.282 and 0.316. The fit on the samples had predicted 0.276 and 0.292. The product $C^2H$, which a common scale leaves unchanged, falls by 12% forward and 16% backward. The largest radius that the scalar test of design `100` admits rises from $1.3\cdot10^{-19}$ to $1.5\cdot10^{-19}$ in both directions. The charts of the adjusted billion-year bases are not measured yet.
+**At $10^8$ years the adjusted bases have the same curvature: 0.284 forward and 0.307 backward at every step**, against 0.282 and 0.316. The fit on the samples had predicted 0.276 and 0.292. The product $C^2H$, which a common scale leaves unchanged, falls by 12% forward and 16% backward. The largest radius that the scalar test of design `100` admits rises from $1.3\cdot10^{-19}$ to $1.5\cdot10^{-19}$ in both directions. At $10^9$ years the fit on the samples gives 0.593 forward and 0.491 backward for the adjusted bases, against 0.582 and 0.510. On these sampled values $C^2H$ falls by 12% forward and 9% backward. The charts of the adjusted billion-year bases are not yet measured at every step.
+
+**No other choice of column lengths gives a smaller $C^2H$.** Multiply the columns of an adjusted frame by further positive factors and let $\lambda$ be the smallest. The inverse row of that column rises to $C/\lambda$, because every row had the same maximum $C$. Each entry of the chart is multiplied by two of the factors, so by at least $\lambda^2$, whatever the tensor. So $H$ falls at most by the factor $\lambda^2$, and $C^2H$ does not fall. The argument holds for maxima over any set of dates. It concerns the lengths of the columns only, not their directions.
 
 The adjusted bases are `results/adjusted_*.json`, in the format of the basis files with the factors under `adjusted`, and `results/axes_*_adjusted.txt` as matrices for `axes.py`. The sampled fits are in `results/refit_*.json`, the charts measured at every step in `results/curvature_*_adjusted.json` and, for the quadratic driver, `results/chart_*_adjusted.pin`.
 
@@ -219,7 +221,18 @@ The [quadratic designs](../../applications/sjsu/native/quadratic/README.md) writ
 
 **The fit matters, the horizon hardly does.** From $Z(0)=0$ the norm reaches $3\cdot10^5$ over $10^6$ years and $7\cdot10^6$ over $10^7$. A chart fitted over $10^7$ years and continued to $10^8$ reaches 13 forward and 6 backward. Refitted over $10^8$ years it gives 0.28 and 0.32. The scale-free ratio $H/B^2$ is 0.09 at $10^6$ years and 0.05 at $10^8$.
 
-**Least squares alone is not always enough.** At $10^7$ years backward the least-squares chart has a sampled $H$ of 0.92. Reweighting toward the largest row sums brings it to 0.44 on the same samples, and the next pass measured 0.47 at every step. In the other five runs the two fits differ by less than 6%. The fit of the [parallel driver](../../applications/sjsu/native/tensor/CLUSTER.md) minimizes the sum of squares.
+**Least squares alone is not always enough.** At $10^7$ years backward the least-squares chart has a sampled $H$ of 0.92. Reweighting toward the largest row sums brings it to 0.44 on the same samples, and the next pass measured 0.47 at every step. In the other five runs the two fits differ by less than 6%. The fit of the [parallel driver](../../applications/sjsu/native/tensor/CLUSTER.md) minimizes the sum of squares. Over $10^9$ years forward least squares gives a sampled 0.706 and the reweighted fit 0.582.
+
+**The reweighted fit is within a few per cent of the best possible.** The largest row sum over a subset of the sampled rows is at most the largest over all of them. So the exact minimum over $W$ on a subset, which is a linear program, is a floor for every tensor on all samples. [chartbound.py](../../applications/sjsu/conditioning/chartbound.py) solves it for the 250 rows with the largest sums under the fitted tensor.
+
+| Years | Direction | Least squares | Reweighted fit | Floor for any tensor | Fit over floor |
+|---|---|---:|---:|---:|---:|
+| $10^{8}$ | forward | 0.275 | 0.274 | 0.258 | 1.063 |
+| $10^{8}$ | backward | 0.303 | 0.301 | 0.284 | 1.060 |
+| $10^{9}$ | forward | 0.706 | 0.582 | 0.574 | 1.014 |
+| $10^{9}$ | backward | 0.512 | 0.510 | 0.492 | 1.035 |
+
+All values are sampled $H$ on the first pass of each run, in `results/chartbound_*.json`. **A better tensor cannot lower the billion-year $H$ by more than 4%.** A lower $H$ needs other column directions in the frame.
 
 **Every step against samples.** The fit predicts $H$ on 10,001 samples. The next pass found 3% to 20% more at every step.
 
@@ -298,6 +311,7 @@ The designs cap three norms at every quarter-year vertex: the frame, the propose
 1. **Finish the runs under way**: the Taylor pilot from both billion-year bases, and the pass that measures the fitted billion-year charts at every step.
 2. **Prepare correction runs from the billion-year bases** with `--cache` on the saved Taylor pilots of SJSU HQ, which has inspected the bases there. The norms leave a factor of 1.5 below the caps of `Giga.billion`.
 3. **Try the charts fitted over the whole billion years in the Lean trial of `1000staged`**, which so far uses the charts of $10^8$ years.
-4. **Fit the chart by its largest row sum** in the parallel driver, or test the least-squares chart against the cap before a long run.
+4. **Fit the chart by its largest row sum** in the parallel driver, or test the least-squares chart against the cap before a long run. At $10^9$ years forward least squares gives 0.71 where 0.58 is reachable.
 5. **Measure the charts of the adjusted billion-year bases** at every step, and test those bases at a quarter-year step.
 6. **For ten billion years, improve the arithmetic of the tangent map** before fitting a basis.
+7. **Fit the column directions for $C^2H$.** The fit of the bases lowers $B$ at a fixed inverse and does not see the chart. The tensor and the column lengths are now within a few per cent of the best for the present directions.

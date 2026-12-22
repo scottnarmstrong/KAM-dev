@@ -1,0 +1,16 @@
+{
+ "model": "planar SLG Table 1, Poincare reading",
+ "log10_years": 9,
+ "years": 1000000000.0,
+ "direction": 1,
+ "basis": "basis_fwd_1e9.json",
+ "samples": 20001,
+ "fit_sampled_H_least_squares": 0.7057074859902378,
+ "fit_sampled_H": 0.582101910132935,
+ "subset_rows": 250,
+ "subset_smallest_sum_under_fit": 0.5235059098886461,
+ "lower_bound_any_tensor": 0.573961067680986,
+ "subset_max_of_lp_tensor": 0.5739610676811039,
+ "fit_over_bound": 1.0141836143779595,
+ "lp_seconds": 503.2535378932953
+}

@@ -27,6 +27,7 @@ Floating-point experiments for [the conditioning note](../../../docs/exploration
 | [refit.py](refit.py) | Fits the chart of another basis on the kept samples of a first chart pass, without integrating again. |
 | [export_axes.py](export_axes.py) | Writes a proposed basis as the plain matrix that `checkpoints/axes.py` reads, and runs the exact test of that tool on its stored samples. |
 | [watchcheck.py](watchcheck.py) | Runs the [gap monitor](../native/checkpoints/basis/watch/README.md) of the checkpoint tools on a proposed basis and on the two bases stored there. |
+| [chartbound.py](chartbound.py) | A floor for the sampled $H$ of any chart tensor: the exact minimum on a subset of the sampled rows, by linear programming. Needs scipy. |
 | [export_pin.py](export_pin.py) | Writes a proposed frame and chart in the input format of the quadratic driver. |
 | [tables.py](tables.py) | Prints the tables of the second note from the result files. |
 | [results/](results) | Result files of the runs quoted in the note. |
@@ -85,6 +86,7 @@ python3 watchcheck.py --native ../native --work $W/watch --axes results/axes_fwd
 python3 watchcheck.py --native ../native --work $W/watch --axes results/axes_fwd_1e9_adjusted.txt --design-years 1e9 --out results/watch_fwd_1e9_adjusted.json
 python3 refit.py --result $W/Z/curvature_fwd_1e8.json --samples $W/Z/first_pass_samples_fwd.bin --basis results/basis_fwd_1e8.json --basis results/adjusted_fwd_1e8.json --out results/refit_fwd_1e8.json
 python3 curvature.py --work $W/ZA --basis results/adjusted_fwd_1e8.json --records $W/Z/curv_fwd_T8_s864_h0.5_r0 --records-result $W/Z/curvature_fwd_1e8.json --records-samples $W/Z/first_pass_samples_fwd.bin --passes 2 --jobs 2 --out results/curvature_fwd_1e8_adjusted.json
+python3 chartbound.py --result $W/Z/curvature_fwd_1e8.json --samples $W/Z/first_pass_samples_fwd.bin --basis results/basis_fwd_1e8.json --rows 250 --out results/chartbound_fwd_1e8.json
 python3 export_pin.py --selftest ../native
 python3 export_pin.py --basis results/basis_fwd_1e8.json --chart results/curvature_fwd_1e8.json --table ../native/bench/1000-F.hex --out results/chart_fwd_1e8.pin
 ```
@@ -127,6 +129,7 @@ One pass over $10^9$ years with a frame costs about 0.6 CPU hours at a one-year 
 | `watch_fwd_1e8_adjusted.json` | The adjusted forward basis of $10^8$ years on the 13 gaps of the gap monitor. |
 | `watch_fwd_1e9_adjusted.json` | The adjusted forward basis of $10^9$ years on the same gaps, with $T=10^9$ years in $C/T$. |
 | `refit_*.json` | Sampled $H$ of the chart fitted by `refit.py` for the unadjusted and the adjusted basis, from the samples of one first pass. Those for $10^9$ years use 20,001 samples, one per 50,000 years. |
+| `chartbound_*.json` | The reweighted fit of the chart beside a floor that holds for every tensor on the same samples. |
 | `curvature_*_adjusted.json`, `chart_*_adjusted.pin` | The chart of an adjusted basis measured at every step, in pieces from the first pass of the unadjusted basis, and the same chart for the quadratic driver. |
 | `pieces_check_1e8.json` | The chart runs of $10^8$ years repeated with the second pass in 40 pieces, beside the stored sequential runs. |
 | `chart_*.pin` | The frames and charts for $10^7$, $10^8$ and $10^9$ years as starting points for the quadratic driver. Proposals only. The two for $10^9$ years hold the tensor fitted on the samples of the first pass. The pass that measures it at every step was still running when they were written. |
