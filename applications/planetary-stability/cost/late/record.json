@@ -1,0 +1,23 @@
+{
+  "artifacts": {
+    "LocalCertified.lean": "222611b3fb90e49be2baaa3828a51e0d3ff41ba82cbe3af56b54927ce2090fa2",
+    "LocalCertified.log": "8500f67336d979ea0bde36b715cef726c1823706f0bdb9aef9f7c97245c34679",
+    "LocalCertified.olean": "6cb11a1a27d692fb8eef778ba1eaf828d97c61bb2ab5af9fe1c6d54981dbdc04",
+    "left.txt": "fbe5c0a448d536d77e19ad93a0bbfe813c3037a9a34dbb9ebd14482829081df5"
+  },
+  "identity": {
+    "native_decisions": 250,
+    "origin": "LocalCertified.origin",
+    "plans": [
+      "b6e60cf87964fbc3be485987d622f0d57d928031cabea9ae3d28c748445bd0a3"
+    ],
+    "start": 127968000,
+    "steps": 32307,
+    "stop": 128000000,
+    "years": 250
+  },
+  "stats": {
+    "cpu": 2.3483,
+    "wall": 3.9647
+  }
+}

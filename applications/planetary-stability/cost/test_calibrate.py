@@ -5,7 +5,10 @@ import shutil
 import tempfile
 import unittest
 
-import calibrate as m
+if __package__:
+    from . import calibrate as m
+else:
+    import calibrate as m
 
 
 class Timings(unittest.TestCase):

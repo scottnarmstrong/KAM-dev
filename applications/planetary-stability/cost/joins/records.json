@@ -1,0 +1,620 @@
+{
+  "compact": "3d936c5fbc6e21203d4d91dcc48fd32efa92b66007f603ebccf7a2a1abf3464b",
+  "engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459",
+  "inputs": [
+    "d49bf20ed96d910ccfd975f2b231db9356e6c3320d7d66cde65c10feaa6ec24b",
+    "e58feb899b8736a3f1ccdcb3e48d59534b1d2ff9440eb498259a1379cf116682",
+    "4e4fd9f9bf06b821aaf4bca5f031ba3459399d018e7e24426a8da25ecd166472",
+    "1018312c6beaef395a15f6af77de355341754044e4d3d8eb15c465b23fc5a4c4",
+    "6de603b39ee46e86e1a49ae9c1233e6daefc8b5fc273d13c13dc203eb6814f43",
+    "d3dc57e5a86acb50c2e52fa5ea4edf16a447eb673513dbf2878fce56088d711f",
+    "dc51ceec53e003df49f77b7b78c28e5b6176ac70b9eebfbba9bcaabed2bb0b4d",
+    "db6d089d629d0c85a4bbcda18e95bccb28a8a70e2ff7801bad388a544dbfab9f",
+    "41ac079f37c6f4643838550b40ddcd9286ef6556fad36fd1079bf6cafbcddd2c",
+    "b2e38cee25e62c0ed79f3e25a823722a956004ea5a9d97961418d23aaf8639d0"
+  ],
+  "joins": [
+    {
+      "bytes": 127040,
+      "record": {
+        "artifacts": {
+          "LongFrom0To2048.lean": "4d242dcdbaf08d616328469e15bb17feaf1516a028ef254bf79d41ac242b8f6d",
+          "LongFrom0To2048.log": "cbd3cc9968233ab06b4f5744a5aa7de41d927701d9f1fb75b01e63c940a6a6ad",
+          "LongFrom0To2048.olean": "495510b7b9f152c6039beb7c207693f4e22893882a3a2c3e1ad7c5ea2457de95",
+          "left.txt": "475b5afa4ae2ebcf244d4303c7cbf1e2ffdf934228ce3968d4d07c3698a7c52a",
+          "right.txt": "274819f2c8172bd21f0fc3f80251697de74c2668edaf2460362d4a13b76d4575"
+        },
+        "children": [
+          "LongFrom0To128",
+          "LongFrom128To256",
+          "LongFrom256To384",
+          "LongFrom384To512",
+          "LongFrom512To640",
+          "LongFrom640To768",
+          "LongFrom768To896",
+          "LongFrom896To1024",
+          "LongFrom1024To1152",
+          "LongFrom1152To1280",
+          "LongFrom1280To1408",
+          "LongFrom1408To1536",
+          "LongFrom1536To1664",
+          "LongFrom1664To1792",
+          "LongFrom1792To1920",
+          "LongFrom1920To2048"
+        ],
+        "name": "LongFrom0To2048",
+        "plan": "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af",
+        "stats": {
+          "cpu": 0.4229,
+          "scratch_bytes": 806541,
+          "wall": 0.4615,
+          "worker_peak_KiB": 322156
+        },
+        "steps": 2064
+      },
+      "sha256": "634f148457a6a6bd769b9bc007d36eb404edebfe66a5e61f892124bbdad87ac6"
+    },
+    {
+      "bytes": 141664,
+      "record": {
+        "artifacts": {
+          "LongFrom2048To4096.lean": "64ce6e3f6e0afeb48e73218d29466f6890b302bad837f42dc445853936b743b6",
+          "LongFrom2048To4096.log": "87c7e90728d703845b59099655f383f62ee25cd2a5716c5ce6038fdbd509bf94",
+          "LongFrom2048To4096.olean": "a449167baef41827dd091b71f0d14f6288d4af48809897d0054f9bcd9c9735e9",
+          "left.txt": "274819f2c8172bd21f0fc3f80251697de74c2668edaf2460362d4a13b76d4575",
+          "right.txt": "76fd4c2c236b6ca2bdd26b42a92c82dd7ea821699fe6743c75726d790fceb8ff"
+        },
+        "children": [
+          "LongFrom2048To2176",
+          "LongFrom2176To2304",
+          "LongFrom2304To2432",
+          "LongFrom2432To2560",
+          "LongFrom2560To2688",
+          "LongFrom2688To2816",
+          "LongFrom2816To2944",
+          "LongFrom2944To3072",
+          "LongFrom3072To3200",
+          "LongFrom3200To3328",
+          "LongFrom3328To3456",
+          "LongFrom3456To3584",
+          "LongFrom3584To3712",
+          "LongFrom3712To3840",
+          "LongFrom3840To3968",
+          "LongFrom3968To4096"
+        ],
+        "name": "LongFrom2048To4096",
+        "plan": "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af",
+        "stats": {
+          "cpu": 0.3248,
+          "scratch_bytes": 803010,
+          "wall": 0.3487,
+          "worker_peak_KiB": 320392
+        },
+        "steps": 2074
+      },
+      "sha256": "1c99be908549ecf564fc9e4746e2ee2a7d4923e4798531d2a89ba799b039254d"
+    },
+    {
+      "bytes": 141736,
+      "record": {
+        "artifacts": {
+          "LongFrom4096To6144.lean": "5dfcda2aa73ad4711510c3300f9674f4f0bdc262817467adac8e0872b47e9c92",
+          "LongFrom4096To6144.log": "eed37c432f285c8f0f85e5f92b7bbd269ba6e3f674fe1ea09591226d74c2debd",
+          "LongFrom4096To6144.olean": "049f9e76266db38a2c084e3668f478dd9ec07a390bbc21b00b45e27df1f3028c",
+          "left.txt": "76fd4c2c236b6ca2bdd26b42a92c82dd7ea821699fe6743c75726d790fceb8ff",
+          "right.txt": "47b3768a56dbe54b621caf511789b86f10d19efa80cc032480a3c3781b93c422"
+        },
+        "children": [
+          "LongFrom4096To4224",
+          "LongFrom4224To4352",
+          "LongFrom4352To4480",
+          "LongFrom4480To4608",
+          "LongFrom4608To4736",
+          "LongFrom4736To4864",
+          "LongFrom4864To4992",
+          "LongFrom4992To5120",
+          "LongFrom5120To5248",
+          "LongFrom5248To5376",
+          "LongFrom5376To5504",
+          "LongFrom5504To5632",
+          "LongFrom5632To5760",
+          "LongFrom5760To5888",
+          "LongFrom5888To6016",
+          "LongFrom6016To6144"
+        ],
+        "name": "LongFrom4096To6144",
+        "plan": "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af",
+        "stats": {
+          "cpu": 0.3039,
+          "scratch_bytes": 802770,
+          "wall": 0.3503,
+          "worker_peak_KiB": 323144
+        },
+        "steps": 2070
+      },
+      "sha256": "f3b2bd2667af5b32d3082adac61eb5e9d4d3cfc63aeaa8c861addc7b14b8a62c"
+    },
+    {
+      "bytes": 142040,
+      "record": {
+        "artifacts": {
+          "LongFrom6144To8192.lean": "81f3abf648c8939d7696dacc620fac4a2a3c8bf9ea3534886189f7126b71aad1",
+          "LongFrom6144To8192.log": "df3a165aef76c98943c537711d75952650d11cf18e3fe8f9dab4103db010f9c0",
+          "LongFrom6144To8192.olean": "fe85f31e5e87fdef874ef82135f599a0829c7252929a44fcbcb26c307c2fe52c",
+          "left.txt": "47b3768a56dbe54b621caf511789b86f10d19efa80cc032480a3c3781b93c422",
+          "right.txt": "b33bf081c2c3ff136e809161e7f4dfcdb88539a69b214520c3b31b180b3f70b4"
+        },
+        "children": [
+          "LongFrom6144To6272",
+          "LongFrom6272To6400",
+          "LongFrom6400To6528",
+          "LongFrom6528To6656",
+          "LongFrom6656To6784",
+          "LongFrom6784To6912",
+          "LongFrom6912To7040",
+          "LongFrom7040To7168",
+          "LongFrom7168To7296",
+          "LongFrom7296To7424",
+          "LongFrom7424To7552",
+          "LongFrom7552To7680",
+          "LongFrom7680To7808",
+          "LongFrom7808To7936",
+          "LongFrom7936To8064",
+          "LongFrom8064To8192"
+        ],
+        "name": "LongFrom6144To8192",
+        "plan": "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af",
+        "stats": {
+          "cpu": 0.3257,
+          "scratch_bytes": 802962,
+          "wall": 0.4769,
+          "worker_peak_KiB": 323104
+        },
+        "steps": 2073
+      },
+      "sha256": "6890baf0f4aa3a71ddfc83f67ec866fa022398136b64c42dbc84f504e0ddb7a9"
+    },
+    {
+      "bytes": 142084,
+      "record": {
+        "artifacts": {
+          "LongFrom8192To10240.lean": "f4e40dc273987b542482eec7e269768808ef2f53a576731f0e558ec22ea9a407",
+          "LongFrom8192To10240.log": "2592246749f9b814b80903805801e14758cdbac6e5e961431b8bfe754ea243e8",
+          "LongFrom8192To10240.olean": "cfdb0a1767d4043ad6d67ba02b01a85e041df6b84d31e5983ddb2a7d95beee95",
+          "left.txt": "b33bf081c2c3ff136e809161e7f4dfcdb88539a69b214520c3b31b180b3f70b4",
+          "right.txt": "6c3186e9cb8e74dc94e8fda5946d0897a2c556613b287f419d92a47668f9a9e4"
+        },
+        "children": [
+          "LongFrom8192To8320",
+          "LongFrom8320To8448",
+          "LongFrom8448To8576",
+          "LongFrom8576To8704",
+          "LongFrom8704To8832",
+          "LongFrom8832To8960",
+          "LongFrom8960To9088",
+          "LongFrom9088To9216",
+          "LongFrom9216To9344",
+          "LongFrom9344To9472",
+          "LongFrom9472To9600",
+          "LongFrom9600To9728",
+          "LongFrom9728To9856",
+          "LongFrom9856To9984",
+          "LongFrom9984To10112",
+          "LongFrom10112To10240"
+        ],
+        "name": "LongFrom8192To10240",
+        "plan": "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af",
+        "stats": {
+          "cpu": 0.6249,
+          "scratch_bytes": 802908,
+          "wall": 0.779,
+          "worker_peak_KiB": 307372
+        },
+        "steps": 2069
+      },
+      "sha256": "6cd2b716137e22a9af62097d5fbdca0c61c5ea6cee529405a6bbede779dcf952"
+    },
+    {
+      "bytes": 142268,
+      "record": {
+        "artifacts": {
+          "LongFrom10240To12288.lean": "e511474d4d132c2804e866e8b45529e5a9adbc9941aa9ef45e12ee8211014108",
+          "LongFrom10240To12288.log": "47e4d094abbe3dc12512d2d07b486f47a7e08c51d75f81ad26294745c5bb6c19",
+          "LongFrom10240To12288.olean": "8e23ec6fd505ef47df4ec296717ec5aaf8dacf0c125550a77f2982f21e6b98c2",
+          "left.txt": "6c3186e9cb8e74dc94e8fda5946d0897a2c556613b287f419d92a47668f9a9e4",
+          "right.txt": "00418e5ef0b6fb98a3e0122b8641eada17d937cfc28eaf8d2dd326298341cd8f"
+        },
+        "children": [
+          "LongFrom10240To10368",
+          "LongFrom10368To10496",
+          "LongFrom10496To10624",
+          "LongFrom10624To10752",
+          "LongFrom10752To10880",
+          "LongFrom10880To11008",
+          "LongFrom11008To11136",
+          "LongFrom11136To11264",
+          "LongFrom11264To11392",
+          "LongFrom11392To11520",
+          "LongFrom11520To11648",
+          "LongFrom11648To11776",
+          "LongFrom11776To11904",
+          "LongFrom11904To12032",
+          "LongFrom12032To12160",
+          "LongFrom12160To12288"
+        ],
+        "name": "LongFrom10240To12288",
+        "plan": "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af",
+        "stats": {
+          "cpu": 0.3223,
+          "scratch_bytes": 803116,
+          "wall": 0.3413,
+          "worker_peak_KiB": 323416
+        },
+        "steps": 2069
+      },
+      "sha256": "73397a621089b80b6253d9d8b5509b2b4ede816deb8741f3b253d78970e9f284"
+    },
+    {
+      "bytes": 142076,
+      "record": {
+        "artifacts": {
+          "LongFrom12288To14336.lean": "dba85d2f1fb84101a9abc5cfe25622ea7743fae6a1158f399c49c0fdd64b83c8",
+          "LongFrom12288To14336.log": "288c61d0de86767204abcf135652d42560c0927927edce8d10f4e4c1fc40dbf6",
+          "LongFrom12288To14336.olean": "ef3397e6526e5167d2c47f139ef5080428e5b1bd5924cdfbc1dac65a920a9d4e",
+          "left.txt": "00418e5ef0b6fb98a3e0122b8641eada17d937cfc28eaf8d2dd326298341cd8f",
+          "right.txt": "685d1b61390841d30372405e2517c7e5e2efd0e09845acdd260b07f15c02ea4a"
+        },
+        "children": [
+          "LongFrom12288To12416",
+          "LongFrom12416To12544",
+          "LongFrom12544To12672",
+          "LongFrom12672To12800",
+          "LongFrom12800To12928",
+          "LongFrom12928To13056",
+          "LongFrom13056To13184",
+          "LongFrom13184To13312",
+          "LongFrom13312To13440",
+          "LongFrom13440To13568",
+          "LongFrom13568To13696",
+          "LongFrom13696To13824",
+          "LongFrom13824To13952",
+          "LongFrom13952To14080",
+          "LongFrom14080To14208",
+          "LongFrom14208To14336"
+        ],
+        "name": "LongFrom12288To14336",
+        "plan": "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af",
+        "stats": {
+          "cpu": 0.9985,
+          "scratch_bytes": 803180,
+          "wall": 1.1613,
+          "worker_peak_KiB": 307344
+        },
+        "steps": 2072
+      },
+      "sha256": "f37e0e9c7bcfd4dfe3e4ba7c82bf927d92394d166c0b203f7913fecf9e4144bd"
+    },
+    {
+      "bytes": 142116,
+      "record": {
+        "artifacts": {
+          "LongFrom14336To16384.lean": "d7a9ab965b90f7c560d53511113ffde491206eac2e8b55d57b68ee34537f503e",
+          "LongFrom14336To16384.log": "de5d0de57878f318ab235c82cf2960b34a86aecff404f51346c8891a1b87295c",
+          "LongFrom14336To16384.olean": "2b5fc288d32cdf932c89c9a4aad7b3941e663190d1d0a96dc42f3b27ee5368df",
+          "left.txt": "685d1b61390841d30372405e2517c7e5e2efd0e09845acdd260b07f15c02ea4a",
+          "right.txt": "d6662af594b0639d4fea7ed91c54e7184b75807f8076e0174daea065e2b7f8f5"
+        },
+        "children": [
+          "LongFrom14336To14464",
+          "LongFrom14464To14592",
+          "LongFrom14592To14720",
+          "LongFrom14720To14848",
+          "LongFrom14848To14976",
+          "LongFrom14976To15104",
+          "LongFrom15104To15232",
+          "LongFrom15232To15360",
+          "LongFrom15360To15488",
+          "LongFrom15488To15616",
+          "LongFrom15616To15744",
+          "LongFrom15744To15872",
+          "LongFrom15872To16000",
+          "LongFrom16000To16128",
+          "LongFrom16128To16256",
+          "LongFrom16256To16384"
+        ],
+        "name": "LongFrom14336To16384",
+        "plan": "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af",
+        "stats": {
+          "cpu": 0.4421,
+          "scratch_bytes": 803116,
+          "wall": 0.5231,
+          "worker_peak_KiB": 315540
+        },
+        "steps": 2069
+      },
+      "sha256": "53e4fcab2b7fbe05920dfd14a50cfb6dbc90ea2f396740073bbaa8e3f15bb54f"
+    },
+    {
+      "bytes": 141980,
+      "record": {
+        "artifacts": {
+          "LongFrom16384To18432.lean": "520092f3a5130949c58c37c3f4df884155fc6ec3952ab9748838540bef8fda56",
+          "LongFrom16384To18432.log": "7c58e9fcc2c9256ad2427665dc7059dcc6f4744b126503009fa7d7aaa77a029b",
+          "LongFrom16384To18432.olean": "59551921f0fc772f103101b4e75a253f00dad489d6708cb24edf77df5feccd11",
+          "left.txt": "d6662af594b0639d4fea7ed91c54e7184b75807f8076e0174daea065e2b7f8f5",
+          "right.txt": "dfc5444222ebfbcf9d2c20f0b8d6ff67863a76a58b62fe0008643df098e8a734"
+        },
+        "children": [
+          "LongFrom16384To16512",
+          "LongFrom16512To16640",
+          "LongFrom16640To16768",
+          "LongFrom16768To16896",
+          "LongFrom16896To17024",
+          "LongFrom17024To17152",
+          "LongFrom17152To17280",
+          "LongFrom17280To17408",
+          "LongFrom17408To17536",
+          "LongFrom17536To17664",
+          "LongFrom17664To17792",
+          "LongFrom17792To17920",
+          "LongFrom17920To18048",
+          "LongFrom18048To18176",
+          "LongFrom18176To18304",
+          "LongFrom18304To18432"
+        ],
+        "name": "LongFrom16384To18432",
+        "plan": "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af",
+        "stats": {
+          "cpu": 0.6286,
+          "scratch_bytes": 803052,
+          "wall": 0.7795,
+          "worker_peak_KiB": 313424
+        },
+        "steps": 2071
+      },
+      "sha256": "5313b1ed8b9714cc07fa45e3c5eba26574eaa50f64b60896578aa8e66ba79516"
+    },
+    {
+      "bytes": 142212,
+      "record": {
+        "artifacts": {
+          "LongFrom18432To20480.lean": "a123551843c5d70e331a69b91583f4648876bb59c438395f03260c56eacc9cd1",
+          "LongFrom18432To20480.log": "6168d3d4c06c9482f74f6e88315b7756f62a3d841fa2f20446a4e6a46151bf97",
+          "LongFrom18432To20480.olean": "a5beb6b73282a48528a5d9e0cce289c1caa805e1ef3df58cbe5857e3bce58d65",
+          "left.txt": "dfc5444222ebfbcf9d2c20f0b8d6ff67863a76a58b62fe0008643df098e8a734",
+          "right.txt": "15070d1f0650f7483263351a40a615030ea44c0e11c4547e20d145597587c7f0"
+        },
+        "children": [
+          "LongFrom18432To18560",
+          "LongFrom18560To18688",
+          "LongFrom18688To18816",
+          "LongFrom18816To18944",
+          "LongFrom18944To19072",
+          "LongFrom19072To19200",
+          "LongFrom19200To19328",
+          "LongFrom19328To19456",
+          "LongFrom19456To19584",
+          "LongFrom19584To19712",
+          "LongFrom19712To19840",
+          "LongFrom19840To19968",
+          "LongFrom19968To20096",
+          "LongFrom20096To20224",
+          "LongFrom20224To20352",
+          "LongFrom20352To20480"
+        ],
+        "name": "LongFrom18432To20480",
+        "plan": "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af",
+        "stats": {
+          "cpu": 0.7482,
+          "scratch_bytes": 803052,
+          "wall": 0.8767,
+          "worker_peak_KiB": 308368
+        },
+        "steps": 2074
+      },
+      "sha256": "ed03a843270ac09e33fa720b866753a88430efaaf6541fdc6efcabb100a9e519"
+    },
+    {
+      "bytes": 142168,
+      "record": {
+        "artifacts": {
+          "LongFrom20480To22528.lean": "9f90c28a87de073edf5d7254210f7ae25487bf9cb392a7cbc858d1388d3d4bf7",
+          "LongFrom20480To22528.log": "b7220925a6f4716de30d388f50f2189329cba1a706ce3da75f6427154b1a7ead",
+          "LongFrom20480To22528.olean": "a446607ca544e1c93827e4e865bcfabc8b118f7819c8de8a07d0c7b1910c55e7",
+          "left.txt": "15070d1f0650f7483263351a40a615030ea44c0e11c4547e20d145597587c7f0",
+          "right.txt": "873ed198eeb087ac4b2220e3d9cbc42bb14003ca4293668dfe962f04aaa82859"
+        },
+        "children": [
+          "LongFrom20480To20608",
+          "LongFrom20608To20736",
+          "LongFrom20736To20864",
+          "LongFrom20864To20992",
+          "LongFrom20992To21120",
+          "LongFrom21120To21248",
+          "LongFrom21248To21376",
+          "LongFrom21376To21504",
+          "LongFrom21504To21632",
+          "LongFrom21632To21760",
+          "LongFrom21760To21888",
+          "LongFrom21888To22016",
+          "LongFrom22016To22144",
+          "LongFrom22144To22272",
+          "LongFrom22272To22400",
+          "LongFrom22400To22528"
+        ],
+        "name": "LongFrom20480To22528",
+        "plan": "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af",
+        "stats": {
+          "cpu": 0.3211,
+          "scratch_bytes": 802860,
+          "wall": 0.3636,
+          "worker_peak_KiB": 323156
+        },
+        "steps": 2069
+      },
+      "sha256": "757d0d7866da8fdc6ae660f04a3081f3e591f1024c289dde584110dc88dc70fa"
+    },
+    {
+      "bytes": 142480,
+      "record": {
+        "artifacts": {
+          "LongFrom22528To24576.lean": "ed1ecd00a3c64b1bf1fdd9b07d0e958bc5e5b297ef6603898f5e02207fd94895",
+          "LongFrom22528To24576.log": "1ae19c117a8722d5811aa75601faa98e9194ef99cc73006e6e427834ee652bc2",
+          "LongFrom22528To24576.olean": "a906b82ca77d32f87c3037d4b91e03fdbd972408a9615353848cdd5550554a5b",
+          "left.txt": "873ed198eeb087ac4b2220e3d9cbc42bb14003ca4293668dfe962f04aaa82859",
+          "right.txt": "a20fa15db20b645edbcae5a09f60853121e8192c7db5581867fd3983deba0fee"
+        },
+        "children": [
+          "LongFrom22528To22656",
+          "LongFrom22656To22784",
+          "LongFrom22784To22912",
+          "LongFrom22912To23040",
+          "LongFrom23040To23168",
+          "LongFrom23168To23296",
+          "LongFrom23296To23424",
+          "LongFrom23424To23552",
+          "LongFrom23552To23680",
+          "LongFrom23680To23808",
+          "LongFrom23808To23936",
+          "LongFrom23936To24064",
+          "LongFrom24064To24192",
+          "LongFrom24192To24320",
+          "LongFrom24320To24448",
+          "LongFrom24448To24576"
+        ],
+        "name": "LongFrom22528To24576",
+        "plan": "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af",
+        "stats": {
+          "cpu": 0.594,
+          "scratch_bytes": 803180,
+          "wall": 0.7113,
+          "worker_peak_KiB": 317124
+        },
+        "steps": 2070
+      },
+      "sha256": "fe8c302f017ff5304c04675d68d53b987310a7970bab1d943917bb73bc32b3c4"
+    },
+    {
+      "bytes": 142608,
+      "record": {
+        "artifacts": {
+          "LongFrom24576To26624.lean": "56811ac06513dde7658e35ebd627843e4076dc6e4e159032c6a82ebf59dff54f",
+          "LongFrom24576To26624.log": "c199485060f0ee7ed10334efa9676016765f9ab9b4019df26fa11fb856e21219",
+          "LongFrom24576To26624.olean": "daaa6d9f76af4c09d3704ab7db8540b87fd2cf9963c6cb3b9dbfe41353734769",
+          "left.txt": "a20fa15db20b645edbcae5a09f60853121e8192c7db5581867fd3983deba0fee",
+          "right.txt": "d1aa0db7bda9c12eee8c978013ca49aac76cbef8977674f85ec0964680d599a5"
+        },
+        "children": [
+          "LongFrom24576To24704",
+          "LongFrom24704To24832",
+          "LongFrom24832To24960",
+          "LongFrom24960To25088",
+          "LongFrom25088To25216",
+          "LongFrom25216To25344",
+          "LongFrom25344To25472",
+          "LongFrom25472To25600",
+          "LongFrom25600To25728",
+          "LongFrom25728To25856",
+          "LongFrom25856To25984",
+          "LongFrom25984To26112",
+          "LongFrom26112To26240",
+          "LongFrom26240To26368",
+          "LongFrom26368To26496",
+          "LongFrom26496To26624"
+        ],
+        "name": "LongFrom24576To26624",
+        "plan": "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af",
+        "stats": {
+          "cpu": 0.3017,
+          "scratch_bytes": 803244,
+          "wall": 0.3383,
+          "worker_peak_KiB": 323928
+        },
+        "steps": 2069
+      },
+      "sha256": "97502d69be9fe079e88bc36584e92cc024600ff9d931b1f6135433e951d5decf"
+    },
+    {
+      "bytes": 142484,
+      "record": {
+        "artifacts": {
+          "LongFrom26624To28672.lean": "c62eaff3a0ceaa9c32e99b526610edbe6b5026766930cda37de30deb00f50f88",
+          "LongFrom26624To28672.log": "79d9911a329c9aef93c3280b0f5455316711d31068e74e7edf3ed8ed8735e8c0",
+          "LongFrom26624To28672.olean": "82b03cca8b9274cc846d272f422924e84e3359a43be062782b3a16e4e5968714",
+          "left.txt": "d1aa0db7bda9c12eee8c978013ca49aac76cbef8977674f85ec0964680d599a5",
+          "right.txt": "83f7f5a3824ac7be61e5d06b3372d1ec83bab608dc06484dae5269b3795b49f2"
+        },
+        "children": [
+          "LongFrom26624To26752",
+          "LongFrom26752To26880",
+          "LongFrom26880To27008",
+          "LongFrom27008To27136",
+          "LongFrom27136To27264",
+          "LongFrom27264To27392",
+          "LongFrom27392To27520",
+          "LongFrom27520To27648",
+          "LongFrom27648To27776",
+          "LongFrom27776To27904",
+          "LongFrom27904To28032",
+          "LongFrom28032To28160",
+          "LongFrom28160To28288",
+          "LongFrom28288To28416",
+          "LongFrom28416To28544",
+          "LongFrom28544To28672"
+        ],
+        "name": "LongFrom26624To28672",
+        "plan": "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af",
+        "stats": {
+          "cpu": 0.4031,
+          "scratch_bytes": 803052,
+          "wall": 0.488,
+          "worker_peak_KiB": 318352
+        },
+        "steps": 2071
+      },
+      "sha256": "44c259ecb28dff94e51afdf79f1be36b4f0821ee4331ff0c56613fdad5309c28"
+    },
+    {
+      "bytes": 142540,
+      "record": {
+        "artifacts": {
+          "LongFrom28672To30720.lean": "fe0b5c774501badb33bc46c795dd885ab1c9be17452725edb039b8f3b378d61e",
+          "LongFrom28672To30720.log": "2e46220ed262e33eeda8849e0a4fe270ed7fe07fb01b3111c8850d2bf65329b0",
+          "LongFrom28672To30720.olean": "582e6d4dbf8353aae84cfab1d9bf338bd2bd0c8f04fc9b7c9c897b3912dc5cab",
+          "left.txt": "83f7f5a3824ac7be61e5d06b3372d1ec83bab608dc06484dae5269b3795b49f2",
+          "right.txt": "c4c3653e24a90e1d31f8647f0c039e929a2d2319dcd1be4a91d57b82b80c5d08"
+        },
+        "children": [
+          "LongFrom28672To28800",
+          "LongFrom28800To28928",
+          "LongFrom28928To29056",
+          "LongFrom29056To29184",
+          "LongFrom29184To29312",
+          "LongFrom29312To29440",
+          "LongFrom29440To29568",
+          "LongFrom29568To29696",
+          "LongFrom29696To29824",
+          "LongFrom29824To29952",
+          "LongFrom29952To30080",
+          "LongFrom30080To30208",
+          "LongFrom30208To30336",
+          "LongFrom30336To30464",
+          "LongFrom30464To30592",
+          "LongFrom30592To30720"
+        ],
+        "name": "LongFrom28672To30720",
+        "plan": "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af",
+        "stats": {
+          "cpu": 0.9712,
+          "scratch_bytes": 802988,
+          "wall": 1.1899,
+          "worker_peak_KiB": 308816
+        },
+        "steps": 2073
+      },
+      "sha256": "4693936f3417d2c2d4e8c179a68d0791e0e2116bacefbe112a432221bba28b6b"
+    }
+  ],
+  "plan": "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af",
+  "processor": "AMD Ryzen 7 7700 8-Core Processor"
+}

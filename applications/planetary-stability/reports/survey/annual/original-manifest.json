@@ -1,0 +1,15 @@
+{
+  "annual": "2b11ca021fca26bdcb8dbdbcb14a21d2aa1c5523180ddf4e702dea8d866cf9e8",
+  "common": "e0ddcd96664197815ef22be085ca412465855e0c1071daa20cef62450e387b62",
+  "driver": "6c120f1b7a4e556f3bf22d6cfc8b7ae2bd9e59fcf7becd549f8f780f3b321ce6",
+  "driver_sha": "9ebc158e9a52a6fa3807a3a1f020e2e035729fc2488ea441ac46fb43c2f02366",
+  "engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459",
+  "group": 2500,
+  "parts": "0bdc0f44e0ed53a2e021b8270a66926b6063a8c523e47d7d26a8162cae524c0b",
+  "records": 1000001,
+  "rules": "5d335bedd29d228c838793168648f703daaf9ec6298a8fab5fb8fb9d34fe05b3",
+  "source": "67c6c1743fbaba48786cdafce554d14813924e991a9f8ebbdf297a9b11766e9e",
+  "tools": "9d2e63507c9b366d34af309ac99d23dd7a32a92fb11a1051d4ba78013cea7e90",
+  "width": 1,
+  "years": 1000000
+}

@@ -1,0 +1,23 @@
+module
+public import LocalChange
+import Mathlib.Tactic.NormNum
+import LongFrom19199872To19200000
+import LongFrom19200000To19200128
+
+public section
+namespace LocalTransfer
+open SS9 SS9L
+
+@[expose] noncomputable def origin : State 3 := localInitial (decode (include_str "left.txt"))
+
+theorem nearby (x₀ : State 3) (box : ‖x₀ - origin‖ ≤ 1/10^32) : Size.Detailed x₀ 2 := by
+  have H := Restart.detailed LongFrom19199872To19200000.valid LongFrom19200000To19200128.valid rfl rfl rfl (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem at_origin : Size.Detailed origin 2 := nearby origin (by simp)
+
+#print axioms nearby
+#print axioms at_origin
+end LocalTransfer
+end

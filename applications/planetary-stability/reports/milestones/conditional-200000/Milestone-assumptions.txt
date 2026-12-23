@@ -1,0 +1,2 @@
+'Milestone.ofParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Milestone.ofYears' depends on axioms: [propext, Classical.choice, Quot.sound]

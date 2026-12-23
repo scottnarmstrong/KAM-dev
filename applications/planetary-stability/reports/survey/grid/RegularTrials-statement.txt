@@ -1,0 +1,28 @@
+module
+public import RegularTrials0
+public import RegularTrials1
+public import RegularTrials2
+public import RegularTrials3
+public section
+namespace RegularTrials
+open SS9L.Trial
+
+@[expose] def rows : List Entry := (List.append (List.append RegularTrials0.rows RegularTrials1.rows) (List.append RegularTrials2.rows RegularTrials3.rows))
+
+theorem valid : Grid rows 19200000 201 :=
+  (Grid.append (Grid.append RegularTrials0.valid RegularTrials1.valid) (Grid.append RegularTrials2.valid RegularTrials3.valid))
+
+theorem nearby (e : Entry) (he : e ∈ rows) : Safe e := valid.toTested.orbit e he
+
+theorem nominal (e : Entry) (he : e ∈ rows) :
+    SS9L.Size.Detailed (initial e) (1/128) := valid.toTested.nominal he
+
+theorem coverage (i : Nat) (hi : i < 201) :
+    ∃ a ∈ rows, a.1 = 19200000+32000*i ∧ Safe a := valid.covers _ hi
+
+#print axioms valid
+#print axioms nearby
+#print axioms nominal
+#print axioms coverage
+end RegularTrials
+end

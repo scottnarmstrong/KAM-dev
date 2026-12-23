@@ -1,0 +1,44 @@
+[
+  {
+    "plans": [
+      "116bf8e57828ddbfde7e1b8b7bc6ca25cab5b7c9b63d9dc5104508fe2f5e0d4f"
+    ],
+    "steps": 130,
+    "start": 122764928,
+    "stop": 122765056,
+    "origin": "LocalCertified.origin",
+    "years": 1,
+    "native_decisions": 1,
+    "theorems": [
+      "LocalCertified.nearby",
+      "LocalCertified.at_origin"
+    ],
+    "import_stats": {
+      "cpu": 3.6025,
+      "wall": 3.9275
+    },
+    "axioms": "689fc431fcd5a0ae46accc310599d59117c480076f4f9a1108fee3eacfc55f52",
+    "olean": "689db29b62729f80c40cdd72a3ea041929181a5b85636940693fdaa478faa22d"
+  },
+  {
+    "plans": [
+      "116bf8e57828ddbfde7e1b8b7bc6ca25cab5b7c9b63d9dc5104508fe2f5e0d4f"
+    ],
+    "steps": 130,
+    "start": 122764928,
+    "stop": 122765056,
+    "origin": "LocalCertified.origin",
+    "years": 1,
+    "native_decisions": 1,
+    "theorems": [
+      "LocalCertified.nearby",
+      "LocalCertified.at_origin"
+    ],
+    "import_stats": {
+      "cpu": 1.9176,
+      "wall": 2.1527
+    },
+    "axioms": "689fc431fcd5a0ae46accc310599d59117c480076f4f9a1108fee3eacfc55f52",
+    "olean": "689db29b62729f80c40cdd72a3ea041929181a5b85636940693fdaa478faa22d"
+  }
+]

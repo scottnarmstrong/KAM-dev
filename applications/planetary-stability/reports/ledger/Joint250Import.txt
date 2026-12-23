@@ -1,0 +1,23 @@
+'SS9.Log.Joint250.first' does not depend on any axioms
+'SS9.Log.Joint250.second' does not depend on any axioms
+'SS9.Log.Joint250.complete' does not depend on any axioms
+'SS9.Log.Joint250.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS9.Log.Joint250.lengths' does not depend on any axioms
+'SS9.Log.Joint250.limits' does not depend on any axioms
+'SS9.Log.Joint250.matrices' does not depend on any axioms
+'SS9.Log.Joint250.forward' depends on axioms: [propext]
+'SS9.Log.Joint250.ready' depends on axioms: [propext]
+'SS9.Log.Joint250.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS9.Log.Joint250.epoch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS9.Log.Joint250.neptune_pluto' depends on axioms: [propext, Classical.choice, Quot.sound]
+SS9.Log.Joint250.epoch {z w : SS9.Log.Stream}
+  (left : ∀ (r : SS9.Log.Block), SS9.Log.Book.contains r SS9.Log.Joint250.early → SS9.Log.Window.Input z r)
+  (right : ∀ (r : SS9.Log.Block), SS9.Log.Book.contains r SS9.Log.Joint250.later → SS9.Log.Window.Input w r)
+  (common : SS9.Log.Window.Interface z w 19355898) : SS9.Log.Joint250.distances.Motion SS9.initial 250000
+SS9.Log.Joint250.motion {z w : SS9.Log.Stream}
+  (left : ∀ (r : SS9.Log.Block), SS9.Log.Book.contains r SS9.Log.Joint250.early → SS9.Log.Window.Input z r)
+  (right : ∀ (r : SS9.Log.Block), SS9.Log.Book.contains r SS9.Log.Joint250.later → SS9.Log.Window.Input w r)
+  (common : SS9.Log.Window.Interface z w 19355898) (x₀ : SS9.State 3) (box : ‖x₀ - SS9.initial‖ ≤ 1 / 10 ^ 32) :
+  SS9.Log.Joint250.distances.Motion x₀ 250000
+SS9.Log.Joint250.neptune_pluto {q : SS9.Configuration 3} (h : SS9.Log.Joint250.distances.During q) :
+  17259420 / 10 ^ 6 < SS9.Edge.len (q 7 - q 8) ∧ SS9.Edge.len (q 7 - q 8) < 79240516 / 10 ^ 6

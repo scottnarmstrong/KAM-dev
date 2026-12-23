@@ -1,0 +1,6 @@
+'OrderComparison.checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ passed._native.native_decide.ax_1_1]
+'OrderComparison.times' depends on axioms: [propext, Classical.choice, Quot.sound, passed._native.native_decide.ax_1_1]
+'OrderComparison.years' depends on axioms: [propext, Classical.choice, Quot.sound, passed._native.native_decide.ax_1_1]

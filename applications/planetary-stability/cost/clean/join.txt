@@ -1,0 +1,1 @@
+LongFrom0To2048 2064 {"cpu": 0.3008, "wall": 0.3214, "worker_peak_KiB": 314352, "scratch_bytes": 806637}

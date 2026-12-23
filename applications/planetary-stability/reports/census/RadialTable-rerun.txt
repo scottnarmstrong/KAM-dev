@@ -1,0 +1,93 @@
+module
+public import RadiiFrom0To25000
+public import RadiiFrom25000To50000
+public import RadiiFrom50000To75000
+public import RadiiFrom75000To100000
+public import RadiiFrom100000To125000
+public import RadiiFrom125000To150000
+public import RadiiFrom150000To175000
+public import RadiiFrom175000To200000
+public import RadiiFrom200000To225000
+public import RadiiFrom225000To250000
+public import RadiiFrom250000To275000
+public import RadiiFrom275000To300000
+public import RadiiFrom300000To325000
+public import RadiiFrom325000To350000
+public import RadiiFrom350000To375000
+public import RadiiFrom375000To400000
+public import RadiiFrom400000To425000
+public import RadiiFrom425000To450000
+public import RadiiFrom450000To475000
+public import RadiiFrom475000To500000
+public import RadiiFrom500000To525000
+public import RadiiFrom525000To550000
+public import RadiiFrom550000To575000
+public import RadiiFrom575000To600000
+public import RadiiFrom600000To625000
+public import RadiiFrom625000To650000
+public import RadiiFrom650000To675000
+public import RadiiFrom675000To700000
+public import RadiiFrom700000To725000
+public import RadiiFrom725000To750000
+public import RadiiFrom750000To775000
+public import RadiiFrom775000To800000
+public import RadiiFrom800000To825000
+public import RadiiFrom825000To850000
+public import RadiiFrom850000To875000
+public import RadiiFrom875000To900000
+public import RadiiFrom900000To925000
+public import RadiiFrom925000To950000
+public import RadiiFrom950000To975000
+public import RadiiFrom975000To1000000
+
+public section
+noncomputable section
+namespace RadialTable
+open SS9 SS9.Bands SS9.ExtendedAxis Set
+open SS9L SS9L.Two SS9L.Census
+open SS9L.Recorded (Table stack)
+
+private def boundary (x : ByteArray) : ℕ → ℕ :=
+  fun i ↦ SS9L.Recorded.take x (11*i) 11 0
+
+private structure Piece (a : Table) (k m s : ℕ) (u v : ByteArray) : Prop where
+  proof : Verified a k m s
+  left : a 0 = boundary u
+  right : a m = boundary v
+
+variable {a b : Table} {k m n s t : ℕ} {u v w d : ByteArray}
+
+private theorem piece (h : Verified (SS9L.Census.read m u d v) k m s) :
+    Piece (SS9L.Census.read m u d v) k m s u v := by
+  refine ⟨h, rfl, ?_⟩
+  funext j
+  unfold SS9L.Census.read boundary
+  rw [ite_eq_right (Nat.ne_of_gt h.positive), ite_eq_left (Eq.refl m)]
+
+private theorem combine (x : Piece a k m s u v) (y : Piece b (k+m) n t v w) :
+    Piece (stack a b m) k (m+n) (s+t) u w := by
+  have mid := x.right.trans y.left.symm
+  exact ⟨x.proof.join y.proof mid, (left_at mid (Nat.zero_le _)).trans x.left,
+    (right_at a b m n).trans y.right⟩
+
+
+@[expose] def rows : Table := (stack (stack (stack (stack (stack RadiiFrom0To25000.rows RadiiFrom25000To50000.rows 25000) (stack RadiiFrom50000To75000.rows (stack RadiiFrom75000To100000.rows RadiiFrom100000To125000.rows 25000) 25000) 50000) (stack (stack RadiiFrom125000To150000.rows RadiiFrom150000To175000.rows 25000) (stack RadiiFrom175000To200000.rows (stack RadiiFrom200000To225000.rows RadiiFrom225000To250000.rows 25000) 25000) 50000) 125000) (stack (stack (stack RadiiFrom250000To275000.rows RadiiFrom275000To300000.rows 25000) (stack RadiiFrom300000To325000.rows (stack RadiiFrom325000To350000.rows RadiiFrom350000To375000.rows 25000) 25000) 50000) (stack (stack RadiiFrom375000To400000.rows RadiiFrom400000To425000.rows 25000) (stack RadiiFrom425000To450000.rows (stack RadiiFrom450000To475000.rows RadiiFrom475000To500000.rows 25000) 25000) 50000) 125000) 250000) (stack (stack (stack (stack RadiiFrom500000To525000.rows RadiiFrom525000To550000.rows 25000) (stack RadiiFrom550000To575000.rows (stack RadiiFrom575000To600000.rows RadiiFrom600000To625000.rows 25000) 25000) 50000) (stack (stack RadiiFrom625000To650000.rows RadiiFrom650000To675000.rows 25000) (stack RadiiFrom675000To700000.rows (stack RadiiFrom700000To725000.rows RadiiFrom725000To750000.rows 25000) 25000) 50000) 125000) (stack (stack (stack RadiiFrom750000To775000.rows RadiiFrom775000To800000.rows 25000) (stack RadiiFrom800000To825000.rows (stack RadiiFrom825000To850000.rows RadiiFrom850000To875000.rows 25000) 25000) 50000) (stack (stack RadiiFrom875000To900000.rows RadiiFrom900000To925000.rows 25000) (stack RadiiFrom925000To950000.rows (stack RadiiFrom950000To975000.rows RadiiFrom975000To1000000.rows 25000) 25000) 50000) 125000) 250000) 500000)
+
+theorem verified : Verified rows 0 1000000 4212 :=
+  (combine (combine (combine (combine (combine (piece RadiiFrom0To25000.valid) (piece RadiiFrom25000To50000.valid)) (combine (piece RadiiFrom50000To75000.valid) (combine (piece RadiiFrom75000To100000.valid) (piece RadiiFrom100000To125000.valid)))) (combine (combine (piece RadiiFrom125000To150000.valid) (piece RadiiFrom150000To175000.valid)) (combine (piece RadiiFrom175000To200000.valid) (combine (piece RadiiFrom200000To225000.valid) (piece RadiiFrom225000To250000.valid))))) (combine (combine (combine (piece RadiiFrom250000To275000.valid) (piece RadiiFrom275000To300000.valid)) (combine (piece RadiiFrom300000To325000.valid) (combine (piece RadiiFrom325000To350000.valid) (piece RadiiFrom350000To375000.valid)))) (combine (combine (piece RadiiFrom375000To400000.valid) (piece RadiiFrom400000To425000.valid)) (combine (piece RadiiFrom425000To450000.valid) (combine (piece RadiiFrom450000To475000.valid) (piece RadiiFrom475000To500000.valid)))))) (combine (combine (combine (combine (piece RadiiFrom500000To525000.valid) (piece RadiiFrom525000To550000.valid)) (combine (piece RadiiFrom550000To575000.valid) (combine (piece RadiiFrom575000To600000.valid) (piece RadiiFrom600000To625000.valid)))) (combine (combine (piece RadiiFrom625000To650000.valid) (piece RadiiFrom650000To675000.valid)) (combine (piece RadiiFrom675000To700000.valid) (combine (piece RadiiFrom700000To725000.valid) (piece RadiiFrom725000To750000.valid))))) (combine (combine (combine (piece RadiiFrom750000To775000.valid) (piece RadiiFrom775000To800000.valid)) (combine (piece RadiiFrom800000To825000.valid) (combine (piece RadiiFrom825000To850000.valid) (piece RadiiFrom850000To875000.valid)))) (combine (combine (piece RadiiFrom875000To900000.valid) (piece RadiiFrom900000To925000.valid)) (combine (piece RadiiFrom925000To950000.valid) (combine (piece RadiiFrom950000To975000.valid) (piece RadiiFrom975000To1000000.valid))))))).proof
+
+theorem annual_count : counted rows 0 1000000 = 4212 := verified.number
+
+theorem consequence {u : ℝ → State 3} (ode : Follows acceleration u 0 1000000)
+    (safe : ∀ t ∈ Icc (0:ℝ) 1000000, InBands (u t).1)
+    (axes : ∀ t ∈ Icc (0:ℝ) 1000000, Within (u t))
+    (near : ∀ i : ℕ, i ≤ 1000000 → Matches (observation (rows i)) (radial u i) (radialSpeed u i)) :
+    Count (radial u) (radialSpeed u) 0 1000000 4212 := by
+  exact verified.physical ode safe axes near
+
+#print axioms verified
+#print axioms annual_count
+#print axioms consequence
+end RadialTable
+end
+end

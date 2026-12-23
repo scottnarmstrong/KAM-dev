@@ -8,15 +8,11 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
-from cost import estimate as c
+from checks import edge, inverses, ledger, minimum, stress, survey, systems, trials
+from checks.common import DATA, assumptions, c, check, record
+from cost import basis, blocks, boundary, generator, joins, replay, steps
+from million.view import verify as viewer
 from src import model
-
-DATA = BASE / "reports"
-check = c.require
-
-
-def record(name):
-    return c.read(DATA / (name + ".json"))
 
 
 def manifest():
@@ -28,24 +24,11 @@ def manifest():
         check(not f.is_symlink() and f.is_file() and c.digest(f) == sha, f"changed {rel}")
         entries[rel] = sha
     for folder in ("reports", "inputs", "cost/measurements", "cost/calendar", "cost/rebuild",
-                   "million/seeds"):
+                   "cost/clean", "cost/generator", "cost/joins", "cost/early", "cost/replay", "cost/late", "million/seeds"):
         for f in (BASE / folder).rglob("*"):
             if f.is_file() and f.suffix != ".md":
                 check(f.relative_to(BASE).as_posix() in entries, f"unlisted {f.name}")
     print(f"PASS  {len(entries)} hashes, including timing and theorem records")
-
-
-def assumptions(name, expected_targets, prefix, count, ticks, field="passed", first=0):
-    raw = (DATA / name).read_text()
-    expected = {"propext", "Classical.choice", "Quot.sound"}
-    for i in range(count):
-        m = f"{prefix}From{first+i*ticks}To{first+(i+1)*ticks}"
-        expected.add(f"_private.{m}.0.{m}.{field}._native.native_decide.ax_1_1")
-    reports = re.findall(r"'([\w.]+)' depends on axioms:\s*\[([^\]]*)\]", raw)
-    check([target for target, _ in reports] == expected_targets, f"{name} declarations")
-    for target, raw_names in reports:
-        names = [word.strip() for word in raw_names.split(",")]
-        check(len(names) == len(expected) and set(names) == expected, f"{target} assumptions")
 
 
 def solar():
@@ -177,16 +160,46 @@ def numerical():
 
 def repeat_pilot():
     from cost import calibrate as m
-    folder = BASE/"cost/rebuild"
-    times = m.validate(folder)
-    same = m.compare_witnesses(folder)
-    check(all(value==25 for value in same.values()), "different annual proofs")
-    check(all(row["identical"] for row in c.read(folder/"programs.json")["programs"].values()),
-          "rebuilt program identities")
-    check(c.read(folder/"result.json")["artifacts"] == c.read(c.DATA/"record.json")["artifacts"],
-          "rebuilt final theorem artifacts")
-    trial = m.recalculate(times,128,0,200000)["projection"]
-    print(f"PASS  rebuilt 25-year pilot, {trial['cpu_hours']:,.3f} projected CPU-hours at its rates")
+    prices = basis.verify()
+    for name in ("measurements","rebuild","clean"):
+        times = c.measurements() if name=="measurements" else m.validate(c.BASE/name)
+        result = c.estimate(dict(c.measurements(),**times))
+        terms = {k:round(v*basis.PER_HOUR) for k,v in result["cpu_by_component"].items()}
+        check(prices[name]["component_cs"]==terms and
+              prices[name]["total_cs"]==sum(terms.values()),"independent cost calculation")
+    print("PASS  independent worker, replay, join and serial costs in centiseconds for three pilots")
+    old = c.read(c.DATA/"engine.json")
+    engines = {}
+    for trial in ["rebuild","clean"]:
+        folder = BASE/"cost"/trial
+        times = m.validate(folder)
+        same = m.compare_witnesses(folder)
+        check(all(value==25 for value in same.values()), "different annual proofs")
+        engines[trial] = inventory = c.read(folder/"engine.json")
+        program = c.read(folder/"programs.json")
+        check(c.digest(folder/"engine.json")==program["engine"] and
+              old["environment"]==program["environment"]==inventory["environment"],
+              "engine environment")
+        for key,row in program["programs"].items():
+            f = "formal/build/million/"+key
+            check(row["identical"] and inventory["files"][f]==row["sha256"]==
+                  old["files"][f]==row["original"],"rebuilt program identities")
+        check(c.read(folder/"result.json")["artifacts"] == c.read(c.DATA/"record.json")["artifacts"],
+              "rebuilt final theorem artifacts")
+        q = m.recalculate(times,128,0,200000)["projection"]
+        print(f"PASS  {trial} 25-year pilot, {q['cpu_hours']:,.3f} projected CPU-hours at its rates")
+    files = engines["clean"]["files"]
+    objects = {k:v for k,v in files.items() if k.endswith(".olean")}
+    sources = {k:v for k,v in files.items() if k.endswith(".lean")}
+    check(len(sources)==len(objects)==126
+          and all(c.digest(BASE/k.replace("formal/build/million/SS9L/","formal/SS9L/"))==v
+                  for k,v in sources.items())
+          and all(engines["rebuild"]["files"][k]==v for k,v in objects.items()),
+          "rebuilt solar modules")
+    previous = {k:v for k,v in old["files"].items() if k.endswith(".olean")}
+    changed = {k for k in previous if previous[k]!=objects.get(k)}
+    check(len(previous)==120 and changed=={"formal/build/SS9/Join150.olean",
+          "formal/build/million/objects/SS9L/Reach.olean"}, "changed module inventory")
 
 
 def calendar():
@@ -230,14 +243,18 @@ def local_trials():
     notes = c.read(BASE/"million/seeds/manifest.json")
     trials = {item["year"]:item["checkpoint_sha256"] for item in notes["records"]
               if item["origin"]=="independent"}
-    check(notes["survey"] == c.digest(DATA/"variations.json") and len(trials)==8,
+    check(notes["survey"] == c.digest(DATA/"variations.json") and len(trials)==10,
           "local survey identity")
-    for year, steps in [(963496,128),(999999,131)]:
+    trials[149750] = record("overlap")["archive"]["results/to150000/t149750.bin"]
+    clean = c.digest(BASE/"cost/clean/engine.json")
+    for year, steps in [(963496,128),(999999,131),(149750,128),(874433,130),
+                        (958614,128),(959101,130)]:
+        engine = env["engine_sha256"] if year in (963496,999999) else clean
         base = DATA/f"local-{year}"
         plan = c.read(base/"plan.json")
         raw, leaf = c.read(base/"record.json"), c.read(base/"leaf.json")
         start, stop = 128*year, 128*(year+1)
-        check(plan["engine"]["signature"] == env["engine_sha256"] and
+        check(plan["engine"]["signature"] == engine and
               plan["checkpoints"] == {str(year//250):trials[year//250*250]}
               and not plan["grid"]["anchored"] and plan["grid"]["start"] == start
               and plan["grid"]["stop"] == stop, "local trial origin")
@@ -259,7 +276,7 @@ def local_trials():
               r["axioms"]==files["LocalCertified.log"] and
               all(r[x]==v for x,v in proof.items()) for r in imports), "local imports")
         check(c.cpu_time(base/"timing.time") > leaf["stats"]["cpu"], "local timer")
-    print("PASS  two one-year proofs from independent late states with repeat imports")
+    print("PASS  six one-year proofs from separate starting states with repeat imports")
 
 
 def census():
@@ -346,6 +363,53 @@ if __name__ == "__main__":
     local_trials()
     census()
     planets()
+    systems.first_blocks()
+    ledger.records()
+    systems.extension()
+    minimum.audit()
+    systems.hr_reproduction()
+    systems.binary_crossings()
+    trials.sampled_trials()
+    trials.archive_trials()
+    trials.diagnostic("survey/grid")
+    trials.diagnostic("trials")
+    survey.frame_pairs()
+    stress.audit()
+    survey.survey_limits()
+    survey.annual_decisions()
+    survey.comparison()
+    survey.census_repeat()
+    survey.recovery()
+    inverses.audit()
+    trials.change_of_frame()
+    trials.twice_in_one_year()
+    trials.prefix_orbit()
+    trials.transfer()
+    trials.native_examples()
+    trials.milestones()
+    trials.partial_plan()
+    for trial in ["early","late"]:
+        folder = BASE/"cost"/trial
+        block = blocks.review(folder,trial=="late")
+        sig = c.read(folder/"plan.json")["engine"]["signature"]
+        version = "measurements" if trial=="early" else "clean"
+        check(sig==c.digest(BASE/"cost"/version/"engine.json"),"engine used for "+trial)
+        rate = block["projections"]["original"]["active_cpu_hours"]
+        print(f"PASS  {trial} 250-year proof records, {block['steps']:,} steps, "
+              f"{rate:,.1f} projected CPU-hours with original generator and join rates")
+    crossing = boundary.review()
+    print(f"PASS  production checkpoint at year 250 and 275-year proof with {crossing['steps']:,} steps")
+    sample = joins.review(BASE/"cost/joins",BASE/"cost/early")
+    print(f"PASS  15 complete compact joins, {sample['mean_cpu']:.3f} CPU-seconds per join")
+    offsets = replay.review()
+    print(f"PASS  six timed C++ offsets, {offsets['revised_replay_hours']:,.3f} CPU-hours for replay at these rates")
+    gen = generator.review()
+    print(f"PASS  three single-thread C++ trials over {gen['years']} generator years")
+    step_data = steps.compare()
+    check(step_data==c.read(BASE/"cost/calendar/steps.json"),"25-year step data")
+    print("PASS  step distributions in 10,000 external blocks and 22 Lean blocks")
+    edge.audit()
+    viewer.cheap()
     z = c.estimate(c.measurements())
     print(f"PASS  timing records and costs, {z['cpu_hours']:,.3f} projected CPU-hours")
     print("Record checks only. No trajectory generation or compiled Lean decisions were run.")

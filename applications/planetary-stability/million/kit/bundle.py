@@ -16,12 +16,13 @@ def build(engine,through,points,trials,d,starter=None,checkpoints=None,pilot=Fal
     sha,need=g.sha,g.need
     need(engine.resolve()==g.root,'wrong engine import')
     signature=g.pin.verify()
-    need(through in (150000,200000),'use 150000 or 200000 precomputed years')
+    need(through in (150000,200000,250000),'use 150000, 200000 or 250000 precomputed years')
     need(not pilot or through==150000,'a pilot tests a 250-year advance from the frame change')
     need(not pilot or not starter,'a pilot cannot install a production starter')
-    audit=ROOT/'reports/external-200000.json'
+    report_year=max(through,200000)
+    audit=ROOT/f'reports/external-{report_year}.json'
     summary=json.loads(audit.read_bytes())
-    need(summary['model']=='SS9-1969' and summary['years']==200000 and summary['production']
+    need(summary['model']=='SS9-1969' and summary['years']==report_year and summary['production']
          and summary['complete'],'complete production record required')
     if not pilot:
         need(checkpoints is not None,'supply --checkpoints with every saved input')

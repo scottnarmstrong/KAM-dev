@@ -1,0 +1,28 @@
+module
+public import PairBatch0
+public import PairBatch32
+public import PairBatch64
+public import PairBatch96
+public import PairBatch128
+public import PairBatch160
+public import PairBatch192
+public section
+namespace SharedFrames
+open SS9 SS9L.Sensitivity
+@[expose] def rows : List String := (List.append (List.append PairBatch0.rows (List.append PairBatch32.rows PairBatch64.rows)) (List.append (List.append PairBatch96.rows PairBatch128.rows) (List.append PairBatch160.rows PairBatch192.rows)))
+
+theorem valid : ListTest rows 201 := (ListTest.join (ListTest.join PairBatch0.valid (ListTest.join PairBatch32.valid PairBatch64.valid)) (ListTest.join (ListTest.join PairBatch96.valid PairBatch128.valid) (ListTest.join PairBatch160.valid PairBatch192.valid)))
+
+theorem each (i : ℕ) (hi : i < 201) :
+    Stable (entry (rows[i]'(by rw [valid.length]; exact hi))) :=
+  valid.tested _ (List.getElem_mem _)
+
+theorem estimates (s : String) (hs : s ∈ rows) (t : ℝ) (ht : |t| ≤ 1000) (x : State 3) :
+    ‖line (entry s) t x‖ ≤ ‖x‖ ∧ ‖x‖ ≤ 600000000 * ‖line (entry s) t x‖ :=
+  valid.tested s hs t ht x
+
+#print axioms valid
+#print axioms each
+#print axioms estimates
+end SharedFrames
+end

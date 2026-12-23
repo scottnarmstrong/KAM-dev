@@ -51,12 +51,19 @@ links the native evaluator from Lean-generated C. The evaluator is required to
 run the checks. The analytic implication alone does not require the C++ or Rust
 programs.
 
-The three groups cover 260 Lean modules in total. Run them sequentially.
+The three groups cover 271 Lean modules in total. Run them sequentially.
+The [standalone calculation](../cost/Allocation.lean) is separate. Its
+[six theorems](../ZOHAR.md#check-the-arithmetic-in-lean) check the budget
+arithmetic using only Lean's `Init` library.
 The group `solar` checks 126 modules and builds the library used in the pilot.
-The group `pilots` includes those 126 plus 27 additional modules for
+The group `pilots` includes those 126 plus 38 additional modules for
 [the calendar](../million/kit/Annual.lean), [frame estimates](million/pilots/Inverse.lean),
-[refinement of an inverse](million/pilots/Newton.lean), [local motion](million/pilots/TrialPoints.lean)
-and [radial crossings](million/pilots/YearResult.lean). The 107 modules of
+[refinement of an inverse](million/pilots/Newton.lean), [local motion](million/pilots/TrialPoints.lean),
+[radial crossings](million/pilots/YearResult.lean), [integer summaries](../reports/ledger/README.md)
+and [counterexamples to an extrapolation](million/pilots/FrameExample.lean). The
+[test guide](million/pilots/README.md) includes the scripts to reproduce
+the short physical proofs, frame tests and numerical table checks.
+The 107 modules of
 `kepler` concern the [binary system](k47/README.md). For example, after the
 solar build the two remaining commands are
 
@@ -96,6 +103,11 @@ python3 -B cost/calibrate.py measure "$work/records" --kit "$work/ss9-million"
 python3 -B cost/calibrate.py read "$work/records" --workers 128 --margin 25
 ```
 
+For an optional [test of the compiled checker](../reports/probes/README.md),
+run the two commands there between the engine build and calibration.
+They exercise four valid and 18 deliberately altered witnesses and verify
+the two lists of outcomes in Lean. Keep them outside the pilot timers.
+
 `work` above is a shell variable. Keep its absolute path for subsequent commands.
 For a cluster, transfer the archive with its checksum by a trusted route and
 unpack a fresh copy for each timing. Run the measurement from the same source
@@ -132,6 +144,11 @@ minutes per test. The start of each proof is the *local* state reached by replay
 
 ## Preparing all the starting points
 
+For an existing copy of `ss9-250000-inputs.tar` use the
+[transfer and verification instructions](../reports/external/TRANSFER.md).
+Otherwise the following steps can restore the selected seeds or regenerate
+the entire inventory.
+
 The [seed manifest](../million/seeds/manifest.json) identifies the selected
 integer states as decimal text. `early` and `later` use the two frame choices.
 `independent` comes from a separate numerical survey and can only be used for
@@ -154,8 +171,19 @@ python3 -B million/checkpoints.py "$work/inputs" --engine "$work/engine" \
   --first 150000 --through 150250
 ```
 
+For a shorter allocation see [the milestone plans](../reports/milestones/README.md),
+including a cutoff at 170,000 in the middle of stage three (counting from zero).
+
 To create a production kit one needs **all** the saved inputs at 250-year
-intervals. If available, install the archived checkpoints as
+intervals. If you have the [external solver's output](../continuation/README.md)
+in `results/`, the following command copies and verifies the 802 files
+through 200,000 years, including both frames at the common date.
+
+```sh
+python3 -B million/checkpoints.py "$work/inputs" --from-archive results --audit 200000
+```
+
+An archive organized for the checker should have
 `inputs/early/t0.bin` through `inputs/early/t150000.bin` and
 `inputs/later/t150000.bin` through `inputs/later/t200000.bin` in the work
 directory. Each file is 47,968 bytes. The two files at 150,000 must have the
@@ -165,7 +193,10 @@ missing checkpoints. At the measured generator rate, a cold regeneration to
 restored files before skipping them. Add `--repeat` to regenerate even saved
 outputs. It switches to adaptive proposals at 125,000. The comparison hashes
 are in the [overlap record](../reports/overlap.json) and the
-[second frame record](../reports/prefix-170000.json).
+[second frame record](../reports/prefix-170000.json). For checkpoints
+through year 250,000, use 250000 in place of 200000 in both the
+generation and bundle commands. Those 1,002 files also use the
+[additional checkpoint hashes](../reports/checkpoints-250000.json).
 
 ```sh
 python3 -B million/checkpoints.py "$work/inputs" --engine "$work/engine" \
@@ -174,8 +205,15 @@ python3 -B million/kit/bundle.py "$work/engine" 200000 "$work/full.tar.gz" \
   --checkpoints "$work/inputs"
 ```
 
-Unpack the second archive into a **different** directory and follow the
-[production guide](../million/kit/README.md#production-kits-only). Start with a
+Unpack the production archive in a **different** directory.
+
+```sh
+mkdir "$work/production"
+(cd "$work" && sha256sum -c full.tar.gz.sha256 && tar -xzf full.tar.gz -C production)
+(cd "$work/production/ss9-million" && ./run check)
+```
+
+Follow the [production guide](../million/kit/README.md#production-kits-only). Start with a
 short prefix. Check the first 50,000-year stage and its memory, I/O and timing
 before reserving the balance. No command here submits anything to a scheduler.
 

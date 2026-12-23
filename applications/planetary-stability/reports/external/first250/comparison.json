@@ -1,0 +1,34 @@
+{
+  "years": 250,
+  "annual_bytes": 110440,
+  "annual_sha256": "4c6bfc72c051a008163c13cec8885b31772ce6cc150b6599f5dfd20504718f8a",
+  "blocks": 10,
+  "lines": 40,
+  "block_sha256": "11ef07586923bb8a78aa3690311d616c29c57a21f99dd295a984147713d4c84c",
+  "checkpoints": {
+    "t0.bin": "59e34b057dff8f84a22717d85339cbfc3a18d4bb547d43f2ce3d6b650b2cc974",
+    "t250.bin": "fed8beb588aed9a441084b07625c3fddc875f1a3b99a932b1030639acc0a7c15"
+  },
+  "main_run": {
+    "path": "main",
+    "start": 0,
+    "through": 125000,
+    "target": 125000,
+    "complete": true,
+    "digest": "e6726dc83c0bd7b4c80e912161675f6b857aa4a699b366214f550fc8172001ed",
+    "scheme": "SS9",
+    "end_sha256": "20cce94ad8e43611821e66e2d286780b871e93ce151e55ce3d9c9a2cdc6820fb",
+    "annual_sha256": "1264deccb4dabd5a5464f668e9d296698c91b47bfc4010f20b76e6410c269c3f"
+  },
+  "reproduction": {
+    "path": "main",
+    "start": 0,
+    "through": 250,
+    "target": 250,
+    "complete": true,
+    "digest": "20cac0c909462880ed2757bf813c8f2c1c5c273f56b13c277d5ccf3466c40a1f",
+    "scheme": "SS9",
+    "end_sha256": "fed8beb588aed9a441084b07625c3fddc875f1a3b99a932b1030639acc0a7c15",
+    "annual_sha256": "4c6bfc72c051a008163c13cec8885b31772ce6cc150b6599f5dfd20504718f8a"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "identical segment",
+  "run": "to250000",
+  "start": 237000,
+  "end": 237250,
+  "blocks": 10,
+  "steps": 32000,
+  "scheme": "SS9A",
+  "executable": "7d062dee1f97c605ea377ae34bc4a970d5a4fefa23f500f7c9375191110ae9f2",
+  "left": "33e6c07f344d2c81c05d9917967b8e91e625412db8292aea74758492e4a90d3b",
+  "right": "db40ec7a8933c955aad581747b2d10adc280ac73b1a7aecf7acd1101c581fc20",
+  "summaries": "56781379ab7d12a4e8275d641571eda1a52079717ab60f33fab69a212e2d779d",
+  "annual": "cf4a04ba805a7b9bf3b53601f9d5faaae8875fe9a6ac3564b117e7feb475b0d2",
+  "years": [
+    237190
+  ],
+  "sha256": "1fd36733072a03c8838bdf7b23ed2ea58ae9b0781a379f2041486c4c77e109ff"
+}

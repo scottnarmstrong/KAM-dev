@@ -1,0 +1,90 @@
+{
+  "engine": "348f55c8fe35062c5638e0656ade33cd85bd5366fbc995f6befa10d5d119d7b6",
+  "log": "7512dd9ea0b2339abc4dbf86d8dc6e8fd21232c601ba92bb90b2b8aeb4fdfa01",
+  "maxima": {
+    "acceleration": {
+      "file": "t160500.bin",
+      "fraction": 0.003730826,
+      "year": 160500.0
+    },
+    "end_forward": {
+      "file": "t150000.bin",
+      "fraction": 0.347001484,
+      "year": 150000.0
+    },
+    "end_inverse": {
+      "file": "t151250.bin",
+      "fraction": 0.710166164,
+      "year": 151250.0
+    },
+    "end_product": {
+      "file": "t185750.bin",
+      "fraction": 0.006090644,
+      "year": 185750.0
+    },
+    "frame_variation": {
+      "file": "t152250.bin",
+      "fraction": 0.076242313,
+      "year": 152250.0
+    },
+    "linearized_acceleration": {
+      "file": "t151250.bin",
+      "fraction": 0.001384395,
+      "year": 151250.0
+    },
+    "lower_squared": {
+      "file": "t185750.bin",
+      "fraction": 0.930963895,
+      "year": 185750.0
+    },
+    "radial_pair": {
+      "file": "t151250.bin",
+      "fraction": 0.000501396,
+      "year": 151250.0
+    },
+    "radial_sun": {
+      "file": "t199000.bin",
+      "fraction": 0.002977426,
+      "year": 199000.0
+    },
+    "radial_weight_variation": {
+      "file": "t152000.bin",
+      "fraction": 0.394949229,
+      "year": 152000.0
+    },
+    "start_forward": {
+      "file": "t151000.bin",
+      "fraction": 0.350998891,
+      "year": 151000.0
+    },
+    "start_inverse": {
+      "file": "t151250.bin",
+      "fraction": 0.710144425,
+      "year": 151250.0
+    },
+    "start_product": {
+      "file": "t200000.bin",
+      "fraction": 0.009437475,
+      "year": 200000.0
+    },
+    "tidal_pair": {
+      "file": "t200000.bin",
+      "fraction": 0.000530696,
+      "year": 200000.0
+    },
+    "tidal_sun": {
+      "file": "t150000.bin",
+      "fraction": 0.011955543,
+      "year": 150000.0
+    },
+    "upper_squared": {
+      "file": "t188750.bin",
+      "fraction": 0.927694108,
+      "year": 188750.0
+    }
+  },
+  "points": 19,
+  "source": "49ae573c8b86ffaab44a9a588fa54eecb1391fb91706082ba3e9994f39e2d19e",
+  "steps": 19,
+  "type": "ratios rounded up in parts per billion, individual arithmetic tests"
+}

@@ -7,14 +7,18 @@ guide are relative to the unpacked `ss9-million` folder.
 * `./run check` prints `pilot`, `latest_input`, and separate counts of early
   and late inputs. The date describes the **shipped files**. Subsequent
   `prepare` commands write under `work/inputs`. See `data/identity.json` for
-  the hashes, `data/summary.json` for the separate 200,000-year external run
+  the hashes, `data/summary.json` for the external calculation through
+  250,000 years (200,000 for the smaller kits)
   and `data/independent` for any optional numerical trials.
 * A **pilot** includes just the epoch and the two frames at 150,000.
   It can time the first 25 years, check the change of frame, advance once
   to 150,250 and run local tests. It cannot issue a production plan.
 * A **production** kit has all the checkpoints through the stated date.
-  It can schedule proofs for each covered stage. No interval follows from
+  It requires files through at least 150,000 years, including both frames
+  at that date. After that it can schedule proofs for each covered stage. No interval follows from
   having a checkpoint. Only validated and joined paths certify motion.
+  For the 250,000-year input set, see the
+  [transfer instructions](../../reports/external/TRANSFER.md).
 
 The target `LongCertified.epoch` concerns the fixed ten-body Newtonian model in `data/model.json`, starting at JD 2440400.5. It states existence, uniqueness, barycentric normalization, strict bounds for all 45 separations and three-percent bounds on all nine heliocentric osculating semimajor axes throughout the real time interval. The references in AU are 0.387, 0.723, 1, 1.524, 5.203, 9.553, 19.220, 30.115 and 39.485. The companion theorem `LongCertified.nearby` applies to a radius of $10^{-32}$ in the state norm. This is far smaller than observational uncertainty. See `engine/formal/build/million/SS9L/SizeResult.lean`, `SizeCheck.lean` and `SizeRead.lean` for the definitions.
 
@@ -81,6 +85,14 @@ In a production kit the optional `./run starter --replay` installs the available
 
 Prove the first 250 years in a new copy of the kit to calibrate the intended nodes. Omit the starter when measuring total cost. Use `./run plan 0` once. Run `./run work 0 0 I --compact` for each integer I from 0 to 9, with separate workers if available. Then execute `./run prefix 250` twice. This checks all 250 annual records and their endpoints, makes the required 16-year joins, produces `LongCertified.epoch` and `LongCertified.nearby`, and repeats the import. The second execution reuses the saved proofs. The annual decisions and complete 16-year joins count toward production. For a smaller test use a multiple of 25 years up to 250, with only the corresponding initial slots. The prefix command reads compact storage.
 
+To test the next saved input and the complete 256-year join, use
+`cost/boundary.py` in the source application after the 250-year proof.
+See `cost/BLOCKS.md` there for an example. This extra test runs the
+next worker and three joins in the same kit. It produces a continuous
+275-year statement in `work/first275`. The optional prefix for transfer
+to another kit remains limited to 250 years. See the [transfer test](../../cost/BLOCKS.md#moving-a-proof-to-a-kit-with-the-same-engine)
+for the export and replay commands.
+
 ## Integer checkpoints and stages
 
 Twenty stages numbered 0 through 19 have 50,000 years each. A stage is ready for `plan` when the integer trajectory reaches its right boundary. `prepare` takes an absolute end year divisible by 250. It starts at the last included integer checkpoint, publishes each new 250-year interval after checking its dates, and verifies all existing intervals on restart. The step at year 150,000 uses the same position and velocity in two verified frames. A step at any other checkpoint uses identical boundary data on each side.
@@ -111,7 +123,12 @@ An individual command has the form `./run work STAGE LEVEL SLOT --compact`. For 
 
 The optional `--dry-run` prints the exact interval without computing it. Run disjoint slots concurrently. Repeat a failed or interrupted command to resume. Successful records are checked and skipped. If shortened coefficients fail an arithmetic test, retry that level-zero slot with `--full-coefficients`. This keeps the same endpoints. Investigate a repeated rejection before proceeding. No worker substitutes an unchecked interval. A task may replay up to 225 years of C++ evolution before generating its own proposals.
 
-Use `./run audit-stage I --compact` after the root is available. To certify a prefix, run `./run finish YEAR --compact` where YEAR is a multiple of 50,000 and all preceding stages are complete. For the entire calculation use the following commands.
+Use `./run audit-stage I --compact` after the root is available. To certify a prefix, run `./run finish YEAR --compact` where YEAR is a multiple of 50,000 and all preceding stages are complete. For a cutoff inside a stage, see [the stopping procedure](../../reports/milestones/README.md).
+It keeps the production plans intact and can finish at any completed
+25-year boundary. It was tested at 275 years. The 170,000-year example
+there is a proposed run.
+
+For the entire calculation use the following commands.
 
 ```sh
 ./run finish 1000000 --compact
@@ -128,4 +145,4 @@ When `./run check` lists `t999750.bin` under `local_trials`, use `./run local 99
 
 Start the node trial with 4 GiB memory and 2 GiB local scratch per worker. The first uncompressed 25-year slot on the development host took 842 CPU-seconds and used about 600 MiB peak process memory. Check high water marks on the target system, especially for full coefficients. There are 40,000 such slots. Replay from each preceding checkpoint, compression, 66,700 higher-level tasks, and generation of missing checkpoints take extra time. A loaded, compressed slot including 25 years of replay took 1,119 CPU-seconds. Allow additional memory on the final jobs, for example 16 GiB, and measure a full 50,000-year audit before committing the remaining stages. The final join and import have yet to be tested at full scale.
 
-The first 25 annual records occupied 12,936,443 bytes as separate files and 1,857,168 bytes as a group. One 16-year join used 127,040 bytes compressed. Extrapolation gives about 85 GB of compressed proof records. Reserve 150 GB and at least 200,000 filesystem entries initially, then adjust using a full stage. Compressed tasks keep one small file per completed year until they have checked the archive and can publish the complete task. Interrupted tasks can leave temporary files. In the standard format, budget 0.7 TB and at least 8 million entries. Both formats write far more temporary data locally, about 275 MB for each year in the first slot. Use node-local scratch.
+The first 25 annual records occupied 12,936,443 bytes as separate files and 1,857,168 bytes as a group. One 16-year join used 127,040 bytes compressed. The extrapolation gives 82.8 GB of compressed proof records before extra files. Reserve 150 GB and at least 200,000 filesystem entries initially, then adjust using a full stage. Compressed tasks keep one small file per completed year until they have checked the archive and can publish the complete task. Interrupted tasks can leave temporary files. In the standard format, budget 0.7 TB and at least 8 million entries. Both formats use local temporary data, about 275 MB per year of the first task. The first 25 annual proposal files alone total 2,300,542,570 bytes. At that rate the run produces roughly 92 TB of temporary proposals over its lifetime. Each year's proposal can be discarded once checked. Use node-local scratch and measure actual traffic on the target filesystem.

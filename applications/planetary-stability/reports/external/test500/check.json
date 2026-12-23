@@ -1,0 +1,13 @@
+{
+  "stages": [
+    0,
+    250,
+    500
+  ],
+  "relative": "97974bffa75fe41ef33b913beb671be941045378783a12da7b3124c68aee0c60",
+  "absolute": "97974bffa75fe41ef33b913beb671be941045378783a12da7b3124c68aee0c60",
+  "summary": "97974bffa75fe41ef33b913beb671be941045378783a12da7b3124c68aee0c60",
+  "production": true,
+  "rejected": "ArithmeticError: source digest results/second/join/join.json",
+  "inputs": "3f8e908ddafcc3440ef4e71933d811d4d38464728adad279a6abdfba54acf445"
+}

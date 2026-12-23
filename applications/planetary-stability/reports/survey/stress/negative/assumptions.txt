@@ -1,0 +1,2 @@
+'FrameExamples.at247000' depends on axioms: [propext, Classical.choice, Quot.sound, passed._native.native_decide.ax_1_1]
+'FrameExamples.at250000' depends on axioms: [propext, Classical.choice, Quot.sound, passed._native.native_decide.ax_1_1]

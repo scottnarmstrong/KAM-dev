@@ -1,0 +1,52 @@
+/-
+Copyright (c) 2026. All rights reserved.
+-/
+module
+public import Annual
+import Mathlib.Tactic.NormNum
+
+/-!
+# Conditional composition for year 1000000
+
+Each path below still requires its own computed proof.
+-/
+public section
+namespace Milestone
+open SS9 SS9L SS9L.Annual
+
+theorem ofParts (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (h4 : Size.Part 25600000 32000000 (n 4) (a.enter 200000) (a.exit 250000))
+    (h5 : Size.Part 32000000 38400000 (n 5) (a.enter 250000) (a.exit 300000))
+    (h6 : Size.Part 38400000 44800000 (n 6) (a.enter 300000) (a.exit 350000))
+    (h7 : Size.Part 44800000 51200000 (n 7) (a.enter 350000) (a.exit 400000))
+    (h8 : Size.Part 51200000 57600000 (n 8) (a.enter 400000) (a.exit 450000))
+    (h9 : Size.Part 57600000 64000000 (n 9) (a.enter 450000) (a.exit 500000))
+    (h10 : Size.Part 64000000 70400000 (n 10) (a.enter 500000) (a.exit 550000))
+    (h11 : Size.Part 70400000 76800000 (n 11) (a.enter 550000) (a.exit 600000))
+    (h12 : Size.Part 76800000 83200000 (n 12) (a.enter 600000) (a.exit 650000))
+    (h13 : Size.Part 83200000 89600000 (n 13) (a.enter 650000) (a.exit 700000))
+    (h14 : Size.Part 89600000 96000000 (n 14) (a.enter 700000) (a.exit 750000))
+    (h15 : Size.Part 96000000 102400000 (n 15) (a.enter 750000) (a.exit 800000))
+    (h16 : Size.Part 102400000 108800000 (n 16) (a.enter 800000) (a.exit 850000))
+    (h17 : Size.Part 108800000 115200000 (n 17) (a.enter 850000) (a.exit 900000))
+    (h18 : Size.Part 115200000 121600000 (n 18) (a.enter 900000) (a.exit 950000))
+    (h19 : Size.Part 121600000 128000000 (n 19) (a.enter 950000) (a.exit 1000000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 1000000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later (Size.Part.join (Size.Part.join (Size.Part.join (Size.Part.join h3 h4) (Size.Part.join h5 h6)) (Size.Part.join (Size.Part.join h7 h8) (Size.Part.join h9 h10))) (Size.Part.join (Size.Part.join (Size.Part.join h11 h12) (Size.Part.join h13 h14)) (Size.Part.join (Size.Part.join h15 h16) (Size.Part.join h17 (Size.Part.join h18 h19))))) ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem ofYears (a : Schedule) (ok : ∀ y < 1000000, a.ready y)
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 1000000 := by
+  simpa only [Nat.cast_ofNat] using a.covered 1000000 (by decide) (by decide) ok x₀ box
+
+end Milestone
+end
+#print axioms Milestone.ofParts
+#print axioms Milestone.ofYears

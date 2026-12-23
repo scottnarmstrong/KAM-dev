@@ -1,0 +1,41 @@
+{
+  "starter": {
+    "files": {
+      "level0/slot00000.xz": "d49bf20ed96d910ccfd975f2b231db9356e6c3320d7d66cde65c10feaa6ec24b",
+      "level0/slot00001.xz": "e58feb899b8736a3f1ccdcb3e48d59534b1d2ff9440eb498259a1379cf116682",
+      "level0/slot00002.xz": "4e4fd9f9bf06b821aaf4bca5f031ba3459399d018e7e24426a8da25ecd166472",
+      "level0/slot00003.xz": "1018312c6beaef395a15f6af77de355341754044e4d3d8eb15c465b23fc5a4c4",
+      "level0/slot00004.xz": "6de603b39ee46e86e1a49ae9c1233e6daefc8b5fc273d13c13dc203eb6814f43",
+      "level0/slot00005.xz": "d3dc57e5a86acb50c2e52fa5ea4edf16a447eb673513dbf2878fce56088d711f",
+      "level0/slot00006.xz": "dc51ceec53e003df49f77b7b78c28e5b6176ac70b9eebfbba9bcaabed2bb0b4d",
+      "level0/slot00007.xz": "db6d089d629d0c85a4bbcda18e95bccb28a8a70e2ff7801bad388a544dbfab9f",
+      "level0/slot00008.xz": "41ac079f37c6f4643838550b40ddcd9286ef6556fad36fd1079bf6cafbcddd2c",
+      "level0/slot00009.xz": "b2e38cee25e62c0ed79f3e25a823722a956004ea5a9d97961418d23aaf8639d0",
+      "level1/slot00000.xz": "075d1e3e12f910c5bc26de5b20a89009dfc6218eaed2f0b4ec3b7b56f61ff663",
+      "level1/slot00001.xz": "f4476e5e8f9e34f770a08ece6d5963cdf86e3349eb133adb178083f11b9aa98e",
+      "level1/slot00002.xz": "792fe81886abf626ace06026d3dd642cf3ba603e45e376fb8158a50782b9cac4",
+      "level1/slot00003.xz": "15585d6f24e81517bd98bc590010d820f965d59be68cb614b41d8a38cf2a65a9",
+      "level1/slot00004.xz": "3513e83428cdfbcaff734e79996d494206b8ab6b505f60b26991ff7903a8eaac",
+      "level1/slot00005.xz": "f3fbf6293c70200ed9923772e1ff143f3ec23bdf5d4949d2a5be880cd915abb0",
+      "level1/slot00006.xz": "f60124021e0d397774084ab8cea2076b817c733b6440fd84d47c895e883d05d3",
+      "level1/slot00007.xz": "39e4286722c165cbfb35e7256ef03618a199a6657b81f167db62cb21437393f7",
+      "level1/slot00008.xz": "f6f9156871cbb426c3df651cf51aba45ccf16aa01a9f74ff6f57f0ad3eda0a66",
+      "level1/slot00009.xz": "ee24189b8d574ee31118ed93247a199756646f188efc9b4b3bd769a7f79611d5",
+      "level1/slot00010.xz": "c575f0b3d23cfa46de2494fa8d2e256da77932b15c2f31f997c3fc23454fc729",
+      "level1/slot00011.xz": "0939070e88d3b50e990fa94477ac3bcec0f24c6b0009f3e6db827102d9a4cb1f",
+      "level1/slot00012.xz": "bb29476f38918886906a3ca9370ba86c1a42664bbd1b0ade7bf5fc91cc21e956",
+      "level1/slot00013.xz": "67590dc5d2a066a1cfbcb95dbbcd8f77b06ad2a44bcd3ca20f752b0d85d085f4",
+      "level1/slot00014.xz": "00830abb8e7a5dc444256839d7d199afbea17d3463e8e0117f104db9d7baa400"
+    },
+    "record": "beab0263b4b1aa40ef8147467a80d5234a6b995ef73dbb249dff5b977b34d5c4",
+    "years": 250
+  },
+  "years_of_input": 200000,
+  "engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459",
+  "compressed_packs_bytes": 20910084,
+  "rejected_engine": "b1d551e33c59891404ac18d2bd6f4aa04825846c34b83bf3000f0528ac7b510d",
+  "message": "ValueError: wrong starter",
+  "exported_files": 26,
+  "bundle_sha256": "d359db1a1fc43b8b60d00ec815bfe9caefeffe582eed816edb6acec77da0f6b0",
+  "bundle_bytes": 70901174
+}

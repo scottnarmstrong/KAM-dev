@@ -1,0 +1,85 @@
+{
+  "model": "SS9-1969",
+  "direction": "forward",
+  "years": 250000,
+  "complete": true,
+  "production": true,
+  "method": "mean",
+  "steps": 32163699,
+  "half_steps": 327398,
+  "radius": "1/1000000000000000000000000000",
+  "spans": [
+    [
+      "SS9",
+      0,
+      125000
+    ],
+    [
+      "SS9A",
+      125000,
+      150000
+    ],
+    [
+      "SS9A",
+      150000,
+      200000
+    ],
+    [
+      "SS9A",
+      200000,
+      250000
+    ]
+  ],
+  "basis_changes": [
+    150000
+  ],
+  "frame_bounds": [
+    "292367771398061/140737488355328",
+    "51599359049455727547763/100000000000000"
+  ],
+  "uniform_comparison_also_passed": false,
+  "vertex_error": "6036220917888738533888509337593844195527925/12855504354071922204335696738729300820177623950262342682411008",
+  "position_error_AU": "2195964377420291760785376252993394650146356261953940613657808054859549/3209501959168563660467193381857317647392232916276451527884800000000000000000000000000000",
+  "final_position_derivative_gain": [
+    "2364650543243/125000",
+    "19881395409493/1000000"
+  ],
+  "final_position_amplification": [
+    "0",
+    "59808666806471/1000000"
+  ],
+  "resonance_implies_ten_AU": true,
+  "max_percent_from_initial_jacobi_axis": "614071451/1000000000",
+  "max_percent_full_jacobi_range": "423754091/500000000",
+  "min_pair_AU": "12122566958739/50000000000000",
+  "min_radii_AU": "3014395053437/10000000000000",
+  "min_interplanet_AU": "12122566958739/50000000000000",
+  "phi_deg": [
+    "92919/1000",
+    "264121/1000"
+  ],
+  "omega_deg": [
+    "109537/1000",
+    "116991/1000"
+  ],
+  "swings_at_least": 12,
+  "crossings_pi_at_least": 25,
+  "radial_reversals": 1782,
+  "radial_count_exact": false,
+  "projected_alignments": 505,
+  "closest_planet_to_pluto": "Uranus",
+  "min_osculating_ellipse_separation_AU": "20233202470911/100000000000000",
+  "neptune_pluto_ellipse_separation_AU": "73200673154117/50000000000000",
+  "longitude_difference_deg_when_inside": "2189/50",
+  "radial_gap_at_alignment_AU": "1641617958586441/100000000000000",
+  "closest_distance_AU": [
+    "1725939186874721/100000000000000",
+    "107871579469999/6250000000000"
+  ],
+  "closest_time_years": [
+    [
+      "15180199/64",
+      "30360415/128"
+    ]
+  ]
+}

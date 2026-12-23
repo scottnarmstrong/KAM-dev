@@ -1,0 +1,64 @@
+{
+  "status": "plan only",
+  "plan": {
+    "years": 275,
+    "years_ready": 200000,
+    "inputs_required_through": 150000,
+    "worker_jobs": 11,
+    "join_jobs": 18,
+    "replay_years": 1125,
+    "serial_years": 0,
+    "stages": [
+      {
+        "stage": 0,
+        "first_year": 0,
+        "through_year": 275,
+        "slots": [
+          11,
+          17,
+          1,
+          0,
+          0
+        ],
+        "full_stage": false,
+        "roots": [
+          [
+            0,
+            256
+          ],
+          [
+            256,
+            272
+          ],
+          [
+            272,
+            273
+          ],
+          [
+            273,
+            274
+          ],
+          [
+            274,
+            275
+          ]
+        ]
+      }
+    ]
+  },
+  "estimate": {
+    "pilot_seconds": {
+      "worker": 841.77,
+      "prepare": 102.63,
+      "join": 0.53
+    },
+    "cpu_by_component": {
+      "prove": 2.572075,
+      "replay": 0.1282875,
+      "joins": 0.0026500000000000004,
+      "serial": 0.0
+    },
+    "active_cpu_hours": 2.7030125,
+    "with_25_percent": 3.3787656249999998
+  }
+}

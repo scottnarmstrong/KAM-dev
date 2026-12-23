@@ -1,0 +1,11 @@
+{
+  "files": {
+    "SharedFrames.lean": "b01f2003a86c6c6067010519a34d42530bdb2ddb9dd3dded76a4b667e5a0abd5",
+    "SharedFrames.log": "ef344f4ac6236d2f87f9c671e9b23d95e1f8a1a15e9c61cdee93b6344c92e971",
+    "SharedFrames.olean": "ff9d707cfb84e12774c8dd6d4ff32a0e16a7a86b7f6dfe4069778beb14b0299c"
+  },
+  "stats": {
+    "cpu": 3.6546,
+    "wall": 4.0059
+  }
+}

@@ -1,0 +1,27 @@
+{"stage": 4, "level": 0, "slot": 1999, "begin": 249975, "end": 250000, "first": 49975, "count": 25}
+LongFrom31996800To31996928 128 {"cpu": 36.5324, "wall": 39.2266, "worker_peak_KiB": 614552, "scratch_bytes": 281868293}
+LongFrom31996928To31997056 128 {"cpu": 38.7345, "wall": 41.297, "worker_peak_KiB": 614552, "scratch_bytes": 281927641}
+LongFrom31997056To31997184 128 {"cpu": 36.0001, "wall": 38.9123, "worker_peak_KiB": 614552, "scratch_bytes": 280036347}
+LongFrom31997184To31997312 128 {"cpu": 36.6921, "wall": 39.9759, "worker_peak_KiB": 614552, "scratch_bytes": 280049693}
+LongFrom31997312To31997440 128 {"cpu": 36.4459, "wall": 39.3021, "worker_peak_KiB": 614552, "scratch_bytes": 278348401}
+LongFrom31997440To31997568 128 {"cpu": 33.6803, "wall": 36.0522, "worker_peak_KiB": 614552, "scratch_bytes": 280666373}
+LongFrom31997568To31997696 128 {"cpu": 33.4431, "wall": 35.8573, "worker_peak_KiB": 614552, "scratch_bytes": 280202135}
+LongFrom31997696To31997824 128 {"cpu": 31.7232, "wall": 33.7155, "worker_peak_KiB": 614552, "scratch_bytes": 281616147}
+LongFrom31997824To31997952 128 {"cpu": 32.1403, "wall": 33.899, "worker_peak_KiB": 614552, "scratch_bytes": 280848147}
+LongFrom31997952To31998080 128 {"cpu": 33.3924, "wall": 35.0505, "worker_peak_KiB": 614552, "scratch_bytes": 280259735}
+LongFrom31998080To31998208 128 {"cpu": 32.8683, "wall": 35.2437, "worker_peak_KiB": 614552, "scratch_bytes": 277724401}
+LongFrom31998208To31998336 128 {"cpu": 32.841, "wall": 35.1725, "worker_peak_KiB": 614552, "scratch_bytes": 279720867}
+LongFrom31998336To31998464 128 {"cpu": 32.8286, "wall": 35.5539, "worker_peak_KiB": 614552, "scratch_bytes": 279815135}
+LongFrom31998464To31998592 128 {"cpu": 31.997, "wall": 34.0165, "worker_peak_KiB": 614552, "scratch_bytes": 281886601}
+LongFrom31998592To31998720 128 {"cpu": 33.1022, "wall": 35.5818, "worker_peak_KiB": 614552, "scratch_bytes": 281698467}
+LongFrom31998720To31998848 128 {"cpu": 31.9841, "wall": 33.87, "worker_peak_KiB": 614552, "scratch_bytes": 281514747}
+LongFrom31998848To31998976 128 {"cpu": 33.1729, "wall": 35.4498, "worker_peak_KiB": 614552, "scratch_bytes": 280293147}
+LongFrom31998976To31999104 128 {"cpu": 31.2804, "wall": 32.8416, "worker_peak_KiB": 614552, "scratch_bytes": 279518187}
+LongFrom31999104To31999232 128 {"cpu": 31.0473, "wall": 32.6153, "worker_peak_KiB": 614552, "scratch_bytes": 280413173}
+LongFrom31999232To31999360 128 {"cpu": 31.0717, "wall": 32.6315, "worker_peak_KiB": 614552, "scratch_bytes": 280630973}
+LongFrom31999360To31999488 128 {"cpu": 30.3665, "wall": 32.015, "worker_peak_KiB": 614552, "scratch_bytes": 281666333}
+LongFrom31999488To31999616 128 {"cpu": 30.9434, "wall": 32.4966, "worker_peak_KiB": 614552, "scratch_bytes": 280955281}
+LongFrom31999616To31999744 128 {"cpu": 29.8276, "wall": 31.0609, "worker_peak_KiB": 614552, "scratch_bytes": 281066213}
+LongFrom31999744To31999872 128 {"cpu": 29.3311, "wall": 30.4748, "worker_peak_KiB": 614552, "scratch_bytes": 279696961}
+LongFrom31999872To32000000 128 {"cpu": 29.52, "wall": 30.6765, "worker_peak_KiB": 614552, "scratch_bytes": 279779067}
+Saved 25 records in 1881008 bytes

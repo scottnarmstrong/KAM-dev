@@ -1,0 +1,123 @@
+{
+  "driver": "a2464753e6286edba4bdefc5ab71c44e4b4e9e27f3c780cdecf70ed04405897f",
+  "engine": "b1d551e33c59891404ac18d2bd6f4aa04825846c34b83bf3000f0528ac7b510d",
+  "expected": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "records": {
+    "EpochProbe": {
+      "audit": "0b9d0c2028c00f4597542b720bbdd2b4a781acf71c52f79949f84d19ad73849b",
+      "bytes": {
+        "basis": 843709,
+        "full": 1611689,
+        "jacobian": 843709,
+        "left": 127224,
+        "position": 843709,
+        "radial": 843709,
+        "right": 127224,
+        "short": 843709,
+        "trailing": 843710
+      },
+      "compile": {
+        "cpu": 10.5824,
+        "wall": 11.5243
+      },
+      "hashes": {
+        "basis": "3cc092291505d943edacbb893f8892bd35a5cc67318bc7f180959f0d79576755",
+        "full": "79d3e333cb65dd55a91de52c488acee7fb5472d0496651a47bbf072959f3ae48",
+        "jacobian": "c659b3cdf6dfa87883a37a02f90b442fb56a3719571712541f14d66575dc91b4",
+        "left": "475b5afa4ae2ebcf244d4303c7cbf1e2ffdf934228ce3968d4d07c3698a7c52a",
+        "position": "f959f6ac72e92d31f173bff66ece6332bae16e166c17aab31e58c9d402b5c050",
+        "radial": "435b5399e2c60776246be558cda5a6a607ede49e924915964eb32785f50dd6ba",
+        "right": "4f5c798aa54b8b59878b189a644e8651351fd343570ce006fb39afe5046878a7",
+        "short": "9275b469172ea522d0c1f3574d8b0c78429f081ab14cb7cbb0b92aab04a5493a",
+        "trailing": "234bbf40881be43257c41a8b1ec9b43cba4ba2ee591cd25665271aaacdf07423"
+      },
+      "import_audit": "1c1ff2b27bd801a24f2bb8de8d3a84b48676f17c90d2cbdbd7fe6f9a80153b4f",
+      "independent_import": {
+        "cpu": 0.2995,
+        "wall": 0.3601
+      },
+      "olean": "e05d1145efd869752b089e97a6bb22e5596ae46c635475a29a6fe4a56dce95ea",
+      "seed": "59e34b057dff8f84a22717d85339cbfc3a18d4bb547d43f2ce3d6b650b2cc974",
+      "sign_byte": {
+        "basis": 158480,
+        "jacobian": 610536,
+        "position": 127226,
+        "radial": 564836
+      },
+      "source": "ad9418569654c589c807df94b4c5734464c8705d7a9c54dfbfd495d1550a3c18",
+      "steps": 1,
+      "tick": 0
+    },
+    "LateProbe": {
+      "audit": "9721661fae6ce8977cf9ee007dc66d1e5b9ef6826754a649a23f1e0ab9ed3958",
+      "bytes": {
+        "basis": 1452524,
+        "full": 2556694,
+        "jacobian": 1452524,
+        "left": 127224,
+        "position": 1452524,
+        "radial": 1452524,
+        "right": 127224,
+        "short": 1452524,
+        "trailing": 1452525
+      },
+      "compile": {
+        "cpu": 11.0596,
+        "wall": 11.9072
+      },
+      "hashes": {
+        "basis": "86f7c268938e450ae35761a3714f47ce05722c4ecceb74c592694af28e84f338",
+        "full": "3c194778ee92402fbd74e6102f14330800aa64064f054c65aacfd84f9fd1f8b4",
+        "jacobian": "fe57ebbf0f5199d8b015f20b65061410481a960184c487f8a5d6ad4868d99717",
+        "left": "0bbf6e5814c9885e7feb8e40655081035f98a57571e442fdad4afdc68b128d8f",
+        "position": "abd2d99724cf2f081bc5021e7ef815b4277b7c8c51e0a6380801afa397d1b862",
+        "radial": "39f630422f0ac35c4dd97fc6b1c96ec9a8f8d84ac1b11efc623fab3656bd1b22",
+        "right": "9626242c9237f7610fe25ad607679f353435cb970c96f41d93a422d079cc6633",
+        "short": "04d5e50fe158591e2a78b60a5f137735aded0ebed7f0e7f86f8da669cbe94eed",
+        "trailing": "433c966ef6d55f0f196fbad2a6a3bfcd8b0e3e9c3e56dd145eb2cc6b175e1c36"
+      },
+      "import_audit": "c129374d8181479e69cadbe3fcf5c4d1a3819fff12b82f377cbd2b2143dc722d",
+      "independent_import": {
+        "cpu": 0.2922,
+        "wall": 0.3633
+      },
+      "olean": "8da4fd03a5415d5bc7c1ba4dd3909d6e48e6e13eddd7d9bc7924f410304aac01",
+      "seed": "f7873dbe9b74a1fba15efdb7d21ef4cc9b08d922e828440440998a75efd314f9",
+      "sign_byte": {
+        "basis": 153290,
+        "jacobian": 576456,
+        "position": 127226,
+        "radial": 538316
+      },
+      "source": "195461c44887152631d688078a6bf59f2dcf1ddaff055209d8d07120221238ea",
+      "steps": 2,
+      "tick": 127968143
+    }
+  },
+  "tests": [
+    "short",
+    "full",
+    "duration",
+    "count",
+    "end",
+    "inverse",
+    "trailing",
+    "position",
+    "basis",
+    "radial",
+    "jacobian"
+  ]
+}

@@ -1,0 +1,32 @@
+module
+public import YearBlock
+import ObservedFrom0To25
+import ObservedFrom25To50
+import ObservedFrom50To75
+import ObservedFrom75To100
+import ObservedFrom100To125
+import ObservedFrom125To150
+import ObservedFrom150To175
+import ObservedFrom175To200
+import ObservedFrom200To225
+import ObservedFrom225To250
+
+public section
+noncomputable section
+namespace ObservedOrbit
+open SS9 SS9L.Census
+open SS9L.Recorded (stack)
+
+private theorem tested : Block (stack (stack (stack ObservedFrom0To25.rows ObservedFrom25To50.rows 25) (stack ObservedFrom50To75.rows (stack ObservedFrom75To100.rows ObservedFrom100To125.rows 25) 25) 50) (stack (stack ObservedFrom125To150.rows ObservedFrom150To175.rows 25) (stack ObservedFrom175To200.rows (stack ObservedFrom200To225.rows ObservedFrom225To250.rows 25) 25) 50) 125) 0 250 2 ObservedFrom0To25.x0 ObservedFrom225To250.x25 :=
+  (Block.join (Block.join (Block.join ObservedFrom0To25.valid ObservedFrom25To50.valid rfl) (Block.join ObservedFrom50To75.valid (Block.join ObservedFrom75To100.valid ObservedFrom100To125.valid rfl) rfl) rfl) (Block.join (Block.join ObservedFrom125To150.valid ObservedFrom150To175.valid rfl) (Block.join ObservedFrom175To200.valid (Block.join ObservedFrom200To225.valid ObservedFrom225To250.valid rfl) rfl) rfl) rfl)
+
+theorem nearby (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Outcome x₀ 250 2 := tested.early (by decide) x₀ box
+
+theorem epoch : Outcome initial 250 2 := nearby initial (by simp)
+
+#print axioms nearby
+#print axioms epoch
+end ObservedOrbit
+end
+end

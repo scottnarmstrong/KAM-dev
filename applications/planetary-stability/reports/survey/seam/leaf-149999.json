@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "LongFrom19199872To19200000.lean": "a468bde3f593d7a285df300d5edac9b2889d0d806b06d59def969a3b2ee799ae",
+    "LongFrom19199872To19200000.log": "8b3a0a80d6b2346c5f04b85a6ded21a49d75c892b72a3ca47fc9cc8bb4e00367",
+    "LongFrom19199872To19200000.olean": "be196d64770b496a8018f48a82135a806c62b2b2262c466272e6812f2238314f",
+    "left.txt": "94b1b9a1b4e1abc1fe7a0385d5b6bd9bb9d1cdf3f711cd84bebc81c7ef0e1a17",
+    "right.txt": "fdeb15e95df4f524c3d4dc52447396bdb4b6ea1c9fd7144e0e4964b5139196e2"
+  },
+  "bytes": 93704644,
+  "children": [],
+  "name": "LongFrom19199872To19200000",
+  "plan": "c5616c1aada5fabe50bbfcf395fb53e0e3c4c26685da99c596f6f01c07160a7c",
+  "proposal": "5aced198f502221f7f742810d048ca384a587efd8218ea2bdefdf1ccf5685a9e",
+  "stats": {
+    "cpu": 44.0502,
+    "scratch_bytes": 282144381,
+    "wall": 50.4053,
+    "worker_peak_KiB": 623884
+  },
+  "steps": 128,
+  "trimmed": true
+}

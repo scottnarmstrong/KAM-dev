@@ -1,0 +1,11 @@
+963275 years | F 0.8394 P 5.1247e+08 err 1.4e-07 | 76 half steps | 11.52 s 3.5990 ms/tick
+963300 years | F 0.8395 P 5.1247e+08 err 1.7e-07 | 72 half steps | 22.39 s 3.4988 ms/tick
+963325 years | F 0.8396 P 5.1245e+08 err 1.7e-07 | 76 half steps | 32.60 s 3.3961 ms/tick
+963350 years | F 0.8396 P 5.1242e+08 err 1.7e-07 | 70 half steps | 43.76 s 3.4189 ms/tick
+963375 years | F 0.8573 P 5.1243e+08 err 1.7e-07 | 74 half steps | 53.81 s 3.3634 ms/tick
+963400 years | F 0.8931 P 5.2533e+08 err 1.6e-07 | 74 half steps | 64.01 s 3.3338 ms/tick
+963425 years | F 0.8398 P 5.303e+08 err 1.4e-07 | 82 half steps | 74.56 s 3.3285 ms/tick
+963450 years | F 0.8398 P 5.5042e+08 err 1.7e-07 | 80 half steps | 85.68 s 3.3470 ms/tick
+963475 years | F 0.8399 P 5.4834e+08 err 1.6e-07 | 68 half steps | 96.36 s 3.3458 ms/tick
+963497 years | F 0.8400 P 5.6225e+08 err 1.8e-07 | 70 half steps | 105.69 s 3.3429 ms/tick
+ADAPT 0 retries in 32358 attempts | P 49.107 M 29.552

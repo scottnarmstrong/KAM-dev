@@ -1,0 +1,36 @@
+{
+  "artifacts": {
+    "LongFrom0To2048.lean": "4d242dcdbaf08d616328469e15bb17feaf1516a028ef254bf79d41ac242b8f6d",
+    "LongFrom0To2048.log": "cbd3cc9968233ab06b4f5744a5aa7de41d927701d9f1fb75b01e63c940a6a6ad",
+    "LongFrom0To2048.olean": "495510b7b9f152c6039beb7c207693f4e22893882a3a2c3e1ad7c5ea2457de95",
+    "left.txt": "475b5afa4ae2ebcf244d4303c7cbf1e2ffdf934228ce3968d4d07c3698a7c52a",
+    "right.txt": "274819f2c8172bd21f0fc3f80251697de74c2668edaf2460362d4a13b76d4575"
+  },
+  "children": [
+    "LongFrom0To128",
+    "LongFrom128To256",
+    "LongFrom256To384",
+    "LongFrom384To512",
+    "LongFrom512To640",
+    "LongFrom640To768",
+    "LongFrom768To896",
+    "LongFrom896To1024",
+    "LongFrom1024To1152",
+    "LongFrom1152To1280",
+    "LongFrom1280To1408",
+    "LongFrom1408To1536",
+    "LongFrom1536To1664",
+    "LongFrom1664To1792",
+    "LongFrom1792To1920",
+    "LongFrom1920To2048"
+  ],
+  "name": "LongFrom0To2048",
+  "plan": "48e75939d57955c3567a85bbd85eac475f4df1c9b1d8428c9b17f4782ff8c964",
+  "stats": {
+    "cpu": 0.3008,
+    "scratch_bytes": 806637,
+    "wall": 0.3214,
+    "worker_peak_KiB": 314352
+  },
+  "steps": 2064
+}

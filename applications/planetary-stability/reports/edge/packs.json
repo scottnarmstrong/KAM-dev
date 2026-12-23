@@ -1,0 +1,10 @@
+{
+  "worker": {
+    "bytes": 1881008,
+    "sha256": "cda8608828f901ad2b465a76a18401bbc45cad4e6e73e554c681a26e8020f46d"
+  },
+  "join": {
+    "bytes": 142604,
+    "sha256": "6bfbd8654bf408cdd0d3f1e0c3811ce6dc781fe49f374c67beae12d8fd70242b"
+  }
+}

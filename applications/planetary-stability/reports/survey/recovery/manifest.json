@@ -1,0 +1,22 @@
+{
+  "coverage": {
+    "numerical": {
+      "cases": "435a23e59e416aac4c41619c238632c2a2d21f2d6ca86e31dd3cfc1ba8993b78",
+      "survey": "1a3097e68540d0b6143543eb0fc10bc4beeb54435791a9a514c9a52e4978d8c8"
+    }
+  },
+  "driver": "6c120f1b7a4e556f3bf22d6cfc8b7ae2bd9e59fcf7becd549f8f780f3b321ce6",
+  "driver_sha": "71d3a4225c104e2b766530726f433f390a11098fb79c1bc9e228309abfa857b8",
+  "engine": "7eb739a958799ba2eaef5fd821d86d510db61e7784a44e0e04ae1d0c3195e490",
+  "groupsize": 128,
+  "points": 9400,
+  "proposer": "659e3ebb962a80fa84863c993b83ef1a5bd35e535cd1a506515fdf22de22e2fe",
+  "rules": "1b3904dc9e0eba30bbf4dc1ed43c18b28c529ca073384c873a240e025f2b07cc",
+  "rules_sha": {
+    "Inverse": "5864981fd267c0b4edaba5331f03b76f394d92045e2d5d4721360f3fdeef9826",
+    "Newton": "cd7f8dc60f1eb1ba59e7933059148c232bba86bae8d677b69992cd0af1dfb889",
+    "Recovery": "1b3904dc9e0eba30bbf4dc1ed43c18b28c529ca073384c873a240e025f2b07cc",
+    "Sensitivity": "9158240780a04dd46205069c76219628dd082ee2114d650cb8c37f2d52fbd4ed"
+  },
+  "tools": "6ff5ea2f8363335b85ea17819748bec9900e5a191efcdb00a2c7447b2074dd01"
+}

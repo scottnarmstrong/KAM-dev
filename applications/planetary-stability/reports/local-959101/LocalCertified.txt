@@ -1,0 +1,23 @@
+module
+public import SS9L.SizeResult
+public import SS9.Join150
+import Mathlib.Tactic.NormNum
+import LongFrom122764928To122765056
+public section
+namespace LocalCertified
+open SS9L SS9
+
+@[expose] noncomputable def origin : State 3 := localInitial (decode (include_str "left.txt"))
+
+theorem nearby (x₀ : State 3) (box : ‖x₀ - origin‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 1 := by
+  have H := LongFrom122764928To122765056.valid.local_start (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem at_origin : Size.Detailed origin 1 := nearby origin (by simp)
+
+#print axioms nearby
+#print axioms at_origin
+end LocalCertified
+end

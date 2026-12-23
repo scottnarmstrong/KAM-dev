@@ -119,10 +119,30 @@ python3 -B million/stress.py "$p/long" "$p/long-cases" --recheck
 python3 -B "$c/review.py" "$p/full" --survey "$p/long" --out "$p/compare.json"
 ```
 
-For the additional [direct](../reports/overlap.json) and
-[variational](../reports/numerical/survey-overlap.json) comparisons,
-`review.py --integer 200000` and [compare.py](compare.py) require the
-external integration's archived annual and 250-year states. The optional
-`angles.py --tape` comparison needs the separate interval observations.
-The distributed seed files alone cannot reproduce those extra comparisons.
+## Compare with the external interval run
+
+The [earlier direct comparison](../reports/overlap.json) and the
+[variational comparison](../reports/numerical/survey-overlap.json) use
+200,000 years of external data. For the latter use [compare.py](compare.py).
+The [longer direct comparison](../reports/overlap-250000.json) extends
+the first one through year 250,000. It checks all 250,001 annual states
+and every component at 1,001 checkpoints spaced 250 years apart. For those
+checkpoints the script forms the differences of dyadic numbers exactly
+before rounding the differences to decimals. Agreement between runs
+does not by itself control the exact trajectory.
+
+After the [external run](../continuation/README.md#continue-the-external-calculation-to-250000-years)
+the following commands use the annual states and integer checkpoints in
+`results/`. The optional `angles.py --tape` comparison needs the separate
+interval observations. The distributed seed files alone cannot reproduce
+these extra comparisons.
+
+```sh
+python3 -B "$c/review.py" "$p/full" --integer 200000 --out "$p/overlap200000.json"
+python3 -B "$c/review.py" "$p/full" --integer 250000 --out "$p/overlap250000.json"
+```
+
+Check the archive digests and maxima against the linked reports. A new
+`result.json` can have its own digest even if the data match, because
+the run records paths and elapsed time.
 See the [evidence index](../reports/README.md) for what each report supports.

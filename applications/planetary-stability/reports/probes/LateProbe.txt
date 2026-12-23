@@ -1,0 +1,40 @@
+/-
+Copyright (c) 2026. All rights reserved.
+-/
+module
+public import SS9L.SizePath
+public meta import SS9L.SizePath
+public import SS9.Join150
+public meta import SS9.Join150
+
+/-!
+# Acceptance of a short witness and specific changes to its data
+-/
+@[expose] public section
+namespace LateProbe
+open SS9L
+
+def left : SS9.Wide.Node := decode (include_str "left.txt")
+def right : SS9.Wide.Node := decode (include_str "right.txt")
+
+/-- In order, short, full, duration, count, end, inverse, trailing, position, basis, radial, jacobian. -/
+def verdicts : List Bool :=
+  [accept Size.test 127968143 127968144 2 left right (include_str "short.txt").toUTF8,
+   accept Size.test 127968143 127968144 2 left right (include_str "full.txt").toUTF8,
+   accept Size.test 127968143 127968145 2 left right (include_str "short.txt").toUTF8,
+   accept Size.test 127968143 127968144 1 left right (include_str "short.txt").toUTF8,
+   accept Size.test 127968143 127968144 2 left left (include_str "short.txt").toUTF8,
+   accept Size.test 127968143 127968144 2 left { right with inverse := fun _ ↦ 0 } (include_str "short.txt").toUTF8,
+   accept Size.test 127968143 127968144 2 left right (include_str "trailing.txt").toUTF8,
+   accept Size.test 127968143 127968144 2 left right (include_str "position.txt").toUTF8,
+   accept Size.test 127968143 127968144 2 left right (include_str "basis.txt").toUTF8,
+   accept Size.test 127968143 127968144 2 left right (include_str "radial.txt").toUTF8,
+   accept Size.test 127968143 127968144 2 left right (include_str "jacobian.txt").toUTF8]
+
+private theorem passed : verdicts = [true, true, false, false, false, false, false, false, false, false, false] := by native_decide
+
+theorem observed : verdicts = [true, true, false, false, false, false, false, false, false, false, false] := passed
+
+#print axioms observed
+end LateProbe
+end

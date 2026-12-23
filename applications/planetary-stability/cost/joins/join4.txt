@@ -1,0 +1,3 @@
+{"stage": 0, "level": 1, "slot": 4, "begin": 64, "end": 80, "first": 4, "count": 1}
+LongFrom8192To10240 2069 {"cpu": 0.6249, "wall": 0.779, "worker_peak_KiB": 307372, "scratch_bytes": 802908}
+Saved 1 records in 142084 bytes

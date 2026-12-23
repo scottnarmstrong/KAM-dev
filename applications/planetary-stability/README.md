@@ -1,13 +1,14 @@
 # Planetary stability
 
-**The ten-body numerical test reached one million years. The Lean proof from the
-epoch has reached 250 years with the earlier checker and 25 years with the new
-million-year checker.** The separate external interval calculation reached
-200,000 years. A proof of the ten-body model for 170,000 years or one million
+**The ten-body numerical test reached one million years. The new Lean checker
+has proved the first 275 years from the epoch.** A separate Lean proof
+covers 250 years starting from a numerical state labelled year 999,750.
+It does not connect that state to the epoch. The external interval
+calculation reached 250,000 years. A proof of the ten-body model for 170,000 years or one million
 years in Lean remains open.
 
-[How we get 10,000 CPU-hours](ZOHAR.md) · [Raw timing files](cost/measurements/) ·
-[Two numerical checks](million/README.md) ·
+[How we get 10,000 CPU-hours](ZOHAR.md) · [Calculation in JSON](cost/calendar/basis.json) · [Arithmetic in Lean](ZOHAR.md#check-the-arithmetic-in-lean) · [Raw timing files](cost/measurements/) ·
+[Two numerical checks](million/README.md) · [External validation](continuation/README.md) ·
 [Evidence and qualification of each result](reports/README.md) ·
 [Rebuild the proof and run a cluster pilot](formal/README.md) ·
 [Mathematical notes](notes/README.md) · [Data and credits](NOTICE.md)
@@ -17,36 +18,54 @@ years in Lean remains open.
 The estimate covers one million years **forward** for the Sun and nine other masses.
 A 25-year task took 841.77 seconds of CPU including witness generation and Lean checks.
 Multiplying by 40,000 gives 9,353 CPU-hours. Replaying from saved inputs, generating the
-remaining checkpoints and joining the proofs bring it to **9,967 CPU-hours**. With 25%
-contingency, allow about 12,500 active CPU-hours. At the measured rates a staggered
+remaining checkpoints and joining the proofs bring it to **9,967.196 CPU-hours**
+with the original 200,000-year inventory. Adding 25% contingency brings
+the estimate to **12,459 active CPU-hours**. At the original rates a staggered
 reservation of 128 workers plus a generator would take about five days. Recalibrate on
 the target nodes before committing the full allocation.
 
-A [fresh run of the same proof](ZOHAR.md#repeat-of-the-original-25-years) on a busier
-host reproduced all 25 proof objects. Its rates project to **13,341 active CPU-hours**
-before contingency. A separate compressed task for years 25–50 projects to **12,935**
-after adjusting for replay. See the [allocation table](ZOHAR.md) for reservation costs.
+Two [repeats on a busier host](ZOHAR.md#repeat-of-the-original-25-years)
+reproduced all 25 proof objects. Their rates project to **13,341 and 13,489
+active CPU-hours** before contingency. The [250-year timing study](cost/BLOCKS.md)
+covers every replay offset. At the original generator and join rates its
+two worker samples give **13,265** and **11,966** active CPU-hours.
+These are alternative estimates for the same job. See the [allocation table](ZOHAR.md#planning-an-allocation)
+for estimated charges including waits. Under a hard cap of 10,000 active
+CPU-hours the original timing leaves only about 33 CPU-hours to spare.
+The [worker time limit](ZOHAR.md#would-a-strict-limit-of-10000-active-cpu-hours-suffice)
+explains how to check the cap using measurements on the intended cluster.
 
 From this directory the following commands check the published records and reproduce
 the estimate in seconds using Python 3.10+ and its standard library.
+The first command gives the number, the second checks it independently
+and the rest check the reports and test the calculators. For a minimal
+copy, see the [short guide](cost/README.md) and [ZIP instructions](ZOHAR.md#export-only-the-budget-calculation).
+The [standalone Lean file](cost/Allocation.lean) checks the budget
+arithmetic and thresholds under the stated rates. It needs no Mathlib.
 
 ```sh
-python3 -B check.py
 python3 -B cost/estimate.py
-python3 -B cost/test_estimate.py
-python3 -B cost/calibrate.py reference --margin 25
-python3 -B cost/calibrate.py read cost/rebuild --margin 25
-python3 -B cost/test_calibrate.py
+python3 -B cost/basis.py | cmp - cost/calendar/basis.json
+python3 -B check.py
+python3 -B -m unittest discover -s cost
 ```
+
+The full checkpoint archive is separate from Git. If you have the
+[1,002 files through year 250,000](reports/external/TRANSFER.md),
+add `--ready 250000` to the first command for **9,961.495 CPU-hours**.
+With only this checkout use `--ready 0` for **9,990.003 CPU-hours**.
+Both prices use the original rates without contingency. The amount of
+serial generation changes. Every year still needs a proof.
 
 The [Lean sources and worker programs](formal/) allow a fresh run of the three
 timed tasks. See the [build guide](formal/README.md#reproduce-the-three-timings)
 for the commands and the [worker guide](million/kit/README.md) for running
 independent tasks, resuming after interruptions and auditing joins.
 
-The [interactive ten-body guide](million/view/million.html) and the
+The [interactive calculator and charts](million/view/million.html) and the
 [Kepler-47 orbital viewer](exoplanets/kepler47/view/kepler47.html) are self-contained.
-Download each HTML file and open it locally. The displayed trajectories are numerical
+Download each HTML file and open it locally. [This guide](million/view/README.md)
+walks through the allocation scenarios. The displayed trajectories are numerical
 samples. The proof statements specify what holds between samples.
 
 ## What has been checked
@@ -56,17 +75,32 @@ samples. The proof statements specify what holds between samples.
 | Ten bodies, [1,000,000 years](reports/observations.json) | Numerical integration and compiled Lean checks of a finite table | 256,000,000 time steps from the epoch. The table meets the sampled bounds. Connecting every interval to the exact solution remains open. |
 | Ten bodies, [150,000 to 1,000,000](reports/variations.json) | Numerical test of the variational equations | 108,800,000 steps. The largest observed inverse frame norm was 562.25 million at year 963,496.30. The working cap is 649.995 million. |
 | Ten bodies, [170,000](reports/external-170000.json) and [200,000](reports/external-200000.json) years | External interval validation | 21,922,591 and 25,763,427 accepted steps. A separate [crossing analysis](reports/radial-200000.json) counts 1,462 transverse exchanges of radial order between Neptune and Pluto. |
+| Ten bodies, [250,000 years](reports/external-250000.json) | External interval validation | 32,163,699 accepted steps, including the previous 200,000 years. A [separate check](reports/radial-250000.json) counts 1,782 transverse exchanges. |
+| Ten bodies, [275 years](reports/boundary/statement.txt) | Lean with compiled decisions, new `SS9L` test | 35,590 steps from the epoch and 275 decisions. The [first checkpoint and two join levels](cost/BLOCKS.md#the-first-production-checkpoint) agree. |
+| Ten bodies, [250 years](cost/early/statement.txt) | Lean with compiled decisions, new `SS9L` test | From the specified epoch, 32,351 steps and 250 decisions prove the distance and axis bounds below. [Additional decisions](reports/survey/prefix/statement.txt) prove two exchanges of Neptune and Pluto's radial order. |
 | Ten bodies, [250 years](reports/previous-250.txt) | Lean with compiled decisions, earlier `SS9N` test | A chain from the epoch with 32,351 steps and 250 decisions. This uses the earlier tolerances and conclusion. |
 | Ten bodies, [25 years](cost/measurements/verified.json) | Lean with compiled decisions, new `SS9L` test | The stronger distance and axis statement below. A [further decision](reports/first-25-crossing.json) gives exactly one transverse exchange of Neptune and Pluto's radial order. |
+| Ten bodies, [10,000 short proofs](formal/million/pilots/README.md) | Lean with compiled decisions | Each proof covers 1/128 year from its own state. The 4,001 regular dates run from the epoch through the million-year label. The other 5,999 came from a stress test. |
+| Ten bodies, [999,750 to 1,000,000](cost/late/statement.txt) | Local Lean proof with 32,307 steps and 250 decisions | The same bounds hold for an independent initial box at the last 250-year checkpoint. |
 | Ten bodies, [963,496 to 963,497](reports/local-963496/) and [999,999 to 1,000,000](reports/local-999999/) | Two local Lean proofs from independent initial conditions | One year near the peak inverse norm and the final year passed with 128 and 131 steps. Neither proof connects the interval to the 1969 epoch. |
 | [Kepler-47](#kepler-47), 250 years | Lean with compiled decisions and a separate external calculation | Both stars and all three planets stay in disjoint radial shells. |
 | [HR 8799](#hr-8799), a constructed orbit | Mathematical arguments and external interval calculations | Local confinement of small spatial perturbations of a specified resonant configuration. |
 
-The 25-year and 250-year Lean runs start at the same epoch. Their lengths cannot be added.
+The pilot, both initial 250-year proofs and the 275-year proof overlap.
+The longest continuous Lean proof from the epoch covers **275 years**.
+It used the original production engine. The [comparison of engines](cost/BLOCKS.md#which-checker-produced-each-record)
+explains exactly which runs were repeated using the published sources.
 The external trajectory supplies candidate data for further proofs. Its interval estimates
-use their own comparison argument and initial radius. At 200,000 years the maximum
+use their own comparison argument and initial radius. At [250,000 years](reports/external/README.md) the maximum
 reported deviation of a **Jacobi** semimajor axis from its initial value is about 0.6141%.
 The Lean target below instead uses fixed **heliocentric** reference values.
+
+Lean also [checks the integer summaries](reports/ledger/README.md)
+through 250,000 years. The printed motion statements for these records
+take additional step data as hypotheses. This distinction matters for
+both the status of the 170,000-year question and the price of reaching
+one million years. See the [milestone plans](reports/milestones/README.md)
+for the tasks and estimated costs to reach 100,000 or 170,000 years.
 
 ## The ten-body claim
 
@@ -103,7 +137,7 @@ two-body energy is negative. The heliocentric osculating semimajor axis lies bet
 97% and 103% of the reference in its row. In terms of the Sun-relative position $q$,
 velocity $v$ and combined gravitational parameter $\mu$, this axis is
 $1/(2/|q|-|v|^2/\mu)$. The table describes the conclusion already obtained for the
-25-year pilot and sought for the full million.
+275-year proof and sought for the full million.
 
 ## What Lean verifies
 
@@ -152,10 +186,13 @@ independently chosen dates in that moving frame. A [first-year Lean count](repor
 gives 49, 7, 2 and 1 transverse passages of the projected positive ray for the binary
 and the three planets. The [external 250-year calculation](reports/kepler47-250.json)
 gives tighter bounds and counts of 12,259, 1,902, 490 and 302 respectively.
+A [second 250-year Lean proof](reports/kepler47-250-crossings/statement.txt)
+now establishes all four counts together with the shell bounds for the
+same five-body system. It uses 250 compiled decisions, one per year.
 
 ## HR 8799
 
-This is a distinct five-body problem. A constructed planar solution with a return
+This is a distinct [five-body problem](exoplanets/hr8799/README.md). A constructed planar solution with a return
 up to rotation in about 412.96 years is close to a published fit. In a spatial
 24-dimensional box about the [specified centre](exoplanets/hr8799/twist/focus/center.json),
 [explicit comparisons](exoplanets/hr8799/stability/basic.json) give confinement

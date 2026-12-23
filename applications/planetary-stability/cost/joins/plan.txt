@@ -1,0 +1,2 @@
+{"start": 0, "stop": 6400000, "ticks": 6400000, "years": 50000.0, "unit": 128, "fanout": 16, "jobs": [50000, 3125, 196, 13, 1], "anchored": true}
+{"stage": 0, "first_year": 0, "through_year": 50000, "slots": [2000, 3125, 196, 13, 1], "width": 16, "years_per_slot": 25, "uses_rebased_frame": false, "plan": "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af"}

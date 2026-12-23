@@ -1,0 +1,87 @@
+module
+public import RegularTrials0
+public import RegularTrials1
+public import RegularTrials2
+public import RegularTrials3
+public import RegularTrials4
+public import RegularTrials5
+public import RegularTrials6
+public import RegularTrials7
+public import RegularTrials8
+public import RegularTrials9
+public import RegularTrials10
+public import RegularTrials11
+public import RegularTrials12
+public import RegularTrials13
+public import RegularTrials14
+public import RegularTrials15
+public import RegularTrials16
+public import RegularTrials17
+public import RegularTrials18
+public import RegularTrials19
+public import RegularTrials20
+public import RegularTrials21
+public import RegularTrials22
+public import RegularTrials23
+public import RegularTrials24
+public import RegularTrials25
+public import RegularTrials26
+public import RegularTrials27
+public import RegularTrials28
+public import RegularTrials29
+public import RegularTrials30
+public import RegularTrials31
+public import RegularTrials32
+public import RegularTrials33
+public import RegularTrials34
+public import RegularTrials35
+public import RegularTrials36
+public import RegularTrials37
+public import RegularTrials38
+public import RegularTrials39
+public import RegularTrials40
+public import RegularTrials41
+public import RegularTrials42
+public import RegularTrials43
+public import RegularTrials44
+public import RegularTrials45
+public import RegularTrials46
+public import RegularTrials47
+public import RegularTrials48
+public import RegularTrials49
+public import RegularTrials50
+public import RegularTrials51
+public import RegularTrials52
+public import RegularTrials53
+public import RegularTrials54
+public import RegularTrials55
+public import RegularTrials56
+public import RegularTrials57
+public import RegularTrials58
+public import RegularTrials59
+public import RegularTrials60
+public import RegularTrials61
+public import RegularTrials62
+public section
+namespace RegularTrials
+open SS9L.Trial
+
+@[expose] def rows : List Entry := (List.append (List.append (List.append (List.append (List.append RegularTrials0.rows (List.append RegularTrials1.rows RegularTrials2.rows)) (List.append (List.append RegularTrials3.rows RegularTrials4.rows) (List.append RegularTrials5.rows RegularTrials6.rows))) (List.append (List.append (List.append RegularTrials7.rows RegularTrials8.rows) (List.append RegularTrials9.rows RegularTrials10.rows)) (List.append (List.append RegularTrials11.rows RegularTrials12.rows) (List.append RegularTrials13.rows RegularTrials14.rows)))) (List.append (List.append (List.append (List.append RegularTrials15.rows RegularTrials16.rows) (List.append RegularTrials17.rows RegularTrials18.rows)) (List.append (List.append RegularTrials19.rows RegularTrials20.rows) (List.append RegularTrials21.rows RegularTrials22.rows))) (List.append (List.append (List.append RegularTrials23.rows RegularTrials24.rows) (List.append RegularTrials25.rows RegularTrials26.rows)) (List.append (List.append RegularTrials27.rows RegularTrials28.rows) (List.append RegularTrials29.rows RegularTrials30.rows))))) (List.append (List.append (List.append (List.append (List.append RegularTrials31.rows RegularTrials32.rows) (List.append RegularTrials33.rows RegularTrials34.rows)) (List.append (List.append RegularTrials35.rows RegularTrials36.rows) (List.append RegularTrials37.rows RegularTrials38.rows))) (List.append (List.append (List.append RegularTrials39.rows RegularTrials40.rows) (List.append RegularTrials41.rows RegularTrials42.rows)) (List.append (List.append RegularTrials43.rows RegularTrials44.rows) (List.append RegularTrials45.rows RegularTrials46.rows)))) (List.append (List.append (List.append (List.append RegularTrials47.rows RegularTrials48.rows) (List.append RegularTrials49.rows RegularTrials50.rows)) (List.append (List.append RegularTrials51.rows RegularTrials52.rows) (List.append RegularTrials53.rows RegularTrials54.rows))) (List.append (List.append (List.append RegularTrials55.rows RegularTrials56.rows) (List.append RegularTrials57.rows RegularTrials58.rows)) (List.append (List.append RegularTrials59.rows RegularTrials60.rows) (List.append RegularTrials61.rows RegularTrials62.rows))))))
+
+theorem valid : Grid rows 0 4001 :=
+  (Grid.append (Grid.append (Grid.append (Grid.append (Grid.append RegularTrials0.valid (Grid.append RegularTrials1.valid RegularTrials2.valid)) (Grid.append (Grid.append RegularTrials3.valid RegularTrials4.valid) (Grid.append RegularTrials5.valid RegularTrials6.valid))) (Grid.append (Grid.append (Grid.append RegularTrials7.valid RegularTrials8.valid) (Grid.append RegularTrials9.valid RegularTrials10.valid)) (Grid.append (Grid.append RegularTrials11.valid RegularTrials12.valid) (Grid.append RegularTrials13.valid RegularTrials14.valid)))) (Grid.append (Grid.append (Grid.append (Grid.append RegularTrials15.valid RegularTrials16.valid) (Grid.append RegularTrials17.valid RegularTrials18.valid)) (Grid.append (Grid.append RegularTrials19.valid RegularTrials20.valid) (Grid.append RegularTrials21.valid RegularTrials22.valid))) (Grid.append (Grid.append (Grid.append RegularTrials23.valid RegularTrials24.valid) (Grid.append RegularTrials25.valid RegularTrials26.valid)) (Grid.append (Grid.append RegularTrials27.valid RegularTrials28.valid) (Grid.append RegularTrials29.valid RegularTrials30.valid))))) (Grid.append (Grid.append (Grid.append (Grid.append (Grid.append RegularTrials31.valid RegularTrials32.valid) (Grid.append RegularTrials33.valid RegularTrials34.valid)) (Grid.append (Grid.append RegularTrials35.valid RegularTrials36.valid) (Grid.append RegularTrials37.valid RegularTrials38.valid))) (Grid.append (Grid.append (Grid.append RegularTrials39.valid RegularTrials40.valid) (Grid.append RegularTrials41.valid RegularTrials42.valid)) (Grid.append (Grid.append RegularTrials43.valid RegularTrials44.valid) (Grid.append RegularTrials45.valid RegularTrials46.valid)))) (Grid.append (Grid.append (Grid.append (Grid.append RegularTrials47.valid RegularTrials48.valid) (Grid.append RegularTrials49.valid RegularTrials50.valid)) (Grid.append (Grid.append RegularTrials51.valid RegularTrials52.valid) (Grid.append RegularTrials53.valid RegularTrials54.valid))) (Grid.append (Grid.append (Grid.append RegularTrials55.valid RegularTrials56.valid) (Grid.append RegularTrials57.valid RegularTrials58.valid)) (Grid.append (Grid.append RegularTrials59.valid RegularTrials60.valid) (Grid.append RegularTrials61.valid RegularTrials62.valid))))))
+
+theorem nearby (e : Entry) (he : e ∈ rows) : Safe e := valid.toTested.orbit e he
+
+theorem nominal (e : Entry) (he : e ∈ rows) :
+    SS9L.Size.Detailed (initial e) (1/128) := valid.toTested.nominal he
+
+theorem coverage (i : Nat) (hi : i < 4001) :
+    ∃ a ∈ rows, a.1 = 0+32000*i ∧ Safe a := valid.covers _ hi
+
+#print axioms valid
+#print axioms nearby
+#print axioms nominal
+#print axioms coverage
+end RegularTrials
+end

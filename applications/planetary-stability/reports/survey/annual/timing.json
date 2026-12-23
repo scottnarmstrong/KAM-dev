@@ -1,0 +1,112 @@
+{
+  "generation": {
+    "driver": {
+      "years": 1000000,
+      "records": 1000001,
+      "annual_changes": 4210,
+      "tick_changes": 4212,
+      "repeated": {
+        "575130": 2
+      },
+      "decisions": 1000000,
+      "cpu": 9071.5,
+      "wall": 12055.96,
+      "join": {
+        "cpu": 75.1294,
+        "wall": 98.7422
+      },
+      "read": {
+        "cpu": 27.1104,
+        "wall": 32.0335
+      },
+      "audit": false
+    },
+    "process": {
+      "user": 8098.52,
+      "system": 996.63,
+      "peak_kib": 1382700,
+      "exit": 0
+    }
+  },
+  "audit": {
+    "driver": {
+      "years": 1000000,
+      "records": 1000001,
+      "annual_changes": 4210,
+      "tick_changes": 4212,
+      "repeated": {
+        "575130": 2
+      },
+      "decisions": 1000000,
+      "cpu": 27.379,
+      "wall": 45.654,
+      "join": {
+        "cpu": 75.1294,
+        "wall": 98.7422
+      },
+      "read": {
+        "cpu": 27.2022,
+        "wall": 30.7609
+      },
+      "audit": true
+    },
+    "process": {
+      "user": 30.69,
+      "system": 9.5,
+      "peak_kib": 1702768,
+      "exit": 0
+    }
+  },
+  "reassembly": {
+    "driver": {
+      "years": 1000000,
+      "records": 1000001,
+      "annual_changes": 4210,
+      "tick_changes": 4212,
+      "repeated": {
+        "575130": 2
+      },
+      "decisions": 1000000,
+      "cpu": 113.707,
+      "wall": 162.518,
+      "join": {
+        "cpu": 77.4257,
+        "wall": 94.1562
+      },
+      "read": {
+        "cpu": 31.5384,
+        "wall": 40.5047
+      },
+      "audit": false
+    },
+    "process": {
+      "user": 103.27,
+      "system": 30.22,
+      "peak_kib": 1917660,
+      "exit": 0
+    }
+  },
+  "assumptions_bytes": 222000156,
+  "first_group_default": {
+    "files": {
+      "YearsFrom0Through2500.lean": "c7e12824a27da3eef8ee11a6c4e843c7bcd176a8616f858ea7b31078921c64af",
+      "YearsFrom0Through2500.log": "85478501531c0c434d81d6d325829e331c4e2556a4b80a6c2d0d0b147bc7f007",
+      "YearsFrom0Through2500.olean": "638f6d967fe6f55da585120f536d9aa7ebc1f525b70f794181392d9b181592b9"
+    },
+    "stats": {
+      "cpu": 20.6866,
+      "wall": 22.9957
+    }
+  },
+  "original_join": {
+    "files": {
+      "Yearly.lean": "74439a8211bb3fd338f73aa1240d669b8c957c4bf9e9f6e8928549d9456b4f39",
+      "Yearly.log": "c900fa2ff14b53185904a17f306f497e9d1410a9baeecbdd158eb3eed213f061",
+      "Yearly.olean": "dd5501b62cff7a1bf87097ceb53cc7c69023c8abf75924e52bab781e282e1e61"
+    },
+    "stats": {
+      "cpu": 75.1294,
+      "wall": 98.7422
+    }
+  }
+}

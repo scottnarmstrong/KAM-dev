@@ -1,0 +1,114 @@
+module
+public import EventTrials0
+public import EventTrials1
+public import EventTrials2
+public import EventTrials3
+public import EventTrials4
+public import EventTrials5
+public import EventTrials6
+public import EventTrials7
+public import EventTrials8
+public import EventTrials9
+public import EventTrials10
+public import EventTrials11
+public import EventTrials12
+public import EventTrials13
+public import EventTrials14
+public import EventTrials15
+public import EventTrials16
+public import EventTrials17
+public import EventTrials18
+public import EventTrials19
+public import EventTrials20
+public import EventTrials21
+public import EventTrials22
+public import EventTrials23
+public import EventTrials24
+public import EventTrials25
+public import EventTrials26
+public import EventTrials27
+public import EventTrials28
+public import EventTrials29
+public import EventTrials30
+public import EventTrials31
+public import EventTrials32
+public import EventTrials33
+public import EventTrials34
+public import EventTrials35
+public import EventTrials36
+public import EventTrials37
+public import EventTrials38
+public import EventTrials39
+public import EventTrials40
+public import EventTrials41
+public import EventTrials42
+public import EventTrials43
+public import EventTrials44
+public import EventTrials45
+public import EventTrials46
+public import EventTrials47
+public import EventTrials48
+public import EventTrials49
+public import EventTrials50
+public import EventTrials51
+public import EventTrials52
+public import EventTrials53
+public import EventTrials54
+public import EventTrials55
+public import EventTrials56
+public import EventTrials57
+public import EventTrials58
+public import EventTrials59
+public import EventTrials60
+public import EventTrials61
+public import EventTrials62
+public import EventTrials63
+public import EventTrials64
+public import EventTrials65
+public import EventTrials66
+public import EventTrials67
+public import EventTrials68
+public import EventTrials69
+public import EventTrials70
+public import EventTrials71
+public import EventTrials72
+public import EventTrials73
+public import EventTrials74
+public import EventTrials75
+public import EventTrials76
+public import EventTrials77
+public import EventTrials78
+public import EventTrials79
+public import EventTrials80
+public import EventTrials81
+public import EventTrials82
+public import EventTrials83
+public import EventTrials84
+public import EventTrials85
+public import EventTrials86
+public import EventTrials87
+public import EventTrials88
+public import EventTrials89
+public import EventTrials90
+public import EventTrials91
+public import EventTrials92
+public import EventTrials93
+public section
+namespace EventTrials
+open SS9L.Trial
+
+@[expose] def rows : List Entry := (List.append (List.append (List.append (List.append (List.append (List.append EventTrials0.rows EventTrials1.rows) (List.append EventTrials2.rows (List.append EventTrials3.rows EventTrials4.rows))) (List.append (List.append EventTrials5.rows (List.append EventTrials6.rows EventTrials7.rows)) (List.append EventTrials8.rows (List.append EventTrials9.rows EventTrials10.rows)))) (List.append (List.append (List.append EventTrials11.rows (List.append EventTrials12.rows EventTrials13.rows)) (List.append EventTrials14.rows (List.append EventTrials15.rows EventTrials16.rows))) (List.append (List.append EventTrials17.rows (List.append EventTrials18.rows EventTrials19.rows)) (List.append EventTrials20.rows (List.append EventTrials21.rows EventTrials22.rows))))) (List.append (List.append (List.append (List.append EventTrials23.rows (List.append EventTrials24.rows EventTrials25.rows)) (List.append EventTrials26.rows (List.append EventTrials27.rows EventTrials28.rows))) (List.append (List.append EventTrials29.rows (List.append EventTrials30.rows EventTrials31.rows)) (List.append EventTrials32.rows (List.append EventTrials33.rows EventTrials34.rows)))) (List.append (List.append (List.append EventTrials35.rows (List.append EventTrials36.rows EventTrials37.rows)) (List.append EventTrials38.rows (List.append EventTrials39.rows EventTrials40.rows))) (List.append (List.append EventTrials41.rows (List.append EventTrials42.rows EventTrials43.rows)) (List.append EventTrials44.rows (List.append EventTrials45.rows EventTrials46.rows)))))) (List.append (List.append (List.append (List.append (List.append EventTrials47.rows EventTrials48.rows) (List.append EventTrials49.rows (List.append EventTrials50.rows EventTrials51.rows))) (List.append (List.append EventTrials52.rows (List.append EventTrials53.rows EventTrials54.rows)) (List.append EventTrials55.rows (List.append EventTrials56.rows EventTrials57.rows)))) (List.append (List.append (List.append EventTrials58.rows (List.append EventTrials59.rows EventTrials60.rows)) (List.append EventTrials61.rows (List.append EventTrials62.rows EventTrials63.rows))) (List.append (List.append EventTrials64.rows (List.append EventTrials65.rows EventTrials66.rows)) (List.append EventTrials67.rows (List.append EventTrials68.rows EventTrials69.rows))))) (List.append (List.append (List.append (List.append EventTrials70.rows (List.append EventTrials71.rows EventTrials72.rows)) (List.append EventTrials73.rows (List.append EventTrials74.rows EventTrials75.rows))) (List.append (List.append EventTrials76.rows (List.append EventTrials77.rows EventTrials78.rows)) (List.append EventTrials79.rows (List.append EventTrials80.rows EventTrials81.rows)))) (List.append (List.append (List.append EventTrials82.rows (List.append EventTrials83.rows EventTrials84.rows)) (List.append EventTrials85.rows (List.append EventTrials86.rows EventTrials87.rows))) (List.append (List.append EventTrials88.rows (List.append EventTrials89.rows EventTrials90.rows)) (List.append EventTrials91.rows (List.append EventTrials92.rows EventTrials93.rows)))))))
+
+theorem valid : Tested rows 5999 :=
+  (Tested.append (Tested.append (Tested.append (Tested.append (Tested.append (Tested.append EventTrials0.valid EventTrials1.valid) (Tested.append EventTrials2.valid (Tested.append EventTrials3.valid EventTrials4.valid))) (Tested.append (Tested.append EventTrials5.valid (Tested.append EventTrials6.valid EventTrials7.valid)) (Tested.append EventTrials8.valid (Tested.append EventTrials9.valid EventTrials10.valid)))) (Tested.append (Tested.append (Tested.append EventTrials11.valid (Tested.append EventTrials12.valid EventTrials13.valid)) (Tested.append EventTrials14.valid (Tested.append EventTrials15.valid EventTrials16.valid))) (Tested.append (Tested.append EventTrials17.valid (Tested.append EventTrials18.valid EventTrials19.valid)) (Tested.append EventTrials20.valid (Tested.append EventTrials21.valid EventTrials22.valid))))) (Tested.append (Tested.append (Tested.append (Tested.append EventTrials23.valid (Tested.append EventTrials24.valid EventTrials25.valid)) (Tested.append EventTrials26.valid (Tested.append EventTrials27.valid EventTrials28.valid))) (Tested.append (Tested.append EventTrials29.valid (Tested.append EventTrials30.valid EventTrials31.valid)) (Tested.append EventTrials32.valid (Tested.append EventTrials33.valid EventTrials34.valid)))) (Tested.append (Tested.append (Tested.append EventTrials35.valid (Tested.append EventTrials36.valid EventTrials37.valid)) (Tested.append EventTrials38.valid (Tested.append EventTrials39.valid EventTrials40.valid))) (Tested.append (Tested.append EventTrials41.valid (Tested.append EventTrials42.valid EventTrials43.valid)) (Tested.append EventTrials44.valid (Tested.append EventTrials45.valid EventTrials46.valid)))))) (Tested.append (Tested.append (Tested.append (Tested.append (Tested.append EventTrials47.valid EventTrials48.valid) (Tested.append EventTrials49.valid (Tested.append EventTrials50.valid EventTrials51.valid))) (Tested.append (Tested.append EventTrials52.valid (Tested.append EventTrials53.valid EventTrials54.valid)) (Tested.append EventTrials55.valid (Tested.append EventTrials56.valid EventTrials57.valid)))) (Tested.append (Tested.append (Tested.append EventTrials58.valid (Tested.append EventTrials59.valid EventTrials60.valid)) (Tested.append EventTrials61.valid (Tested.append EventTrials62.valid EventTrials63.valid))) (Tested.append (Tested.append EventTrials64.valid (Tested.append EventTrials65.valid EventTrials66.valid)) (Tested.append EventTrials67.valid (Tested.append EventTrials68.valid EventTrials69.valid))))) (Tested.append (Tested.append (Tested.append (Tested.append EventTrials70.valid (Tested.append EventTrials71.valid EventTrials72.valid)) (Tested.append EventTrials73.valid (Tested.append EventTrials74.valid EventTrials75.valid))) (Tested.append (Tested.append EventTrials76.valid (Tested.append EventTrials77.valid EventTrials78.valid)) (Tested.append EventTrials79.valid (Tested.append EventTrials80.valid EventTrials81.valid)))) (Tested.append (Tested.append (Tested.append EventTrials82.valid (Tested.append EventTrials83.valid EventTrials84.valid)) (Tested.append EventTrials85.valid (Tested.append EventTrials86.valid EventTrials87.valid))) (Tested.append (Tested.append EventTrials88.valid (Tested.append EventTrials89.valid EventTrials90.valid)) (Tested.append EventTrials91.valid (Tested.append EventTrials92.valid EventTrials93.valid)))))))
+
+theorem nearby (e : Entry) (he : e ∈ rows) : Safe e := valid.orbit e he
+
+theorem nominal (e : Entry) (he : e ∈ rows) :
+    SS9L.Size.Detailed (initial e) (1/128) := valid.nominal he
+
+#print axioms valid
+#print axioms nearby
+#print axioms nominal
+end EventTrials
+end

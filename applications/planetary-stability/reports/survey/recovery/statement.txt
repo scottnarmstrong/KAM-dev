@@ -1,0 +1,100 @@
+module
+public import MatrixGroup0
+public import MatrixGroup128
+public import MatrixGroup256
+public import MatrixGroup384
+public import MatrixGroup512
+public import MatrixGroup640
+public import MatrixGroup768
+public import MatrixGroup896
+public import MatrixGroup1024
+public import MatrixGroup1152
+public import MatrixGroup1280
+public import MatrixGroup1408
+public import MatrixGroup1536
+public import MatrixGroup1664
+public import MatrixGroup1792
+public import MatrixGroup1920
+public import MatrixGroup2048
+public import MatrixGroup2176
+public import MatrixGroup2304
+public import MatrixGroup2432
+public import MatrixGroup2560
+public import MatrixGroup2688
+public import MatrixGroup2816
+public import MatrixGroup2944
+public import MatrixGroup3072
+public import MatrixGroup3200
+public import MatrixGroup3328
+public import MatrixGroup3456
+public import MatrixGroup3584
+public import MatrixGroup3712
+public import MatrixGroup3840
+public import MatrixGroup3968
+public import MatrixGroup4096
+public import MatrixGroup4224
+public import MatrixGroup4352
+public import MatrixGroup4480
+public import MatrixGroup4608
+public import MatrixGroup4736
+public import MatrixGroup4864
+public import MatrixGroup4992
+public import MatrixGroup5120
+public import MatrixGroup5248
+public import MatrixGroup5376
+public import MatrixGroup5504
+public import MatrixGroup5632
+public import MatrixGroup5760
+public import MatrixGroup5888
+public import MatrixGroup6016
+public import MatrixGroup6144
+public import MatrixGroup6272
+public import MatrixGroup6400
+public import MatrixGroup6528
+public import MatrixGroup6656
+public import MatrixGroup6784
+public import MatrixGroup6912
+public import MatrixGroup7040
+public import MatrixGroup7168
+public import MatrixGroup7296
+public import MatrixGroup7424
+public import MatrixGroup7552
+public import MatrixGroup7680
+public import MatrixGroup7808
+public import MatrixGroup7936
+public import MatrixGroup8064
+public import MatrixGroup8192
+public import MatrixGroup8320
+public import MatrixGroup8448
+public import MatrixGroup8576
+public import MatrixGroup8704
+public import MatrixGroup8832
+public import MatrixGroup8960
+public import MatrixGroup9088
+public import MatrixGroup9216
+public import MatrixGroup9344
+
+public section
+namespace SavedFrames
+open SS9 SS9.Join SS9L SS9L.Recovery SS9L.Refinement
+@[expose] def rows : List String := (List.append (List.append (List.append (List.append (List.append (List.append MatrixGroup0.rows MatrixGroup128.rows) (List.append MatrixGroup256.rows MatrixGroup384.rows)) (List.append (List.append MatrixGroup512.rows MatrixGroup640.rows) (List.append MatrixGroup768.rows (List.append MatrixGroup896.rows MatrixGroup1024.rows)))) (List.append (List.append (List.append MatrixGroup1152.rows MatrixGroup1280.rows) (List.append MatrixGroup1408.rows MatrixGroup1536.rows)) (List.append (List.append MatrixGroup1664.rows MatrixGroup1792.rows) (List.append MatrixGroup1920.rows (List.append MatrixGroup2048.rows MatrixGroup2176.rows))))) (List.append (List.append (List.append (List.append MatrixGroup2304.rows MatrixGroup2432.rows) (List.append MatrixGroup2560.rows MatrixGroup2688.rows)) (List.append (List.append MatrixGroup2816.rows MatrixGroup2944.rows) (List.append MatrixGroup3072.rows (List.append MatrixGroup3200.rows MatrixGroup3328.rows)))) (List.append (List.append (List.append MatrixGroup3456.rows MatrixGroup3584.rows) (List.append MatrixGroup3712.rows (List.append MatrixGroup3840.rows MatrixGroup3968.rows))) (List.append (List.append MatrixGroup4096.rows MatrixGroup4224.rows) (List.append MatrixGroup4352.rows (List.append MatrixGroup4480.rows MatrixGroup4608.rows)))))) (List.append (List.append (List.append (List.append (List.append MatrixGroup4736.rows MatrixGroup4864.rows) (List.append MatrixGroup4992.rows MatrixGroup5120.rows)) (List.append (List.append MatrixGroup5248.rows MatrixGroup5376.rows) (List.append MatrixGroup5504.rows (List.append MatrixGroup5632.rows MatrixGroup5760.rows)))) (List.append (List.append (List.append MatrixGroup5888.rows MatrixGroup6016.rows) (List.append MatrixGroup6144.rows MatrixGroup6272.rows)) (List.append (List.append MatrixGroup6400.rows MatrixGroup6528.rows) (List.append MatrixGroup6656.rows (List.append MatrixGroup6784.rows MatrixGroup6912.rows))))) (List.append (List.append (List.append (List.append MatrixGroup7040.rows MatrixGroup7168.rows) (List.append MatrixGroup7296.rows MatrixGroup7424.rows)) (List.append (List.append MatrixGroup7552.rows MatrixGroup7680.rows) (List.append MatrixGroup7808.rows (List.append MatrixGroup7936.rows MatrixGroup8064.rows)))) (List.append (List.append (List.append MatrixGroup8192.rows MatrixGroup8320.rows) (List.append MatrixGroup8448.rows (List.append MatrixGroup8576.rows MatrixGroup8704.rows))) (List.append (List.append MatrixGroup8832.rows MatrixGroup8960.rows) (List.append MatrixGroup9088.rows (List.append MatrixGroup9216.rows MatrixGroup9344.rows)))))))
+theorem valid : Tested rows 9400 := (Tested.join (Tested.join (Tested.join (Tested.join (Tested.join (Tested.join MatrixGroup0.valid MatrixGroup128.valid) (Tested.join MatrixGroup256.valid MatrixGroup384.valid)) (Tested.join (Tested.join MatrixGroup512.valid MatrixGroup640.valid) (Tested.join MatrixGroup768.valid (Tested.join MatrixGroup896.valid MatrixGroup1024.valid)))) (Tested.join (Tested.join (Tested.join MatrixGroup1152.valid MatrixGroup1280.valid) (Tested.join MatrixGroup1408.valid MatrixGroup1536.valid)) (Tested.join (Tested.join MatrixGroup1664.valid MatrixGroup1792.valid) (Tested.join MatrixGroup1920.valid (Tested.join MatrixGroup2048.valid MatrixGroup2176.valid))))) (Tested.join (Tested.join (Tested.join (Tested.join MatrixGroup2304.valid MatrixGroup2432.valid) (Tested.join MatrixGroup2560.valid MatrixGroup2688.valid)) (Tested.join (Tested.join MatrixGroup2816.valid MatrixGroup2944.valid) (Tested.join MatrixGroup3072.valid (Tested.join MatrixGroup3200.valid MatrixGroup3328.valid)))) (Tested.join (Tested.join (Tested.join MatrixGroup3456.valid MatrixGroup3584.valid) (Tested.join MatrixGroup3712.valid (Tested.join MatrixGroup3840.valid MatrixGroup3968.valid))) (Tested.join (Tested.join MatrixGroup4096.valid MatrixGroup4224.valid) (Tested.join MatrixGroup4352.valid (Tested.join MatrixGroup4480.valid MatrixGroup4608.valid)))))) (Tested.join (Tested.join (Tested.join (Tested.join (Tested.join MatrixGroup4736.valid MatrixGroup4864.valid) (Tested.join MatrixGroup4992.valid MatrixGroup5120.valid)) (Tested.join (Tested.join MatrixGroup5248.valid MatrixGroup5376.valid) (Tested.join MatrixGroup5504.valid (Tested.join MatrixGroup5632.valid MatrixGroup5760.valid)))) (Tested.join (Tested.join (Tested.join MatrixGroup5888.valid MatrixGroup6016.valid) (Tested.join MatrixGroup6144.valid MatrixGroup6272.valid)) (Tested.join (Tested.join MatrixGroup6400.valid MatrixGroup6528.valid) (Tested.join MatrixGroup6656.valid (Tested.join MatrixGroup6784.valid MatrixGroup6912.valid))))) (Tested.join (Tested.join (Tested.join (Tested.join MatrixGroup7040.valid MatrixGroup7168.valid) (Tested.join MatrixGroup7296.valid MatrixGroup7424.valid)) (Tested.join (Tested.join MatrixGroup7552.valid MatrixGroup7680.valid) (Tested.join MatrixGroup7808.valid (Tested.join MatrixGroup7936.valid MatrixGroup8064.valid)))) (Tested.join (Tested.join (Tested.join MatrixGroup8192.valid MatrixGroup8320.valid) (Tested.join MatrixGroup8448.valid (Tested.join MatrixGroup8576.valid MatrixGroup8704.valid))) (Tested.join (Tested.join MatrixGroup8832.valid MatrixGroup8960.valid) (Tested.join MatrixGroup9088.valid (Tested.join MatrixGroup9216.valid MatrixGroup9344.valid)))))))
+
+theorem recovery (s : String) (hs : s ∈ rows) (F : Rows)
+    (state : ℕ → ℤ) (err : ∀ x, ‖act F x - act (base s) x‖ ≤ 23/10^11 * ‖x‖) :
+    (∀ i, refineThree F (seed s) i < 2^(128*54)) ∧
+    Frames.frame ⟨state,F,refineThree F (seed s)⟩ = true :=
+  valid.recover s hs F state err
+
+theorem weighted (s : String) (hs : s ∈ rows) (F : Rows)
+    (state : ℕ → ℤ) (b : Forward F)
+    (err : ∀ x, ‖act (seed s) (act (base s) x - act F x)‖ ≤ 13/100 * ‖x‖) :
+    (∀ i, refineThree F (seed s) i < 2^(128*54)) ∧
+    Frames.frame ⟨state,F,refineThree F (seed s)⟩ = true :=
+  Refinement.weighted (valid.holds s hs) b state err
+
+#print axioms valid
+#print axioms recovery
+#print axioms weighted
+end SavedFrames
+end

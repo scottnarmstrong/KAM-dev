@@ -1,0 +1,33 @@
+/-
+Copyright (c) 2026. All rights reserved.
+-/
+module
+public import Annual
+import Mathlib.Tactic.NormNum
+
+/-!
+# Conditional composition for year 50000
+
+Each path below still requires its own computed proof.
+-/
+public section
+namespace Milestone
+open SS9 SS9L SS9L.Annual
+
+theorem ofParts (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 50000 := by
+  have H := h0.early (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem ofYears (a : Schedule) (ok : ∀ y < 50000, a.ready y)
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 50000 := by
+  simpa only [Nat.cast_ofNat] using a.covered 50000 (by decide) (by decide) ok x₀ box
+
+end Milestone
+end
+#print axioms Milestone.ofParts
+#print axioms Milestone.ofYears

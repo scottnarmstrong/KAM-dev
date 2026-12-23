@@ -1,0 +1,3 @@
+'SS9L.Inverses.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS9L.Inverses.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS9L.Inverses.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]

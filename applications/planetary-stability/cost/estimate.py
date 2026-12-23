@@ -12,6 +12,8 @@ DATA = BASE / "measurements"
 YEARS = 1_000_000
 TICK = 128
 STAGE = 50_000
+# bundle.py needs both frames at the change before issuing any production plan.
+MINIMUM_KIT_YEARS = 150_000
 SLOT = 25
 SAVE = 250
 FANOUT = 16
@@ -174,19 +176,22 @@ def estimate(measured, workers=128, margin=0., ready=None, speed=1., generator_s
             "independent sum over work items disagrees")
     stage = sum(max(slots[i:i+workers]) for i in range(0,len(slots),workers))
     stage += sum(math.ceil(q/workers)*join for q in levels)
+    def inputs_ready(i):
+        required = max(MINIMUM_KIT_YEARS,i*STAGE)
+        return max(0,required-ready)*serial_year
+
     finish = 0.
     for i in range(1,n+1):
-        inputs_ready = max(0, i*STAGE-ready)*serial_year
-        finish = max(finish, inputs_ready)+stage
+        finish = max(finish, inputs_ready(i))+stage
     delay = max(0., finish-n*stage)
     # A shift of the whole worker reservation by delay eliminates gaps.
-    require(all(max(0,(k+1)*STAGE-ready)*serial_year <= delay+k*stage+1e-8
+    require(all(inputs_ready(k+1) <= delay+k*stage+1e-8
                 for k in range(n)), "reservation shift did not work")
     return dict(years=YEARS, ready=ready, stages=n, slots_per_stage=len(offsets),
                 join_counts_per_stage=levels, replay_years=n*sum(offsets),
                 proof_workers=workers, worker_speed=speed, generator_speed=generator_speed,
                 allowance_percent=margin, cpu_by_component=subtotal, cpu_hours=total,
-                proof_cpu_per_stage=(total-subtotal["serial"])/n,
+                proof_cpu_per_stage=(total-subtotal["serial"])/n, first_stage_inputs_hours=inputs_ready(1),
                 elapsed_hours=finish, delayed_start_hours=delay,
                 delayed_reservation_core_hours=n*stage*workers+subtotal["serial"],
                 immediate_reservation_core_hours=finish*workers+subtotal["serial"],
@@ -225,6 +230,8 @@ def main():
         print(f"  {label:12} {h:10,.3f} CPU-hours")
     print(f"Total           {z['cpu_hours']:10,.3f} CPU-hours")
     print(f"One proof stage {z['proof_cpu_per_stage']:10,.3f} CPU-hours")
+    if z["first_stage_inputs_hours"]:
+        print(f"Build inputs through year 150,000 before production  {z['first_stage_inputs_hours']:.2f} h")
     print(f"{z['proof_workers']} workers and one generator, {z['elapsed_hours']:.2f} hours elapsed")
     print(f"Reservation after {z['delayed_start_hours']:.2f} h  "
           f"{z['delayed_reservation_core_hours']:,.1f} core-hours including generator")

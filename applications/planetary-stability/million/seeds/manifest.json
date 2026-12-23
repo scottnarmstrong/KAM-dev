@@ -58,6 +58,13 @@
       "text_sha256": "140829e53d0f03f576f6c4c011a6eff52e73110179b0cb409d164b8ab5a1814d"
     },
     {
+      "file": "later-249750.txt",
+      "origin": "later",
+      "year": 249750,
+      "checkpoint_sha256": "c04675a6e9408f3db912119167fe08e53e72abd4a8d6d13f7396ae32d6c6f2a1",
+      "text_sha256": "a6a38a9237f979b221a3e4f82495fcee413e750bc1e4dd1ea578a131c4c58dc6"
+    },
+    {
       "file": "independent-500000.txt",
       "origin": "independent",
       "year": 500000,
@@ -84,6 +91,20 @@
       "year": 750000,
       "checkpoint_sha256": "69110cf39eb5de922c3818fc34ccc998135e1810987e3f7734bae8a44eb3d028",
       "text_sha256": "71e7ec3c0bf8083edb6e701ca94eff847fdf235df11ee8d1b58163bba8d2d5ec"
+    },
+    {
+      "file": "independent-874250.txt",
+      "origin": "independent",
+      "year": 874250,
+      "checkpoint_sha256": "8d12015fdc2c85883d0e88abf52ec3788caa903a532135d100a7c9bb814e2433",
+      "text_sha256": "5bc635fd5166f71807e5369f37b3ee5ddeebc38a0a7f9e74a29ac4c3bf51f37c"
+    },
+    {
+      "file": "independent-958500.txt",
+      "origin": "independent",
+      "year": 958500,
+      "checkpoint_sha256": "c087626ebeb3b885e3f5f3c7508eb0ae3a8b69066832468274869a0623ee8de0",
+      "text_sha256": "e98dd5c201e1e7bc1c541255c9b9418233e73169a113b37e417687c4122a0f3d"
     },
     {
       "file": "independent-959000.txt",

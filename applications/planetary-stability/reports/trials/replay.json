@@ -1,0 +1,36 @@
+[
+  {
+    "type": "separate local solutions of duration 1/128 year per initial condition",
+    "reimport": {
+      "source": "9e23e647226b2055470671d0d37bf936d6fcd1d0e00f689a87262be916569fe7",
+      "log": "408efa86007b3035f68cf74abe6dac632076df09f94010a15dd9aafac5ae113e"
+    },
+    "connected": false,
+    "manifest": "169e400c682b30c657bf0527765d0cc570b189271d39e66322b383dc8b650c29",
+    "engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459",
+    "tests": 10000,
+    "steps": 10239,
+    "compiled_decisions": 157,
+    "audit": false,
+    "replay_existing": false,
+    "cpu": 4951.32,
+    "wall": 6810.786
+  },
+  {
+    "type": "separate local solutions of duration 1/128 year per initial condition",
+    "reimport": {
+      "source": "9e23e647226b2055470671d0d37bf936d6fcd1d0e00f689a87262be916569fe7",
+      "log": "408efa86007b3035f68cf74abe6dac632076df09f94010a15dd9aafac5ae113e"
+    },
+    "connected": false,
+    "manifest": "169e400c682b30c657bf0527765d0cc570b189271d39e66322b383dc8b650c29",
+    "engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459",
+    "tests": 10000,
+    "steps": 10239,
+    "compiled_decisions": 157,
+    "audit": true,
+    "replay_existing": true,
+    "cpu": 158.103,
+    "wall": 436.072
+  }
+]

@@ -1,0 +1,6 @@
+'PlanetaryStability.Allocation.counts' does not depend on any axioms
+'PlanetaryStability.Allocation.accounting' does not depend on any axioms
+'PlanetaryStability.Allocation.reference' does not depend on any axioms
+'PlanetaryStability.Allocation.repetitions' does not depend on any axioms
+'PlanetaryStability.Allocation.updated' does not depend on any axioms
+'PlanetaryStability.Allocation.cap' does not depend on any axioms

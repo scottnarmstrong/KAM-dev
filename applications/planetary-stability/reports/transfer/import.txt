@@ -1,0 +1,17 @@
+Reused slot00000.xz
+Reused slot00001.xz
+Reused slot00002.xz
+Reused slot00003.xz
+Reused slot00004.xz
+Reused slot00005.xz
+Reused slot00006.xz
+Reused slot00007.xz
+Reused slot00008.xz
+Reused slot00009.xz
+Reused slot00010.xz
+Reused slot00011.xz
+Reused slot00012.xz
+Reused slot00013.xz
+Reused slot00014.xz
+{"years": 250, "steps": 32351, "engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459", "native_decisions": 250, "roots": [{"first": 0, "last": 32000, "steps": 32351, "olean": "1bd6f89edc903dc0909d4c049a92200d5c82dd24c69f9f188ef61e5f32b574c1"}], "theorems": ["LongCertified.nearby", "LongCertified.epoch"], "import_stats": {"cpu": 3.1879, "wall": 3.7138}, "axioms": "451f87ee0becc7ed950564499df1155e0c34cfdaad2e44f8abda41fb988b789d", "olean": "6f1e2ddde209a775bd96a66ad32c8ed9c6fae4ee5bbe3cdba056feebbd6a8890"}
+{"years": 250, "steps": 32351, "engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459", "native_decisions": 250, "roots": [{"first": 0, "last": 32000, "steps": 32351, "olean": "1bd6f89edc903dc0909d4c049a92200d5c82dd24c69f9f188ef61e5f32b574c1"}], "theorems": ["LongCertified.nearby", "LongCertified.epoch"], "import_stats": {"cpu": 1.8964, "wall": 2.1257}, "axioms": "451f87ee0becc7ed950564499df1155e0c34cfdaad2e44f8abda41fb988b789d", "olean": "6f1e2ddde209a775bd96a66ad32c8ed9c6fae4ee5bbe3cdba056feebbd6a8890"}

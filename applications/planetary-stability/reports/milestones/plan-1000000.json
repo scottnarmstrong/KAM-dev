@@ -1,0 +1,409 @@
+{
+  "status": "plan only",
+  "plan": {
+    "years": 1000000,
+    "years_ready": 200000,
+    "inputs_required_through": 1000000,
+    "worker_jobs": 40000,
+    "join_jobs": 66700,
+    "replay_years": 4500000,
+    "serial_years": 800000,
+    "stages": [
+      {
+        "stage": 0,
+        "first_year": 0,
+        "through_year": 50000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            0,
+            50000
+          ]
+        ]
+      },
+      {
+        "stage": 1,
+        "first_year": 50000,
+        "through_year": 100000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            50000,
+            100000
+          ]
+        ]
+      },
+      {
+        "stage": 2,
+        "first_year": 100000,
+        "through_year": 150000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            100000,
+            150000
+          ]
+        ]
+      },
+      {
+        "stage": 3,
+        "first_year": 150000,
+        "through_year": 200000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            150000,
+            200000
+          ]
+        ]
+      },
+      {
+        "stage": 4,
+        "first_year": 200000,
+        "through_year": 250000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            200000,
+            250000
+          ]
+        ]
+      },
+      {
+        "stage": 5,
+        "first_year": 250000,
+        "through_year": 300000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            250000,
+            300000
+          ]
+        ]
+      },
+      {
+        "stage": 6,
+        "first_year": 300000,
+        "through_year": 350000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            300000,
+            350000
+          ]
+        ]
+      },
+      {
+        "stage": 7,
+        "first_year": 350000,
+        "through_year": 400000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            350000,
+            400000
+          ]
+        ]
+      },
+      {
+        "stage": 8,
+        "first_year": 400000,
+        "through_year": 450000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            400000,
+            450000
+          ]
+        ]
+      },
+      {
+        "stage": 9,
+        "first_year": 450000,
+        "through_year": 500000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            450000,
+            500000
+          ]
+        ]
+      },
+      {
+        "stage": 10,
+        "first_year": 500000,
+        "through_year": 550000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            500000,
+            550000
+          ]
+        ]
+      },
+      {
+        "stage": 11,
+        "first_year": 550000,
+        "through_year": 600000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            550000,
+            600000
+          ]
+        ]
+      },
+      {
+        "stage": 12,
+        "first_year": 600000,
+        "through_year": 650000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            600000,
+            650000
+          ]
+        ]
+      },
+      {
+        "stage": 13,
+        "first_year": 650000,
+        "through_year": 700000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            650000,
+            700000
+          ]
+        ]
+      },
+      {
+        "stage": 14,
+        "first_year": 700000,
+        "through_year": 750000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            700000,
+            750000
+          ]
+        ]
+      },
+      {
+        "stage": 15,
+        "first_year": 750000,
+        "through_year": 800000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            750000,
+            800000
+          ]
+        ]
+      },
+      {
+        "stage": 16,
+        "first_year": 800000,
+        "through_year": 850000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            800000,
+            850000
+          ]
+        ]
+      },
+      {
+        "stage": 17,
+        "first_year": 850000,
+        "through_year": 900000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            850000,
+            900000
+          ]
+        ]
+      },
+      {
+        "stage": 18,
+        "first_year": 900000,
+        "through_year": 950000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            900000,
+            950000
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "first_year": 950000,
+        "through_year": 1000000,
+        "slots": [
+          2000,
+          3125,
+          196,
+          13,
+          1
+        ],
+        "full_stage": true,
+        "roots": [
+          [
+            950000,
+            1000000
+          ]
+        ]
+      }
+    ]
+  },
+  "estimate": {
+    "pilot_seconds": {
+      "worker": 841.77,
+      "prepare": 102.63,
+      "join": 0.53
+    },
+    "cpu_by_component": {
+      "prove": 9353.0,
+      "replay": 513.15,
+      "joins": 9.819722222222222,
+      "serial": 91.22666666666667
+    },
+    "active_cpu_hours": 9967.19638888889,
+    "with_25_percent": 12458.995486111111
+  }
+}

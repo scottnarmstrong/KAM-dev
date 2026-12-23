@@ -1,0 +1,19 @@
+module
+public import Agreement
+public meta import Agreement
+public section
+namespace OrderComparison
+open SS9L.Agreement
+@[expose] def input : ByteArray := (include_str "s0").toUTF8
+@[expose] def rows := read input 8
+private theorem passed : sequence input 250000 1000000 1782 4212 = true := by native_decide
+theorem checked : Reversals rows 250000 1000000 1782 4212 := changed passed
+theorem times (i : Nat) (lo : 1128 ≤ i) (hi : i < 4212) : nested (rows i) i :=
+  checked.overlap i lo hi
+theorem years (i : Nat) (hi : i < 1782) : annual (rows i) i :=
+  checked.archived i hi
+#print axioms checked
+#print axioms times
+#print axioms years
+end OrderComparison
+end

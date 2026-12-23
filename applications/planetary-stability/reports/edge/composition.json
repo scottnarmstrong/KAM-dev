@@ -1,0 +1,84 @@
+{
+  "artifacts": {
+    "LongFrom31996800To32000128.lean": "9c8aa288cf743f0f15f83ca5ab539d5e4e5aeb5935c87843d5da64c952f197d1",
+    "LongFrom31996800To32000128.log": "3f6a00852e4ca56acefa4b06a64d1888d442341718f925ed0e5fc866e1e59e57",
+    "LongFrom31996800To32000128.olean": "6f85693df9e3adaeba52d6d887d7292214754cd1f5f31d175dcbe721678ab581",
+    "left.txt": "e9402008d172c97116e95b1fdd6c44fcba052e3d0d6b6358089befc7b083761c",
+    "right.txt": "7dbb375013c435d6f88d290105eb9070f1e1ab544b6f54974b8c7e44cd30166d"
+  },
+  "inputs": {
+    "children": [
+      {
+        "first": 31996800,
+        "last": 31996928,
+        "olean": "38eab0c19ce8191b870801f1e3915b97e143833c97686fa531f183a399b5f41f",
+        "steps": 128
+      },
+      {
+        "first": 31996928,
+        "last": 31997056,
+        "olean": "14d0eabbbcf17d8fc45a77c890204fddbf3e2bf25f0aa1bfd38aee5679e43b07",
+        "steps": 128
+      },
+      {
+        "first": 31997056,
+        "last": 31997184,
+        "olean": "a6321c0586cc7fb712397edc1cad8546bdb4afd265b18076eb5c46a9da753737",
+        "steps": 128
+      },
+      {
+        "first": 31997184,
+        "last": 31997312,
+        "olean": "bcec2473e3134864c045d3d72085ce141cc5f232a30160a57697d2bdd2039456",
+        "steps": 128
+      },
+      {
+        "first": 31997312,
+        "last": 31997440,
+        "olean": "38130b7119ce312fcd90df157d158c9327cd4fd61a54a4ff8f9456fba8238c85",
+        "steps": 128
+      },
+      {
+        "first": 31997440,
+        "last": 31997568,
+        "olean": "bb381fc05d42549661c30726965749f36603faf3dd9b1e0ade00dade01da2f96",
+        "steps": 128
+      },
+      {
+        "first": 31997568,
+        "last": 31997696,
+        "olean": "bcb46ebd6652b5e2ec51eca16a00a3e31250bcd2dce370488462b985398eaa2a",
+        "steps": 128
+      },
+      {
+        "first": 31997696,
+        "last": 31997824,
+        "olean": "d2f119b056d809d3075c96d69c3cf5a0c5335d2ad4af7fa9af1d808e77b99ecd",
+        "steps": 128
+      },
+      {
+        "first": 31997824,
+        "last": 31997952,
+        "olean": "04caebc2a9c3dd6c7ff29a91e8e883dadf213f082943ddda05b8fc6b6783e58f",
+        "steps": 128
+      },
+      {
+        "first": 31997952,
+        "last": 32000000,
+        "olean": "faa628df681a53c5f60bf0383107d8fd2dee3cd781135ff617b96c86c889d8dd",
+        "steps": 2048
+      },
+      {
+        "first": 32000000,
+        "last": 32000128,
+        "olean": "7722b77a9b1e2c93b62bee9572a9dccc12e38c2b98e09d55dc4f312d0fc722bb",
+        "steps": 128
+      }
+    ],
+    "signature": "b1d551e33c59891404ac18d2bd6f4aa04825846c34b83bf3000f0528ac7b510d"
+  },
+  "stats": {
+    "cpu": 0.2855,
+    "wall": 0.3013
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "cpu_arch": "x86_64",
+  "enclosures": 25,
+  "engine": "b1d551e33c59891404ac18d2bd6f4aa04825846c34b83bf3000f0528ac7b510d",
+  "files": {
+    "advance.json": "451b90fa2a5198d29e99029006b8e6cc649a997514e3aa35576bc2c879bcb924",
+    "annual.json": "7bed1783cf8c29f52ea392e13e5a1a7c73d2a8c95aa24e021c067e2adca65915",
+    "assumptions.txt": "6af3b49cd4e41daadeb4b30670282ece809f6ca35e97011885e9561f2ce50c32",
+    "audit.txt": "51111909efbbea89da41d55f07c02b28bd71cc5724403576e01e19fc2dec7085",
+    "check.txt": "83e75e2bf44e62faa41d171f3465995e76b6db1c26579587d3ad0b06cf7418c8",
+    "finish.txt": "b779879d96251f463cc10cd1b2d7db72b1ae2baf41c22a389b2d896340b60f86",
+    "join.json": "574e9270a0158781f24db19c776f69c2ac13b66b15e7feec64173affc64eafce",
+    "join.time": "27038a6ba0484927156d2ee98f82d2af1ade3a9e758322f0331949ae1f825ce9",
+    "join.txt": "739c86ea74b33bc2d0dc88995ff0c0dddcb938ce53bed55e2720350351e4f1a1",
+    "plan.json": "48e75939d57955c3567a85bbd85eac475f4df1c9b1d8428c9b17f4782ff8c964",
+    "plan.txt": "e60a1767fa9bfe67dbc8d78498756a6846f38f935584b9576bf3cb0afc3cb07b",
+    "prepare.time": "1e8f403a63720189caecb01bb7627978a536b320cc693ab928c4ddf9196224f3",
+    "prepare.txt": "12d35ebde49e8dc56177d4f2dc872f7bcb564a70e0fd07bf46397ba4a5f04b2b",
+    "programs.json": "1b318eb40a4a2acc87881f77d92d1915183df3dd1abaa6b40518593d052606e7",
+    "recheck.txt": "83e75e2bf44e62faa41d171f3465995e76b6db1c26579587d3ad0b06cf7418c8",
+    "result.json": "5067c690ad2eb1c6aad3127fbe884013cb475e1c829f5da333926973fadf814a",
+    "theorem.txt": "dc9f5cf51550a1783bf6c28a39c88d05f19cd395a915a8713e22f9e55a813f94",
+    "worker.time": "42663bdb8789f8bcef752ea36ec924f6f8548a2fb948e8c42bcaa592a7171593",
+    "worker.txt": "964d5f72d23193c6b0b2c934254201158dfccb44a4531afe21196fd1eaba46f4"
+  },
+  "platform": "Linux",
+  "processor": "AMD Ryzen 7 7700 8-Core Processor",
+  "seconds_including_setup": 1694.7798472237773,
+  "ticks": 3200
+}

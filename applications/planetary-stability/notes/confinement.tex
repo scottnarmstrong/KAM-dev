@@ -1,0 +1,332 @@
+\input{style}
+\newcommand{\shorttitle}{HR 8799 \enspace / \enspace A finite neighborhood}
+\hypersetup{pdftitle={Finite-time confinement near the relative orbit of HR 8799}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Ham}{\mathcal H}
+\newcommand{\ang}{\mathcal L}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\bm}{\mathcal B}
+\newcommand{\Om}{\Omega}
+\newcommand{\op}[1]{\operatorname{#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Finite-time confinement in the HR 8799 model\par}
+\smallskip
+{\large A spatial neighborhood of a relative periodic orbit\par}
+\end{center}
+\section{An explicit box of initial states}\label{sec:box}
+
+For which initial data can we guarantee that the four planets stay far apart for ten billion years? The estimate below applies to \emph{every} initial state in the stated box for a specified time. It places no restriction on energy or angular momentum. The box is small enough that the calculation makes no prediction about the measured system.
+
+Use the five point masses and equations of Section~\ref{sec:system}. Measure positions relative to the star in units of~$36$ AU and velocities relative to the star in the corresponding units with one time unit equal to~$Y=5.50607305577$ Julian years. In the file
+\begin{center}
+\file{exoplanets/hr8799/twist/focus/center.json}
+\end{center}
+divide the first sixteen integers of the array~\texttt{x} by~$2^{320}$. These give eight planar position coordinates followed by eight planar velocity coordinates, ordered e, d, c, b. Adjoin four zero vertical positions and four zero vertical velocities. Denote the resulting point by~$a$. Use the maximum of the absolute values of the components throughout.
+
+\begin{prop}\label{pr:box}
+For each column below, every solution starting at~$\norm{x(0)-a}\le\rho$ exists throughout~$\abs t\le T_{\rm y}$ Julian years. The distances to the star exceed~$13.79999$ AU and all interplanetary distances exceed~$11.61999$ AU. At each such time, some point of the central relative orbit, shifted in time and rotated in its plane, differs in position at each planet by less than~$360000\rho$ AU in Euclidean length.
+\end{prop}
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\rho$ & $10^{-14}$ & $10^{-15}$ & $10^{-16}$ & $10^{-17}$ & $10^{-18}$\\
+$T_{\rm y}$ & $10^6$ & $10^8$ & $10^{10}$ & $10^{12}$ & $10^{14}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the middle column the initial allowance is about $0.54$ mm per position coordinate. The proof uses the central orbit and its linear variation for one period up to rotation. We allow time and orientation to change, then remove the quadratic terms that could accumulate over many periods. The terms we retain at that order change only the phases of the oscillations.
+
+The numerical tests are in \file{exoplanets/hr8799}. Paths below are relative to that directory. Sections~\ref{sec:panels}--\ref{sec:arithmetic} explain the external interval calculations. Neither the argument nor these calculations have been verified in Lean.
+
+\newtopic{The model and the calculation}\label{sec:system}
+
+The inputs come from \href{https://arxiv.org/abs/2009.07006}{Go\'zdziewski and Migaszewski, Table~1 (2020)}. Choose as gravitational parameters in~$\mathrm{km}^3\,\mathrm{s}^{-2}$ the \href{https://www.iau.org/static/resolutions/IAU2015_English.pdf}{IAU nominal} solar value~$132712440000$ times~$1.52$ for the star and the nominal Jovian value~$126686530$ times
+\begin{equation*}
+ (7.34688506,8.97059370,7.78986828,5.85290522)
+\end{equation*}
+for the planets in order e, d, c, b. The units are~$36$ AU and~$5.50607305577$ Julian years, with~$149597870.7$ km per AU and~$31557600$ seconds per Julian year. The stellar parameter in these units is~$\kappa$. Write~$c_i$ for the four planet to star mass ratios, $c$ for their column and~$\eta=\sum_i c_i$. We have~$\kappa<0.04$ and~$\eta<0.02$.
+
+Write~$x=(q,v)$ for the positions and velocities relative to the star. The equations~$\dot x=f(x)=(v,A(q))$ and the pair force law are
+\begin{equation}\label{eq:field}
+ A_i=-p(q_i)-\sum_j c_j p(q_j)-\sum_{j\ne i}c_jp(q_i-q_j)\,,\qquad p(d)=\kappa\,d/\abs d^3\,.
+\end{equation}
+The velocity coordinates are convenient for the calculation. The symplectic matrix in these coordinates uses the constant positive definite matrix~$H$ below, with~$k=2$ in the plane and~$k=3$ in space,
+\begin{equation*}
+ H=256\left(\op{diag}(c)-\frac{cc\T}{1+\eta}\right)\otimes I_k\,,\qquad J=\begin{pmatrix}0&H\\-H&0\end{pmatrix}\,,\qquad \Om(u,w)=u\T Jw\,.
+\end{equation*}
+With~$q_0=0$ and~$c_0=1$, the Hamiltonian is
+\begin{equation*}
+ \Ham=\tfrac12 v\T H v-256\kappa\sum_{0\le i<j\le4}\frac{c_i c_j}{\abs{q_i-q_j}}\,.
+\end{equation*}
+Then~$\iota_f\Om=\dd\Ham$. Rotation about the third axis has generator~$G$ and Hamiltonian~$\ang=(G q)\T Hv$. The factor~$256$ scales both the form and the integrals. In the force law $\abs{d}$ denotes Euclidean length. In particular $f$ includes the acceleration of the star. The matrices are permuted to the order in Section~\ref{sec:box} for the calculation. The vertical block uses $k=1$.
+
+The masses are fixed. The state used here comes from solving a return equation in a neighborhood of a fit. The small boxes specified in Section~\ref{sec:box} concern this constructed system. The central return and its derivative are checked over a single period in Sections~\ref{sec:panels}--\ref{sec:arithmetic}. The next sections show how to use that calculation to control an entire box over many periods.
+
+\newtopic{Coordinates along the orbit}\label{sec:frame}
+
+Let~$x_*(s)$ be the central return of Section~\ref{sec:refined}, with~$\norm{x_*(0)-a}\le10^{-50}$. Write~$f$ for the Newtonian vector field and~$g(x)=Gx$ for infinitesimal rotation about the normal to the reference plane. Thus~$\RR_\theta=\exp(\theta G)$ acts on the entire phase space. For some angle~$\alpha$ and~$T=75$ we have
+\begin{equation*}
+ x_*(T)=\RR_\alpha x_*(0)\,,\qquad M=\RR_{-\alpha}W(T)\,,
+ \qquad W'=Df(x_*)W\,,\quad W(0)=I\,.
+\end{equation*}
+The symplectic form is~$u\T Jv$ with the constant matrix of Section~\ref{sec:system}, permuted to the order in Section~\ref{sec:box}. It satisfies~$\norm J<2$. The Hamiltonians for~$f,g$ are the energy~$\Ham$ and the vertical angular momentum~$\ang$, including the factor~$256$ used there. We use row sums for matrix norms.
+
+\paragraph{The four neutral columns.}
+At~$x_*(0)$ put~$F=(f,g)$ and~$D=\dd(\Ham,\ang)$. We have~$MF=F$, $DM=D$ and~$DF=0$, where the last product means~$D$ times the two columns of~$F$. Solve in planar variables for~$V$ and a two by two matrix~$U$,
+\begin{equation}\label{eq:level}
+ (I-M)V=F U\,,\qquad DV=I_2\,,\qquad V_{0j}=V_{7j}=0\,.
+\end{equation}
+Number the rows from zero. Delete rows~$8,15$ of the first equation to solve the square system. The determinant of the corresponding minor of~$D$ is nonzero, so multiplication by~$D$ restores both rows. These are precisely the last two columns of the inverse used in \file{twist/homological.py}, with zeros adjoined in the vertical variables.
+
+\paragraph{The twenty oscillatory columns.}
+The ten simple conjugate pairs of~$M$ have unit modulus. We include the pair from changes of orbital plane. Use the order of \file{twist/modes.py}, with this pair last. Each eigenvector has one specified component equal to one. Append each vector and its conjugate to~$(F,V)$. Multiply the first four columns respectively by~$500,150,2,8$ and the pairs respectively by
+\begin{equation*}
+ 800,\ 90,\ 54,\ 39,\ 105,\ 66,\ 3,\ 5,\ 9,\ 7\,.
+\end{equation*}
+Write~$X$ for this matrix and~$\Lambda$ for the diagonal matrix of multipliers, with four ones first. Write~$d_j$ for the column factors. The only possible nonzero entries of~$L$ are
+\begin{equation*}
+ L_{i,j+2}=-\frac{d_{j+2}}{T d_i}U_{ij}\qquad (i,j=0,1)\,.
+\end{equation*}
+Thus~$MX=X\Lambda(I+TL)$, $L^2=0$ and~$L\Lambda=\Lambda L=L$.
+
+\newtopic{Time and rotation as variables}\label{sec:phase}
+
+To remove the linear drift in the two neutral directions, set
+\begin{equation}\label{eq:A}
+ A(s)=W(s)X(I-sL)\,,\qquad A'=Df(x_*)A-AL\,,\qquad
+ A(T)=\RR_\alpha X\Lambda\,.
+\end{equation}
+Use real coordinates~$z_0,\ldots,z_3$ followed by ten conjugate pairs, so~$y=A(s)z$ is real. At a forward passage from~$T$ to zero replace~$z$ by~$\Lambda z$ and add~$\alpha$ to the rotation. At a backward passage do the inverse. Both preserve~$\norm z$. We establish the bounds
+\begin{align}
+ \norm{X^{-1}}&<1\,,&
+ \norm{A(s)}&<B=2810\,,&
+ \norm{A(s)^{-1}}&<C=1.56\,,\label{eq:BC}\\
+ u_1&=500(Lz)_0\,,&
+ v_1&=150(Lz)_1\,,&
+ \abs{u_1}&\le65\norm z\,,\qquad \abs{v_1}\le11\norm z\,,\notag
+\end{align}
+in Section~\ref{sec:arithmetic}. In particular~$ALz=u_1 f(x_*)+v_1 g(x_*)$.
+
+\paragraph{Equations.}
+Use~$s$ as independent variable, with physical time~$t$ now in model units. Seek a solution in the form
+\begin{equation*}
+ x(t(s))=\RR_{\theta(s)}(x_*(s)+y(s))\,,\qquad
+ t'=1-u\,,\qquad \theta'=v\,.
+\end{equation*}
+Start with~$s=t=\theta=0$. Suppress the argument~$x_*$ of the field and its derivatives, and write
+\begin{equation*}
+ N(y)=f(x_*+y)-f-Df\,y\,,\qquad
+ w=A^{-1}\big((1-u)N(y)-uDf\,y-vGy\big)\,.
+\end{equation*}
+Set
+\begin{equation}\label{eq:w}
+ u=u_1+500w_0\,,\qquad v=v_1+150w_1\,,\qquad
+ z'_0=z'_1=0\,,\qquad z'_i=w_i\quad (i\ge2)\,.
+\end{equation}
+Indeed, substitution into~\eqref{eq:A} cancels the coefficients of~$f$ and~$g$ in the equation for~$y'$. Equivariance then gives~$\dd x/\dd t=f(x)$.
+
+\paragraph{Existence of the phase rates.}
+For~$r=\norm z\le r_*=10^{-11}$ we have~$\norm y\le Br<10^{-5}$. In this region~$\norm{Df}\le3$, $\norm G=1$ and~$\norm N\le20\norm y^2$ by Section~\ref{sec:force}. On the rectangle~$\abs u\le100r$, $\abs v\le50r$, the map given by the first two equations of~\eqref{eq:w} has Lipschitz constant at most
+\begin{equation*}
+ 500 C(4B+20 B^2 r_*)r_*<0.01\,.
+\end{equation*}
+There~$\norm w\le Kr^2$ for~$K=247892581$, by~$K\ge C((1+100r_*)20B^2+350B)$. Since~$65+500Kr_*<100$ and~$11+150Kr_*<50$, the map preserves the rectangle. The linear equations for the rates therefore have a unique smooth solution there.
+
+\newtopic{The force and the quadratic terms}\label{sec:force}
+
+The central distances exceed~$13.8$ AU to the star and~$11.62$ AU between planets by Section~\ref{sec:refined}. Within~$10^{-5}$ in component norm the corresponding distances in model units exceed~$r_s=0.383$ and~$r_p=0.322$. For a derivative of order~$m$ set
+\begin{equation*}
+ E_m=\frac1{25}\big(1.02r_s^{-m-2}+2^m\,0.02 r_p^{-m-2}\big)\,.
+\end{equation*}
+The stellar parameter is below~$1/25$ and the sum of the mass ratios is below~$0.02$. A planetary difference costs at most two per input. The first and second Euclidean derivative bounds for~$d/\abs d^3$ are~$2/\abs d^3$ and~$6/\abs d^4$. For the second, apply both derivatives to a unit vector making angle~$\gamma$ with~$d$. The squared length after multiplying by~$\abs d^4$ is $9(1-2w^2+5w^4)$ with $w=\cos\gamma$. Taking scalar projections and using symmetry gives the bound on two arbitrary unit vectors. At third order the four terms on a repeated unit input have norms at most~$9,45,45,105$ divided by~$\abs d^5$, respectively, by differentiation. Passing to component inputs costs~$\sqrt3$ per input. Hence
+\begin{align*}
+ \norm{Df}&\le\max(1,3.5E_1)<3\,,&
+ \norm{N(y)}&\le 9E_2\norm y^2<20\norm y^2\quad(y\ne0)\,,\\
+ \norm{N(y)-\tfrac12D^2f[y,y]}&\le177 E_3\norm y^3
+ \le1300\norm y^3\,.
+\end{align*}
+
+\paragraph{Coefficient sums.}
+For one component of the second derivative of~$d/\abs d^3$, the symmetric three by three matrix has Euclidean operator norm at most~$6/\abs d^4$. The sum of absolute entries is at most three times the Frobenius norm, hence at most~$18\sqrt3/\abs d^4$. Including the factor~$1/2$ gives a bound~$16 E_2<36$ on the coefficient sum in each output component of the quadratic force. This bound applies also when expanding in independent complex variables.
+
+For each oscillatory index~$i\ge4$ put
+\begin{equation}\label{eq:quadratic}
+ \bm_i(s,z)=\big[A^{-1}\big(\tfrac12 D^2f[Az,Az]-u_1 Df\,Az-v_1 GAz\big)\big]_i\,.
+\end{equation}
+The coefficient sum of~$\bm_i$ is at most~$P=444347998$ since~$C(36B^2+206B)\le P$. Using~$\abs{u-u_1}\le500Kr^2$, $\abs{v-v_1}\le150Kr^2$ gives
+\begin{align*}
+ \abs{z'_i-\bm_i(s,z)}&\le K_3 r^3\,,\\
+ K_3&=\left\lceil C\big(1300B^3+2000B^2+1650KB\big)\right\rceil\,.
+\end{align*}
+The estimate~$\norm{z'}\le Kr^2$ from Section~\ref{sec:phase} also controls the two level coordinates, for which we will use the integrals directly.
+
+\newtopic{Changes of amplitudes}\label{sec:amplitude}
+
+Write~$\lambda_j=\Lambda_{jj}$. For~$i\ge4$ and~$j\le k$ the interval calculation gives
+\begin{equation}\label{eq:delta}
+ \abs{\lambda_j\lambda_k-\lambda_i}>0.01
+ \qquad\text{unless } j<4\text{ and }k=i\,.
+\end{equation}
+We first show that the exceptional terms in~$\bm_i$ are of the form~$\ii a_i(s,z)z_i$ with~$a_i$ real on the real subspace. This prevents a quadratic contribution to the radial rate from these terms.
+
+\paragraph{Symplectic pairing.}
+The generalized eigenspace at one is symplectically orthogonal to the other eigenspaces, and a simple eigenvector pairs only with its conjugate. Indeed, if~$Mb=\lambda b$, the functional~$b\T J$ is a left eigenvector of~$M$ with eigenvalue~$\lambda^{-1}$ by~$M\T JM=J$. For~$\lambda\ne1$ it vanishes on~$\ker(M-I)^2$. The pairing with the conjugate is nonzero by nondegeneracy. The same relations hold for the columns of~$A$, since~$W$ is symplectic and the shear acts on the first four columns alone.
+
+Set the oscillatory coordinates to zero, writing the remaining vector as~$p$. Differentiate the expression inside~$A^{-1}$ in~\eqref{eq:quadratic} in an oscillatory direction~$h$ in physical space. The result is
+\begin{equation*}
+ R_p h=D^2 f[Ap,h]-u_1(p)Df\,h-v_1(p)G h\,.
+\end{equation*}
+This real matrix is Hamiltonian, since the derivative of a Hamiltonian matrix field is Hamiltonian. For the column~$b_i=Ae_i$, its diagonal coefficient is
+\begin{equation*}
+ \frac{\bar b_i\T JR_p b_i}{\bar b_i\T J b_i}\,.
+\end{equation*}
+The numerator is real by symmetry of~$JR_p$ and the denominator is purely imaginary. This proves the assertion. In particular~$\abs{a_i}\le Pr$.
+
+\paragraph{A primitive respecting the return.}
+For every other term~$b(s)z_jz_k$, put~$\mu=\lambda_j\lambda_k/\lambda_i$. Replace its coefficient by
+\begin{equation*}
+ h(s)=\frac{\mu\int_0^s b(\sigma)\,\dd\sigma+\int_s^T b(\sigma)\,\dd\sigma}{\mu-1}\,.
+\end{equation*}
+Then~$h'=b$ and~$h(T)=\mu h(0)$. Denote the resulting quadratic polynomial by~$H_i(s,z)$. It satisfies~$H_i(0,\Lambda z)=\lambda_i H_i(T,z)$. Its coefficient sum is at most~$H=100TP$ by~\eqref{eq:delta}, since~$\abs\mu=1$. Thus~$\abs{H_i}\le Hr^2$ and~$\norm{\dd_z H_i}\le2Hr$.
+
+\newtopic{The comparison in both time directions}\label{sec:finish}
+
+Let~$\xi_i=z_i-H_i(s,z)$ for~$i\ge4$. Its modulus is continuous at the change of chart. On each period the preceding estimates give
+\begin{align*}
+ \xi_i'-\ii a_i\xi_i
+ &= z'_i-\bm_i+\ii a_i H_i-\dd_zH_i\,z'\,,\\
+ \abs{\xi_i'-\ii a_i\xi_i}&\le G_3 r^3\,,\qquad
+ G_3=K_3+(P+2K)H\,.
+\end{align*}
+Multiplication by the integrating factor of modulus one bounds the change of~$\abs{\xi_i}$ in either direction by the integral of~$G_3 r^3$. No inversion of the quadratic coordinate change is required.
+
+\paragraph{Energy and angular momentum.}
+Along the central trajectory, invariance gives~$\dd(\Ham,\ang)_{x_*}W=D$. This annihilates the oscillatory columns, since~$DM=D$. Thus the linear parts of the two differences from the central values are~$2z_2$ and~$8z_3$ by~\eqref{eq:level}. The Hessian matrices have row norms bounded by~$6$ because~$\norm J<2$, $\norm{Df}\le3$ and~$\norm G=1$. In dimension~$24$ the Taylor remainder of each integral is at most~$72 B^2 r^2$. Both are unchanged by rotation about the normal. Conservation therefore gives
+\begin{equation*}
+ \abs{z_j(s)}\le r_0+36 B^2(r_0^2+r(s)^2)\qquad (j=2,3)
+\end{equation*}
+if~$\norm{z(0)}\le r_0$. The two remaining coordinates are constant by construction.
+
+\begin{proof}[Proof of Proposition~\ref{pr:box}]
+Take~$r_0=\rho+10^{-50}$, which suffices by~\eqref{eq:BC}. Put~$b=2\rho$ and~$S=T_{\rm y}/(Y(1-100b))$. As long as~$r\le b$, the required length in the variable~$s$, counting all traversals of~$[0,T]$, is at most~$S$. On the interval of this length in either direction, up to a first exit, the preceding estimates give
+\begin{equation*}
+ r\le r_0+\max\left\{36B^2(r_0^2+b^2),\
+ H(r_0^2+b^2)+G_3 S b^3\right\}< b\,.
+\end{equation*}
+The last comparison holds by rational arithmetic for each column of the table. The largest upper bound divided by~$\rho$ is below~$1.622$. Hence there is no first exit. The smooth equations extend throughout, since the chart changes preserve the bound and~$t'\ge1-100b>0$. At each time the discrepancy in the aligned frame is at most~$Bb$ per component, giving Euclidean position error at most~$36\sqrt3\,Bb$ AU per planet. This yields the stated distances and the approximation by a time shift and a common rotation.
+\end{proof}
+
+\newtopic{High precision on a short orbit}\label{sec:panels}
+
+Use real and complex ball arithmetic in FLINT through \file{python-flint} version~$0.9.0$, at~$300$ bits. The programs in this section and the next three are in the \file{twist} directory. For vectors we use maximum component norms with complex modulus. For matrices we use maximum absolute row sums.
+
+\paragraph{Exact local solutions.} Divide~$[0,75]$ into~$600$ intervals of length~$h=1/8$ with local variable~$u\in[0,1]$ in units of~$h$. Each interval starts from a dyadic state and two dyadic matrices for the planar and normal blocks of the first variation. At the first left endpoint the matrices are identities. Denote the local exact state by~$x$, the exact variation from the supplied matrices by~$Y$, and their respective position parts by~$q,V$. The initial state is planar.
+
+The file~\file{series.py} encloses every coefficient through degree~$N=112$ of~$q,V$ in the variable~$u$. If~$S=d\cdot d$ and~$w=\kappa S^{-3/2}$ for one displacement, the recursion uses
+\begin{equation*}
+ w_0=\frac{\kappa}{S_0\sqrt{S_0}}\,,\qquad
+ w_n=-\frac{\sum_{l=1}^n(2n+l)S_l w_{n-l}}{2n S_0}\,.
+\end{equation*}
+This follows from~$2Sw'+3S'w=0$. Insert~$dw$ into~\eqref{eq:field} and use~$(n+1)(n+2)q_{n+2}=h^2 A_n$. The same recursion for~$V$ uses the coefficients of~$DA(q)V$, obtained from the matrices~$w(I-3dd\T/S)$. The velocity polynomials are the derivatives divided by~$h$.
+
+For a series~$b$ define~$\norm b_R=\sum_n\abs{b_n}R^n$ on scalar entries. For matrices we use the sum of the coefficient matrix norms with those weights when bounding~$V$. The bounds in the next section use~$R=5$. The radius in the original time variable is~$5/8$.
+
+\newtopic{Convergence on complex time disks}\label{sec:disk}
+
+Write~$d^*$ for the displacement polynomial from the degree~$N$ position polynomials and~$S^*=d^*\cdot d^*$. Put~$x=\norm{d^*_1}_5$, $y=\norm{d^*_2}_5$ for its two coordinate norms and~$\delta=0.004$. For any displacement change of component norm at most~$\delta$ in this series norm, we can use
+\begin{equation*}
+ l=S^*_0-\norm{S^*-S^*_0}_5-2\delta(x+y)-3\delta^2>0.03\,.
+\end{equation*}
+This follows by expanding the scalar square. The binomial series then bounds~$\norm{S^{-a}}_5$ by~$l^{-a}$ for~$a>0$, using the positive real branch at the center. For estimates on~$p$ put~$r=\max(x,y)+\delta$, $m=x+y+3\delta$ and~$w=0.04l^{-3/2}$. The respective bounds for~$p,Dp,D^2 p,D^3 p$ in component norms are
+\begin{align*}
+ &wr\,,\qquad w(1+3rm/l)\,,\\
+ &w\left(\frac{3(2m+3r)}{l}+\frac{15rm^2}{l^2}\right)\,,\\
+ &w\left(\frac{27}{l}+\frac{45(m^2+3rm)}{l^2}+\frac{105rm^3}{l^3}\right)\,.
+\end{align*}
+Use~$\abs{u\cdot v}\le3$ for unit inputs. These estimates follow by differentiating $p(d)=\kappa d S^{-3/2}$ with $S=d\T d$. Multiply a mutual term by~$2^k$ at derivative order~$k$ for the displacement of two bodies. After assembly the four bounds are less than~$20,100,10^5,10^7$, respectively.
+
+\paragraph{Induction on partial sums.} The part of~$q$ above degree~$N$ has component series norm at most~$0.001$. Indeed if this holds through one degree, double integration bounds the sum through the next by
+\begin{equation*}
+ \frac{(5/8)^2\,20}{(N+1)(N+2)}<0.001\,.
+\end{equation*}
+Only earlier coefficients enter. The displacement change is at most~$0.002$, within the allowance above. Similarly the polynomial part of~$V$ has norm less than~$2000$ and its remaining sum is bounded by the full preceding sum times~$(5/8)^2 100/((N+1)(N+2))<1/2$. Thus~$\norm V_5<4000$ in each block. This proves convergence and the equations in the open disk.
+
+\newtopic{Discrepancies at successive endpoints}\label{sec:jump}
+
+On~$0\le u\le1$ the tail after degree~$N$ is bounded by its series norm at radius~$5$ times~$5^{-N-1}$. For a velocity multiply this further by~$8(N+1)$, since~$j5^{-j}$ decreases in the relevant range. The endpoint for the next local calculation is the dyadic midpoint of the polynomial evaluation. Every component radius at that evaluation is below~$10^{-80}$. Thus the jumps at a join, including the last rounding, are bounded by
+\begin{equation*}
+ e=10^{-77}\quad\text{for the state}\,,\qquad
+ d_0=10^{-71}\quad\text{for the matrix in row norm}\,.
+\end{equation*}
+The check on the latter uses the looser series bound~$20000$.
+
+On the real unit interval the squared distances for the position polynomial all exceed~$0.075$ by coefficient sums. For the true local solution and within~$10^{-6}$ of it in component norm all distances exceed~$0.27$. The Euclidean derivative estimates in Section~\ref{sec:force} give~$\norm{DA}\le8$ and~$\tfrac12\norm{D^2 A}\le Q=100$. By direct coefficient sums and the tails, $\norm Y\le B=2001$. The inverse at each left endpoint has norm less than~$1500$ by matrix inversion in balls. The inverse equation gives~$\norm{Y^{-1}}\le C=5000$ since~$1500\exp(8h)<5000$.
+
+\paragraph{The global solution.} Give the initial state a displacement at most~$\rho$. In each interval write the difference of the global and local states as~$Y z$. Use
+\begin{equation*}
+ S=2(\rho+600Ce)\,,\qquad \Delta=BS\,.
+\end{equation*}
+While~$\norm z\le S$, the term~$\dot z$ has norm at most~$CQ\Delta^2$ by Taylor's theorem. At each join the change of~$z$ is at most~$C(e+d_0S)$ by subtracting the two representations of the same state. For~$\rho=0$ and~$10^{-50}$ the exact rational tests give
+\begin{equation*}
+ \rho+600C(e+d_0 S)+75CQ\Delta^2<S\,,\qquad \Delta<10^{-6}\,.
+\end{equation*}
+Continuation on the separated domain and induction at joins prove the bounds throughout. The two values of~$\Delta$ are below~$1.201\cdot10^{-67}$ and~$4.003\cdot10^{-47}$, respectively.
+
+\newtopic{The refined return and its neighborhoods}\label{sec:refined}
+
+Write the true first variation as~$W=YZ$. It starts with~$Z=I$. Integrating and including the jumps gives
+\begin{equation*}
+ \norm{Z-I}\le\beta\sup\norm Z\,,\qquad
+ \beta=C(600d_0+75\cdot 2Q\Delta B)\,,\qquad
+ \norm{W-Y}\le\frac{B\beta}{1-\beta}=v_*\,.
+\end{equation*}
+The last bound is below~$1.202\cdot10^{-32}$ throughout the larger box.
+
+\paragraph{A smaller box.} Take the seventeen entries in~\file{focus/center.json} divided by~$2^{320}$ as proposed planar state and half-angle tangent. They are within~$10^{-31}$ of the earlier center. Keep the same three fixed coordinates at indices~$0,4,7$. For the other thirteen and the tangent use radius~$10^{-50}$. Let $a_0$ denote the tangent. Rotate the final position and velocity by the angle with cosine $(1-a_0^2)/(1+a_0^2)$ and sine $-2a_0/(1+a_0^2)$. Subtract the initial state. Form fourteen planar residuals by omitting indices~$8,15$. Evaluate the residual at the new center using~$\rho=0$ and enclose its derivative on the box using~$\rho=10^{-50}$, including the derivative of the elementary rotation. For the midpoint inverse~$B_0$ of the proposed derivative matrix, the verified estimates on the projected residual~$R$ are
+\begin{equation*}
+ \norm{B_0R(\text{center})}<5.352\cdot10^{-51}\,,\qquad
+ \sup\norm{I-B_0 DR}<1.853\cdot10^{-27}\,.
+\end{equation*}
+Thus subtraction of~$B_0R$ is a contraction into the box. The fixed point solves the fourteen equations since~$B_0$ is invertible.
+
+\paragraph{The two missing velocities.}
+The rotated return differs from the initial state only at indices~$8,15$, by less than~$10^{-24}$ as checked in \file{close.py}. Both points have the same energy and vertical angular momentum. On their joining segment, \file{levels.py} encloses columns~$8,15$ of $\dd(\Ham,\ang)$ by a two by two interval matrix with determinant excluding zero. This also encloses the average along the segment. Since the average annihilates the difference in the two velocities, both velocities agree. Uniqueness and rotational symmetry extend the relative orbit in both directions.
+
+The squared distances for the position polynomials are tested in \file{series.py} by coefficient bounds and, if needed, interval evaluation after bisection. The lower thresholds for the lengths are $13.8$ and $11.62$ AU respectively, each increased by $10^{-8}$ AU. The maximum possible loss is bounded by
+\begin{equation*}
+ 4\cdot 36(\Delta+0.001\cdot5^{-113}) < 10^{-8}\ \text{AU}
+\end{equation*}
+using $2\sqrt{3}<4$. This gives the two lower bounds in Section~\ref{sec:force}.
+
+\paragraph{Complex time for this solution.} In the disk estimates of Section~\ref{sec:disk} there is still room for a change in the position series of~$0.001$ per coordinate. Through every finite degree, double integration bounds the series norm of the difference at time radius~$a\le5/8$ by~$2\Delta+100\int_0^a(a-s)\,D(s)\,\dd s$, with~$D(s)$ the preceding difference bound. Induction gives~$2\Delta\cosh(10a)\le2000\Delta$. This is less than the allowance and proves convergence for the true solution. Apply the same estimate to~$W-Y$ with inhomogeneous bound~$2v_*+(5/8)^2 10^5(2000\Delta)\cdot4000$. Even after multiplication by~$1000$ this is below~$10$. The position rows of the true variation therefore have norm less than~$4100$ on the disk.
+
+\newtopic{Multipliers and the moving frame}\label{sec:modes}\label{sec:arithmetic}
+
+For either block~$M_0$ of the true derivative~$M$ solve the equations~$(M_0-\lambda I)w=0$ and~$w_l=1$. At an approximate pair use the midpoint inverse~$B_1$ of the augmented derivative. Let~$u$ bound the preconditioned residual, $k$ the norm of the derivative of the corrected fixed point map there, and~$b=\norm{B_1}$. The only quadratic term is the product of the two increments. For each of ten proposed pairs the test in~\file{modes.py} gives a radius~$r>0$ with
+\begin{equation*}
+ u+(k+br)r<r\,,\qquad k+2br<1\,.
+\end{equation*}
+The corrected map contracts the closed ball into itself. We obtain six planar and four vertical eigenvectors with multipliers in the upper half plane. The intervals for the arguments separate the pairs within each block. For each enclosed pair the imaginary part of $\bar w\T Jw$ excludes zero. Symplecticity gives~$\abs{\lambda}^2\bar w\T Jw=\bar w\T Jw$, hence~$\abs{\lambda}=1$. Together with the four columns of Section~\ref{sec:frame}, the vectors and their conjugates give a basis by the interval inversion in Section~\ref{sec:arithmetic}. The tests of~\eqref{eq:delta} separate the oscillatory eigenvalues of the two blocks as well, by using $\lambda_j=1$ for $j<4$.
+
+\subsection*{Bounds along the orbit}
+
+The program \file{stability/frame.py} uses the enclosed return of \file{twist/close.py} at radius~$10^{-50}$. The six planar and four vertical eigenvectors and the two level derivatives are computed in balls using \file{twist/modes.py} and~\eqref{eq:level}. Interval inversion of~$X$ proves the initial bound in~\eqref{eq:BC}. The shear satisfies~$\norm L<0.13$, with the two weighted row sums below~$65$ and~$11$. The routine \file{stability/effective.py} checks~\eqref{eq:delta} in all~$5920$ cases. The complex columns and their conjugates are tested separately.
+
+\paragraph{Recovery of the midpoint matrices.}
+The archive \file{twist/panels/gauss.bin} contains the position rows of the variation at~$34$ Gauss points on each of~$600$ intervals of length~$1/8$. The estimates in Section~\ref{sec:refined} bound each true position entry by~$4100$ on the disk of radius~$5$ in local units~$u\in[0,1]$. At a node the archive error is below
+\begin{equation*}
+ \eps=2\cdot10^{-32}+2^{-175}+10^{-70}\,,
+\end{equation*}
+including the difference from the exact central flow, the dyadic sampling and the polynomial tail. Let~$D_0$ be the Vandermonde matrix at the nodes with powers~$0$ through~$33$. Multiply~$D_0^{-1}$ on the left by the two rows giving evaluation and eight times differentiation at~$u=1/2$. Call this product~$P_0$. It recovers the position and velocity at the midpoint exactly for polynomials of degree at most~$33$.
+
+With~$q=1/5$ and~$e=4100q^{34}$, Cauchy's estimate bounds the Taylor tail in position by~$e/(1-q)$, and in velocity by~$8e(34/(1-q)+q/(1-q)^2)$. The program checks that the sum of both bounds plus~$\norm{P_0}(\eps+e/(1-q))$ is below~$10^{-16}$. Using this error in every entry reconstructs~$W$ at the midpoints. The two diagonal blocks are treated separately.
+
+\paragraph{Between midpoints.}
+At every midpoint,~\eqref{eq:A} gives~$\norm A<2303$ and~$\norm{A^{-1}}<1.274$. For an approximate inverse~$P_1$ the calculation uses~$d=\norm{I-P_1 A}<10^{-10}$ and adds~$d\norm{P_1}/(1-d)$ to its norm. Both matrix bounds grow by at most~$\exp((3+0.13)/16)$ on either half interval by the differential equations for~$A$ and~$A^{-1}$. This proves~\eqref{eq:BC} and completes the numerical part of the proof.
+\end{document}

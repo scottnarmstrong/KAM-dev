@@ -1,0 +1,40 @@
+[
+  {
+    "start": 19199872,
+    "end": 19200128,
+    "years": 2,
+    "plans": [
+      "c5616c1aada5fabe50bbfcf395fb53e0e3c4c26685da99c596f6f01c07160a7c",
+      "06250e317843d8952a9509aef356ba354b70c75e7237948ebeabce3be7bcb08a"
+    ],
+    "steps": 256,
+    "native_decisions": 2,
+    "origin": "94b1b9a1b4e1abc1fe7a0385d5b6bd9bb9d1cdf3f711cd84bebc81c7ef0e1a17",
+    "proof": "278b21a29f2e91bfc4bdd5c94b33873b0314f68ed87af4f7b380926ebaf2e019",
+    "engine": "7eb739a958799ba2eaef5fd821d86d510db61e7784a44e0e04ae1d0c3195e490",
+    "axioms": "a28eeaa1d3dd6559d5c854bf0021282706ac85c8c10ad4e646ac3089b02a38e3",
+    "import_stats": {
+      "cpu": 2.3962,
+      "wall": 2.7745
+    }
+  },
+  {
+    "start": 19199872,
+    "end": 19200128,
+    "years": 2,
+    "plans": [
+      "c5616c1aada5fabe50bbfcf395fb53e0e3c4c26685da99c596f6f01c07160a7c",
+      "06250e317843d8952a9509aef356ba354b70c75e7237948ebeabce3be7bcb08a"
+    ],
+    "steps": 256,
+    "native_decisions": 2,
+    "origin": "94b1b9a1b4e1abc1fe7a0385d5b6bd9bb9d1cdf3f711cd84bebc81c7ef0e1a17",
+    "proof": "278b21a29f2e91bfc4bdd5c94b33873b0314f68ed87af4f7b380926ebaf2e019",
+    "engine": "7eb739a958799ba2eaef5fd821d86d510db61e7784a44e0e04ae1d0c3195e490",
+    "axioms": "a28eeaa1d3dd6559d5c854bf0021282706ac85c8c10ad4e646ac3089b02a38e3",
+    "import_stats": {
+      "cpu": 4.107,
+      "wall": 4.6248
+    }
+  }
+]

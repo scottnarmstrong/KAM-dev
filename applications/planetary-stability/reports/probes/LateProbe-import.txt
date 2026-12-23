@@ -1,0 +1,4 @@
+'LateProbe.observed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.LateProbe.0.LateProbe.passed._native.native_decide.ax_1_1]

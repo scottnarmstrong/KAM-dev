@@ -1,0 +1,11 @@
+{
+  "files": {
+    "SurveyResults.lean": "05dc0adf2f97eff485971cd60039303772b4fcaf17cc037b27558988a39bdb27",
+    "SurveyResults.log": "4d8e591b0bcc9825a696294957f5d342c27243b6968882ddc3093d0ab5be3ecf",
+    "SurveyResults.olean": "38a9efb0d90374493caf88aafcaaae36b47fb399a73af67023b40322cbe42213"
+  },
+  "stats": {
+    "cpu": 0.8321,
+    "wall": 1.0489
+  }
+}

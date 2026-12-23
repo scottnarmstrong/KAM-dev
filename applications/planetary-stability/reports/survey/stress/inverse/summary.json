@@ -1,0 +1,35 @@
+{
+  "audit": "23a880d64daf8750c6117606a727e8711c1e54133887d7771ea3de2130d05aa4",
+  "engine": "7eb739a958799ba2eaef5fd821d86d510db61e7784a44e0e04ae1d0c3195e490",
+  "factor": 375,
+  "frames": 401,
+  "generic": [
+    "SS9L.Inverses.approximate",
+    "SS9L.Inverses.available",
+    "SS9L.Inverses.nearby"
+  ],
+  "manifest": "5cfb68a6ff5e65478f8b10086523243682814d0de98053320f02108e29acf4cb",
+  "modules": {
+    "PairBatch0": "5317911dde63c8e60a18abe5d3f2630c87a5f4fc2064b1b544b9149d6704a38a",
+    "PairBatch128": "09653fc8f77d44b4625d93c2c9cc1d3ea54a62c4491eec2116165cb267ccd410",
+    "PairBatch160": "f88d9dd248c0f11067a795cbb6af37b031fd21c67868b0b6340c37726a4b9039",
+    "PairBatch192": "a142ac0fc4577ba14d8cfb7b3b49a9fb0eb56f366925561b6a24216751b30238",
+    "PairBatch224": "54075238001a07da71630fcf91da6a2ea8ae639996691c4494519214048fc936",
+    "PairBatch256": "725961804d78d975bd3be7b7f660d85ca0fcc701af989f638677a925caca3d24",
+    "PairBatch288": "17729dafcf093562f05b603dea5c686f30407463ab0bc1084e0f6248547fe7b9",
+    "PairBatch32": "e1326a2f3db347739f426bc2d01f3015fdc83afd4fe80665aa0012e4cda62f81",
+    "PairBatch320": "dd88334f8d0b614f521f477b46db57aac6c8f25af179076e31c569e985b14f87",
+    "PairBatch352": "4dc2158a96704a216a12094a29fd4092806198d4982f24a3720c5ace59e05d65",
+    "PairBatch384": "de86fd9eb487f45951d15aaf2fa60103609f89606a0add4ffac27e64193a7671",
+    "PairBatch64": "f4d034b1bec214184719ef1c35d7ced0b0911556bf1803c2733f35856ef61a68",
+    "PairBatch96": "3b2271ccdc20987c2d2b0c42a3abbf0268f52f4096e0da5de6c34de6aac04578",
+    "SharedFrames": "87f5b8be7c8cf839d329a47e8a9337b277ff8170cbfa9eb97750e2ce4b2d8a0f",
+    "SuitableInverse": "6ef69092c17e6784d3cf3d4186549fa392dff8246d5617be6369e8aba86c05ec"
+  },
+  "radius": "1/10^10",
+  "targets": [
+    "SuitableInverse.at_pair",
+    "SuitableInverse.at_sample"
+  ],
+  "type": "existence of a passing inverse for frame inputs near the indicated matrix lines"
+}

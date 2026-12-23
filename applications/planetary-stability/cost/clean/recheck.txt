@@ -1,0 +1,1 @@
+{"engine": "b1d551e33c59891404ac18d2bd6f4aa04825846c34b83bf3000f0528ac7b510d", "pilot": true, "latest_input": 150000, "early": 2, "later": 1, "local_trials": ["t963250.bin", "t999750.bin"]}

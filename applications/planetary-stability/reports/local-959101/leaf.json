@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "LongFrom122764928To122765056.lean": "27a3fc28d4c84705f27db17e911db9988ec45f3db143059e98ab885f4ded32cc",
+    "LongFrom122764928To122765056.log": "26d385bb3c55382dcfe7f337ae976f547e0a7f53c87d72c2a6c49b04eb9ba537",
+    "LongFrom122764928To122765056.olean": "691bc21d0b2ba60694cae18e6459faa2485e50a3605bd71016942de956005d8b",
+    "left.txt": "106ea6be280723fbabb745cd3944afce0d4003aa3fa39c17b3d7e9d22e4eeaf8",
+    "right.txt": "8268c3bc6c3f28b693b0bbfb06cc1da9f213e9f3126f64883d40a9861dc939f6"
+  },
+  "bytes": 96196764,
+  "children": [],
+  "name": "LongFrom122764928To122765056",
+  "plan": "116bf8e57828ddbfde7e1b8b7bc6ca25cab5b7c9b63d9dc5104508fe2f5e0d4f",
+  "proposal": "d9e7d31389ac17902bd97c692e8d3247af8c2d02bc20c144e19fb1f99a278174",
+  "stats": {
+    "cpu": 44.6304,
+    "scratch_bytes": 289374399,
+    "wall": 54.9607,
+    "worker_peak_KiB": 610488
+  },
+  "steps": 130,
+  "trimmed": true
+}

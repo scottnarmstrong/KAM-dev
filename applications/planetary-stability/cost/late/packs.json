@@ -1,0 +1,52 @@
+[
+  {
+    "bytes": 1880144,
+    "sha256": "709de4e7770138bd7c654a594c5954433b291e850d77c994695f894160700717",
+    "slot": 0
+  },
+  {
+    "bytes": 1887444,
+    "sha256": "86220111fa6ff6efc8f9422ed5ec77f151663b7d805c5f0b0ea34a21c04dd866",
+    "slot": 1
+  },
+  {
+    "bytes": 1887404,
+    "sha256": "0c946df1779aaba7f7e5dbde9a904e58e05004c3e8e64ed68299e7050f70f4a2",
+    "slot": 2
+  },
+  {
+    "bytes": 1890600,
+    "sha256": "39d65d1387422df979f071f903f8bbafb7b43a870396ab619c7e7b48b13be66e",
+    "slot": 3
+  },
+  {
+    "bytes": 1887208,
+    "sha256": "0658cbda20f9fbd6153afe8516912ae66bc92167e44e8703cc3f606376c18a17",
+    "slot": 4
+  },
+  {
+    "bytes": 1885280,
+    "sha256": "f51d1db10dd3143e9ea28bbb9586353fd7d8b7a9a90012ea9187101efa61ab39",
+    "slot": 5
+  },
+  {
+    "bytes": 1887824,
+    "sha256": "35c12377c5317cbc2f33a3417e88737d5dab73699d70f3981bb0a9336f6fbd84",
+    "slot": 6
+  },
+  {
+    "bytes": 1884436,
+    "sha256": "28eab590f0cb027014095ccf2a77f62f37081f85c105b804cd246d7fa6215ed8",
+    "slot": 7
+  },
+  {
+    "bytes": 1886352,
+    "sha256": "1ff1335936cc089c7b1545344e5da04eebb584947b52109652ed9deff1f2c2ad",
+    "slot": 8
+  },
+  {
+    "bytes": 1889388,
+    "sha256": "5d10e0a5ed909e62b0fd16b9c24a8a07339a3e931acedc62f02d9a2d49323cfd",
+    "slot": 9
+  }
+]

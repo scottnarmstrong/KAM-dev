@@ -1,5 +1,8 @@
 # This application builds its own disposable cache.
 /build/
+/audit/
+/results/
+exoplanets/hr8799/twist/panels/
 formal/.lake/
 formal/build/
 formal/lake-manifest.json

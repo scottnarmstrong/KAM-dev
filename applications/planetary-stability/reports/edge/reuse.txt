@@ -1,0 +1,2 @@
+{"stage": 4, "level": 0, "slot": 1999, "begin": 249975, "end": 250000, "first": 49975, "count": 25}
+Reused slot01999.xz

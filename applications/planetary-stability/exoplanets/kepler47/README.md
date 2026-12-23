@@ -24,7 +24,9 @@ The stellar centre moves with A and B. For each planet, form the instantaneous K
 The [technical note](../../notes/kepler47.pdf) gives the estimates. There are two independent levels of verification.
 
 * The external validator encloses the motion using 256,000 accepted steps, each covering $365.25/1024$ days. It controls 24 variational columns and polynomial errors throughout each step. [Exact rational bounds](results/250/report/exact.json) give the comparison, distance ranges, orbital elements and section counts above. [Rounded values](results/250/report/summary.json) are for reading.
-* The [Lean development](../../formal/k47/README.md) proves existence, uniqueness, separation and five disjoint shells for **250 Julian years**. The [theorem for the 35 printed entries](../../reports/kepler47-theorem.txt) uses 500 `native_decide` calls with a [fresh import](../../reports/kepler47-lean.json). The Lean conclusion takes a $10^{-24}$ initial box with quarter AU as the unit of length and quarter AU per Julian year as the unit of speed. A separate [first-year proof](../../reports/kepler47-crossings-K47Survey.txt) includes positive projected angular momentum and exactly 49, 7, 2 and 1 crossings in table order. The tighter bands and orbital elements above are external results.
+* The [Lean development](../../formal/k47/README.md) proves existence, uniqueness, separation and five disjoint shells for **250 Julian years**. The [theorem for the 35 printed entries](../../reports/kepler47-theorem.txt) uses 500 `native_decide` calls with a [fresh import](../../reports/kepler47-lean.json). The Lean conclusion takes a $10^{-24}$ initial box with quarter AU as the unit of length and quarter AU per Julian year as the unit of speed. A separate [first-year proof](../../reports/kepler47-crossings-K47Survey.txt) includes positive projected angular momentum and exactly 49, 7, 2 and 1 crossings in table order. The [250-year survey](../../reports/kepler47-250-crossings/statement.txt)
+  proves all four counts in the table for the Lean initial box.
+  The tighter bands and orbital elements above are external results.
 
 ## Reproduce the external checks
 

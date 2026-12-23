@@ -1,0 +1,5 @@
+Completed K47Survey 256000 [12259, 1902, 490, 302] 250 native decisions
+Audited K47Survey 256000 [12259, 1902, 490, 302] 250 native decisions
+Independent import passed 256000 steps, [12259, 1902, 490, 302] crossings, 250 native decisions {'cpu': 1.3416, 'wall': 1.355}
+Audited K47Survey 256000 [12259, 1902, 490, 302] 250 native decisions
+Independent import passed 256000 steps, [12259, 1902, 490, 302] crossings, 250 native decisions {'cpu': 1.318, 'wall': 1.3458}

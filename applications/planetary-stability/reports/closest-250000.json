@@ -1,0 +1,124 @@
+{
+  "model": "SS9-1969",
+  "years": 250000,
+  "rho": "1/1000000000000000000000000000",
+  "method": "mean",
+  "annual_test": {
+    "model": "SS9-1969",
+    "files": [
+      {
+        "path": "main",
+        "start": 0,
+        "through": 125000,
+        "target": 125000,
+        "complete": true,
+        "digest": "e6726dc83c0bd7b4c80e912161675f6b857aa4a699b366214f550fc8172001ed",
+        "scheme": "SS9",
+        "end_sha256": "20cce94ad8e43611821e66e2d286780b871e93ce151e55ce3d9c9a2cdc6820fb",
+        "annual_sha256": "1264deccb4dabd5a5464f668e9d296698c91b47bfc4010f20b76e6410c269c3f"
+      },
+      {
+        "path": "to150000",
+        "start": 125000,
+        "through": 150000,
+        "target": 150000,
+        "complete": true,
+        "digest": "6ce1ac126aa1f7db402b632f46b9728228831ff4de5aba3467ec6dd04e01e9f8",
+        "scheme": "SS9A",
+        "end_sha256": "0adee1791f1c7f6b8d6cfaf521f991ad942bca01eb4ad6024a033b007e4c0f3c",
+        "annual_sha256": "dcbb5938a4e9d97c5fd7fafec59e15641d375a6b1c9e1f4f6d3ccdbb13ad9e72"
+      },
+      {
+        "path": "to200000",
+        "start": 150000,
+        "through": 200000,
+        "target": 200000,
+        "complete": true,
+        "digest": "3b7aaf0c226a513759fa6c9c530e33800f36bdf068da672c2bc7ec2a29d3d66b",
+        "scheme": "SS9A",
+        "end_sha256": "d1261741555ccb848532f244aa47a5feaac890ed219fcc3e262b55f26c66c52d",
+        "annual_sha256": "73d9ac67da6dc1a3e243b46daef2c1212422ed85b4cdd89aa376b7e1d9e6c881"
+      },
+      {
+        "path": "to250000",
+        "start": 200000,
+        "through": 250000,
+        "target": 250000,
+        "complete": true,
+        "digest": "32b152eb9d9118e1954894dccd2a353a2f3ba84cee2ecd3b5a97da6e8cfd4386",
+        "scheme": "SS9A",
+        "end_sha256": "758f000455689ba9b0634e978318d97156d59ff18ca5b546dd85ba9b4a9b0320",
+        "annual_sha256": "443c7f7b01fbb7263a519517f3f5b1162cec8a08581d4a9ac1e862cc5389e0ae"
+      }
+    ],
+    "years": 250000,
+    "annual_best_year": 237191,
+    "annual_upper_AU": "215763350090091/12500000000000",
+    "scaled_bounds": {
+      "d": "495253219765479/6250000000000",
+      "v": "961297289307552889/12500000000000000000",
+      "a": "87906157184955575679/1000000000000000000000000",
+      "jerk": "229994859626618433/1000000000000000000000000",
+      "snap": "61470881443679/50000000000000000000000",
+      "s2": "25759842086483681932777/1000000000000000000000000",
+      "s4": "382704125822495831/1000000000000000000000000"
+    },
+    "screened_years": 22,
+    "linear_error_AU2": "20607873669187/6250000000000",
+    "cubic_error_AU2": "52251869979/50000000000000",
+    "depth": 7,
+    "possible_years": [
+      237190
+    ],
+    "time_intervals_years": [
+      [
+        "15180199/64",
+        "30360415/128"
+      ]
+    ],
+    "minimum_AU": [
+      "1725939186874721/100000000000000",
+      "107871579469999/6250000000000"
+    ]
+  },
+  "extractions": [
+    {
+      "type": "identical segment",
+      "run": "to250000",
+      "start": 237000,
+      "end": 237250,
+      "blocks": 10,
+      "steps": 32000,
+      "scheme": "SS9A",
+      "executable": "7d062dee1f97c605ea377ae34bc4a970d5a4fefa23f500f7c9375191110ae9f2",
+      "left": "33e6c07f344d2c81c05d9917967b8e91e625412db8292aea74758492e4a90d3b",
+      "right": "db40ec7a8933c955aad581747b2d10adc280ac73b1a7aecf7acd1101c581fc20",
+      "summaries": "56781379ab7d12a4e8275d641571eda1a52079717ab60f33fab69a212e2d779d",
+      "annual": "cf4a04ba805a7b9bf3b53601f9d5faaae8875fe9a6ac3564b117e7feb475b0d2",
+      "years": [
+        237190
+      ],
+      "sha256": "1fd36733072a03c8838bdf7b23ed2ea58ae9b0781a379f2041486c4c77e109ff"
+    }
+  ],
+  "pieces": 128,
+  "intersecting": 19,
+  "relative_coordinate_slacks": [
+    "211751875/154742504910672534362390528",
+    "1137640965/309485009821345068724781056",
+    "3388029997/309485009821345068724781056"
+  ],
+  "minimum_unique": true,
+  "interior": true,
+  "domains_retained": 1,
+  "distance_min_AU": [
+    "17259422132264823669/1000000000000000000",
+    "690376885290592947/40000000000000000"
+  ],
+  "time_years": [
+    "65198476576854691/274877906944",
+    "16299619144213673/68719476736"
+  ],
+  "time_width_seconds": "114805881/1000000000000",
+  "squared_distance_curvature_scaled_lower": "40997645614733254123657/38685626227668133590597632"
+}

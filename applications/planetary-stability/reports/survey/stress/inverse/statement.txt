@@ -1,0 +1,27 @@
+module
+public import SharedFrames
+public import Inverse
+import Mathlib.Tactic.NormNum
+
+public section
+namespace SuitableInverse
+open SS9 SS9.Join SS9L.Sensitivity SS9L
+
+theorem at_pair (s : String) (hs : s ∈ SharedFrames.rows) (t : ℝ) (ht : |t| ≤ 375)
+    (F : Rows) (state : ℕ → ℤ)
+    (perturb : ∀ x, ‖act F x - line (entry s) t x‖ ≤ 1/10^10 * ‖x‖) :
+    ∃ P : Rows, (∀ i, P i < 2^(128*54)) ∧ Frames.frame ⟨state,F,P⟩ = true :=
+  Inverses.nearby _ _ _ (SharedFrames.estimates s hs t ht) perturb
+
+theorem at_sample (s : String) (hs : s ∈ SharedFrames.rows) (state : ℕ → ℤ) :
+    ∃ P : Rows, (∀ i, P i < 2^(128*54)) ∧
+      Frames.frame ⟨state,(entry s).sample,P⟩ = true := by
+  apply at_pair s hs 0 (by norm_num)
+  intro x
+  simp only [line,zero_smul,add_zero,sub_self,norm_zero]
+  exact mul_nonneg (by norm_num) (norm_nonneg _)
+
+#print axioms at_pair
+#print axioms at_sample
+end SuitableInverse
+end

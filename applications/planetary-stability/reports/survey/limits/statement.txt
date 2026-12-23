@@ -1,0 +1,77 @@
+module
+public import SurveyAt0
+public import SurveyAt1000
+public import SurveyAt2000
+public import SurveyAt3000
+public import SurveyAt4000
+public import SurveyAt5000
+public import SurveyAt6000
+public import SurveyAt7000
+public import SurveyAt8000
+public import SurveyAt9000
+public import SurveyAt10000
+public import SurveyAt11000
+public import SurveyAt12000
+public import SurveyAt13000
+public import SurveyAt14000
+public import SurveyAt15000
+public import SurveyAt16000
+public import SurveyAt17000
+public import SurveyAt18000
+public import SurveyAt19000
+public import SurveyAt20000
+public import SurveyAt21000
+public import SurveyAt22000
+public import SurveyAt23000
+public import SurveyAt24000
+public import SurveyAt25000
+public import SurveyAt26000
+public import SurveyAt27000
+public import SurveyAt28000
+public import SurveyAt29000
+public import SurveyAt30000
+public import SurveyAt31000
+public import SurveyAt32000
+public import SurveyAt33000
+public section
+namespace SurveyResults
+open SS9L.MeasuredSurvey
+open SS9L.Survey (read lower upper)
+open SS9.Bands SS9L
+open SS9L.Recorded (Table stack value changes)
+
+@[expose] def rows : Table := (stack (stack (stack (stack (stack SurveyAt0.rows SurveyAt1000.rows 1000) (stack SurveyAt2000.rows SurveyAt3000.rows 1000) 2000) (stack (stack SurveyAt4000.rows SurveyAt5000.rows 1000) (stack SurveyAt6000.rows SurveyAt7000.rows 1000) 2000) 4000) (stack (stack (stack SurveyAt8000.rows SurveyAt9000.rows 1000) (stack SurveyAt10000.rows SurveyAt11000.rows 1000) 2000) (stack (stack SurveyAt12000.rows SurveyAt13000.rows 1000) (stack SurveyAt14000.rows (stack SurveyAt15000.rows SurveyAt16000.rows 1000) 1000) 2000) 4000) 8000) (stack (stack (stack (stack SurveyAt17000.rows SurveyAt18000.rows 1000) (stack SurveyAt19000.rows SurveyAt20000.rows 1000) 2000) (stack (stack SurveyAt21000.rows SurveyAt22000.rows 1000) (stack SurveyAt23000.rows SurveyAt24000.rows 1000) 2000) 4000) (stack (stack (stack SurveyAt25000.rows SurveyAt26000.rows 1000) (stack SurveyAt27000.rows SurveyAt28000.rows 1000) 2000) (stack (stack SurveyAt29000.rows SurveyAt30000.rows 1000) (stack SurveyAt31000.rows (stack SurveyAt32000.rows SurveyAt33000.rows 1000) 1000) 2000) 4000) 8000) 17000)
+
+theorem valid : Summary rows 0 34000 3084 562248172 32539 141 :=
+  (Summary.join (Summary.join (Summary.join (Summary.join (Summary.join SurveyAt0.valid SurveyAt1000.valid) (Summary.join SurveyAt2000.valid SurveyAt3000.valid)) (Summary.join (Summary.join SurveyAt4000.valid SurveyAt5000.valid) (Summary.join SurveyAt6000.valid SurveyAt7000.valid))) (Summary.join (Summary.join (Summary.join SurveyAt8000.valid SurveyAt9000.valid) (Summary.join SurveyAt10000.valid SurveyAt11000.valid)) (Summary.join (Summary.join SurveyAt12000.valid SurveyAt13000.valid) (Summary.join SurveyAt14000.valid (Summary.join SurveyAt15000.valid SurveyAt16000.valid))))) (Summary.join (Summary.join (Summary.join (Summary.join SurveyAt17000.valid SurveyAt18000.valid) (Summary.join SurveyAt19000.valid SurveyAt20000.valid)) (Summary.join (Summary.join SurveyAt21000.valid SurveyAt22000.valid) (Summary.join SurveyAt23000.valid SurveyAt24000.valid))) (Summary.join (Summary.join (Summary.join SurveyAt25000.valid SurveyAt26000.valid) (Summary.join SurveyAt27000.valid SurveyAt28000.valid)) (Summary.join (Summary.join SurveyAt29000.valid SurveyAt30000.valid) (Summary.join SurveyAt31000.valid (Summary.join SurveyAt32000.valid SurveyAt33000.valid))))))
+
+theorem total : changes rows 34000 = 3084 := valid.total
+
+theorem distance (i k : Nat) (hi : i < 34000) (hk : k < 45) :
+    (low k:Rat)+5000 < lower (rows i) k * 10^6 ∧
+    upper (rows i) k * 10^6+5000 < (high k:Rat) :=
+  valid.distance i k hi hk
+
+theorem axis (i k : Nat) (hi : i < 34000) (hk : k < 9) :
+    98 * (AxisRead.reference k:Rat) ≤ lower (rows i) (45+k) * 100000 ∧
+    upper (rows i) (45+k) * 100000 ≤ 102 * (AxisRead.reference k:Rat) :=
+  valid.axis i k hi hk
+
+theorem frame (i : Nat) (hi : i < 34000) :
+    2 * value (rows i 259) ≤ 22/10 ∧ value (rows i 260) ≤ 562248172 ∧ 562248172 ≤ 649995000 :=
+  ⟨(valid.frame i hi).2.1,(valid.frame i hi).2.2.2⟩
+
+theorem maximum : (562248172:Rat) - 1 < value (rows 32539 260) :=
+  valid.maximum (by decide)
+
+theorem stress : misses rows 34000 = 141 := valid.tests
+
+#print axioms valid
+#print axioms total
+#print axioms distance
+#print axioms axis
+#print axioms frame
+#print axioms maximum
+#print axioms stress
+end SurveyResults
+end

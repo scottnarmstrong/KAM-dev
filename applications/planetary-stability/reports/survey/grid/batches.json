@@ -1,0 +1,54 @@
+[
+  {
+    "module": "RegularTrials0",
+    "size": 64,
+    "through": 64,
+    "subdivided": [],
+    "stats": {
+      "cpu": 30.137,
+      "wall": 34.729
+    },
+    "record": "b695261e396da827e8482d1c37c52e2bb74309964955b3cc5e676b1583e5e5c5",
+    "olean": "c1ed44cf2e0a9763de3a3cc41b48cfdbada6f522d93958f5c915962539309922",
+    "cases": "7a17b82dc0f8b9f1d85bf60e1868a1b6e777d5678db368d8e645809f6304d390"
+  },
+  {
+    "module": "RegularTrials1",
+    "size": 64,
+    "through": 128,
+    "subdivided": [],
+    "stats": {
+      "cpu": 27.5643,
+      "wall": 30.7861
+    },
+    "record": "6665a59e2ecaf776a5a4ceaa9b5f2a741b8419d532c34b0f5fc4a3bfaa3392f0",
+    "olean": "9575362de72eca06d25012f09ed14c0764673a90657220439c9499fa6d5e5154",
+    "cases": "bc2062cd18a9a5ae88266851d066c6c9aa68534a658dfb8d887fffd849194787"
+  },
+  {
+    "module": "RegularTrials2",
+    "size": 64,
+    "through": 192,
+    "subdivided": [],
+    "stats": {
+      "cpu": 30.6087,
+      "wall": 35.849
+    },
+    "record": "5000a344cbcec622f59a6b2b906b6e1e0973c820ed88f0bdcbc37cdd1489d1d4",
+    "olean": "2ffd3a0c278566d5e1091641d8f746d67e8182a5dd51a8608da7f538761dca3c",
+    "cases": "9e49c2127537076694d3c736556144a422a567da65e93e0cb7d751fd5a7302c6"
+  },
+  {
+    "module": "RegularTrials3",
+    "size": 9,
+    "through": 201,
+    "subdivided": [],
+    "stats": {
+      "cpu": 7.3246,
+      "wall": 8.5612
+    },
+    "record": "752522536186539e60afbd19ba990e32ccac448068c92f0cd7eab939171cbad1",
+    "olean": "5c905aaa668de11225141c8a40020e3cc0c655c972a50724b5d895f3ab6b468f",
+    "cases": "ffc814528a3e6fe2fb9879e72318c89cf247debdc0aebf3f372282a0ed3cffbb"
+  }
+]

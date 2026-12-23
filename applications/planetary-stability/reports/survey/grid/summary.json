@@ -1,0 +1,37 @@
+{
+  "compiled_decisions": 4,
+  "connected": false,
+  "engine": "7eb739a958799ba2eaef5fd821d86d510db61e7784a44e0e04ae1d0c3195e490",
+  "groups": [
+    {
+      "digest": "795c97f9eb120b93bbda7dbd1cbe54b6edc8595858173668a7f61afef744f629",
+      "first": 19200000,
+      "last": 25600000,
+      "modules": [
+        "RegularTrials0",
+        "RegularTrials1",
+        "RegularTrials2",
+        "RegularTrials3"
+      ],
+      "regular_grid": true,
+      "root": "RegularTrials",
+      "steps": 201,
+      "targets": [
+        "RegularTrials.valid",
+        "RegularTrials.nearby",
+        "RegularTrials.nominal",
+        "RegularTrials.coverage"
+      ],
+      "tests": 201,
+      "unshortened_groups": []
+    }
+  ],
+  "manifest": "31e95ce0e0aed718198aebc73101aa2377d8a23ff086185a515d224f4041ad36",
+  "reimport": {
+    "log": "67b3ddf5e3b8f5133066e2f80f69d5fb1f2bc81c552324777ce55094c7581cc3",
+    "source": "e5b7d564661030adb5d2e538d4312e2639f69c55a417df925b39cb9b79cfa970"
+  },
+  "steps": 201,
+  "tests": 201,
+  "type": "separate local solutions of duration 1/128 year per initial condition"
+}

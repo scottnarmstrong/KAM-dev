@@ -1,0 +1,11 @@
+{
+  "files": {
+    "StateComparison.lean": "e0fcfacbcc62c37b40c73e170fd3c86fe846b5fe08a9033c4290a57ad5e61f18",
+    "StateComparison.log": "3fdc0bd936070700671e0b563518a73ce1b22da73cc380fd10a104d5da9cb218",
+    "StateComparison.olean": "df03f2027226a8a6e62102d92df94f66a9b9f653e752b99a3e624978cd1ec0dc"
+  },
+  "stats": {
+    "cpu": 0.8837,
+    "wall": 0.9783
+  }
+}

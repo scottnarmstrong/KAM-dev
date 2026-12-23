@@ -1,0 +1,103 @@
+{
+  "kit_check": {
+    "engine": "b1d551e33c59891404ac18d2bd6f4aa04825846c34b83bf3000f0528ac7b510d",
+    "pilot": false,
+    "latest_input": 250000,
+    "early": 601,
+    "later": 401,
+    "local_trials": [
+      "t963250.bin",
+      "t999750.bin"
+    ]
+  },
+  "calendar": "93c9ff95200acede2065d46ac41154446e6cd4ba623e3013f7cf624ac9656b33",
+  "plans": [
+    {
+      "stage": 0,
+      "first_year": 0,
+      "through_year": 50000,
+      "slots": [
+        2000,
+        3125,
+        196,
+        13,
+        1
+      ],
+      "width": 16,
+      "years_per_slot": 25,
+      "uses_rebased_frame": false,
+      "plan": "084a88c9fdd69fbf21a242500e6847b1925da85cffa70e4e94a938acf6eb3b6e"
+    },
+    {
+      "stage": 3,
+      "first_year": 150000,
+      "through_year": 200000,
+      "slots": [
+        2000,
+        3125,
+        196,
+        13,
+        1
+      ],
+      "width": 16,
+      "years_per_slot": 25,
+      "uses_rebased_frame": true,
+      "plan": "a375f9498db3e970d24e438f8f0ce4f569a314c3c65b0cd23386a6b0b4e1db1c"
+    },
+    {
+      "stage": 4,
+      "first_year": 200000,
+      "through_year": 250000,
+      "slots": [
+        2000,
+        3125,
+        196,
+        13,
+        1
+      ],
+      "width": 16,
+      "years_per_slot": 25,
+      "uses_rebased_frame": true,
+      "plan": "d203e3d9b6bbee7fd2d46530861b922974b0bad85c54f75f58fb97c6c4b568b2"
+    }
+  ],
+  "dry_runs": [
+    {
+      "stage": 0,
+      "level": 0,
+      "slot": 1999,
+      "begin": 49975,
+      "end": 50000,
+      "first": 49975,
+      "count": 25
+    },
+    {
+      "stage": 3,
+      "level": 0,
+      "slot": 1999,
+      "begin": 199975,
+      "end": 200000,
+      "first": 49975,
+      "count": 25
+    },
+    {
+      "stage": 4,
+      "level": 0,
+      "slot": 1999,
+      "begin": 249975,
+      "end": 250000,
+      "first": 49975,
+      "count": 25
+    },
+    {
+      "stage": 19,
+      "level": 0,
+      "slot": 1999,
+      "begin": 999975,
+      "end": 1000000,
+      "first": 49975,
+      "count": 25
+    }
+  ],
+  "rejected": "ValueError: changed later checkpoint 250000"
+}

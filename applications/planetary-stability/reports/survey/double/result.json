@@ -1,0 +1,27 @@
+{
+  "files": {
+    "TwoAt575130.lean": "8d1ad879c28dbdb009aeba0a82627f255ee3b80235d09eaba3e59d76e3c1e82b",
+    "TwoAt575130.log": "f3abd1e968de1a9d2d0f4c1e9cf33f078036140f9feca6f233b22d1ea458cc25",
+    "TwoAt575130.olean": "98f0c6737500ac067b0b8d04d975c9e938e6b036f2500d8567c4f5aca4c2bf78",
+    "left.txt": "0670ffef3e60c4830924e2c50a409fcfd93cfb750d35cfe921bafe56bcbe0d41"
+  },
+  "inputs": {
+    "elapsed": 1,
+    "engine": "7eb739a958799ba2eaef5fd821d86d510db61e7784a44e0e04ae1d0c3195e490",
+    "evaluation": "952cc91d9ebc3966eb2fe1a2df7ee421ef8bb91dc1c33ee7fa14018b6ce71469",
+    "leaves": 4,
+    "local_label": 575130,
+    "proof_files": {
+      "LongFrom73616640To73616689": "fa5b3175b7927111f7723a48ae83fec1ec3a00ef0f6b9abfc333bde4d7840047",
+      "LongFrom73616689To73616690": "3ab2e2c57ca922c25041798d844280599afece0f206596f81a182a240615b373",
+      "LongFrom73616690To73616767": "5a090b29e5a1a213751c14269cffe0365ffbbe25e848f3dc3522a4d87024b5b0",
+      "LongFrom73616767To73616768": "53f3a8fe9fd3121fce3b2e55ad10a124dc0b4507241d2d173e21bd0531c57a1d"
+    },
+    "source": "368492ecc0a6b8acb57cc1be9e7a00094ee203aaf9d6f5e8ce9b08f3bf9fdb2b",
+    "steps": 128
+  },
+  "stats": {
+    "cpu": 2.1954,
+    "wall": 2.341
+  }
+}

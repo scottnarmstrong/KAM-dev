@@ -44,10 +44,20 @@ statement in Section 6 uses [the printed table](../formal/k47/Table7.lean),
 crossing argument. See [the proof guide](../formal/k47/README.md) for the
 completed intervals, assumptions and repeat instructions.
 
+## HR 8799
+
+[Spatial confinement near a resonant orbit](confinement.pdf) · [TeX](confinement.tex)
+
+The note gives the model, the return up to rotation, the local transverse
+coordinates, and the estimates used in the [confinement calculation](../exoplanets/hr8799/README.md).
+The comparison is an external interval and rational calculation on a
+constructed orbit near a fit. The solar and binary Lean checkers do not
+establish this result.
+
 ## Building the notes
 
 Use a TeX installation with pdfLaTeX, Latin Modern and the packages in
-[style.tex](style.tex). From this directory use `bash compile.sh validation` or
-`bash compile.sh kepler47`. Each command runs two passes and replaces the local
+[style.tex](style.tex). From this directory use `bash compile.sh validation`,
+`bash compile.sh kepler47` or `bash compile.sh confinement`. Each command runs two passes and replaces the local
 PDF after successful compilation. Third-party papers are cited in the notes
 and [credits](../NOTICE.md). No source-paper PDF is bundled.

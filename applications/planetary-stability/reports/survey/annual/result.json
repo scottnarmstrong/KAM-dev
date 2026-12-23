@@ -1,0 +1,11 @@
+{
+  "files": {
+    "Yearly.lean": "c187a3f8c2756d98ff57117e24347225e8049693fd740bf8900774779e7595b4",
+    "Yearly.log": "c900fa2ff14b53185904a17f306f497e9d1410a9baeecbdd158eb3eed213f061",
+    "Yearly.olean": "dd5501b62cff7a1bf87097ceb53cc7c69023c8abf75924e52bab781e282e1e61"
+  },
+  "stats": {
+    "cpu": 77.4257,
+    "wall": 94.1562
+  }
+}

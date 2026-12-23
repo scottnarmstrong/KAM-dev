@@ -17,7 +17,7 @@ The first theorem applies at the epoch. The second applies to every initial stat
 | Stellar centre to d | 0.62 | 0.78 |
 | Stellar centre to c | 0.86 | 1.07 |
 
-All six displayed inequalities or pairs of inequalities are strict. The stellar centre uses both masses at the date being considered. The theorem includes all ten pair bounds in `K47.InBands`. The more precise osculating elements and crossing counts in the external analysis need additional estimates.
+All six displayed inequalities or pairs of inequalities are strict. The stellar centre uses both masses at the date being considered. The theorem includes all ten pair bounds in `K47.InBands`. The more precise osculating elements in the external analysis need additional estimates.
 
 ## Five shells and transverse crossings
 
@@ -30,6 +30,17 @@ The [table](Table7.lean) lists all 35 source decimals separately. Lean checks th
 Consequently the separation in AU between two distinct trajectories in these stellar-centred coordinates exceeds 0.034 even when the two dates are chosen independently. The [five-body theorem](../../reports/kepler47-theorem.txt) gives `K47Five.at_table` and `K47Five.nearby` for the whole interval of 250 Julian years. This [supplemental proof](../../reports/kepler47-lean.json) uses the same 500 compiled decisions and no further assumptions.
 
 The stronger [first-year result](../../reports/kepler47-crossings-K47Survey.txt) includes the four exact counts **49, 7, 2, 1** for B relative to A and b, d, c relative to the stellar centre. [Survey](Turn/Result.lean) uses the printed input and proves the full spatial dynamics and all five shells on the same unique trajectory. The projected angular momentum is positive throughout. The finite set of real dates of positive-axis crossings has the given cardinality. Every crossing has strictly positive height derivative. Section dates use 256 times elapsed Julian years. This proof passed [one native decision and a fresh import](../../reports/kepler47-crossings-record.json). The [separate rejection tests](test-turns.py) include incorrect counts, an altered time span and wrong endpoints.
+
+The [250-year survey](../../reports/kepler47-250-crossings/statement.txt)
+proves the same stronger conclusion on all 256,000 steps. The projected
+ray counts over this interval are **12,259, 1,902, 490, 302**. The first
+count follows star B relative to A. The others follow planets b, d, c
+in that order relative to the stellar centre. These are counts of
+transverse passages of the positive ray. The initial and final phases
+need not agree. The [module records](../../reports/kepler47-250-crossings/modules.json)
+and [printed assumptions](../../reports/kepler47-250-crossings/assumptions.txt)
+refer to one compiled decision per Julian year. The 500 decisions of
+the original shell calculation are separate.
 
 The [integer predicates](Turn/Code.lean) and [join proof](Turn/Walk.lean) bind the crossing tests to the same endpoints used in the dynamical proof. Lean bounds the [accelerations](Turn/Acceleration.lean) in the stellar frame and controls the [projection](Turn/Projection.lean) between consecutive samples. The [step lemma](Turn/Step.lean) uses the nearer endpoint for the angular momentum. The [crossing argument](Turn/Crossings.lean) proves existence and uniqueness on each counted interval. The [sum](Turn/Count.lean) is exact since no vertex is on the ray. See Section 7 of the [technical note](../../notes/kepler47.pdf).
 
@@ -68,6 +79,25 @@ The first calculation uses four decision leaves. The second uses a single leaf a
 python3 -B formal/k47/certify.py "$archive" "$tmp/all" --stop 256000 --unit 512
 python3 -B formal/k47/audit.py "$archive" "$tmp/all"
 python3 -B formal/k47/extras.py "$archive" "$tmp/all" "$tmp/all/five"
+```
+
+For the 250-year proof that includes the crossing counts, use the same
+archive. This example copies the needed sources, data and build products
+to a new directory and checks their digests before and after the long run.
+Allow several CPU-hours and keep temporary data on local storage.
+
+```sh
+python3 -B formal/k47/freeze-turn.py "$tmp/frozen"
+(
+  cd "$tmp/frozen"
+  sha256sum --quiet -c sources.sha256
+  mkdir "$tmp/scratch"
+  args=(formal/k47/turns.py exoplanets/kepler47/results/250/run "$tmp/count" \
+      --stop 256000 --unit 1024 --scratch "$tmp/scratch")
+  python3 -B "${args[@]}"
+  python3 -B "${args[@]}" --audit
+  sha256sum --quiet -c sources.sha256
+)
 ```
 
 The same arguments resume a run after checking the inputs. Nonzero `--start` produces a local implication for that slice. The conclusion then says nothing about reaching it from the epoch. [freeze.py](freeze.py) and [freeze-turn.py](freeze-turn.py) can isolate a longer calculation from local rebuilds. Pass a new directory as the sole argument after building the libraries, generators and archive. Use the same external Mathlib path. Verify `sources.sha256` from the copy's root.

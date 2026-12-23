@@ -1,0 +1,58 @@
+{
+  "inputs": [
+    {
+      "first": 0,
+      "last": 32768,
+      "olean": "7c436b191df51ba5d6adb2d86aff7c99aa3f6769c4372220a918f90b9ee9c440",
+      "steps": 33128
+    },
+    {
+      "first": 32768,
+      "last": 34816,
+      "olean": "da57e0503d815d2f0789eda41094bd2e39e924c26b9c00e1f14315a8c8b74dfa",
+      "steps": 2074
+    },
+    {
+      "first": 34816,
+      "last": 34944,
+      "olean": "00d6e98f54dd27700a5039a9194fd881b8ba6403fa38d5f863547b406a71cf24",
+      "steps": 130
+    },
+    {
+      "first": 34944,
+      "last": 35072,
+      "olean": "99dbbf704802d765cfcf1481ac856cf7a380063ec90845ca2bd97ebc1df3668e",
+      "steps": 128
+    },
+    {
+      "first": 35072,
+      "last": 35200,
+      "olean": "4214ac4b7f38b7eebfe0b4a073774265177fce0a79b441d1c5ceab0cedb2c4b2",
+      "steps": 130
+    }
+  ],
+  "plans": [
+    "43b7dc09222df4ec4f7857a818522771d1bbffefbf88b9b550482dd98872d4af"
+  ],
+  "result": {
+    "axioms": "ca76ea08a356c0fc07517d82134da9570a2a829b6b4a55f5c6b620295037e8c2",
+    "engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459",
+    "native_decisions": 275,
+    "olean": "c45fefceea89d2f46c9948dcaadff7857e9093c077db9d5c4b5b48ae3121bc8f",
+    "roots": [
+      {
+        "first": 0,
+        "last": 35200,
+        "olean": "72efd195a3feff4137157b7edbcdf430393c0ecbb56d8010298d26d021a7c3bb",
+        "steps": 35590
+      }
+    ],
+    "steps": 35590,
+    "theorems": [
+      "LongCertified.nearby",
+      "LongCertified.epoch"
+    ],
+    "years": 275
+  },
+  "years": 275
+}

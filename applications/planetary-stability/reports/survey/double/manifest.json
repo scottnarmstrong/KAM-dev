@@ -1,0 +1,22 @@
+{
+  "dates": [
+    73616640,
+    73616689,
+    73616690,
+    73616767,
+    73616768
+  ],
+  "dependencies": {
+    "TwoChanges.lean": "ac1923fbfc865301a8a3bb01e56b88c8e3d33680ae290b5913f0bf5bdb0163f3",
+    "TwoForces.lean": "2a9d9e9161bb43ae0058a325c29e13d385735b707d8e5e7fbeb44a9c76e01f56",
+    "TwoOrbit.lean": "16f0da1da9f4689449c970e8b54bba0f3ad9986fb770ccee86cafd1a51c846b8",
+    "TwoSamples.lean": "76a45df0eb7aa9fe2b4079e4096b2a6013f964a325e0cab50638903f87441017",
+    "tabulate.py": "6c120f1b7a4e556f3bf22d6cfc8b7ae2bd9e59fcf7becd549f8f780f3b321ce6"
+  },
+  "driver": "6c120f1b7a4e556f3bf22d6cfc8b7ae2bd9e59fcf7becd549f8f780f3b321ce6",
+  "engine": "7eb739a958799ba2eaef5fd821d86d510db61e7784a44e0e04ae1d0c3195e490",
+  "initial": "368492ecc0a6b8acb57cc1be9e7a00094ee203aaf9d6f5e8ce9b08f3bf9fdb2b",
+  "rules": "16f0da1da9f4689449c970e8b54bba0f3ad9986fb770ccee86cafd1a51c846b8",
+  "tools": "6ff5ea2f8363335b85ea17819748bec9900e5a191efcdb00a2c7447b2074dd01",
+  "version": "e07647891d7f10b682a024bf2434c49310c5a29ae22c6348c15c631b432e85ba"
+}

@@ -1,0 +1,181 @@
+{
+  "model": "SS9-1969",
+  "direction": "forward",
+  "quantity": "Estimated active CPU time for the continuous proof",
+  "status": "Conditional projection from 25-year pilots",
+  "excluded": [
+    "optional crossing count",
+    "exoplanets",
+    "allocation waits",
+    "initial build",
+    "final assembly",
+    "independent verification"
+  ],
+  "calendar": "cost/calendar/calendar.jsonl",
+  "inventory": "reports/external-200000.json",
+  "inputs": "cost/measurements/",
+  "cs_per_cpu_hour": 360000,
+  "grid": {
+    "years": 1000000,
+    "years_ready": 200000,
+    "stages": 20,
+    "years_per_worker": 25,
+    "years_per_save": 250,
+    "offsets": [
+      0,
+      25,
+      50,
+      75,
+      100,
+      125,
+      150,
+      175,
+      200,
+      225
+    ],
+    "replay_years": 4500000,
+    "serial_years": 800000,
+    "workers": 40000,
+    "joins_by_level": [
+      62500,
+      3920,
+      260,
+      20
+    ],
+    "joins": 66700,
+    "replay_generator_units": 18000,
+    "serial_generator_units": 3200
+  },
+  "measurements": {
+    "timers": {
+      "worker": {
+        "file": "cost/measurements/worker.time",
+        "sha256": "285d3ca49ec71d05413da6d3cadf702d910ba87164ecd67b636abcb5ff8a7012",
+        "user_cs": 82153,
+        "system_cs": 2024,
+        "total_cs": 84177
+      },
+      "prepare": {
+        "file": "cost/measurements/prepare.time",
+        "sha256": "55f0eefddeb456d8cf5ac91364399c262e050461e875bb3b844a599b3b972b2b",
+        "user_cs": 10210,
+        "system_cs": 53,
+        "total_cs": 10263
+      },
+      "join": {
+        "file": "cost/measurements/join.time",
+        "sha256": "108bcd757e950524687366c1a6eb7cf3d1598f451a1c303cb0d4ac77e77a1ff0",
+        "user_cs": 35,
+        "system_cs": 18,
+        "total_cs": 53
+      }
+    },
+    "component_cs": {
+      "prove": 3367080000,
+      "replay": 184734000,
+      "joins": 3535100,
+      "serial": 32841600
+    },
+    "total_cs": 3588190700,
+    "active_cpu_hours": "9967.196389",
+    "active_cpu_hours_with_25_percent": "12458.995486",
+    "largest_aligned_worker_cs_at_10000_hours_by_allowance_percent": {
+      "0": 84472,
+      "25": 66472
+    }
+  },
+  "excluded_from_original_total": [
+    "rebuild",
+    "clean"
+  ],
+  "rebuild": {
+    "timers": {
+      "worker": {
+        "file": "cost/rebuild/worker.time",
+        "sha256": "9f0934ab60b114301c66775a075d5bd9bf07f9ffc744b57392c608ca83666eee",
+        "user_cs": 109302,
+        "system_cs": 3521,
+        "total_cs": 112823
+      },
+      "prepare": {
+        "file": "cost/rebuild/prepare.time",
+        "sha256": "679d14de56d6f15e8a82dde701004b600eac4274ee3bcc353f7fd5f0ade79ddf",
+        "user_cs": 13349,
+        "system_cs": 104,
+        "total_cs": 13453
+      },
+      "join": {
+        "file": "cost/rebuild/join.time",
+        "sha256": "49bb144c8f663c547642327a104a15d34479d9c3aad0d65a943c3ca94d7dc978",
+        "user_cs": 45,
+        "system_cs": 22,
+        "total_cs": 67
+      }
+    },
+    "component_cs": {
+      "prove": 4512920000,
+      "replay": 242154000,
+      "joins": 4468900,
+      "serial": 43049600
+    },
+    "total_cs": 4802592500,
+    "active_cpu_hours": "13340.534722",
+    "active_cpu_hours_with_25_percent": "16675.668403",
+    "largest_aligned_worker_cs_at_10000_hours_by_allowance_percent": {
+      "0": 82758,
+      "25": 64758
+    }
+  },
+  "clean": {
+    "timers": {
+      "worker": {
+        "file": "cost/clean/worker.time",
+        "sha256": "42663bdb8789f8bcef752ea36ec924f6f8548a2fb948e8c42bcaa592a7171593",
+        "user_cs": 110597,
+        "system_cs": 4078,
+        "total_cs": 114675
+      },
+      "prepare": {
+        "file": "cost/clean/prepare.time",
+        "sha256": "1e8f403a63720189caecb01bb7627978a536b320cc693ab928c4ddf9196224f3",
+        "user_cs": 12410,
+        "system_cs": 76,
+        "total_cs": 12486
+      },
+      "join": {
+        "file": "cost/clean/join.time",
+        "sha256": "27038a6ba0484927156d2ee98f82d2af1ade3a9e758322f0331949ae1f825ce9",
+        "user_cs": 39,
+        "system_cs": 24,
+        "total_cs": 63
+      }
+    },
+    "component_cs": {
+      "prove": 4587000000,
+      "replay": 224748000,
+      "joins": 4202100,
+      "serial": 39955200
+    },
+    "total_cs": 4855905300,
+    "active_cpu_hours": "13488.625833",
+    "active_cpu_hours_with_25_percent": "16860.782292",
+    "largest_aligned_worker_cs_at_10000_hours_by_allowance_percent": {
+      "0": 83277,
+      "25": 65277
+    }
+  },
+  "arithmetic": {
+    "file": "cost/Allocation.lean",
+    "sha256": "4362fb811e70e0a6d979a18e5e79d817bb831bc7f6a7f745eaebcb4645fb302a",
+    "assumptions": "cost/calendar/arithmetic.txt",
+    "theorems": [
+      "counts",
+      "accounting",
+      "reference",
+      "repetitions",
+      "updated",
+      "cap"
+    ],
+    "scope": "Arithmetic under the stated rates and calendar only"
+  }
+}

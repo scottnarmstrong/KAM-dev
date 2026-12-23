@@ -1,0 +1,28 @@
+'RegularTrials.valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.RegularTrials0.0.RegularTrials0.passed._native.native_decide.ax_1_1,
+ _private.RegularTrials1.0.RegularTrials1.passed._native.native_decide.ax_1_1,
+ _private.RegularTrials2.0.RegularTrials2.passed._native.native_decide.ax_1_1,
+ _private.RegularTrials3.0.RegularTrials3.passed._native.native_decide.ax_1_1]
+'RegularTrials.nearby' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.RegularTrials0.0.RegularTrials0.passed._native.native_decide.ax_1_1,
+ _private.RegularTrials1.0.RegularTrials1.passed._native.native_decide.ax_1_1,
+ _private.RegularTrials2.0.RegularTrials2.passed._native.native_decide.ax_1_1,
+ _private.RegularTrials3.0.RegularTrials3.passed._native.native_decide.ax_1_1]
+'RegularTrials.nominal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.RegularTrials0.0.RegularTrials0.passed._native.native_decide.ax_1_1,
+ _private.RegularTrials1.0.RegularTrials1.passed._native.native_decide.ax_1_1,
+ _private.RegularTrials2.0.RegularTrials2.passed._native.native_decide.ax_1_1,
+ _private.RegularTrials3.0.RegularTrials3.passed._native.native_decide.ax_1_1]
+'RegularTrials.coverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.RegularTrials0.0.RegularTrials0.passed._native.native_decide.ax_1_1,
+ _private.RegularTrials1.0.RegularTrials1.passed._native.native_decide.ax_1_1,
+ _private.RegularTrials2.0.RegularTrials2.passed._native.native_decide.ax_1_1,
+ _private.RegularTrials3.0.RegularTrials3.passed._native.native_decide.ax_1_1]

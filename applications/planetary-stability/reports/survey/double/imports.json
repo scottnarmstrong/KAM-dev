@@ -1,0 +1,48 @@
+[
+  {
+    "first_label": 575130,
+    "elapsed": 1,
+    "steps": 128,
+    "exact_changes_in_last_year": 2,
+    "brackets_ticks": [
+      [
+        49,
+        50
+      ],
+      [
+        127,
+        128
+      ]
+    ],
+    "axes": [
+      "TwoAt575130.nearby",
+      "TwoAt575130.nominal"
+    ],
+    "decisions": 4,
+    "import_cpu": 2.2533,
+    "assumptions": "f3abd1e968de1a9d2d0f4c1e9cf33f078036140f9feca6f233b22d1ea458cc25"
+  },
+  {
+    "first_label": 575130,
+    "elapsed": 1,
+    "steps": 128,
+    "exact_changes_in_last_year": 2,
+    "brackets_ticks": [
+      [
+        49,
+        50
+      ],
+      [
+        127,
+        128
+      ]
+    ],
+    "axes": [
+      "TwoAt575130.nearby",
+      "TwoAt575130.nominal"
+    ],
+    "decisions": 4,
+    "import_cpu": 3.27,
+    "assumptions": "f3abd1e968de1a9d2d0f4c1e9cf33f078036140f9feca6f233b22d1ea458cc25"
+  }
+]

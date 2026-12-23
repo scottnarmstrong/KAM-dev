@@ -1,0 +1,14 @@
+'TwoAt575130.nearby' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.LongFrom73616640To73616689.0.LongFrom73616640To73616689.passed._native.native_decide.ax_1_1,
+ _private.LongFrom73616689To73616690.0.LongFrom73616689To73616690.passed._native.native_decide.ax_1_1,
+ _private.LongFrom73616690To73616767.0.LongFrom73616690To73616767.passed._native.native_decide.ax_1_1,
+ _private.LongFrom73616767To73616768.0.LongFrom73616767To73616768.passed._native.native_decide.ax_1_1]
+'TwoAt575130.nominal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.LongFrom73616640To73616689.0.LongFrom73616640To73616689.passed._native.native_decide.ax_1_1,
+ _private.LongFrom73616689To73616690.0.LongFrom73616689To73616690.passed._native.native_decide.ax_1_1,
+ _private.LongFrom73616690To73616767.0.LongFrom73616690To73616767.passed._native.native_decide.ax_1_1,
+ _private.LongFrom73616767To73616768.0.LongFrom73616767To73616768.passed._native.native_decide.ax_1_1]

@@ -1,0 +1,65 @@
+{
+  "assembly": "36fde0e73db3b654eac1f53545cea2474e4490ff3517c813345b9ec9e1344efa",
+  "driver": "6575d7ab7ff16e1d0d80d2ff10cfd0532b3d548207baa6f8d6398060be812373",
+  "engine": "b1d551e33c59891404ac18d2bd6f4aa04825846c34b83bf3000f0528ac7b510d",
+  "goals": [
+    "Milestone.ofParts",
+    "Milestone.ofYears"
+  ],
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "parts": [
+    [
+      0,
+      50000
+    ],
+    [
+      50000,
+      100000
+    ],
+    [
+      100000,
+      150000
+    ],
+    [
+      150000,
+      200000
+    ],
+    [
+      200000,
+      250000
+    ]
+  ],
+  "planner": "d1c206f8c757d144900b3a2779984671bd561a7f99f7700f2a5f283d32bd307a",
+  "results": {
+    "Annual": {
+      "assumptions": "57831f3c87da9bda6b8f7136177597f5a07963450edec8b41617e128843df6ed",
+      "object": "47fbc1a4247875798c81d512e72835e4bd085f0763f301081ccb0f58406e39f2",
+      "source": "77ff7c6be7758cb8ef75d4277f9c942da64cb8902ddd0c9870202a2556845e98",
+      "stats": {
+        "cpu": 1.7106,
+        "wall": 1.7388
+      }
+    },
+    "ImportMilestone": {
+      "assumptions": "484a25101ae055bb9ac3eca0a73101acc9407a5a7594a1d915a87d1ed52565b0",
+      "object": "f280c459375ba2332ff18acade52bde65441452e5173e407d0ae0732391de339",
+      "source": "3c767282fce05abe06ddd7ec7a03d553234519c8c1b7c0defeacb3587fff9da9",
+      "stats": {
+        "cpu": 1.2386,
+        "wall": 1.2686
+      }
+    },
+    "Milestone": {
+      "assumptions": "484a25101ae055bb9ac3eca0a73101acc9407a5a7594a1d915a87d1ed52565b0",
+      "object": "f1a9f94d8ca9dc8ee371c03bf8847f97f711a47fb86d5f023706dc44a31dacaf",
+      "source": "eabcf5d34737a79210ebfc16dc84f764bfa53806832165bb4e8ec1632400c54e",
+      "stats": {
+        "cpu": 1.3806,
+        "wall": 1.4051
+      }
+    }
+  },
+  "rules": "a2a7448bc422f54f8ab414a87d676ddb9d24d36002f1842dfa23206664da95ce",
+  "status": "conditional",
+  "years": 250000
+}

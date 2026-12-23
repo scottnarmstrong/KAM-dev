@@ -1,0 +1,14 @@
+{
+  "full": true,
+  "years": 250000,
+  "step": 1,
+  "count": 250001,
+  "keys": [
+    "sin_phi",
+    "cos_phi",
+    "cos_omega"
+  ],
+  "scale": 1073741824,
+  "right_slack": 2,
+  "source": "5245ef075697206b6df1e5c4cef9c3553448f0d9d713b86fde74c8d91d7f6bf4"
+}

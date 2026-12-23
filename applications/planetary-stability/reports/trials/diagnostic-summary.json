@@ -1,0 +1,90 @@
+{
+  "engine": "348f55c8fe35062c5638e0656ade33cd85bd5366fbc995f6befa10d5d119d7b6",
+  "log": "0dec0b89db48118d98818482da31b456e70a518398ff71dd48ae490048a6b042",
+  "maxima": {
+    "acceleration": {
+      "file": "at105591134.bin",
+      "fraction": 0.015297378,
+      "year": 824930.73828125
+    },
+    "end_forward": {
+      "file": "t149750.bin",
+      "fraction": 0.904741332,
+      "year": 149750.0
+    },
+    "end_inverse": {
+      "file": "at123327526.bin",
+      "fraction": 0.864996737,
+      "year": 963496.296875
+    },
+    "end_product": {
+      "file": "at112897371.bin",
+      "fraction": 0.017684832,
+      "year": 882010.71484375
+    },
+    "frame_variation": {
+      "file": "t149750.bin",
+      "fraction": 0.142928737,
+      "year": 149750.0
+    },
+    "linearized_acceleration": {
+      "file": "at127100140.bin",
+      "fraction": 0.004487535,
+      "year": 992969.84375
+    },
+    "lower_squared": {
+      "file": "at122764961.bin",
+      "fraction": 0.970825977,
+      "year": 959101.2578125
+    },
+    "radial_pair": {
+      "file": "at100222985.bin",
+      "fraction": 0.015583383,
+      "year": 782992.07421875
+    },
+    "radial_sun": {
+      "file": "at19743224.bin",
+      "fraction": 0.003830884,
+      "year": 154243.9375
+    },
+    "radial_weight_variation": {
+      "file": "t850000.bin",
+      "fraction": 0.447876843,
+      "year": 850000.0
+    },
+    "start_forward": {
+      "file": "t149750.bin",
+      "fraction": 0.907445957,
+      "year": 149750.0
+    },
+    "start_inverse": {
+      "file": "at123327526.bin",
+      "fraction": 0.865003841,
+      "year": 963496.296875
+    },
+    "start_product": {
+      "file": "at113789639.bin",
+      "fraction": 0.022325902,
+      "year": 888981.5546875
+    },
+    "tidal_pair": {
+      "file": "t200000.bin",
+      "fraction": 0.000530699,
+      "year": 200000.0
+    },
+    "tidal_sun": {
+      "file": "at95211333.bin",
+      "fraction": 0.017483024,
+      "year": 743838.5390625
+    },
+    "upper_squared": {
+      "file": "at122702713.bin",
+      "fraction": 0.965728327,
+      "year": 958614.9453125
+    }
+  },
+  "points": 420,
+  "source": "49ae573c8b86ffaab44a9a588fa54eecb1391fb91706082ba3e9994f39e2d19e",
+  "steps": 659,
+  "type": "ratios rounded up in parts per billion, individual arithmetic tests"
+}

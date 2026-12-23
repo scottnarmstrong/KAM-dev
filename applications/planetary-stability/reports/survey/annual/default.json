@@ -1,0 +1,83 @@
+{
+  "generation": {
+    "driver": {
+      "years": 1000000,
+      "records": 1000001,
+      "annual_changes": 4210,
+      "tick_changes": 4212,
+      "repeated": {
+        "575130": 2
+      },
+      "decisions": 1000000,
+      "cpu": 5601.25,
+      "wall": 5833.676,
+      "join": {
+        "cpu": 43.2561,
+        "wall": 44.4544
+      },
+      "read": {
+        "cpu": 18.0292,
+        "wall": 18.4316
+      },
+      "audit": false
+    },
+    "process": {
+      "user": 5277.05,
+      "system": 340.94,
+      "wall": "1:37:15",
+      "peak_kib": 1433336,
+      "exit": 0
+    }
+  },
+  "audit": {
+    "driver": {
+      "years": 1000000,
+      "records": 1000001,
+      "annual_changes": 4210,
+      "tick_changes": 4212,
+      "repeated": {
+        "575130": 2
+      },
+      "decisions": 1000000,
+      "cpu": 16.795,
+      "wall": 25.186,
+      "join": {
+        "cpu": 43.2561,
+        "wall": 44.4544
+      },
+      "read": {
+        "cpu": 16.6664,
+        "wall": 17.1059
+      },
+      "audit": true
+    },
+    "process": {
+      "user": 20.77,
+      "system": 4.91,
+      "wall": "0:26.32",
+      "peak_kib": 1702776,
+      "exit": 0
+    }
+  },
+  "controls": {
+    "tests": 13,
+    "stats": {
+      "cpu": 0.6175,
+      "wall": 0.6375
+    }
+  },
+  "manifest": "f516b7999a0622bff03812de3859f68333f7f03056e9e27d1f124e8a63277755",
+  "summary": "d242af0dda41b7d0cb8c6465fb0321fd0c33ef08438eb76e47f26149c4138159",
+  "assembly": {
+    "files": {
+      "Yearly.lean": "c187a3f8c2756d98ff57117e24347225e8049693fd740bf8900774779e7595b4",
+      "Yearly.log": "c900fa2ff14b53185904a17f306f497e9d1410a9baeecbdd158eb3eed213f061",
+      "Yearly.olean": "dd5501b62cff7a1bf87097ceb53cc7c69023c8abf75924e52bab781e282e1e61"
+    },
+    "stats": {
+      "cpu": 43.2561,
+      "wall": 44.4544
+    }
+  },
+  "assumptions_bytes": 222000156
+}

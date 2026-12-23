@@ -1,0 +1,32 @@
+{
+  "children": [],
+  "counts": [
+    49,
+    7,
+    2,
+    1
+  ],
+  "files": {
+    "K47SurveyFrom0To1024.lean": "440053d79c30f4d187bc0d95875f9ba1b12b454eb85ea3b321cab3ca1b60565d",
+    "K47SurveyFrom0To1024.log": "f85c4b26554eaf3c82dbc5c387c3a616014d500e6120b5be9eff6db2fed54bf9",
+    "K47SurveyFrom0To1024.olean": "339db9d77818373fc5c26b41dd1205d24c8f53791c02615b35af4fece12faab4",
+    "left.txt": "825238e2ebd86c8215f94cbd0c0c04b8a301683b08c3f1f875dc074c924fd010",
+    "right.txt": "6d78fb24561be140b09c82610f45f6bc062cb0e68a5ccc0217ce91cd522a55a7"
+  },
+  "hi": 1024,
+  "leaves": [
+    "K47SurveyFrom0To1024"
+  ],
+  "lo": 0,
+  "module": "K47SurveyFrom0To1024",
+  "n": 1024,
+  "plan": "1794857f545d3380959d565d16c59f94a7caeafccb16666a89337ed9c210bc0e",
+  "proposal": "030ceb4bdb16bfcfc04686e216bd469203a03e55eabcf048148d3a35f1429c00",
+  "proposal_bytes": 190595724,
+  "time": {
+    "cpu": 57.8873,
+    "wall": 60.3409,
+    "with_input_cpu": 59.6835
+  },
+  "trimmed": true
+}

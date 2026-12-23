@@ -1,0 +1,15 @@
+{
+  "start": "results/to200000/t200000.bin",
+  "through": 250000,
+  "scheme": "SS9A",
+  "engine": "dual",
+  "arguments": [
+    "build/dual/run",
+    "inputs/frame.txt",
+    "50000",
+    "25",
+    "250",
+    "results/to250000",
+    "results/to200000/t200000.bin"
+  ]
+}

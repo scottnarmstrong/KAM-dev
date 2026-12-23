@@ -1,0 +1,89 @@
+module
+public import StatesAt0
+public import StatesAt2500
+public import StatesAt5000
+public import StatesAt7500
+public import StatesAt10000
+public import StatesAt12500
+public import StatesAt15000
+public import StatesAt17500
+public import StatesAt20000
+public import StatesAt22500
+public import StatesAt25000
+public import StatesAt27500
+public import StatesAt30000
+public import StatesAt32500
+public import StatesAt35000
+public import StatesAt37500
+public import StatesAt40000
+public import StatesAt42500
+public import StatesAt45000
+public import StatesAt47500
+public import StatesAt50000
+public import StatesAt52500
+public import StatesAt55000
+public import StatesAt57500
+public import StatesAt60000
+public import StatesAt62500
+public import StatesAt65000
+public import StatesAt67500
+public import StatesAt70000
+public import StatesAt72500
+public import StatesAt75000
+public import StatesAt77500
+public import StatesAt80000
+public import StatesAt82500
+public import StatesAt85000
+public import StatesAt87500
+public import StatesAt90000
+public import StatesAt92500
+public import StatesAt95000
+public import StatesAt97500
+public import StatesAt100000
+public import StatesAt102500
+public import StatesAt105000
+public import StatesAt107500
+public import StatesAt110000
+public import StatesAt112500
+public import StatesAt115000
+public import StatesAt117500
+public import StatesAt120000
+public import StatesAt122500
+public import StatesAt125000
+public import StatesAt127500
+public import StatesAt130000
+public import StatesAt132500
+public import StatesAt135000
+public import StatesAt137500
+public import StatesAt140000
+public import StatesAt142500
+public import StatesAt145000
+public import StatesAt147500
+public import StatesAt150000
+public import StatesAt152500
+public import StatesAt155000
+public import StatesAt157500
+public import StatesAt160000
+public import StatesAt162500
+public import StatesAt165000
+public import StatesAt167500
+public import StatesAt170000
+public section
+namespace StateComparison
+open SS9L.Agreement
+open SS9L.Recorded (Table stack)
+@[expose] def rows : Table := (stack (stack (stack (stack (stack (stack StatesAt0.rows StatesAt2500.rows 2500) (stack StatesAt5000.rows StatesAt7500.rows 2500) 5000) (stack (stack StatesAt10000.rows StatesAt12500.rows 2500) (stack StatesAt15000.rows StatesAt17500.rows 2500) 5000) 10000) (stack (stack (stack StatesAt20000.rows StatesAt22500.rows 2500) (stack StatesAt25000.rows StatesAt27500.rows 2500) 5000) (stack (stack StatesAt30000.rows StatesAt32500.rows 2500) (stack StatesAt35000.rows (stack StatesAt37500.rows StatesAt40000.rows 2500) 2500) 5000) 10000) 20000) (stack (stack (stack (stack StatesAt42500.rows StatesAt45000.rows 2500) (stack StatesAt47500.rows StatesAt50000.rows 2500) 5000) (stack (stack StatesAt52500.rows StatesAt55000.rows 2500) (stack StatesAt57500.rows StatesAt60000.rows 2500) 5000) 10000) (stack (stack (stack StatesAt62500.rows StatesAt65000.rows 2500) (stack StatesAt67500.rows StatesAt70000.rows 2500) 5000) (stack (stack StatesAt72500.rows StatesAt75000.rows 2500) (stack StatesAt77500.rows (stack StatesAt80000.rows StatesAt82500.rows 2500) 2500) 5000) 10000) 20000) 42500) (stack (stack (stack (stack (stack StatesAt85000.rows StatesAt87500.rows 2500) (stack StatesAt90000.rows StatesAt92500.rows 2500) 5000) (stack (stack StatesAt95000.rows StatesAt97500.rows 2500) (stack StatesAt100000.rows StatesAt102500.rows 2500) 5000) 10000) (stack (stack (stack StatesAt105000.rows StatesAt107500.rows 2500) (stack StatesAt110000.rows StatesAt112500.rows 2500) 5000) (stack (stack StatesAt115000.rows StatesAt117500.rows 2500) (stack StatesAt120000.rows (stack StatesAt122500.rows StatesAt125000.rows 2500) 2500) 5000) 10000) 20000) (stack (stack (stack (stack StatesAt127500.rows StatesAt130000.rows 2500) (stack StatesAt132500.rows StatesAt135000.rows 2500) 5000) (stack (stack StatesAt137500.rows StatesAt140000.rows 2500) (stack StatesAt142500.rows (stack StatesAt145000.rows StatesAt147500.rows 2500) 2500) 5000) 10000) (stack (stack (stack StatesAt150000.rows StatesAt152500.rows 2500) (stack StatesAt155000.rows StatesAt157500.rows 2500) 5000) (stack (stack StatesAt160000.rows StatesAt162500.rows 2500) (stack StatesAt165000.rows (stack StatesAt167500.rows StatesAt170000.rows 2500) 2500) 5000) 10000) 22500) 42500) 85000)
+
+theorem valid : Valid rows 0 170001 1455149 47334518 :=
+  (Valid.join (Valid.join (Valid.join (Valid.join (Valid.join (Valid.join StatesAt0.valid StatesAt2500.valid) (Valid.join StatesAt5000.valid StatesAt7500.valid)) (Valid.join (Valid.join StatesAt10000.valid StatesAt12500.valid) (Valid.join StatesAt15000.valid StatesAt17500.valid))) (Valid.join (Valid.join (Valid.join StatesAt20000.valid StatesAt22500.valid) (Valid.join StatesAt25000.valid StatesAt27500.valid)) (Valid.join (Valid.join StatesAt30000.valid StatesAt32500.valid) (Valid.join StatesAt35000.valid (Valid.join StatesAt37500.valid StatesAt40000.valid))))) (Valid.join (Valid.join (Valid.join (Valid.join StatesAt42500.valid StatesAt45000.valid) (Valid.join StatesAt47500.valid StatesAt50000.valid)) (Valid.join (Valid.join StatesAt52500.valid StatesAt55000.valid) (Valid.join StatesAt57500.valid StatesAt60000.valid))) (Valid.join (Valid.join (Valid.join StatesAt62500.valid StatesAt65000.valid) (Valid.join StatesAt67500.valid StatesAt70000.valid)) (Valid.join (Valid.join StatesAt72500.valid StatesAt75000.valid) (Valid.join StatesAt77500.valid (Valid.join StatesAt80000.valid StatesAt82500.valid)))))) (Valid.join (Valid.join (Valid.join (Valid.join (Valid.join StatesAt85000.valid StatesAt87500.valid) (Valid.join StatesAt90000.valid StatesAt92500.valid)) (Valid.join (Valid.join StatesAt95000.valid StatesAt97500.valid) (Valid.join StatesAt100000.valid StatesAt102500.valid))) (Valid.join (Valid.join (Valid.join StatesAt105000.valid StatesAt107500.valid) (Valid.join StatesAt110000.valid StatesAt112500.valid)) (Valid.join (Valid.join StatesAt115000.valid StatesAt117500.valid) (Valid.join StatesAt120000.valid (Valid.join StatesAt122500.valid StatesAt125000.valid))))) (Valid.join (Valid.join (Valid.join (Valid.join StatesAt127500.valid StatesAt130000.valid) (Valid.join StatesAt132500.valid StatesAt135000.valid)) (Valid.join (Valid.join StatesAt137500.valid StatesAt140000.valid) (Valid.join StatesAt142500.valid (Valid.join StatesAt145000.valid StatesAt147500.valid)))) (Valid.join (Valid.join (Valid.join StatesAt150000.valid StatesAt152500.valid) (Valid.join StatesAt155000.valid StatesAt157500.valid)) (Valid.join (Valid.join StatesAt160000.valid StatesAt162500.valid) (Valid.join StatesAt165000.valid (Valid.join StatesAt167500.valid StatesAt170000.valid)))))))
+
+theorem times (i : Nat) (hi : i < 170001) : date (rows i) i := by
+  simpa only [Nat.zero_add] using valid.dates i hi
+
+theorem bound (i k : Nat) (hi : i < 170001) (hk : k < 54) :
+    close (rows i) k 1455149 47334518 := valid.bounds i hi k hk
+#print axioms valid
+#print axioms times
+#print axioms bound
+end StateComparison
+end

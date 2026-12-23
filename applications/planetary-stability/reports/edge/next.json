@@ -1,0 +1,13 @@
+{
+  "cpu": 92.4644,
+  "first": 250000,
+  "generator": "62ff4e0d67bc93f739e98247a8f4a80bee79f74d42fb27c621506b5eb1d4b896",
+  "half_steps": 0,
+  "log": "560138c84f595f772e3d67162ed411cb19f10efe2a2f4da14a4504d2135a99af",
+  "output": "fa889ed0eed3d99743bb0c933d275b188c121644b7f6052e8847dbe03d8f6517",
+  "source": "758f000455689ba9b0634e978318d97156d59ff18ca5b546dd85ba9b4a9b0320",
+  "steps": 32000,
+  "through": 250250,
+  "timing": "ca0ff905be4ad16beb1b29b976c3ffd339a9104838b871b172a7309b9293969b",
+  "wall": 96.8968
+}

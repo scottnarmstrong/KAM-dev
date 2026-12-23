@@ -1,0 +1,18 @@
+{
+  "200000": {
+    "groups": 1,
+    "events": 4212,
+    "paired": 3084,
+    "annual": 1462,
+    "bytes": 370656,
+    "sha256": "37a1b0abca9f88608da706ac8e48099a67f1ebe63228ff86e1117af9dec56e0f"
+  },
+  "250000": {
+    "groups": 1,
+    "events": 4212,
+    "paired": 3084,
+    "annual": 1782,
+    "bytes": 370656,
+    "sha256": "11b0f19a019cfc91b13bd74bf8e02df1eeb958bad9978c9c19e7a0e61b9e54c2"
+  }
+}

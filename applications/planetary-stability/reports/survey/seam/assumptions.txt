@@ -1,0 +1,10 @@
+'LocalTransfer.nearby' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.LongFrom19199872To19200000.0.LongFrom19199872To19200000.passed._native.native_decide.ax_1_1,
+ _private.LongFrom19200000To19200128.0.LongFrom19200000To19200128.passed._native.native_decide.ax_1_1]
+'LocalTransfer.at_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.LongFrom19199872To19200000.0.LongFrom19199872To19200000.passed._native.native_decide.ax_1_1,
+ _private.LongFrom19200000To19200128.0.LongFrom19200000To19200128.passed._native.native_decide.ax_1_1]

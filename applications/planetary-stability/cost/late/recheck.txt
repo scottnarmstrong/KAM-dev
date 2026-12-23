@@ -1,0 +1,57 @@
+Reused slot00000.xz
+{"level": 0, "slot": 0, "cpu": 0.1032, "wall": 0.1185}
+Reused slot00001.xz
+{"level": 0, "slot": 1, "cpu": 0.1124, "wall": 0.1188}
+Reused slot00002.xz
+{"level": 0, "slot": 2, "cpu": 0.1126, "wall": 0.1257}
+Reused slot00003.xz
+{"level": 0, "slot": 3, "cpu": 0.1046, "wall": 0.1132}
+Reused slot00004.xz
+{"level": 0, "slot": 4, "cpu": 0.1078, "wall": 0.1591}
+Reused slot00005.xz
+{"level": 0, "slot": 5, "cpu": 0.1124, "wall": 0.1253}
+Reused slot00006.xz
+{"level": 0, "slot": 6, "cpu": 0.1074, "wall": 0.1145}
+Reused slot00007.xz
+{"level": 0, "slot": 7, "cpu": 0.1099, "wall": 0.1204}
+Reused slot00008.xz
+{"level": 0, "slot": 8, "cpu": 0.112, "wall": 0.1208}
+Reused slot00009.xz
+{"level": 0, "slot": 9, "cpu": 0.1072, "wall": 0.1142}
+Reused slot00000.xz
+{"level": 1, "slot": 0, "cpu": 0.0064, "wall": 0.0066}
+Reused slot00001.xz
+{"level": 1, "slot": 1, "cpu": 0.0061, "wall": 0.0063}
+Reused slot00002.xz
+{"level": 1, "slot": 2, "cpu": 0.006, "wall": 0.0079}
+Reused slot00003.xz
+{"level": 1, "slot": 3, "cpu": 0.0058, "wall": 0.0059}
+Reused slot00004.xz
+{"level": 1, "slot": 4, "cpu": 0.0058, "wall": 0.0058}
+Reused slot00005.xz
+{"level": 1, "slot": 5, "cpu": 0.0059, "wall": 0.0059}
+Reused slot00006.xz
+{"level": 1, "slot": 6, "cpu": 0.006, "wall": 0.0062}
+Reused slot00007.xz
+{"level": 1, "slot": 7, "cpu": 0.0061, "wall": 0.0102}
+Reused slot00008.xz
+{"level": 1, "slot": 8, "cpu": 0.0058, "wall": 0.0058}
+Reused slot00009.xz
+{"level": 1, "slot": 9, "cpu": 0.0052, "wall": 0.0053}
+Reused slot00010.xz
+{"level": 1, "slot": 10, "cpu": 0.0052, "wall": 0.0054}
+Reused slot00011.xz
+{"level": 1, "slot": 11, "cpu": 0.0058, "wall": 0.0068}
+Reused slot00012.xz
+{"level": 1, "slot": 12, "cpu": 0.0053, "wall": 0.0053}
+Reused slot00013.xz
+{"level": 1, "slot": 13, "cpu": 0.0053, "wall": 0.0053}
+Reused slot00014.xz
+{"level": 1, "slot": 14, "cpu": 0.0059, "wall": 0.0142}
+Reused slot00015.xz
+{"level": 1, "slot": 15, "cpu": 0.0066, "wall": 0.0066}
+Reused slot00000.xz
+{"level": 2, "slot": 0, "cpu": 0.0069, "wall": 0.0074}
+{"start": 127968000, "stop": 128000000, "ticks": 32000, "years": 250.0, "unit": 128, "fanout": 16, "jobs": [250, 16, 1], "anchored": false, "steps": 32307, "records": 267, "native_decisions": 250, "shortened": 250, "recorded_cpu": 9864.1695, "max_rss_KiB": 626780, "max_scratch_bytes": 291554606, "plan": "b6e60cf87964fbc3be485987d622f0d57d928031cabea9ae3d28c748445bd0a3"}
+{"plans": ["b6e60cf87964fbc3be485987d622f0d57d928031cabea9ae3d28c748445bd0a3"], "steps": 32307, "start": 127968000, "stop": 128000000, "origin": "LocalCertified.origin", "years": 250, "native_decisions": 250, "theorems": ["LocalCertified.nearby", "LocalCertified.at_origin"], "import_stats": {"cpu": 1.5463, "wall": 1.6804}, "axioms": "8500f67336d979ea0bde36b715cef726c1823706f0bdb9aef9f7c97245c34679", "olean": "6cb11a1a27d692fb8eef778ba1eaf828d97c61bb2ab5af9fe1c6d54981dbdc04"}
+Independent initial state. No implication about reaching it from the 1969 epoch.

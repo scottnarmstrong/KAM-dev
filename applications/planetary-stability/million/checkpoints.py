@@ -20,7 +20,7 @@ EPOCH = ROOT/"inputs"
 REPORTS = ROOT/"reports"
 CHANGE = 150_000
 ADAPT = 125_000
-LAST = 200_000
+LAST = 250_000
 STEP = 250
 
 
@@ -60,13 +60,32 @@ def initial():
     return encode(0,state,frame)
 
 
+def archive_name(side, y):
+    if side=="early":
+        return "main" if y<=ADAPT else "to150000"
+    return "to200000" if y<=200000 else "to250000"
+
+
 def checkpoint(side, y):
     need(side in ("early","later") and y%STEP==0 and
          (0<=y<=CHANGE if side=="early" else CHANGE<=y<=LAST), "input date")
     if side=="later" and y==CHANGE:
         return read(REPORTS/"prefix-170000.json")["sha256"]["t150000.bin"]
-    directory = "main" if y<=ADAPT else ("to150000" if y<=CHANGE else "to200000")
-    return read(REPORTS/"overlap.json")["archive"][f"results/{directory}/t{y}.bin"]
+    directory = archive_name(side,y)
+    index = "checkpoints-250000" if y>200000 else "overlap"
+    return read(REPORTS/f"{index}.json")["archive"][f"results/{directory}/t{y}.bin"]
+
+
+def from_archive(home, archive, through):
+    """Import checked copies from a production archive without running the solver."""
+    need(through in (CHANGE,200000,LAST),"select 150000, 200000 or 250000")
+    count = 0
+    for side,first,stop in [("early",0,CHANGE),("later",CHANGE,through)]:
+        for y in range(first,stop+1,STEP):
+            src = archive/archive_name(side,y)/f"t{y}.bin"
+            write_once(saved(home,side,y),src.read_bytes(),checkpoint(side,y))
+            count += 1
+    print(f"Imported {count} saved inputs including both frames at {CHANGE}.")
 
 
 def saved(home, side, y):
@@ -172,9 +191,15 @@ def main():
     parser.add_argument("--through",type=int,help="also generate all missing inputs up to this year")
     parser.add_argument("--repeat",action="store_true",help="also regenerate and compare existing files")
     parser.add_argument("--audit",type=int,help="verify the complete input sequence through this date")
+    parser.add_argument("--from-archive",type=Path,
+                        help="copy from a results/ directory through the --audit date")
     args = parser.parse_args()
+    if args.from_archive and (args.audit is None or args.through is not None or args.repeat):
+        parser.error("--from-archive requires --audit and excludes generation")
     home = args.out.resolve()
     restore(home)
+    if args.from_archive:
+        from_archive(home,args.from_archive,args.audit)
     if args.through is not None:
         if not args.engine:
             parser.error("--through requires --engine")

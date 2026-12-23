@@ -1,0 +1,11 @@
+{
+  "files": {
+    "RadialTable.lean": "d4687aeb342e231199b26deacf8ac842b3598becebb02bf7db87d1f24009457b",
+    "RadialTable.log": "251bddfef7b6b8fd482eb93d551ac26ad05970644fb6b16550152630f099205e",
+    "RadialTable.olean": "0751ba8e1ed300e4493571db8c82c6c813cd5f44f60350fa5392ea6801385957"
+  },
+  "stats": {
+    "cpu": 4.1905,
+    "wall": 4.7534
+  }
+}

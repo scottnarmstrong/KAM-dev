@@ -1,0 +1,24 @@
+module
+public import Turn.Result
+import K47SurveyFrom0To256000
+import Mathlib.Tactic.NormNum
+
+public section
+namespace K47Survey
+open K47 K47N K47N.Turn
+
+theorem nearby (x : State 3) (box : ‖x - Table7.state‖ ≤ 1/10^24) :
+    Survey x (256000/1024) ⟨12259,1902,490,302⟩ :=
+  K47SurveyFrom0To256000.valid.counted.orbit (by decide) x box
+
+theorem epoch : Survey Table7.state (256000/1024) ⟨12259,1902,490,302⟩ :=
+  nearby Table7.state (by rw [sub_self,norm_zero]; norm_num)
+
+theorem separated : FiveBodies Table7.state (256000/1024) :=
+  epoch.stable.five
+
+#print axioms nearby
+#print axioms epoch
+#print axioms separated
+end K47Survey
+end

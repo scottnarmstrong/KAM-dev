@@ -1,0 +1,128 @@
+Wed Dec 23 04:42:17 AM UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release) Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Current BookIndex
+Current BookSingle
+Current BookRanges
+Current SS9.Comparison
+Current SS9.Cauchy
+Current SS9.SecondOrder
+Current SS9.Arc
+Current SS9.Newton
+Current SS9.Geometry
+Current SS9.EdgeBounds
+Current SS9.EdgeDerivatives
+Current SS9.EdgeTaylor
+Current SS9.Assembly
+Current SS9.Force
+Current SS9.Polynomials
+Current SS9.LocalExistence
+Current SS9.Transport
+Current SS9.Frame
+Current SS9.Columns
+Current SS9.Matrix
+Current BookRows
+Current SS9.Weight
+Current SS9.EdgeTest
+Current SS9.Glue
+Current SS9.Chain
+Current SS9.Regular
+Current SS9.Dynamics
+Current SS9.Data
+Current SS9.Rounding
+Current SS9.Designs
+Current SS9.Units
+Current SS9.Result
+Current SS9.Residual
+Current SS9.Variation
+Current SS9.ArcTest
+Current SS9.RationalData
+Current SS9.Trace
+Current BookStream
+Current BookFrame
+Current BookLengths
+Current SS9.Barycentric
+Current SS9.TenBody
+Current BookMotion
+Current SS9.Primitive
+Current SS9.Varying
+Current SS9.Barrier
+Current SS9.BarrierMesh
+Current SS9.LongDesign
+Current SS9.Horizons
+Current SS9.FutureOrbit
+Current SS9.JoinTest
+Current SS9.JoinRows
+Current SS9.JoinTransport
+Current SS9.JoinedFlow
+Current SS9.JoinChunks
+Current SS9.JoinFirst
+Current SS9.JoinLast
+Current SS9.JoinLater
+Current SS9.JoinChange
+Current SS9.JoinTotal
+Current SS9.Join150
+Current SS9.JoinedPoint
+Checked BookTransfer (2.4 s)
+Current SS9L.Packed
+Current SS9L.Digits
+Current SS9L.LogOrder
+Current SS9L.PackedWitness
+Current SS9L.Mask
+Current SS9L.Basic
+Current SS9L.Shared
+Current SS9L.Read
+Current SS9L.Step0
+Current SS9L.Path
+Current SS9L.Speed
+Current SS9L.Symmetric
+Current SS9L.Narrow
+Current SS9L.Route
+Current SS9L.Coupled
+Current SS9L.Bits
+Current SS9L.Spread
+Current SS9L.Dense
+Current SS9L.Frames
+Current SS9L.Tidal
+Current SS9L.Raw
+Current SS9L.Bulk
+Checked Margins (0.8 s)
+Passed 86 modules in pilots
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release) Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Blocks0k {'cpu': 4.1394, 'wall': 4.1176}
+Blocks10k {'cpu': 4.3125, 'wall': 4.3164}
+Blocks20k {'cpu': 3.9365, 'wall': 3.9062}
+Blocks30k {'cpu': 3.7662, 'wall': 3.7163}
+Blocks40k {'cpu': 3.8168, 'wall': 3.7856}
+Blocks50k {'cpu': 3.8017, 'wall': 3.7702}
+Blocks60k {'cpu': 3.9325, 'wall': 3.8929}
+Blocks70k {'cpu': 4.286, 'wall': 4.3114}
+Blocks80k {'cpu': 3.9876, 'wall': 3.9683}
+Blocks90k {'cpu': 4.0606, 'wall': 4.0251}
+Blocks100k {'cpu': 3.7854, 'wall': 3.7486}
+Blocks110k {'cpu': 3.7759, 'wall': 3.7343}
+Blocks120k {'cpu': 3.804, 'wall': 3.7611}
+Blocks130k {'cpu': 3.8671, 'wall': 3.869}
+Blocks140k {'cpu': 3.8786, 'wall': 3.8482}
+Blocks150k {'cpu': 4.1735, 'wall': 4.1497}
+Blocks160k {'cpu': 4.3798, 'wall': 4.3775}
+Blocks170k {'cpu': 4.1651, 'wall': 4.1712}
+Blocks180k {'cpu': 4.4332, 'wall': 4.4183}
+Blocks190k {'cpu': 4.0363, 'wall': 4.0255}
+Blocks200k {'cpu': 4.0767, 'wall': 4.0608}
+Blocks210k {'cpu': 3.8775, 'wall': 3.8479}
+Blocks220k {'cpu': 3.7827, 'wall': 3.7233}
+Blocks230k {'cpu': 3.9272, 'wall': 3.9383}
+Blocks240k {'cpu': 3.9812, 'wall': 3.9562}
+Joint170 {'cpu': 1.8118, 'wall': 1.8146}
+Joint170Import {'cpu': 1.1753, 'wall': 1.1969}
+Joint200 {'cpu': 1.6584, 'wall': 1.6391}
+Joint200Import {'cpu': 1.184, 'wall': 1.1999}
+Joint250 {'cpu': 1.7639, 'wall': 1.7629}
+Joint250Import {'cpu': 1.3832, 'wall': 1.4398}
+PASS  10,000 blocks and 3 conditional motion statements
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release) Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Joint170Import {'cpu': 1.315, 'wall': 1.3471}
+Joint200Import {'cpu': 1.1755, 'wall': 1.1892}
+Joint250Import {'cpu': 1.1682, 'wall': 1.1869}
+PASS  10,000 blocks and 3 conditional motion statements
+Wed Dec 23 04:44:21 AM UTC 2026

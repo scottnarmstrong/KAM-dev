@@ -1,0 +1,22 @@
+{
+  "checkpoints": {
+    "3999": "f7873dbe9b74a1fba15efdb7d21ef4cc9b08d922e828440440998a75efd314f9"
+  },
+  "engine": {
+    "signature": "b1d551e33c59891404ac18d2bd6f4aa04825846c34b83bf3000f0528ac7b510d"
+  },
+  "grid": {
+    "anchored": false,
+    "fanout": 16,
+    "jobs": [
+      250,
+      16,
+      1
+    ],
+    "start": 127968000,
+    "stop": 128000000,
+    "ticks": 32000,
+    "unit": 128,
+    "years": 250.0
+  }
+}

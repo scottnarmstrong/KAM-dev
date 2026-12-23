@@ -1,0 +1,26 @@
+/-
+Copyright (c) 2026. All rights reserved.
+-/
+module
+import Joint200
+
+/-!
+# Independent import for the recorded interval ending in year 200,000
+-/
+public section
+#print axioms SS9.Log.Joint200.first
+#print axioms SS9.Log.Joint200.second
+#print axioms SS9.Log.Joint200.complete
+#print axioms SS9.Log.Joint200.counts
+#print axioms SS9.Log.Joint200.lengths
+#print axioms SS9.Log.Joint200.limits
+#print axioms SS9.Log.Joint200.matrices
+#print axioms SS9.Log.Joint200.forward
+#print axioms SS9.Log.Joint200.ready
+#print axioms SS9.Log.Joint200.motion
+#print axioms SS9.Log.Joint200.epoch
+#print axioms SS9.Log.Joint200.neptune_pluto
+#check SS9.Log.Joint200.epoch
+#check SS9.Log.Joint200.motion
+#check SS9.Log.Joint200.neptune_pluto
+end
