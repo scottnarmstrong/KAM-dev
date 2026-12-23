@@ -27,18 +27,19 @@ def manifest():
         check(rel not in entries and f.resolve().is_relative_to(BASE), f"bad path {rel}")
         check(not f.is_symlink() and f.is_file() and c.digest(f) == sha, f"changed {rel}")
         entries[rel] = sha
-    for folder in ("reports", "inputs", "cost/measurements"):
-        for f in (BASE / folder).iterdir():
+    for folder in ("reports", "inputs", "cost/measurements", "cost/calendar", "cost/rebuild",
+                   "million/seeds"):
+        for f in (BASE / folder).rglob("*"):
             if f.is_file() and f.suffix != ".md":
                 check(f.relative_to(BASE).as_posix() in entries, f"unlisted {f.name}")
     print(f"PASS  {len(entries)} hashes, including timing and theorem records")
 
 
-def assumptions(name, expected_targets, prefix, count, ticks, field="passed"):
+def assumptions(name, expected_targets, prefix, count, ticks, field="passed", first=0):
     raw = (DATA / name).read_text()
     expected = {"propext", "Classical.choice", "Quot.sound"}
     for i in range(count):
-        m = f"{prefix}From{i*ticks}To{(i+1)*ticks}"
+        m = f"{prefix}From{first+i*ticks}To{first+(i+1)*ticks}"
         expected.add(f"_private.{m}.0.{m}.{field}._native.native_decide.ax_1_1")
     reports = re.findall(r"'([\w.]+)' depends on axioms:\s*\[([^\]]*)\]", raw)
     check([target for target, _ in reports] == expected_targets, f"{name} declarations")
@@ -103,7 +104,53 @@ def solar():
     print("PASS  nine epoch vectors, external counts, prior 250-year proof and new pilot")
 
 
+def numerical_inputs():
+    root = DATA/"numerical"
+    direct = record("direct")
+    survey = record("variations")
+    start = c.read(root/"direct-start.json")
+    tests = c.read(root/"direct-tests.json")
+    build = c.read(root/"direct-build.json")
+    other = c.read(root/"survey-start.json")
+    run = c.read(root/"survey-run.monitor.json")
+    full = c.read(root/"survey-build.json")
+    check(c.digest(root/"direct-start.json") == direct["files"]["start.json"] and
+          c.digest(root/"direct-tests.json") == start["tests"] and
+          start["build"] == build["original_sha256"] == tests["build"] and
+          start["source"] == c.digest(BASE/"million/collocation/run.py") and
+          (start["years"],start["frequency"],start["nodes"],start["resets"]) ==
+          (1000000,256,8,0), "direct inputs")
+    check(c.digest(root/"survey-start.json") == survey["data"]["start.json"] and
+          c.digest(root/"survey-build.json") == run["build"] and
+          run["inputs"] == full["inputs"] and
+          other["inputs"][other["checkpoint"]] == c.read(c.DATA/"environment.json")[
+              "checkpoint_at_150000"] and
+          other["inputs"]["build/million/monitored"] == run["inputs"]["build/million/monitored"],
+          "survey inputs")
+    for item in (build,run,other):
+        for name, sha in item["inputs"].items():
+            if name.startswith(("million/","src/","validate/","inputs/")):
+                check(c.digest(BASE/name) == sha, "numerical source "+name)
+    energy = c.read(root/"survey-energy.json")
+    common = c.read(root/"survey-overlap.json")
+    check(c.digest(DATA/"variations.json") == run["result"] == common["survey"] ==
+          energy["survey"] and energy["model"] == c.digest(BASE/"inputs/model.json")
+          and energy["reference"] == c.digest(BASE/"formal/SS9L/SizeRead.lean")
+          and energy["all_fit"] and (common["start"],common["through"],common["frames"])
+          == (150000,200000,201), "survey overlap and reference axes")
+    check(c.cpu_time(root/"survey.time") == 11731.18 and
+          c.cpu_time(root/"direct.time") == 6096.77 > direct["cpu_seconds"] > 6096,
+          "numerical clocks")
+    prefixes = c.read(root/"prefixes.json")
+    for method, source, count in (("direct","direct",4),("survey","variations",5)):
+        item = prefixes[method]
+        check(item["source"] == c.digest(DATA/(source+".json")) and
+              len(item["files"]) == count, "short run index")
+    print("PASS  numerical solver sources, build records, comparisons and clocks")
+
+
 def numerical():
+    numerical_inputs()
     d, obs, obj = record("direct"), record("observations"), record("direct-table-lean")
     a, geom = record("variations"), record("geometry")
     cross, structure = record("comparison"), record("variation-checks")
@@ -128,6 +175,118 @@ def numerical():
     print("PASS  numerical surveys over 1,000,000 and 850,000 years (sampled values only)")
 
 
+def repeat_pilot():
+    from cost import calibrate as m
+    folder = BASE/"cost/rebuild"
+    times = m.validate(folder)
+    same = m.compare_witnesses(folder)
+    check(all(value==25 for value in same.values()), "different annual proofs")
+    check(all(row["identical"] for row in c.read(folder/"programs.json")["programs"].values()),
+          "rebuilt program identities")
+    check(c.read(folder/"result.json")["artifacts"] == c.read(c.DATA/"record.json")["artifacts"],
+          "rebuilt final theorem artifacts")
+    trial = m.recalculate(times,128,0,200000)["projection"]
+    print(f"PASS  rebuilt 25-year pilot, {trial['cpu_hours']:,.3f} projected CPU-hours at its rates")
+
+
+def calendar():
+    # Compare the kit's actual schedule against the calculator rather than
+    # verifying just two independently transcribed totals.
+    folder = BASE/"cost/calendar"
+    plans = [json.loads(row) for row in (folder/"calendar.jsonl").read_text().splitlines()]
+    result = c.read(folder/"conditional.json")
+    totals = result["calendar"]
+    n, levels, offsets = c.layout()
+    check(len(plans) == n == 20, "stage count")
+    for j, p in enumerate(plans):
+        check((p["stage"], p["first_year"], p["through_year"]) == (j,j*50000,(j+1)*50000)
+              and p["uses_rebased_frame"] == (j>=3)
+              and p["width"] == 16 and p["years_per_slot"] == 25
+              and p["slots"] == [len(offsets), *levels], "stage layout")
+    jobs = [sum(a["slots"][j] for a in plans) for j in range(len(levels)+1)]
+    check(jobs == totals["levels"] and sum(jobs) == totals["tasks"] == 106700
+          and totals["annual"] == jobs[0]*25 == 1000000
+          and totals["extra_years"] == n*sum(offsets) == 4500000
+          and sum(jobs[1:]) == 66700, "calendar cost inputs")
+    rules = BASE/"million/kit/Annual.lean"
+    first = ["SS9L.Annual."+s for s in ("Schedule.covered","million","fallback")]
+    ends = [f"StageTest.prefix{i+1}" for i in range(n)]
+    check(c.digest(rules) == result["inputs"]["rules"] and
+          result["inputs"]["goals"] == first+ends, "conditional theorem list")
+    files = result["files"]
+    text = rules.read_bytes()+("".join("#print axioms "+s+"\n" for s in first)).encode()
+    import hashlib
+    check(hashlib.sha256(text).hexdigest() == files["Annual.lean"] and
+          c.digest(folder/"StageTest.txt") == files["StageTest.lean"], "conditional sources")
+    for k, names in [("Annual",first),("StageTest",ends)]:
+        path = folder/(k+"-axioms.txt")
+        check(c.digest(path) == files[k+".log"], "conditional assumptions")
+        assumptions(path,names,"",0,0)
+    print("PASS  plan of 40,000 proof tasks and 66,700 joins, 20 conditional endpoints")
+
+
+def local_trials():
+    env = c.read(c.DATA/"environment.json")
+    notes = c.read(BASE/"million/seeds/manifest.json")
+    trials = {item["year"]:item["checkpoint_sha256"] for item in notes["records"]
+              if item["origin"]=="independent"}
+    check(notes["survey"] == c.digest(DATA/"variations.json") and len(trials)==8,
+          "local survey identity")
+    for year, steps in [(963496,128),(999999,131)]:
+        base = DATA/f"local-{year}"
+        plan = c.read(base/"plan.json")
+        raw, leaf = c.read(base/"record.json"), c.read(base/"leaf.json")
+        start, stop = 128*year, 128*(year+1)
+        check(plan["engine"]["signature"] == env["engine_sha256"] and
+              plan["checkpoints"] == {str(year//250):trials[year//250*250]}
+              and not plan["grid"]["anchored"] and plan["grid"]["start"] == start
+              and plan["grid"]["stop"] == stop, "local trial origin")
+        proof, files = raw["identity"], raw["artifacts"]
+        check(proof == dict(plans=[c.digest(base/"plan.json")], years=1, start=start,
+                            stop=stop, steps=steps, native_decisions=1,
+                            origin="LocalCertified.origin"), "local coverage")
+        check(leaf["plan"] == proof["plans"][0] and leaf["steps"] == steps
+              and leaf["artifacts"]["left.txt"] == files["left.txt"]
+              and leaf["name"] == f"LongFrom{start}To{stop}"
+              and c.digest(base/"LocalCertified.txt") == files["LocalCertified.lean"]
+              and c.digest(base/"LocalCertified-axioms.txt") == files["LocalCertified.log"],
+              "local theorem and annual decision")
+        names = ["LocalCertified.nearby","LocalCertified.at_origin"]
+        assumptions(base/"LocalCertified-axioms.txt",names,"Long",1,128,first=start)
+        imports = c.read(base/"imports.json")
+        check(len(imports)==2 and all(r["theorems"]==names and
+              r["olean"]==files["LocalCertified.olean"] and
+              r["axioms"]==files["LocalCertified.log"] and
+              all(r[x]==v for x,v in proof.items()) for r in imports), "local imports")
+        check(c.cpu_time(base/"timing.time") > leaf["stats"]["cpu"], "local timer")
+    print("PASS  two one-year proofs from independent late states with repeat imports")
+
+
+def census():
+    d = DATA/"census"
+    a, b = [c.read(d/(s+".json")) for s in ("RadialTable","FullCensus")]
+    check(a["run"]==c.digest(DATA/"direct.json") and
+          a["annual"]==record("direct")["files"]["annual.f64"]
+          and c.digest(d/"RadialTable.json")==b["census"]
+          and a["engine"]==b["engine"]==c.digest(c.DATA/"engine.json")
+          and a["rows"]==1000001 and a["years"]==b["years"]==1000000
+          and a["ordinary"]==4210 and a["double_year"]==[575130]
+          and a["crossings"]==b["crossings"]==4212
+          and a["group"]==25000 and a["decisions"]==b["decisions"]==40,
+          "annual radii and census inputs")
+    for name,obj in [("RadialTable",a),("FullCensus",b)]:
+        files=c.read(d/(name+"-artifacts.json"))
+        if name=="RadialTable":
+            files=files["files"]
+        compiled = a["modules"][name] if name=="RadialTable" else b["result"]
+        check(files[name+".olean"] == compiled and
+              files[name+".lean"] == c.digest(d/(name+".txt")) and
+              files[name+".log"] == obj["audit"] == c.digest(d/(name+"-axioms.txt")),
+              "census files")
+        assumptions(d/(name+"-axioms.txt"),obj["targets"],"Radii",40,25000)
+    print("PASS  4,212 tabulated crossings, physical conclusion conditional on paths")
+
+
 def planets():
     a, b = record("kepler47-250"), record("kepler47-lean")
     table = BASE / "exoplanets/kepler47/table7.txt"
@@ -142,6 +301,24 @@ def planets():
           == b["files"]["FiveImport.log"], "Kepler-47 import")
     assumptions("kepler47-axioms.txt", ["K47Five.at_table", "K47Five.nearby"],
                 "K47", 500, 512)
+    folder = DATA/"kepler47"
+    base, spec = [c.read(folder/(name+".json")) for name in ("record","plan")]
+    archive = BASE/"exoplanets/kepler47/results/250"
+    ids = {file:sha for sha,file in (s.split("  ",1) for s in
+           (archive/"archive.sha256").read_text().splitlines())}
+    check((spec["start"],spec["stop"],spec["unit"]) == (0,256000,512)
+          and c.digest(folder/"plan.json")==b["plan"] and
+          spec["checkpoints"]=={f"t{i}":ids[f"run/t{i}.bin"] for i in range(250)}
+          and a==c.read(archive/"report/summary.json")
+          and ids["report/exact.json"]==c.digest(archive/"report/exact.json")
+          and base["files"]["K47Certified.olean"]==b["imported"] and
+          base["files"]["K47Certified.lean"]==c.digest(folder/"K47Certified.txt")
+          and base["files"]["K47Certified.log"]==c.digest(folder/"K47Certified-axioms.txt")
+          and base["n"]==base["hi"]==256000 and base["lo"]==0 and
+          base["leaves"]==[f"K47From{i*512}To{(i+1)*512}" for i in range(500)],
+          "Kepler-47 full proof records")
+    assumptions(folder/"K47Certified-axioms.txt",["K47Certified.accepted",
+                "K47Certified.orbit","K47Certified.epoch"],"K47",500,512)
     year = record("kepler47-crossings-record")
     check(year["counts"] == [49,7,2,1] and year["n"] == 1024 and
           c.digest(DATA/"kepler47-crossings-K47Survey.txt") == year["files"]["K47Survey.lean"]
@@ -164,6 +341,10 @@ if __name__ == "__main__":
     manifest()
     solar()
     numerical()
+    repeat_pilot()
+    calendar()
+    local_trials()
+    census()
     planets()
     z = c.estimate(c.measurements())
     print(f"PASS  timing records and costs, {z['cpu_hours']:,.3f} projected CPU-hours")

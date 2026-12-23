@@ -1,0 +1,31 @@
+/-
+Copyright (c) 2026. All rights reserved.
+-/
+module
+public import K47.PackedWitness
+
+/-!
+# Direct arithmetic for native evaluation
+
+This function is definitionally the same test as Piece.accept.
+The inputs to the test can come from an external producer.
+-/
+@[expose] public section
+namespace K47N
+open K47.Packed K47.Log
+
+@[noinline] def full (p : Piece) (v w : Node) : Bool :=
+  every (frameRow v) 24 && every (frameRow w) 24 &&
+    every (p.nominal v w) 4 && every p.interact 20 && every (p.transport v w) 96
+
+theorem batch {f : Nat → Bool} {n : Nat} (h : every f n = true) : Batch f 0 n := by
+  rw [← Nat.zero_add n]
+  exact .rows (by simpa only [Nat.zero_add] using h)
+
+theorem sound {p : Piece} {v w : Node} (h : full p v w = true) : Passed p v w := by
+  simp only [full,Bool.and_eq_true] at h
+  obtain ⟨⟨⟨⟨a,b⟩,c⟩,d⟩,e⟩ := h
+  exact ⟨batch a,batch b,batch c,batch d,batch e⟩
+
+end K47N
+end

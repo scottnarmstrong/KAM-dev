@@ -1,0 +1,83 @@
+\newtopic{How the resonance keeps the planets apart}\label{sec:protection}
+
+The following implication is purely geometric. It applies at an arbitrary instant and requires no knowledge of the positions at earlier or later times.
+
+\begin{prop}\label{prop:tenAU}
+Suppose two elliptic heliocentric orbits have the following elements, with lengths in AU.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & Semimajor axis & Eccentricity & Inclination\\
+\midrule
+Neptune & $[29.8,30.4]$ & $[0,0.027]$ & $[0,3^\circ]$\\
+Pluto & $[38.8,\infty)$ & $[0.20,0.29]$ & $[0,19^\circ]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+If the angular distance of~$\phi=3\lambda_P-2\lambda_N-\varpi_P$ from zero modulo~$2\pi$ is at least~$1.54$ radians, then the two bodies are more than~$10$ AU apart.
+\end{prop}
+
+Use the geometrical heliocentric longitudes~$\theta_j$. Write~$D$ for the least absolute difference of~$\theta_P$ and~$\theta_N$ modulo~$2\pi$. Let~$E_j$, $M_j$ and~$f_j$ be the eccentric, mean and true anomalies. For a circular orbit take any origin for the anomalies. The difference between~$\theta_j$ and~$\varpi_j+f_j$ has a representative~$\delta_j$ satisfying
+\begin{equation*}
+ \abs{\delta_j}\le \frac{1-\cos i_j}{2\cos i_j}\,.
+\end{equation*}
+Indeed, with~$u=\omega_j+f_j$, the coordinates in the reference plane relative to the line of nodes are proportional to~$(\cos u,\cos i_j\sin u)$. Their scalar product with~$(\cos u,\sin u)$ is at least~$\cos i_j$. The absolute determinant is at most~$(1-\cos i_j)/2$. The assertion follows by taking the arctangent.
+
+\paragraph{The angular constraint.} Put~$\beta=e/(1+\sqrt{1-e^2})$. The ellipse equations give
+\begin{equation*}
+ M=E-e\sin E\,,\qquad f-E=2\arctan\frac{\beta\sin E}{1-\beta\cos E}\,.
+\end{equation*}
+For example, the second identity follows by inserting the half-angle formula into~$\tan(f/2)=\sqrt{(1+e)/(1-e)}\tan(E/2)$ and taking the continuous difference that vanishes at~$E=0$. Now~$\cos i_N\ge0.9985$, $\cos i_P\ge0.945$ and~$\beta_N\le0.01351$. Thus
+\begin{equation*}
+ \abs{f_N-M_N}+\abs{\delta_N}+\abs{\delta_P}
+ \le 0.027+\frac{2(0.01351)}{1-0.01351}
+     +\frac{0.0015}{2(0.9985)}+\frac{0.055}{2(0.945)}<0.09\,.
+\end{equation*}
+Since~$\phi=M_P+2(\lambda_P-\lambda_N)$ and~$\lambda_j=\theta_j-(f_j-M_j)-\delta_j$ modulo~$2\pi$, the triangle inequality for angular distance gives
+\begin{equation}\label{eq:angularcondition}
+ 1.36\le\abs{3M_P-2f_P}+2D\,.
+\end{equation}
+Use the representatives of the anomalies belonging to~$-\pi\le E_P\le\pi$.
+
+\newtopic{Four intervals of eccentric anomaly}\label{sec:four}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:tenAU}]
+Put~$E=\abs{E_P}$ and~$F=\abs{3M_P-2f_P}$. By odd symmetry,
+\begin{equation*}
+ F=\left|E-K\right|,\qquad
+ K=3e_P\sin E+4\arctan\frac{\beta_P\sin E}{1-\beta_P\cos E}\,.
+\end{equation*}
+The bounds on~$e_P$ imply~$0.10\le\beta_P\le0.15$. The argument of the arctangent lies between~$\sin E/11$ and~$15\sin E/85$. Since~$z-z^3/3\le\arctan z\le z$ for~$z\ge0$,
+\begin{equation*}
+ 0.95\sin E\le K\le1.58\sin E\,.
+\end{equation*}
+Consequently~$K-E\le0.58$ and~$E-K\le E-0.95\sin E$. The latter upper bound increases with~$E$.
+
+The table gives lower bounds~$r$ for~$r_P=a_P(1-e_P\cos E)$ and~$x$ for~$D$. In the first three rows, evaluate the upper bound on~$F$ at the right endpoint and use~\eqref{eq:angularcondition}. In the last row the two solar distances alone suffice.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$E$ & Upper bound on~$F$ & $r$ & $x$ & Lower bound on $\abs{q_P-q_N}^2$\\
+\midrule
+$[0,1.5]$ & $0.58$ & $27.5$ & $0.39$ & $112.53$\\
+$[1.5,1.7]$ & $0.76$ & $38$ & $0.30$ & $138.33$\\
+$[1.7,1.9]$ & $1.002$ & $39.79$ & $0.179$ & $107.92$\\
+$[1.9,\pi]$ & & $41.3$ & $0$ & $101.40$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To check the first columns use the degree seven lower polynomial for the sine and the degree eight upper polynomial for the cosine at the endpoints. In the bound for~$r_P$ use the largest eccentricity when the upper bound on~$\cos E$ is positive and the smallest otherwise.
+
+Let~$b_j$ denote the heliocentric latitude. Since~$\abs{b_j}\le i_j$, we have~$\cos b_P\cos b_N>0.94$. The cosine of the angle between the two position vectors equals~$\cos(b_P-b_N)-\cos b_P\cos b_N(1-\cos D)$. With~$28.99\le r_N\le31.23$ and~$0\le x\le D\le\pi$ the law of cosines gives
+\begin{equation*}
+ \abs{q_P-q_N}^2
+ \ge \max(0,r-31.23)^2+0.94\cdot28.99\,r x^2(1-x^2/12)\,.
+\end{equation*}
+The four values exceed~$100$. For the exact arithmetic see \file{validate/protection.py}.
+\end{proof}
+
+\paragraph{Formal statement.} The theorem \file{Phase.cartesian_separation} in \file{Cartesian.lean} proves the proposition for the position vectors obtained by applying the three orbital rotations to
+\begin{equation*}
+ \big(a(\cos E-e),\,a\sqrt{1-e^2}\sin E,\,0\big)\,.
+\end{equation*}
+The proof includes the equivalence of this expression with the true-anomaly and projected-longitude formulas. The bounds on the orbital elements and on~$\phi$ along a trajectory are checked separately.

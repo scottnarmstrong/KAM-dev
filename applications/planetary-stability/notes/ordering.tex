@@ -1,0 +1,17 @@
+\newtopic{Additional checks on the geometry}\label{sec:ordering}
+
+\paragraph{Two sides of the resonant arc.} The symmetric interval for~$\phi$ can be narrowed by separating the annual points according to the sign of~$\sin\phi$. For~$\sin\phi\ge0$, the angle in~$[0,2\pi]$ is~$\arccos(\cos\phi)$. For~$\sin\phi\le0$, it is~$2\pi-\arccos(\cos\phi)$, with the point zero already excluded. Take the largest upper bound on~$\cos\phi$ among all samples that may have the corresponding sign. An uncertain sign contributes to both tests. An empty side of the arc gives the endpoint~$\pi$. Enlarge on both sides by the possible drift to a nearest sample.
+
+\paragraph{Angular travel.} The projected longitude of each of Neptune and Pluto increases strictly. The annual variation bound of Section~\ref{sec:count} prevents two crossings of the horizontal axis in one year. The test in \file{validate/geometry.py} checks the sign of the second horizontal component at each sample. A change from negative to positive counts a crossing of the positive first axis. Write~$k_i$ for the count, and let~$\theta_i^0,\theta_i^1\in[0,2\pi)$ represent the endpoint angles. Then the change of a continuous lift of this longitude, in turns, is
+\begin{equation*}
+ k_i+(\theta_i^1-\theta_i^0)/(2\pi)\,.
+\end{equation*}
+At every conjunction Neptune gains on Pluto, by the transversality test of Section~\ref{sec:count}. Consequently the total count is also
+\begin{equation*}
+ k_N-k_P+
+ \left\lfloor\frac{\theta_N^1-\theta_P^1}{2\pi}\right\rfloor
+ -\left\lfloor\frac{\theta_N^0-\theta_P^0}{2\pi}\right\rfloor\,.
+\end{equation*}
+This gives a second calculation using only the two winding counts and the ordering at the endpoints.
+
+\paragraph{Pair comparisons.} Use the continuous lower bounds on distances from Section~\ref{sec:elements}. An upper bound on the distance at any one annual vertex is an upper bound on its minimum over the whole interval. For each pair, \file{validate/order.py} chooses the best such upper bound and records a witnessing year. If one planet's distance from Pluto at that time is less than the continuous lower bounds for every other planet's distance from Pluto, then this planet comes closest to Pluto over the interval. This statement concerns the minima over time. The same test applies with any other system in Pluto's place.

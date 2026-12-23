@@ -1,0 +1,38 @@
+\newtopic{From the mesh to osculating orbits}\label{sec:elements}
+
+Use one body's heliocentric position~$q$, velocity~$w=\dot q$, distance~$r=\abs q$ and parameter~$\gamma=\gamma_i$. Its osculating elements at any instant are given by
+\begin{align*}
+ \alpha=\frac1a&=\frac2r-\frac{\abs w^2}{\gamma}\,,&
+ \ell&=q\times w\,,\\
+ \mathbf e&=\frac{w\times\ell}{\gamma}-\frac qr\,,&
+ e^2&=\abs{\mathbf e}^2=1-\frac{\alpha\abs\ell^2}{\gamma}\,.
+\end{align*}
+The inclination~$i$ is measured from the J2000 ecliptic, with~$\sin^2 i=1-\ell_z^2/\abs\ell^2$.
+
+\paragraph{Conversion at a vertex.} Require~$BR\le10^{-15}$. After flooring on grid~$v$ the input error in each component is at most~$\delta=10^{-15}+v$. The stored position and velocity components are bounded by~$64$ and one. The error in the computed square of the radius is bounded by~$3((128+\delta)\delta+2v)$ and in each component of the cross product by~$2((65+\delta)\delta+2v)$. Each computed component of~$\ell$ is bounded by four. Thus the error in~$\abs\ell^2$ is below~$3.13\cdot10^{-12}$. Positive inverse candidates for the distance, $\gamma$ and~$\abs\ell^2$ are required to satisfy the corresponding product identities within~$2^{-74}$ before restoring the errors of multiplication. In particular for the inverse distance~$z$ and the computed square~$d$, $|dz^2-1|\le2^{-74}+4097\cdot2v$. Since~$d>1/16$, the error against~$1/\sqrt d$ is at most four times this residual. The derivative of~$d^{-1/2}$ has magnitude below~$35$ for~$d\ge0.06$. The resulting error in~$1/r$ is below~$1.35\cdot10^{-11}$.
+
+The rational calculation in \file{validate/guards.py} gives errors below~$2.71\cdot10^{-11}$, $3.37\cdot10^{-9}$ and~$8.0\cdot10^{-10}$ in~$\alpha,e^2,\sin^2 i$, respectively. For the last quotient, if~$m=\abs\ell^2$, $n=\ell_z^2$ and~$l$ is the stored inverse of the computed~$m$, use~$n\le m$ to get~$|nl-n/m|\le|ml-1|$. All three quantities receive slack~$10^{-8}$ after undoing the floors in the output. The checks~$m_{\rm stored}>1/128$, $\ell_{z,\rm stored}>0$ and the upper bound~$\sin^2 i<1/4$ imply that the true vertical angular momentum is positive at the vertices.
+
+\paragraph{Continuous distances.} The separation records give lower and upper bounds on~$S$ for each pair. The conversion restores~$10^{-30}$ in squared distance for~\eqref{eq:s} and~$4\cdot10^{-12}$ in distance for the displacement of two bodies, after checking~$L(R)\le10^{-12}$. Square roots are bounded by integer square roots and outward rounding.
+
+\newtopic{Variation between consecutive vertices}\label{sec:rates}
+
+Split the acceleration of planet~$i$ into~$-\gamma_i q_i/\abs{q_i}^3+p_i$. The contribution of that planet to the solar acceleration is included in~$\gamma_i$. Let~$r_{ij}$ and~$r_{0j}$ be lower bounds on the true continuous distances. Equation~\eqref{eq:ode} gives
+\begin{equation*}
+ \abs{p_i}\le P_i=\sum_{j\ne i}\kappa c_j
+                 \big(r_{ij}^{-2}+r_{0j}^{-2}\big)\,.
+\end{equation*}
+Drop the index again. Differentiating the quantities of Section~\ref{sec:elements} cancels the central acceleration and gives
+\begin{align*}
+ \dot\alpha&=-2w\cdot p/\gamma\,,&
+ \dot\ell&=q\times p\,,\\
+ \dot{\mathbf e}&=(p\times\ell+w\times(q\times p))/\gamma\,,&
+ \abs{\dot{\mathbf e}}&\le 2r\abs w P/\gamma\,.
+\end{align*}
+For~$\nu=\ell/\abs\ell$ the derivative is the projection of~$\dot\ell/\abs\ell$ onto the perpendicular plane. Thus~$\abs{\dot\nu}\le rP/\abs\ell$. The inclination sine equals~$\abs{\nu_{xy}}$.
+
+\paragraph{Continuous elements.} Every instant lies within~$\Delta=H/2$ of a vertex. Start with the maximum vertex speed from~$\abs w^2=\gamma(2/r-\alpha)$ using the minimum distance and the minimum vertex~$\alpha$. Increase this speed by~$\Delta(\gamma/r_{\min}^2+P)$ to obtain a global bound~$V$. Enlarge the vertex interval of~$\alpha$ by~$2\Delta VP/\gamma$ at both ends. If its lower endpoint is positive, invert to bound~$a$ and use the velocity identity again to improve~$V$. Each repetition starts from a valid global bound. The report performs three such refinements.
+
+Enlarge the vertex interval for~$e$ by~$2\Delta r_{\max}VP/\gamma$. A positive lower bound for~$\abs\ell$ follows by subtracting~$\Delta r_{\max}P$ from the vertex minimum obtained from~$\abs\ell^2=\gamma(1-e^2)/\alpha$. Enlarge the upper bound on the inclination sine by~$\Delta r_{\max}P/\abs\ell_{\min}$, where~$\abs\ell_{\min}$ denotes this lower bound. If the result is below~$1/2$, the vertical component cannot change sign. The reported upper angle uses~$\sin x\ge x-x^3/6$ in radians, with~$\pi>3.14159$.
+
+\paragraph{Annual data.} In addition to the extrema at every vertex, an optional file gives~$(q,w)$ at each integer year. It floors each component at~$56$ fractional bits. The error per component is at most~$10^{-15}+2^{-56}<2^{-49}$. The following tests enclose the annual observables using closed intervals on grid~$2^{-88}$, with outward rounding in all operations.

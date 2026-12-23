@@ -7,8 +7,10 @@ million-year checker.** The separate external interval calculation reached
 years in Lean remains open.
 
 [How we get 10,000 CPU-hours](ZOHAR.md) · [Raw timing files](cost/measurements/) ·
+[Two numerical checks](million/README.md) ·
 [Evidence and qualification of each result](reports/README.md) ·
-[Data and credits](NOTICE.md)
+[Rebuild the proof and run a cluster pilot](formal/README.md) ·
+[Mathematical notes](notes/README.md) · [Data and credits](NOTICE.md)
 
 ## Read this first for a cluster request
 
@@ -18,9 +20,12 @@ Multiplying by 40,000 gives 9,353 CPU-hours. Replaying from saved inputs, genera
 remaining checkpoints and joining the proofs bring it to **9,967 CPU-hours**. With 25%
 contingency, allow about 12,500 active CPU-hours. At the measured rates a staggered
 reservation of 128 workers plus a generator would take about five days. Recalibrate on
-the target nodes before committing the full allocation. A second 25-year worker with
-compression under heavier load projects to **12,935 active CPU-hours** before
-contingency. Use `python3 -B cost/estimate.py --compact-pilot` for this sensitivity.
+the target nodes before committing the full allocation.
+
+A [fresh run of the same proof](ZOHAR.md#repeat-of-the-original-25-years) on a busier
+host reproduced all 25 proof objects. Its rates project to **13,341 active CPU-hours**
+before contingency. A separate compressed task for years 25–50 projects to **12,935**
+after adjusting for replay. See the [allocation table](ZOHAR.md) for reservation costs.
 
 From this directory the following commands check the published records and reproduce
 the estimate in seconds using Python 3.10+ and its standard library.
@@ -29,7 +34,15 @@ the estimate in seconds using Python 3.10+ and its standard library.
 python3 -B check.py
 python3 -B cost/estimate.py
 python3 -B cost/test_estimate.py
+python3 -B cost/calibrate.py reference --margin 25
+python3 -B cost/calibrate.py read cost/rebuild --margin 25
+python3 -B cost/test_calibrate.py
 ```
+
+The [Lean sources and worker programs](formal/) allow a fresh run of the three
+timed tasks. See the [build guide](formal/README.md#reproduce-the-three-timings)
+for the commands and the [worker guide](million/kit/README.md) for running
+independent tasks, resuming after interruptions and auditing joins.
 
 The [interactive ten-body guide](million/view/million.html) and the
 [Kepler-47 orbital viewer](exoplanets/kepler47/view/kepler47.html) are self-contained.
@@ -45,10 +58,11 @@ samples. The proof statements specify what holds between samples.
 | Ten bodies, [170,000](reports/external-170000.json) and [200,000](reports/external-200000.json) years | External interval validation | 21,922,591 and 25,763,427 accepted steps. A separate [crossing analysis](reports/radial-200000.json) counts 1,462 transverse exchanges of radial order between Neptune and Pluto. |
 | Ten bodies, [250 years](reports/previous-250.txt) | Lean with compiled decisions, earlier `SS9N` test | A chain from the epoch with 32,351 steps and 250 decisions. This uses the earlier tolerances and conclusion. |
 | Ten bodies, [25 years](cost/measurements/verified.json) | Lean with compiled decisions, new `SS9L` test | The stronger distance and axis statement below. A [further decision](reports/first-25-crossing.json) gives exactly one transverse exchange of Neptune and Pluto's radial order. |
+| Ten bodies, [963,496 to 963,497](reports/local-963496/) and [999,999 to 1,000,000](reports/local-999999/) | Two local Lean proofs from independent initial conditions | One year near the peak inverse norm and the final year passed with 128 and 131 steps. Neither proof connects the interval to the 1969 epoch. |
 | [Kepler-47](#kepler-47), 250 years | Lean with compiled decisions and a separate external calculation | Both stars and all three planets stay in disjoint radial shells. |
 | [HR 8799](#hr-8799), a constructed orbit | Mathematical arguments and external interval calculations | Local confinement of small spatial perturbations of a specified resonant configuration. |
 
-The two ten-body Lean runs start at the same epoch. Their lengths cannot be added.
+The 25-year and 250-year Lean runs start at the same epoch. Their lengths cannot be added.
 The external trajectory supplies candidate data for further proofs. Its interval estimates
 use their own comparison argument and initial radius. At 200,000 years the maximum
 reported deviation of a **Jacobi** semimajor axis from its initial value is about 0.6141%.
@@ -120,6 +134,7 @@ core KAM build.
 
 ## Kepler-47
 
+See the [external calculation](exoplanets/kepler47/README.md) and [Lean proof guide](formal/k47/README.md).
 Two stars A and B and planets b, d and c interact through all ten spatial pair forces.
 The [input](exoplanets/kepler47/table7.txt) consists of the 35 entries of
 [Orosz et al., Table 7](https://arxiv.org/pdf/1904.07255#page=53) at BJD 2454965.000.
@@ -149,6 +164,15 @@ years each way at $10^{-16}$. The units are 36 AU and 5.50607305577 Julian years
 The smaller box allows about 0.54 mm per position component. These external results
 concern a constructed model with fixed masses. Neither this model nor the Kepler-47
 calculation covers the observational uncertainty of a planetary system.
+
+## Notes and scope of review
+
+These technical notes are under construction. AI assisted with the writing and checks.
+The [mathematical notes](notes/README.md) are unrefereed. The statement summaries
+here were compared with the listed sources and run records. Lean checks the
+formal arguments under their [reported assumptions](#what-lean-verifies).
+The prose and external analyses have separate status. There is no claim of
+formal verification of every numbered display in a note.
 
 ## Errata and deviations
 

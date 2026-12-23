@@ -1,0 +1,20 @@
+{
+  "model": "SS9-1969",
+  "method": "8-stage direct Gauss collocation",
+  "evidence": "floating point without outward rounding",
+  "build": "448411e2d8c1fc270a3d7b169d7877a3d348b729c4b972cde3a897b788c6e115",
+  "source": "fcbbfb9d14f8f2a27056a4206f40bbb83cadf2dc15fe0fd0d1358ff7308c12c5",
+  "tests": "fbd6507511ae1406f34d5f73a6026b2f4672b9b0643cd76fe7603d4c579d63dc",
+  "years": 1000000,
+  "resets": 0,
+  "frequency": 256,
+  "nodes": 8,
+  "command": [
+    "build/million/collocation/direct",
+    "audit/resumed/million-direct/run",
+    "1000000",
+    "256",
+    "6",
+    "5"
+  ]
+}

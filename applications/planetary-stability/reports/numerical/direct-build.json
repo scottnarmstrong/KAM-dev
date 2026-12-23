@@ -1,0 +1,30 @@
+{
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O3",
+    "-march=native",
+    "-mprefer-vector-width=512",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-math-errno",
+    "-fno-associative-math",
+    "-ffp-contract=off",
+    "-Ibuild/million/collocation",
+    "million/collocation/step.cpp",
+    "-o",
+    "build/million/collocation/direct"
+  ],
+  "mpmath": "1.3.0",
+  "inputs": {
+    "million/collocation/step.cpp": "7960cf3689075ea6f9342986034f0d9761f90da19f7e383ed7a340e7e8b22c64",
+    "million/collocation/build.py": "526b0d78c9c97ae4593f583a4e4bd9b0582cc37f35e8fe9b330cec177dce96d2",
+    "build/million/collocation/direct": "56591853ee6f9c686a1ae71563329637e1e18aeb8ee4615f5b32330f07190c25",
+    "build/million/collocation/table.h": "cbdf41075a49b52b518d0418a71193331f09a56d442bc2f6f267ce3f5060250b",
+    "src/model.py": "2aaa88559be40f64a82f91190face166e4759403fc762afdfa2889826b6fd222",
+    "inputs/model.json": "806079470f76e1c59358f027b8b846d6ede6f9fb85c36b7e4c63674dcd5d5e45"
+  },
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0",
+  "original_sha256": "448411e2d8c1fc270a3d7b169d7877a3d348b729c4b972cde3a897b788c6e115"
+}

@@ -1,0 +1,37 @@
+\newtopic{A separate six-body integration}\label{sec:outer}
+
+Keep the Sun, Jupiter, Saturn, Uranus, Neptune and Pluto. Delete the four inner systems, leaving the solar mass and the five initial relative states unchanged. This defines a second initial value problem, denoted by SJSUNP-1969. No assertion about its duration transfers to SS9-1969.
+
+\paragraph{Units.} Take the length unit to be~$16$ AU and the time unit to be two Julian years. With physical coordinates~$Q_i(t)$ in AU define
+\begin{equation*}
+ \sigma=t/2\,,\qquad q_i(\sigma)=Q_i(2\sigma)/16\,,\qquad
+ \dot q_i(\sigma)=Q_i'(2\sigma)/8\,.
+\end{equation*}
+The parameter of each retained body is again~$\mu_i/1024$ because~$2^2/16^3=1/1024$. Thus~\eqref{eq:ode} applies with the reduced index set. The normal step is half a year, with scaled length~$1/4$. It may split into two quarter years, each of scaled length~$1/8$.
+
+\paragraph{The comparison.} Use~$N=15$, $K=30$ and the same two arithmetic grids. There are five solar edges and ten edges between orbiting bodies. The four groups now consist of the Sun with Jupiter, the remaining solar edges, the four pairs of Jupiter with another planet, and the six remaining pairs. All the upper bounds on sums of mass ratios, terms per row and terms per convolution from Sections~\ref{sec:local}--\ref{sec:packed} still hold if we keep the larger dimensions in those estimates. The lower distance tests and every individual arithmetic guard are unchanged. In particular, the four packed vectors per row cover all~$30$ entries. Each component of the initial state is rounded with error at most~$u$. A normalized box of radius~$\rho$ corresponds to~$16\rho$ AU in position and~$8\rho$ AU per year in velocity.
+
+With~$T$ measured in Julian years the scalar comparison now reads
+\begin{equation*}
+ C(\rho+u)+\frac{TC}{2G}\big(E+64u+(D+64Kv)R+80L^2(R)\big)\le R\,.
+\end{equation*}
+The calculation in~\file{outer/audit5.py} uses the largest recorded powers of two and the row estimate of Section~\ref{sec:variation}. When two runs meet, the entire dyadic state and matrix must agree. Take the extrema over both runs before testing the inequality for the total duration.
+
+\paragraph{Scope.} Lean verifies the comparison for an arbitrary number of planets satisfying the mass bounds, including the two changes of units. For the six-body problem take
+\begin{equation*}
+ B=2\,,\quad C=4\cdot10^8\,,\quad E=3\cdot10^{-37}\,,\quad
+ D=5\cdot10^{-17}\,,\quad R=2\cdot10^{-19}\,,\quad \rho=10^{-28}\,.
+\end{equation*}
+For~$T\le10^7$, the inequality above holds even if one uses~$K=54$. Given the local tests throughout the interval, the theorems \file{Outer.confinement} and \file{Outer.inertial} give existence, uniqueness, separation and the inertial equations in physical time. The trajectory tests use external integer and rational calculations.
+
+\newtopic{The observations for the six-body problem}\label{sec:observations}
+
+\paragraph{The regular grid.} Store the normalized positions and velocities of Neptune and Pluto every five years, including both endpoints. Use the same floors and allowances as in Section~\ref{sec:rates}. The scaled time between observations is now~$h_a=5/2$. In Sections~\ref{sec:geometric} and~\ref{sec:count} replace~$32$ by~$h_a$ and~$16$ by~$h_a/2$ in the drift estimates. Require~$h_a W<0.2$ and~$h_a\max(u_N,u_P)<1$. Use~$\Delta=h_a/2$ for the ellipse separation in Section~\ref{sec:node}. All lengths are converted to AU after taking the bounds.
+
+\paragraph{Additional observations.} On selected five-year intervals the integration also retains the nine intervening half-year samples. A floating-point estimate suggests where they may be useful. There are two selection rules in the archived executables. One looks for an endpoint where the estimated~$\cos\phi$ exceeds or equals~$-0.220$. The other also retains intervals with an estimated endpoint difference in solar radii below~$0.080$ AU in magnitude and a relative radial speed below~$0.055$ AU per year. Both rules concern data retention only. Neither enters the equations of motion or any test for accepting a step.
+
+For an angular enclosure, divide the time interval into those five-year intervals with all the extra samples and those without them. On the first set, use the two endpoints and the nine intervening values with~$h_a=1/4$. On the second set, use both endpoints with~$h_a=5/2$. Include both endpoints of every constituent interval. Enlarge the angular bounds in each set by the rates times its own~$h_a/2$, and take the hull of the resulting intervals. Intersect with the independent enclosure using only the five-year grid. Check the duration of the union by counting its constituent steps.
+
+\paragraph{Two refinements.} The radial crossing count uses the tests of Sections~\ref{sec:shallow} and~\ref{sec:radialfour}. If a needed set of nine observations is missing, the program can repeat the corresponding section and compare both checkpoints, all recorded extrema and every previously saved sample. In this case only the additional observations from a matching calculation are used.
+
+For the closest approach use Sections~\ref{sec:near} and~\ref{sec:refine}, with~$h_a=5/2$. Cover every surviving time interval by whole Julian years and retain the accepted position polynomials in those years on replay. The estimate on the final midpoint uses~$(w/4)\sup|\dot s|$ for a width~$w$ in years, since the dot denotes differentiation in~$\sigma$. Strict convexity on the hull of all surviving times again gives uniqueness.

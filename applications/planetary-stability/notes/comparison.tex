@@ -1,0 +1,16 @@
+\newtopic{A comparison over the full interval}\label{sec:global}
+
+Write~$x=(q,\dot q)$ and~$w=F_j^{-1}(x(0)-s_j)$. Suppose~$\norm w\le R$, $BR+8u\le10^{-4}$ and~$E\le10^{-4}$. Set~$z=q-X$.
+\paragraph{Existence.} The equation for~$(z,\dot z/3)$ has right-hand side~$(3b,(A(X+z)-\ddot X)/3)$ at~$(z,b)$. On the closed ball of radius~$0.001$ it is Lipschitz with constant three and has norm at most~$0.003$ by~\eqref{eq:defect} and~\eqref{eq:force}. The initial norm is at most~$10^{-4}$. Picard iteration gives a solution through time~$h$, since~$10^{-4}+0.003H<0.001$. The same estimate precludes a first exit by any competing solution. Uniqueness follows from the Lipschitz bound.
+
+\paragraph{Position.} Integrate~$\norm{\ddot z}\le 8\norm z+E$ twice. Taking the maximum over the step and moving the resulting term~$4H^2\max\norm z$ to the left gives, with~$G=1-4H^2=3/4$,
+\begin{equation}\label{eq:reach}
+ \max\norm z\le L(R)=\frac{(1+H)BR+8Hu+H^2E/2}{G}\,.
+\end{equation}
+To compare the endpoint in moving coordinates, subtract the predicted variation. The remainder~$b=z-Yw$ starts at zero with~$\norm{\dot b(0)}\le d=8u+8KvR$. By~\eqref{eq:defect} and~\eqref{eq:force}, $\norm{\ddot b}\le8\norm b+f$ with~$f=E+DR+80L^2(R)$. Hence~$\max\norm b\le(Hd+H^2f/2)/G$ and~$\norm{\dot b(h)}\le d+h(8\max\norm b+f)$. Since~$h\ge1/8$, both estimates are at most~$h(f+8d)/G$. The next coordinate vector equals~$w+F_{j+1}^{-1}(b(h),\dot b(h))$. Thus its norm increases by at most~$hC(f+8d)/G$.
+
+\paragraph{All steps.} If the initial error from the exact center is at most~$\rho$ per component, rounding the center gives~$\norm{w_0}\le C(\rho+u)$. A box of radius~$\rho$ in AU and AU per year is contained in this scaled box. Summing by elapsed time proves by induction that~$\norm{w_j}\le R$ through~$T$ years if
+\begin{equation}\label{eq:sum}
+ C(\rho+u)+32T\,\frac{C}{G}\big(E+64u+(D+64Kv)R+80L^2(R)\big)\le R\,.
+\end{equation}
+At a join the true position and velocity coincide from the two sides. Their derivatives agree by~\eqref{eq:ode}. The resulting solution is unique on the whole interval. The error at each vertex is at most~$BR$ in the scaled state variables. For~$T=125\,000$, sufficient bounds are~$B=3$, $C=8\cdot10^7$, $E=3\cdot10^{-37}$, $D=5\cdot10^{-16}$, $R=2\cdot10^{-19}$ and~$\rho=10^{-27}$. These constants also give~$L(R)<1.01\cdot10^{-18}$.

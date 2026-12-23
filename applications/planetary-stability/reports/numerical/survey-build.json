@@ -1,0 +1,27 @@
+{
+  "inputs": {
+    "million/survey.cpp": "6f2d9d13fb3474b84747037f2cbfb1df0f0e75a24a294fe54a6d25e3a49c57c6",
+    "million/survey.py": "2918e4b08f872e6baa8ef112165801516f65787d242a38d0804a22938229e115",
+    "million/geometry.hpp": "9a942da31c1e80eda419dc08047f9c99948e91a6faa78670d6f85bccef90573c",
+    "million/monitor.py": "4376be6995a44369f6c6211c0c6cf7d70c20e820634fc94076c5b8d0958a5236",
+    "build/million/monitored.cpp": "89ecaa679883280958d79dc53f33a0c3bdfa3f204856ccb2e57eee62d07330ca",
+    "build/million/monitored": "6a6879c4de880815ce18f2268f981bbd88b2e63a4ce8782a9c938514e071091e"
+  },
+  "cmd": [
+    "c++",
+    "-std=c++20",
+    "-march=native",
+    "-O3",
+    "-fno-math-errno",
+    "-ffp-contract=fast",
+    "-mprefer-vector-width=512",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "build/million/monitored.cpp",
+    "-o",
+    "build/million/monitored"
+  ],
+  "compiler": "c++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0"
+}

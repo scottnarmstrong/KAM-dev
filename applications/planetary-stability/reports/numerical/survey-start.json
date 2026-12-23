@@ -1,0 +1,29 @@
+{
+  "checkpoint": "results/to200000/t150000.bin",
+  "start": 150000,
+  "through": 1000000,
+  "frequency": 128,
+  "inverse_stride": 1,
+  "window": 1000,
+  "command": [
+    "build/million/monitored",
+    "audit/resumed/million-survey/run/start.txt",
+    "audit/resumed/million-survey/run",
+    "150000",
+    "1000000",
+    "128",
+    "1",
+    "1000"
+  ],
+  "evidence": "floating-point feasibility survey",
+  "inputs": {
+    "build/million/monitored": "6a6879c4de880815ce18f2268f981bbd88b2e63a4ce8782a9c938514e071091e",
+    "million/survey.py": "2918e4b08f872e6baa8ef112165801516f65787d242a38d0804a22938229e115",
+    "million/survey.cpp": "6f2d9d13fb3474b84747037f2cbfb1df0f0e75a24a294fe54a6d25e3a49c57c6",
+    "results/to200000/t150000.bin": "71ffd5bbbf847a0dc529a6074efdc10082e671d5f6d7ac1bd30adbb73d0f4c47",
+    "inputs/model.json": "806079470f76e1c59358f027b8b846d6ede6f9fb85c36b7e4c63674dcd5d5e45",
+    "audit/resumed/million-survey/run/start.txt": "26b5b55480e210be99f615d30a7418837ada3253d2968e36fcd155275c2eeb4d",
+    "src/model.py": "2aaa88559be40f64a82f91190face166e4759403fc762afdfa2889826b6fd222",
+    "validate/report.py": "ec453dee0a43751272102d0711d16042c797c23b76445aac1ea9a18af4843698"
+  }
+}

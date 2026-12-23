@@ -1,0 +1,54 @@
+\newtopic{Semimajor axes in Jacobi coordinates}\label{sec:jacobi}
+
+The Sun moves about the center of mass of the inner bodies. For a distant planet this motion affects the heliocentric velocity and hence the computed semimajor axis. We also measure each planet's orbit relative to that center of mass. Keep the order Mercury through Pluto even when Pluto is closer to the Sun than Neptune.
+
+Put~$m_j=\mu_j/1024$, $M_i=\sum_{j=0}^i m_j$, $w_j=m_j/M_{i-1}$ for~$j<i$, and~$q_0=0$. Define
+\begin{equation*}
+ b_i=\sum_{j<i}w_j q_j,\qquad Q_i=q_i-b_i,\qquad
+ \alpha_i^J=\frac{1}{a_i^J}=\frac2{\abs{Q_i}}-\frac{\abs{\dot Q_i}^2}{M_i}\,.
+\end{equation*}
+The parameter~$M_i$ includes the orbiting body. Write~$D_{ij}$ for a lower bound on each distance, $R_i,V_i$ for upper bounds on~$\abs{q_i},\abs{\dot q_i}$ and set~$R_0=V_0=0$. Use the estimates of Section~\ref{sec:rates}. Then
+\begin{equation*}
+ B_i=\sum_{j<i}w_jR_j,\qquad U_i=\sum_{j<i}w_jV_j,\qquad
+ l_i=D_{0i}-B_i
+\end{equation*}
+bound~$\abs{b_i},\abs{\dot b_i}$ from above and~$\abs{Q_i}$ from below. Require~$l_i>0$.
+
+\paragraph{Conversion from heliocentric elements.} By the reverse triangle inequality and the identity for the difference of two squared speeds,
+\begin{equation}\label{eq:jacdiff}
+ |\alpha_i^J-\alpha_i|
+ \le\frac{2B_i}{l_iD_{0i}}+\frac{2V_iU_i+U_i^2}{M_i}
+         +V_i^2\left(\frac1{\gamma_i}-\frac1{M_i}\right)\,.
+\end{equation}
+This estimate suffices through Jupiter. For Saturn and the three more distant systems we intersect the resulting interval with one obtained from the annual data.
+
+\paragraph{Perturbation in the new coordinates.} Write~$f(x)=x/\abs{x}^3$. By antisymmetry the internal forces among the first~$i$ bodies cancel in the equation for their center of mass. Subtracting that equation from the equation for body~$i$ gives
+\begin{align*}
+ \ddot Q_i+M_i f(Q_i)
+  &= M_i\sum_{j<i}w_j\big(f(Q_i)-f(q_i-q_j)\big)\\
+  &\quad+\sum_{k>i}m_k\left(\sum_{j<i}w_j f(q_j-q_k)-f(q_i-q_k)\right)\,.
+\end{align*}
+The left side is the perturbation of a two-body orbit with parameter~$M_i$.
+
+\newtopic{Bounds on Jacobi energy}\label{sec:jacobi2}
+
+For any nonzero vectors~$x,y$, set~$r=\abs x$, $s=\abs y$, $u=x/r$ and~$v=y/s$. The identities
+\begin{align*}
+ \abs{x-y}^2&=(r-s)^2+rs\abs{u-v}^2\,,\\
+ \abs{f(x)-f(y)}^2&=(r^{-2}-s^{-2})^2+(rs)^{-2}\abs{u-v}^2
+\end{align*}
+and the scalar mean value theorem give
+\begin{equation*}
+ \abs{f(x)-f(y)}\le \frac{2\abs{x-y}}{\min(r,s)^3}\,.
+\end{equation*}
+This works even when the segment between~$x$ and~$y$ passes through the origin. Combining it with the triangle inequality gives an upper bound on the perturbation in Section~\ref{sec:jacobi},
+\begin{align*}
+ P_i^J={}&M_i\sum_{j<i}w_j\min\left\{l_i^{-2}+D_{ij}^{-2},
+                      \frac{2(R_j+B_i)}{\min(l_i,D_{ij})^3}\right\}\\
+ &+\sum_{k>i}m_k\left(D_{ik}^{-2}+\sum_{j<i}w_jD_{jk}^{-2}\right)\,.
+\end{align*}
+Differentiating the inverse axis cancels the central force. Its variation in half a year is at most~$32(V_i+U_i)P_i^J/M_i$.
+
+\paragraph{Arithmetic.} Multiply the original gravitational parameters in~$\mathrm{km}^3/\mathrm{s}^2$ by~$10^6$ to give integer weights. Relative to the grid of the annual samples, the weighted differences defining~$Q_i,\dot Q_i$ then have the common integer denominator given by the sum of the preceding weights. The input errors cost at most~$2^{-48}$ per component after differencing. Bound the sums of squares by squaring the smallest and largest possible absolute values of each component. The bounds on~$2/\abs{Q_i}$ follow by integer square roots and directed rounding. Subtract the bounds on~$\abs{\dot Q_i}^2/M_i$ on a common grid with~$72$ fractional bits.
+
+\paragraph{Two measures of variation.} After enlargement to the continuous interval, require the lower bound on the inverse axis to be positive and invert both endpoints. Let~$[l,u]$ contain all values of the axis and let~$[l_0,u_0]$ contain its initial value. The relative change from the epoch is at most~$\max(1-l/u_0,u/l_0-1)$. The relative change between any two times is at most~$u/l-1$. The two tests appear separately in \file{validate/jacobi.py}.

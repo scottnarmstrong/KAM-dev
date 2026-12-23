@@ -1,0 +1,49 @@
+\newtopic{How much do the initial data affect the final positions?}\label{sec:gain}
+
+A high sensitivity to the starting coordinates can coexist with bounded semimajor axes. We estimate the sensitivity in a stated norm over a fixed time. These estimates give no conclusion about asymptotic Lyapunov exponents.
+
+Let~$x_0$ denote the exact epoch state in physical units. For vectors in the initial space take the maximum of the magnitudes of all positions in AU and velocities in AU per Julian year. The scaling map~$S=\operatorname{diag}(I,I/32)$ takes these values to the integration units. Let~$Q_T(x)$ be the final positions in AU after~$T$ years starting at~$x$. We bound both~$\norm{DQ_T(x_0)}$ and, for~$\rho>0$,
+\begin{equation*}
+  \frac{1}{\rho}\max_{\norm{\delta x}\le\rho}\norm{Q_T(x_0+\delta x)-Q_T(x_0)}\,.
+\end{equation*}
+The symbol~$Q$ without a subscript remains the bound on the quadratic remainder.
+
+\paragraph{The epoch inverse.} All calculations here use one continuously transported basis on the full interval. Let~$P$ be an approximate inverse of~$F_0$ with~$d=\norm{I-PF_0}<1$. Set~$c=\norm{PS}/(1-d)$. Then
+\begin{equation*}
+ \norm{F_0^{-1}S}\le c\,,\qquad \norm{F_0^{-1}S-PS}\le dc\,.
+\end{equation*}
+Use global bounds~$B,C$ for the basis and its inverse. For each initial radius~$\rho$, including zero, take a radius~$R_\rho$ satisfying
+\begin{align*}
+ \min(C,c)\rho +Cu+\Delta_\rho&\le R_\rho\,,\\
+ \Delta_\rho&=\frac{32TC}{g}
+  \big(\bar E+64u+(\bar D+64Kv)R_\rho+Q L^2(R_\rho)\big)\,.
+\end{align*}
+Here~$v$ in~$64Kv$ denotes the matrix grid spacing. The position bound~$L$ uses~$g$ in place of~$G$ and the pointwise acceleration residual. The proof of Section~\ref{sec:integral} gives~$\norm{w_{\rm end}-w_0}\le\Delta_\rho$. Applying this once to the displaced solution and once to the exact center cancels the rounding of the epoch in their initial difference.
+
+\paragraph{A row estimate.} For one position row~$f$ of the terminal matrix take~$a=fPS$. Write~$\norm{\cdot}_1$ for the sum of absolute entries in a row. The corresponding change in final position differs from~$a\,\delta x$ for an initial displacement~$\delta x$ by at most
+\begin{equation*}
+   \norm f_1\big(dc\rho+\Delta_\rho+\Delta_0\big)\,.
+\end{equation*}
+Choosing the initial displacement as~$\rho$ times the componentwise sign of~$a$ attains~$\rho\norm a_1$ in the linear term. Thus this same error bound gives both a lower and an upper enclosure of the maximum over the initial box.
+
+\newtopic{The derivative of the true flow}\label{sec:derivative}
+
+The trajectories in the box remain in a region where the vector field is smooth. Differentiating with respect to the initial data gives a linear equation along each true trajectory. The matrix~$Y$ on one step transports variations along the nominal polynomial with residual bounded as in Section~\ref{sec:integral}. It also gives an estimate along the true trajectory~$q$ if we allow for the term~$(A'(q)-A'(X))Y$.
+
+\paragraph{The change of derivative.} The second directional derivative of one pair force has Euclidean norm at most~$6\kappa/r^4$ on a unit vector by Section~\ref{sec:local}. Projection onto an arbitrary unit vector gives a symmetric scalar form. Its norm equals the maximum absolute value on unit diagonal inputs. The estimate therefore holds for two different unit vectors as well. Conversion to component norms and summation over the pairs gives~$\norm{A''}\le2Q$ in the tube. Using~$Y_b$ from Section~\ref{sec:variation}, a bound on the largest row sum of integrated residuals along the true path is
+\begin{equation*}
+   D_*=\bar D+2Q L(R_\rho)Y_b\,.
+\end{equation*}
+
+\paragraph{Transport.} Let~$b_j$ be the moving coordinates of a true variation at vertex~$j$ and~$M=\max_j\norm{b_j}$. For an initial variation of norm at most one in physical coordinates we have~$\norm{b_0}\le c$. Apply Section~\ref{sec:integral} to the difference between the true linear variation and the polynomial variation starting with~$b_j$. The two have the same initial position. The initial velocity discrepancy is at most~$8KvM$. Only the linear residual remains, so
+\begin{equation*}
+  \sum_j\norm{b_{j+1}-b_j}\le\beta M\,,\qquad
+  \beta=\frac{32TC}{g}\big(D_*+64Kv\big)\,.
+\end{equation*}
+When~$\beta<1$, this gives~$M\le c/(1-\beta)$. The position variation at every real time is bounded by~$(1+H)BM/g$, by integrating the true linear equation twice from the nearest left endpoint. In a terminal position row~$f$ the true derivative differs from~$a=fPS$ by at most
+\begin{equation*}
+   \norm f_1\left(d+\frac{\beta}{1-\beta}\right)c
+\end{equation*}
+in row norm. For velocities in AU per year multiply the row by~$32$ first.
+
+\paragraph{Finite changes.} The derivative enclosure is uniform on the chosen box. Integrating along the initial line segment gives a second bound for the finite change, with the same sign vector as in Section~\ref{sec:gain}. For the derivative at the exact epoch we use~$\rho=0$. The program~\file{validate/sensitivity.py} records both estimates, the row giving the largest lower bound, and the maximum upper bound over all rows under consideration.

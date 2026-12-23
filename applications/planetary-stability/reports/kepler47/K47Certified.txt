@@ -1,0 +1,24 @@
+module
+public import K47N.Binary
+public import K47N.BulkProof
+import K47From0To256000
+
+public section
+namespace K47Certified
+open K47 K47N
+
+theorem accepted : Verified 256000 512000 :=
+  K47From0To256000.valid.verified Bulk.correct
+
+theorem orbit (x : State 3) (box : ‖x - initial‖ ≤ 1/10^24) :
+    Stable x (256000/1024) :=
+  (K47From0To256000.valid.orbit Bulk.correct (by decide) x box).stable
+
+theorem epoch : Stable initial (256000/1024) :=
+  (K47From0To256000.valid.epoch Bulk.correct (by decide)).stable
+
+#print axioms accepted
+#print axioms orbit
+#print axioms epoch
+end K47Certified
+end

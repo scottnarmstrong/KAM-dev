@@ -40,6 +40,30 @@ def cpu_time(path):
     return round(sum(float(t) for _, t in times), 2)
 
 
+def worker_identity(leaves, join, plan_hash, rows):
+    """Check all twenty-five reports and the first 16-way join."""
+    names = [f"LongFrom{TICK*i}To{TICK*(i+1)}" for i in range(SLOT)]
+    require([leaf["name"] for leaf in leaves] == names and len(rows)==len(names),
+            "unexpected annual names")
+    previous = None
+    for i, leaf in enumerate(leaves):
+        a,b,count,stats = rows[i]
+        require(leaf["plan"] == plan_hash and not leaf["children"] and leaf["trimmed"]
+                and (a,b) == (TICK*i,TICK*(i+1)) and leaf["steps"] == count
+                and leaf["stats"] == stats and TICK<=count<=2*TICK, "annual record")
+        files = leaf["artifacts"]
+        require(previous is None or files["left.txt"] == previous, "different common endpoint")
+        previous = files["right.txt"]
+        require(leaf["bytes"]>0 and re.fullmatch("[0-9a-f]{64}",leaf["proposal"]) and
+                all(re.fullmatch("[0-9a-f]{64}",x) for x in files.values()), "witness digest")
+    require(join["name"] == f"LongFrom0To{TICK*FANOUT}" and join["plan"] == plan_hash
+            and join["children"] == names[:FANOUT] and
+            join["steps"] == sum(x["steps"] for x in leaves[:FANOUT]) and
+            join["artifacts"]["left.txt"] == leaves[0]["artifacts"]["left.txt"] and
+            join["artifacts"]["right.txt"] == leaves[FANOUT-1]["artifacts"]["right.txt"],
+            "first join children or endpoints")
+
+
 def measurements():
     env = read(DATA / "environment.json")
     engine = DATA / "engine.json"
@@ -74,6 +98,19 @@ def measurements():
     years = [(int(a), int(b), int(n), json.loads(s)) for a,b,n,s in rows if int(b)-int(a)==TICK]
     require([(a,b) for a,b,_,_ in years] == [(TICK*i, TICK*(i+1)) for i in range(SLOT)]
             and sum(n for _,_,n,_ in years) == proof["steps"], "worker coverage")
+    original = DATA / "stage00.json"
+    plan = read(original)
+    require(plan["engine"]["signature"] == proof["engine"] and
+            plan["grid"]["jobs"] == [STAGE,3125,196,13,1] and
+            plan["grid"]["start"] == 0 and plan["grid"]["stop"] == TICK*STAGE and
+            plan["grid"]["anchored"] and plan["grid"]["fanout"] == FANOUT and
+            plan["grid"]["unit"] == TICK, "wrong historical stage")
+    archive = read(BASE.parent / "reports/overlap.json")["archive"]
+    require(plan["checkpoints"] == {str(j):archive[f"results/main/t{j*SAVE}.bin"]
+                                    for j in range(STAGE//SAVE)}, "stage zero inputs")
+    leaves = read(DATA / "annual.json")
+    worker_identity(leaves,read(DATA / "join.json"),digest(original),years)
+    require(sum(x["bytes"] for x in leaves)==2300542570, "annual proposal bytes")
     ready = read(BASE.parent / "reports/external-200000.json")
     require(ready["years"] == env["checkpoint_years"] == 200000 and ready["complete"]
             and ready["production"] and ready["direction"] == "forward", "checkpoint supply")

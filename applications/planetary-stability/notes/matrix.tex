@@ -1,0 +1,66 @@
+\newtopic{The derivative of the force}\label{sec:matrix}
+
+For one displacement the exact derivative evaluated on~$X$ is
+\begin{equation*}
+ J_{*,ab}=W_*\delta_{ab}-3d_a d_b W_*/S_*\,.
+\end{equation*}
+The matrix calculation uses grid~$v$. It builds polynomials~$R_0(\xi)$, $H_a(\xi)$ and~$J_{ab}(\xi)$ through degree~$M$ by testing~$SR_0=W$, forming~$H_a=R_0d_a$ and then~$J_{ab}=W\delta_{ab}-3H_a d_b$, with truncation and rounding in each operation. Here~$R_0$ denotes a polynomial, unrelated to the radius~$R$. The coefficient guards on these three polynomials are~$512$, $256$ and~$64$ in absolute value.
+
+\paragraph{Tidal terms.} Write~$t_R,t_H,t_J$ for the bounds on~$T_M(S,R_0)$, $T_M(d_a,R_0)$ and~$T_M(d_b,H_a)$, and~$t_D$ for a bound on~$\sum_{n>M}|W_n|$. Replacing a coefficient of~$S,d$ or~$W$ by its floor on the matrix grid costs at most~$v$. Multiplying a floored input by a polynomial with coefficients bounded by~$a$ costs in total at most
+\begin{equation*}
+ I(a)=\sum_{n=0}^M\big(n+2+(n+1)a\big)v
+\end{equation*}
+through degree~$M$, including the convolution error~$(n+2)v$. The scalar equation for~$R_0$ uses a separate product with~$S_0$ and requires the computed residual to be below~$2^{-80}$ at every degree. Thus
+\begin{align*}
+ |SR_0-W|&\le e_R=(M+1)(2^{-80}+3v)+I(512)+t_R+t_D\,,\\
+ |H_a-R_0d_a|&\le e_H=I(512)+t_H\,.
+\end{align*}
+The potentially large coefficient~$1/S_*$ cancels against~$|d_a d_b|\le S_*$. Indeed
+\begin{equation*}
+ |d_a d_b(R_0-W_*/S_*)|\le |S_*R_0-W_*|
+ \le e_R+512(M+1)e_s+e_w\,.
+\end{equation*}
+With~$\abs d\le128$, the error in an entry of~$J$ is at most
+\begin{align*}
+ e_J={}&e_w+t_D+(M+1)v\\
+ &+3\big(I(256)+t_J+128e_H+e_R+512(M+1)e_s+e_w\big)\,.
+\end{align*}
+In the assembled polynomial~$\mathcal A$ for~$A'(X)$ each scalar entry has at most~$17$ weighted terms. Rounding each product costs at most~$2v$, each mass ratio at most~$u+v$, and the exact edge derivative is bounded entrywise by~$2\kappa/r^3<64$. The entrywise error is therefore at most
+\begin{equation*}
+ e_A=(1+\eta)e_{J,s}+\eta e_{J,p}+17\big(2(M+1)v+64(u+v)\big)\,.
+\end{equation*}
+
+\newtopic{The variation equation}\label{sec:variation}
+
+Let~$t_Y$ bound the sum of omitted product coefficients for one pair of entries in~$\mathcal A Y$ through the test~$T_M$. The arithmetic error in one matrix product term is bounded by
+\begin{equation*}
+ p=2\cdot2^{-78}+2\cdot2^{-89}+2^{-92}\,.
+\end{equation*}
+The power series product through degree~$M$ has~$(M+1)(M+2)/2=703$ terms for each inner index. The test on the second derivative permits~$2^{-79}$ per coefficient. Hence~$\norm{\ddot Y-\mathcal A Y}\le D_0$ with
+\begin{equation}\label{eq:d0}
+ D_0=K\big((M+1)2^{-79}+N(703p+t_Y)\big)\,.
+\end{equation}
+The sum over degrees of the maximum entry magnitude of~$Y$ is tested to be below eight. An admissible upper bound for~$\norm{\ddot Y-A'(X)Y}$ is then~$D_0+8KNe_A$.
+
+\paragraph{Thresholds.} The entries of this table are upper bounds for the base-two exponents in the tests. The last bound is common to all groups.
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Pair type & $t_s$ & $t_w$ & $t_g$ & $t_R$ & $t_D$ & $t_H$ & $t_J$ & $t_Y$\\
+\midrule
+Solar & $-132$ & $-128$ & $-128$ & $-69$ & $-69$ & $-77$ & $-69$ & $-65$\\
+Planetary & $-132$ & $-119$ & $-119$ & $-60$ & $-60$ & $-68$ & $-60$ & $-65$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitution by rational arithmetic in \file{validate/majorants.py} gives bounds below~$1.526\cdot10^{-37}$ and~$4.586\cdot10^{-16}$ in~\eqref{eq:defect}. This leaves room to use the rounded constants in Section~\ref{sec:global}.
+
+\paragraph{A sharper test.} One may instead use the largest recorded exponents and the structure of the rows. A row of blocks involves a central term, nine indirect terms, and eight pairs of opposite blocks. The matrix norm error is bounded by
+\begin{equation*}
+ a=3\big((1+\eta)e_{J,s}+2\eta e_{J,p}+25(2(M+1)v+64(u+v))\big)\,.
+\end{equation*}
+Since~$\norm{\mathcal A}\le8+a$, two integrations of~\eqref{eq:d0} give
+\begin{equation*}
+ \max\norm Y\le Y_b=\frac{(1+H)B+8HKv+H^2D_0/2}{1-H^2(8+a)/2}
+\end{equation*}
+when the denominator is positive. We can then use~$D_0+aY_b$ in~\eqref{eq:sum}. This estimate is useful for designing longer runs. Bounds measured on a shorter interval give no control on later steps.

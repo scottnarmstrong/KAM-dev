@@ -1,13 +1,28 @@
 # Why we estimate 10,000 CPU-hours for one million years
 
-**Allocation note for Zohar and anyone reproducing the estimate.** One forward million Julian
-years of the spatial ten-body Newtonian model [SS9-1969](README.md#the-ten-body-claim) comes to
-**9,967 active CPU-hours** at the measured pilot rates. A 25% contingency makes that **12,459**.
-We would budget **15,000 core-hours** with staggered reservations on comparable hardware, or
-**16,000** if 128 workers must be reserved from time zero. Measure a small run on the target
-nodes first. A second, loaded pilot projects to **12,935 active CPU-hours** or
-**17,212 allocated core-hours** including 25% contingency and reservation overhead.
-Use about **18,000** if the target nodes reproduce the slower pilot.
+**Allocation note for Zohar and anyone reproducing the estimate.** At the original
+pilot rates, one forward million Julian years of the spatial ten-body Newtonian
+model [SS9-1969](README.md#the-ten-body-claim) comes to **9,967 active CPU-hours**.
+That is the basis for the rounded **10,000**. A 25% contingency gives **12,459**.
+A [repeat of the same proof under load](#repeat-of-the-original-25-years) gave
+identical proof objects but slower timings, implying **13,341 active CPU-hours**
+or **16,676** with the same contingency.
+
+**For a cluster request**, first time the [pilot](formal/README.md#reproduce-the-three-timings)
+on a target node at the intended concurrency. With 128 proof workers, a separate
+generator, staggering and 25% contingency, the following are different scenarios
+for one calculation. Choose the row that matches the node. Do not add the rows.
+
+| Conditions | Estimated allocated core-hours | Rounded request |
+|---|---:|---:|
+| Original elapsed rates, staggered | 14,027 | 15,000 |
+| Original elapsed rates, all workers reserved immediately | 16,241 | 17,000 |
+| Repeated pilot CPU rates, dedicated busy cores, staggered | 17,935 | 18,000 |
+| Repeated pilot elapsed rates, shared processors, staggered | 22,278 | 23,000 |
+
+If the machine is unknown, make the first 50,000 years a decision point.
+The [reservation model](#from-cpu-hours-to-a-reservation) explains why the
+total charge can exceed the sum of active CPU times.
 
 The expensive measurement was a **completed 25-year Lean proof task**. A separate numerical
 test reached one million years. The full million-year Lean certificate is still open. These
@@ -21,6 +36,9 @@ From `applications/planetary-stability`, with Python 3.10+ and no packages or ne
 ```sh
 python3 -B cost/estimate.py
 python3 -B cost/test_estimate.py
+python3 -B cost/calibrate.py reference --workers 128 --margin 25
+python3 -B cost/calibrate.py read cost/rebuild --workers 128 --margin 25
+python3 -B cost/test_calibrate.py
 python3 -B cost/estimate.py --workers 128 --margin 25 --json
 python3 -B cost/estimate.py --ready 0
 python3 -B cost/estimate.py --compact-pilot --workers 128 --margin 25
@@ -33,6 +51,14 @@ identities, and the reported assumptions of both final pilot theorems. The
 counts and exercise the cases with and without saved inputs. These are inexpensive record
 checks. They do not execute the original proof. The
 [interactive calculator](million/view/million.html) also runs offline after download.
+
+To repeat the experiment, follow the [build and measurement instructions](formal/README.md#reproduce-the-three-timings).
+The [calibration tool](cost/calibrate.py) runs the proof on the target node and
+substitutes its own three measurements. For the historical schedule see
+[the actual 20 stages](cost/calendar/calendar.jsonl) and the [calendar check](cost/calendar/conditional.json).
+Run `python3 -B check.py` to compare each stage with the calculator. Its
+106,700 scheduled tasks are 40,000 proof workers and 66,700 joins. The 4.5 million
+replayed years are measured in years of C++ computation, without a second Lean check.
 
 ## Four numbers to add
 
@@ -71,7 +97,15 @@ The [assumption log](cost/measurements/assumptions.txt) has one compiled decisio
 year in each statement. A [fresh import](cost/measurements/verified.json) and a
 [compressed run](cost/measurements/compressed.json) agree on the theorem object hash.
 
-That is **33.6708 CPU-seconds per simulated year**. A million years takes 40,000 such
+To audit the unit of work, open [the stage plan](cost/measurements/stage00.json),
+[the 25 annual records](cost/measurements/annual.json) and [the first join](cost/measurements/join.json).
+Each year records a witness digest, accepted steps, resource readings, the two
+endpoint digests and the Lean files. The 25 witness lengths add to **2,300,542,570 bytes**.
+The calculator reconciles each row with the worker log, checks equality of each adjacent
+pair of endpoints and reads the first 16 children in order. The kit discards these
+large witnesses after verification. A fresh run regenerates them.
+
+The measured rate is **33.6708 CPU-seconds per simulated year**. A million years takes 40,000 such
 worker calls. The annual decisions are internal to the workers. Multiplying again by 25,
 by the number of bodies, by 45 pairs, or by 128 would count the same work twice.
 
@@ -116,9 +150,11 @@ checkpoints. Its existence saves only the first 200,000 years of serial generati
 **Every one of the million years still needs a Lean proof.** The proof and replay costs
 are unchanged if the saved inputs are unavailable. For a fresh start set `--ready 0`,
 giving 9,990.003 CPU-hours under the same generator-rate assumption. With checkpoints
-through the end, `--ready 1000000` gives 9,875.970. The Git evidence directory contains identifiers and measurements. The bulk checkpoint
-collection is stored separately. A cold start is a cost scenario. The pilot kit itself
-requires a validated initial set through at least year 150,000.
+through the end, `--ready 1000000` gives 9,875.970. A [small input collection](million/seeds/manifest.json) reproduces the pilot and selected
+late checks. The production kit requires all files through at least year 150,000. The
+[regeneration script](million/checkpoints.py) can reconstruct the collection from the
+epoch and the supplied change of frame. A cold start covers that work in the serial
+term. The Git repository excludes the bulk checkpoint collection.
 
 ## How much confidence to put in the rate
 
@@ -156,12 +192,55 @@ change with close encounters, and the time per step depends on the processor and
   [trust assumptions](README.md#what-lean-verifies). The separate
   [four-body calculation](../sjsu/native/recorded/README.md) supplies no timing input.
 
+### Repeat of the original 25 years
+
+A fresh uncompressed pilot rebuilt [the four programs](cost/rebuild/programs.json)
+on the same processor model and used the same interval. The executable hashes
+match. All 25 regenerated [witness digests, pairs of endpoints and compiled
+annual proof objects](cost/rebuild/annual.json) match the reference. The
+[final import](cost/rebuild/audit.txt) reports the same 25 compiled decisions.
+The final theorem source, assumption log and compiled object also match. The
+sparse pilot describes only 25 years in its plan, so its plan digest
+differs from [stage zero](cost/measurements/stage00.json). The script checks
+both plans separately and compares the underlying results.
+
+| Run | Worker CPU s | 250-year generator CPU s | Join CPU s | Projected CPU-hours | With 25% |
+|---|---:|---:|---:|---:|---:|
+| Original | 841.77 | 102.63 | 0.53 | 9,967 | 12,459 |
+| Rebuild under load | [1,128.23](cost/rebuild/worker.time) | [134.53](cost/rebuild/prepare.time) | [0.67](cost/rebuild/join.time) | 13,341 | 16,676 |
+
+Replace all three measured rates in the sum. For the assumed 200,000 years
+of available input the generator multiplier is
+$(4{,}500{,}000 + 800{,}000)/250 = 21{,}200$. In CPU-hours this gives
+
+```text
+(40,000 × 1,128.23 + 21,200 × 134.53 + 66,700 × 0.67) / 3,600 = 13,340.535.
+```
+
+Run `python3 -B cost/calibrate.py read cost/rebuild --workers 128 --margin 25`.
+The active CPU projection for this run is 33.8% higher than the original.
+For a continuously busy core, the repeat projects to 17,935 core-hours with
+staggered reservations and 25% contingency. The shared host ran other jobs
+during the repeat. Its elapsed times were
+1,393.69, 175.03 and 0.85 seconds respectively. With that much waiting, the
+same schedule and 25% allowance consume 22,278 billed core-hours if
+staggered and 26,192 if reserved immediately, over 203.10 hours. Use the actual node measurements
+when available. Two observations provide no statistical bound on runtime.
+
+The [index](cost/rebuild/measurement.json) retains all the original run
+records. It was supplemented after this run with the CPU model, the program
+comparison and the annual and join records from the same kit. The distributed
+measurement script captures these automatically. No child time is added to
+its enclosing timer.
+
 ## From CPU-hours to a reservation
 
 Each stage costs 493.80 proof CPU-hours including replay and joins, or **617.25 with
 25% contingency**. If the first 50,000 years of inputs are available, that stage is
 a useful stop for a decision on the balance. With 128 workers the model gives about
-5.2 hours for this proof stage. No 50,000-year Lean stage has been timed end to end.
+5.2 hours for this proof stage. For 100,000 years with the starting files ready,
+the first two stages total 987.60 CPU-hours before contingency, or 1,234.50 with
+25% added. No 50,000-year Lean stage has been timed end to end.
 
 For elapsed time, the calculator schedules tasks in order in waves of at most the worker
 count. A wave finishes after its slowest offset. Join levels run in successive waves.
@@ -184,16 +263,33 @@ delays, whole-node rounding, idle siblings, a generator needing a dedicated node
 failed work, library builds, final assembly, independent replay and data transfer can add
 cost. A scheduler may charge for allocated cores even when they are idle.
 
+### CPU time and elapsed time on a reserved core
+
+The table above models a continuously busy core. The three original timers also give
+elapsed seconds of 879.18, 108.46 and 0.56 for the worker, generator and join.
+`python3 -B cost/calibrate.py reference --workers 128 --margin 25` reports both
+calculations. Substituting these **elapsed** times into the scheduling model gives
+125.94 hours from start to finish, with a possible 17.30-hour delay before reserving
+workers. This works out to 14,027 core-hours staggered or 16,241 from time zero.
+Those figures explain the first two rounded requests at the top. They include the 25%
+allowance. Do not add them to the CPU sum. Time spent waiting for a shared processor
+can differ substantially on a dedicated node.
+
 ### How to calibrate on the target cluster
+
+The [reproduction guide](formal/README.md#reproduce-the-three-timings) gives a complete
+recipe for a **sparse pilot**. The steps below describe how to cross-check the
+historical timing on a **production kit** with every saved input. Use `benchmark`
+in the sparse kit. Production scheduling is disabled there.
+
 
 1. Pin the toolchain and engine, record CPU model, compiler flags and allocated cores, and
    limit each worker to one thread. Use a fresh output directory to avoid timing cached
    results. Run at the intended number of workers per node. Check both CPU and wall time.
-2. These commands apply inside a **freshly built pilot kit**, separate from this
-   evidence directory. Run `./run check` to find the last included year and
+2. These commands apply inside a **fresh production kit**, in its own work directory. Run `./run check` to find the last included year and
    `./run plan 0` to initialize the proof stage. Time `./run work 0 0 0`, then
    `./run work 0 1 0`. For the generator, time the first 250 years **beyond** the
-   included inputs. The measured kit ended at 150,000 and used
+   included inputs. The historical kit ended at 150,000 and used
    `./run prepare 150250`. For a fresh kit through 200,000, use
    `/usr/bin/time -v ./run prepare 200250`. An earlier target or a previously
    generated input can succeed without generating anything. Check that the new
@@ -221,10 +317,14 @@ cost. A scheduler may charge for allocated cores even when they are idle.
 
 ## What must succeed before claiming the result
 
-The [numerical surveys](reports/README.md) make a full run plausible. The inverse frame
+The [numerical surveys](million/README.md) make a full run plausible.
+Their drivers used 6,096.77 and 11,731.18 CPU-seconds. They supply no timing
+inputs to this estimate. The inverse frame
 norm peaked near 562.25 million at year 963,496.296875, below the working limit of
 649.995 million but with less than 20% spare capacity. A sampled pass cannot certify the
-unsampled real trajectory. The million-year theorem requires validated annual files
+unsampled real trajectory. Separate local Lean checks passed the [peak year](reports/local-963496/record.json)
+and the [final year](reports/local-999999/record.json). Each starts at an independently
+constructed state. The million-year theorem requires validated annual files
 covering every tick from the epoch, consistent adjacencies, the exact change of frame
 at 150,000, and a successful final composition and assumption audit. A late failure
 could require subdivision, a new frame or a new estimate. The budget excludes the

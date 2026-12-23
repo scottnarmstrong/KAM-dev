@@ -1,0 +1,48 @@
+{
+  "direct": {
+    "source": "67c6c1743fbaba48786cdafce554d14813924e991a9f8ebbdf297a9b11766e9e",
+    "files": {
+      "annual.f64": {
+        "length": 110440,
+        "sha256": "9c4d2b6df6b19f11ec6495f84b4a50f442d90058e9878d1c210d896c25ea40ca"
+      },
+      "events.f64": {
+        "length": 48,
+        "sha256": "a32a54d3322ea1a519b49fd9f334a321336186fe67f70ab5f7938fe91974bd77"
+      },
+      "extrema.f64": {
+        "length": 23840,
+        "sha256": "c88d3423edfd2c6d7e5109262b34554820227557d3765b9734614b2e31353c74"
+      },
+      "inertial.f64": {
+        "length": 1936,
+        "sha256": "2307cca3a9d802129201049e41fa7a3b5df026d799db4ca62586f46bec8f2212"
+      }
+    }
+  },
+  "survey": {
+    "source": "1a3097e68540d0b6143543eb0fc10bc4beeb54435791a9a514c9a52e4978d8c8",
+    "files": {
+      "blocks.f64": {
+        "length": 1200,
+        "sha256": "986c3654070cd12e02e268f0ee8a0199aeee2594f6963e5c9161ad2f79cbfa94"
+      },
+      "frames.f64": {
+        "length": 47536,
+        "sha256": "0eee3d73c5244ed0d9cc6ae36799ac3111aeea6568bc9d33ba970d76bb9e73a2"
+      },
+      "orbit.f64": {
+        "length": 22440,
+        "sha256": "03a328d2882f538570e30b6a3872bf28bcb14675d98da6fe0c055027e355357f"
+      },
+      "ranges.f64": {
+        "length": 20640,
+        "sha256": "7a42b6f8be33401925136624579f240fb4277b7e9618533ab0f974c305780efc"
+      },
+      "switches.f64": {
+        "length": 48,
+        "sha256": "7342871ae0e8b7987d8d7be64d00c310d2de4b7013fc7dccb4f1aa202daba86b"
+      }
+    }
+  }
+}

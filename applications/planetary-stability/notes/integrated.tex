@@ -1,0 +1,90 @@
+\newtopic{Using the integral of each residual}\label{sec:integral}
+
+A term of degree~$n$ in the scaled step variable~$\xi$ contributes only~$1/(n+1)$ times its absolute coefficient to an integrated error. This gives another optional comparison for longer times. We keep the original pointwise estimates in the local existence proof and in~\eqref{eq:reach}. For the endpoint estimate let~$\bar E$ bound the largest of the componentwise integrals of the absolute acceleration residual over~$0\le\xi\le1$. Let~$\bar D$ bound the largest row sum of integrals of absolute values of entries of the variation residual. Both integrals are in~$\xi$.
+
+\paragraph{One integration in velocity.} Use~$b=z-Yw$ as in Section~\ref{sec:global}, and set~$m=\max\norm{\dot b}$ on the step. We have~$\norm{b(t)}\le tm$ in local scaled time~$0\le t\le h$. Integrate the equation for each component of~$\dot b$ before taking the maximum. With~$g,\ell,Q$ as in Section~\ref{sec:blocks} this gives
+\begin{equation*}
+ m\le 8u+8KvR+h(\bar E+\bar D R+Q L^2(R))+\ell h^2m/2\,.
+\end{equation*}
+The left side also bounds~$\norm{b(h)}$. Thus the increment in Section~\ref{sec:blocks} works with~$\bar E,\bar D$ in place of~$E,D$, keeping~$E$ in~$L_k$. Constant values based on the suprema remain valid, and we may take the smaller of two proven upper bounds for each residual separately.
+
+\paragraph{Variation.} Let~$a,Y_b$ be as in Section~\ref{sec:variation}. The~$n+1$ products at degree~$n$ cost~$p$ in total after integration for each inner index. The omitted terms have degree at least~$M+1$. Hence
+\begin{equation}\label{eq:dint}
+ \bar D=K\left(2^{-79}\sum_{n=0}^M\frac{1}{n+1}
+       +N\left((M+1)p+\frac{t_Y}{M+2}\right)\right)+aY_b
+\end{equation}
+is sufficient. The last term uses the pointwise matrix norm. At each time every individual row sum is at most~$aY_b$, which directly bounds its integral.
+
+\paragraph{Force.} The analogous estimate for the acceleration profits from the two scalar equations for~$S$ and~$W$. In the following sections~$r$ is a lower bound for both~$\sqrt S$ and~$\sqrt{S_*}$ for the individual displacement, taken from the recorded minimum squared distance after subtracting~$10^{-30}$. Use~$k=0.04$ and~$S_0<8192<91^2$.
+
+\newtopic{A coefficient bound for the inverse cube}\label{sec:wint}
+
+For an absolutely summable power series let~$[f]$ be the sum of absolute coefficients. Put~$\lambda$ equal to the computed square of the initial inverse distance~$z$. The tests imply, with~$\delta=2^{-142}+5u$,
+\begin{equation*}
+ |S_0\lambda-1|\le\delta\,,\qquad |S_0 z^2-1|\le\delta+5S_0u\,.
+\end{equation*}
+The argument of Section~\ref{sec:radial} bounds~$|W_0-\kappa z^3|$ by~$300u$. To bound~$[W]$ put~$f=(S-S_0)/S_0$. Since~$[f]<3/4$, the binomial series gives~$[(1+f)^{-3/2}]\le8$ and~$[(1+f)^{1/2}]\le2$. For the second estimate, the sum of absolute coefficients of the nonconstant scalar series at~$x=3/4$ is~$1-\sqrt{1-x}$. Write~$\mathcal R=2SW'+3S'W$. Its coefficients satisfy~$\sum_{n\ge1}|\mathcal R_{n-1}|/n\le Z\le10^{-29}$ by Section~\ref{sec:radial}. The following identity holds for power series.
+\begin{equation*}
+ W=S^{-3/2}\left(S_0^{3/2}W_0+\frac12\int_0^\xi\!\sqrt S\,\mathcal R\right)\,.
+\end{equation*}
+In the product under the integral the denominator from integration is at least~$n$ on every term containing~$\mathcal R_{n-1}$. Therefore~$S_0[W]\le8(S_0W_0+Z)$. We may therefore bound~$S_0[W]$ by
+\begin{equation*}
+ W_b=8\big((k/r)(1+2(\delta+5\cdot8192u))+8192\cdot300u+10^{-29}\big)\,.
+\end{equation*}
+
+\paragraph{The radial recurrence.} For~$n=1,\ldots,P$, let~$b_n$ be the computed sum over~$1\le j\le n$ in the radial equation. The pointwise coefficient test gives~$|2nS_0 W_n+b_n|\le 2^{-136}+10nu$. In particular
+\begin{equation*}
+ \sum_{n=1}^P\frac{|b_n|}{n}\le F=2W_b+\sum_{n=1}^P(2^{-136}/n+10u)\,.
+\end{equation*}
+The actual recurrence first multiplies~$b_n$ by the floor of~$1/(2n)$ on the~$u$ grid and then multiplies by~$-\lambda$. The first result differs from~$b_n/(2n)$ by at most~$(|b_n|+5)u$. The second product costs another~$5u$. Consequently
+\begin{equation*}
+ \frac{|2nS_0W_n+b_n|}{n}
+ \le\underbrace{(\delta+4P(1+\delta)u)}_{\delta_1}\frac{|b_n|}{n}
+      +10(1+\delta+S_0)u\,.
+\end{equation*}
+
+\newtopic{The integrated acceleration estimate}\label{sec:eint}
+
+Put~$s_m=\min S$ on the current step. After division by~$S^{3/2}$ and multiplication by~$\abs d$, the contribution to the force error from the initial term in the radial identity is at most
+\begin{equation*}
+ I_0=1.01\big(2k(\delta/r^2+20u)+300u\cdot4\cdot91\big)\,.
+\end{equation*}
+Here~$S_0/s_m\le4$ and~$\abs d\le1.01\sqrt S$. For the integral term use the bound
+\begin{equation*}
+ \frac{1.01\sqrt{\max S}}{2s_m}\le\frac{1.6}{\sqrt{s_m}}\,.
+\end{equation*}
+Integrating once more in~$\xi$ gives weight~$1/(n(n+1))$ to~$|\mathcal R_{n-1}|$. Let
+\begin{equation*}
+ A_1=u\sum_{n=1}^P\frac{10(1+\delta)+(2+1/n)(n+3)}{n+1}\,,\qquad A_2=u\sum_{n=1}^P\frac{10}{n+1}\,.
+\end{equation*}
+The second sum is multiplied by~$S_0/\sqrt{s_m}\le182$. Combining the last section with the convolution errors and omitted terms of Section~\ref{sec:radial}, the contribution is bounded by
+\begin{equation*}
+ I_1=1.6\left(\frac{\delta_1F/2+A_1+3t_w/(P+2)}{r}+182 A_2\right)\,.
+\end{equation*}
+Here~$1/(n+1)\le1/2$ on the head and~$1/(n+1)\le1/(P+2)$ on the omitted powers. Put~$U_1=u\sum_{n=0}^P(n+3)/(n+1)$. The integrated componentwise force error for this displacement, including the replacement of~$S$ by~$S_*$ and the product by~$d$, is at most
+\begin{equation*}
+  I=I_0+I_1+\frac{0.07}{r^4}\,3\left(U_1+\frac{t_s}{P+2}\right)+U_1+\frac{t_g}{P+2}\,.
+\end{equation*}
+
+\paragraph{Assembly.} For an array of nonnegative pair bounds~$z$, let~$\mathcal S(z)$ be the largest acceleration row sum, using the coefficients~$1$ and~$c_i+u$ in place of the absolute force multipliers in~\eqref{eq:ode}. Since~$[d_a]\le128+2(P+2)$, each computed acceleration polynomial has coefficient sum at most~$A_b=(128+2(P+2))\mathcal S(W_b/r^2)+10^7u$. The last term covers the summed convolution and mass product errors. The degree~$n$ division by~$(n+1)(n+2)$ uses a floored reciprocal, one product and a shift by~$h^2$. The integrated error from these operations, after taking two derivatives, is at most
+\begin{equation*}
+ I_2=\left((P+2) A_b+(5+64)\sum_{n=0}^P(n+2)\right)u\,.
+\end{equation*}
+Thus~$\mathcal S(I)+I_2+17(5u\sum_{n=0}^P1/(n+1)+5u)$ suffices for~$\bar E$, with the option of using~$2^{-140}\sum_{n=0}^P1/(n+1)$ instead of~$I_2$.
+
+\newtopic{Changing the basis at a saved time}\label{sec:rebase}
+An initial basis chosen for a short interval can become poorly conditioned over a longer interval. It is enough to change it once at a saved vertex. The new basis need not be an exact continuation of the old one. The state and the time at the join must agree exactly.
+
+Suppose that the last basis matrix of a completed interval is~$F$ and the first matrix of its continuation is~$J$. Let~$s$ be the common saved state at this vertex and~$x$ the true state. The old coordinates~$w$ and the new coordinates~$u'$ satisfy
+\begin{equation*}
+   x-s=Fw=Ju'\,,\qquad u'=J^{-1}Fw\,.
+\end{equation*}
+Choose a rational matrix~$P_*$ with~$d=\norm{I-P_* J}<1$. We can use
+\begin{equation*}
+  \norm{u'}\le\frac{\norm{P_*F}}{1-d}\norm w\,.
+\end{equation*}
+This follows from the same geometric series as in Section~\ref{sec:packed}. A direct bound on the product can be far smaller than the product of the two norms. The matrix~$P_*$ uses a grid of spacing~$2^{-96}$ and the displayed inequality uses exact matrix products. When the basis is unchanged we carry over the same radius.
+
+\paragraph{Choice of the basis.} A separate numerical integration proposes a basis~$F_0'$ at the epoch, seeking small row sums of both the transported matrix and its inverse over a large sample of times. If~$F_0$ was used at the epoch, compute an approximate solution~$D$ of~$F_0D=F_0'$. At the desired join take~$J$ to be the rounded product~$FD$. This determines only the new initial data for the variation equation. No bound from the separate numerical integration is used in the proof. Other proposed invertible matrices can be tested by the same calculation.
+
+\paragraph{Scope of the tests.} The program~\file{validate/rebase.py} proposes the new checkpoint, and~\file{validate/stitch.py} checks the actual pair of checkpoints again. It requires identical state and time, and verifies the rounded block inequalities of Section~\ref{sec:blocks} on both sides, with the transition factor rounded upward. The optional estimate in Sections~\ref{sec:integral}--\ref{sec:eint} is implemented in~\file{validate/integrated.py}. Any use of that estimate for a later horizon without a complete integration is conditional. The Lean proof of the uniform estimate does not depend on these refinements.

@@ -1,0 +1,45 @@
+{
+  "build": "448411e2d8c1fc270a3d7b169d7877a3d348b729c4b972cde3a897b788c6e115",
+  "checks": [
+    {
+      "steps_per_year": 128,
+      "reference_iterations": 20,
+      "first_step_max": 1.0862089795378524e-29,
+      "steps": 32000,
+      "end_checkpoint": "fed8beb588aed9a441084b07625c3fddc875f1a3b99a932b1030639acc0a7c15",
+      "position_AU": 1.21373616749888e-18,
+      "speed_AU_year": 3.545472297180055e-17,
+      "iterations": 9.88565e-25,
+      "two_halves": 1.21372e-18,
+      "local": 6.19348e-29,
+      "local_halves": 2.29761e-22,
+      "reverse": 6.40356e-25,
+      "seconds": 0.854,
+      "us_per_tick": 26.6888,
+      "iteration_counts": [
+        6,
+        6
+      ]
+    },
+    {
+      "steps_per_year": 256,
+      "reference_iterations": 17,
+      "first_step_max": 7.026435892774546e-29,
+      "steps": 64000,
+      "end_checkpoint": "fed8beb588aed9a441084b07625c3fddc875f1a3b99a932b1030639acc0a7c15",
+      "position_AU": 1.905318131169922e-23,
+      "speed_AU_year": 5.985417993659703e-22,
+      "iterations": 1.80668e-24,
+      "two_halves": 1.90536e-23,
+      "local": 5.60118e-29,
+      "local_halves": 1.77928e-27,
+      "reverse": 5.17958e-25,
+      "seconds": 1.4496,
+      "us_per_tick": 22.6496,
+      "iteration_counts": [
+        6,
+        5
+      ]
+    }
+  ]
+}

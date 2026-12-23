@@ -1,0 +1,88 @@
+\newtopic{Pluto's resonant angle}\label{sec:angles}
+
+The usual argument for the~$3:2$ mean-motion resonance is
+\begin{equation*}
+ \phi=3\lambda_P-2\lambda_N-\varpi_P\pmod{2\pi}\,,
+\end{equation*}
+where~$P,N$ denote Pluto and Neptune, $\lambda$ is mean longitude and~$\varpi$ the longitude of perihelion. See \href{https://doi.org/10.3847/1538-4357/adacd9}{Malhotra and Ito, equation~(1)}. A finite-time test can exclude circulation by restricting~$\phi$ to a proper arc and can exhibit alternating excursions on either side of~$\pi$. It cannot establish libration for all time.
+
+\paragraph{A nonsingular longitude.} Identify the ecliptic plane with~$\mathbb C$. For an orbital-plane vector~$b$, rotate the normal~$\nu$ to the positive vertical axis along the shorter arc. The horizontal coordinates after rotation are
+\begin{equation*}
+ \mathcal L_\nu b=b_{xy}-\frac{\nu_{xy}b_z}{1+\nu_z}\,.
+\end{equation*}
+Indeed this map fixes the line of nodes and sends the perpendicular unit vector in the plane to the positively oriented horizontal perpendicular. Write~$Q=\mathcal L_\nu q$, $Z=\mathcal L_\nu\mathbf e$, $\beta=\sqrt{1-e^2}$ and~$u_E=(q\cdot w)\sqrt{\alpha/\gamma}$. In terms of the eccentric anomaly~$E_a$,
+\begin{equation*}
+  Z=e\,e^{\mathrm i\varpi},\quad u_E=e\sin E_a,\quad
+  \alpha Q=e^{\mathrm i\varpi}(\cos E_a-e+\mathrm i\beta\sin E_a)\,.
+\end{equation*}
+Since~$1-\beta=e^2/(1+\beta)$, the annual test uses
+\begin{equation}\label{eq:longitude}
+ e^{\mathrm i\lambda}=
+ \left(\alpha Q+Z+\frac{\mathrm iZ u_E}{1+\beta}\right)e^{-\mathrm i u_E}\,.
+\end{equation}
+This expression extends smoothly through circular or horizontal orbits. Pluto's eccentricity stays positive in the test. Its unit perihelion vector is~$Z/e$. Dividing that vector by the unit node~$(-\nu_y+\mathrm i\nu_x)/\sin i$ gives~$e^{\mathrm i\omega}$ for the argument of perihelion~$\omega$.
+
+\paragraph{Rounding angles.} The interval calculation checks~$|u_E|\le1/2$. Taylor polynomials of degrees~$14$ and~$15$ enclose cosine and sine after adding~$2^{-15}/15!$ on both sides. Products of unit vectors then give the real and imaginary parts of~$e^{\mathrm i\phi}$. A lower bound on~$\arccos x$ follows by testing~$\cos\theta\ge x$ for~$\theta\in[0,\pi]$. The code uses the degree~$24$ polynomial with error~$\theta^{25}/25!$ and rational bounds from Machin's identity~$\pi=16\arctan(1/5)-4\arctan(1/239)$. Each arctangent uses the alternating sums with~$16$ and~$17$ terms.
+
+\newtopic{Angular drift in half a year}\label{sec:gauss}
+
+The Kepler contribution to~$\dot\lambda$ is~$n=\sqrt{\gamma\alpha^3}$. Its contribution to~$\dot\varpi$ is zero. To compute the remaining derivatives, hold~$q$ fixed and differentiate in the direction~$p$ of the perturbing acceleration in velocity space. Denote this operation by~$\delta$.
+
+\paragraph{In-plane rotation.} Let~$U,V$ be the radial and positive transverse components of velocity, $S,T$ the corresponding components of~$p$. Then~$\delta U=S$ and~$\delta V=T$. In the radial and transverse basis~$\mathbf e$ has components~$(A,-B)$ with~$A=rV^2/\gamma-1$ and~$B=rUV/\gamma$. The change of that transverse basis vector at fixed position is normal to the plane. Thus the in-plane rotation rate of the apsis is
+\begin{equation*}
+ \psi=(B\,\delta A-A\,\delta B)/e^2,\qquad
+ |\psi|\le\abs{\dot{\mathbf e}}/e\,.
+\end{equation*}
+Put~$X=1-r\alpha$, $Y=rU\sqrt{\alpha/\gamma}$. These are~$e\cos E_a,e\sin E_a$. The mean anomaly~$\mathcal M=E_a-Y$ satisfies
+\begin{equation*}
+ \delta\mathcal M=\frac{X\,\delta Y-Y\,\delta X}{e^2}-\delta Y
+                 =-2r\sqrt{\alpha/\gamma}\,S-\beta\psi\,.
+\end{equation*}
+For the second equality substitute~$\delta\alpha=-2(US+VT)/\gamma$, $\delta Y=rS\sqrt{\alpha/\gamma}+Y\,\delta\alpha/(2\alpha)$, $\delta A=2rVT/\gamma$ and~$\delta B=r(VS+UT)/\gamma$. Use~$\beta=rV\sqrt{\alpha/\gamma}$ and~$e^2=1-\beta^2$. The transverse terms cancel after adding~$\beta\psi$.
+
+\paragraph{Node rotation.} Write~$\Omega$ for the node longitude. Projecting the rotation about the ecliptic pole onto~$\nu$ gives~$\psi=\dot\omega+\cos i\,\dot\Omega$. The vector~$\nu$ has horizontal length~$\sin i$, so~$|\dot\Omega|\sin i\le\abs{\dot\nu}$. Put~$b=(1-\cos i)\dot\Omega$. Then
+\begin{align*}
+ \dot\varpi&=\psi+b,\qquad |b|\le\frac{\sin i}{1+\cos i}\abs{\dot\nu}\,,\\
+ \dot\lambda-n&=-2r\sqrt{\alpha/\gamma}\,S+(1-\beta)\psi+b\,.
+\end{align*}
+Bound~$|(1-\beta)\psi|$ by~$e\abs{\dot{\mathbf e}}/(1+\beta)$. This estimate remains valid at~$e=0$ or~$\sin i=0$ by continuity of~\eqref{eq:longitude} and its derivative, taking limits from the nonsingular elements. For Pluto use~$3\dot\lambda-\dot\varpi-3n$ directly. Its coefficient of~$\psi$ is~$2-3\beta$, of modulus at most one since~$\beta>2/3$, and the node term is~$2b$.
+
+\newtopic{Finite excursions and conjunctions}\label{sec:geometric}
+
+For the resonance test, enclose~$3n_P-2n_N$ using the two semimajor axis intervals. Add the absolute perturbation bounds of Section~\ref{sec:gauss}, using the rates of Section~\ref{sec:rates}. The nearest annual vertex is at most~$16$ scaled time units away. Subtract~$16\max|\dot\phi|$ from the annual lower bound on~$\arccos(\cos\phi)$. A positive result~$m$ confines a continuous choice of~$\phi$ to~$[m,2\pi-m]$. Within this arc, alternating witnesses for~$\sin\phi>7/8$ and~$\sin\phi<-7/8$ exhibit swings more than~$60^\circ$ to either side of~$180^\circ$. Each change of side forces a crossing of~$180^\circ$. This gives a lower bound on the number of such crossings.
+
+For Pluto, subtract~$16\max\abs{\dot\nu}$ from the annual lower bound on~$\sin i$. When the result is positive, use it to bound~$|\dot\Omega|$. Then~$|\dot\omega|\le|\psi|+|\dot\Omega|$. Annual values of~$\sin\omega$ are tested positive. Enlarge the annual interval for~$\omega$ from its cosine by the half-year drift and require the enlarged interval to stay in~$(0,\pi)$.
+
+\paragraph{Geometric longitude.} A different test uses the polar angle~$\theta$ of~$q_{xy}$ as seen from the Sun. Write~$\Theta=\theta_P-\theta_N$ and~$d=r_P-r_N$. The individual rates satisfy
+\begin{equation*}
+ |\dot r|\le\frac{\gamma e}{\abs\ell},\qquad
+ |\dot q_z|\le\abs w\sin i,\qquad
+ 0<\dot\theta=\frac{\ell_z}{\abs{q_{xy}}^2}\le\frac{\abs w}{r\cos i}\,.
+\end{equation*}
+The first bound follows from the transverse eccentricity component~$-B$ in Section~\ref{sec:gauss}. Let~$V_d$ be the sum of the bounds on radial speed. Enclose each angular rate by~$[l_i,u_i]$ using the bounds on~$\abs\ell\cos i/r^2$ from below and~$\abs w/(r\cos i)$ from above. Then~$|\dot\Theta|\le W=\max(u_P-l_N,u_N-l_P)$. At any time with~$|\Theta|\le\theta_0$ modulo~$2\pi$, the nearest annual sample must satisfy
+\begin{equation*}
+ \cos\Theta_{\rm annual}\ge1-\tfrac12(\theta_0+16W)^2\,.
+\end{equation*}
+Among these candidates take the minimum annual~$d$ and subtract~$16V_d$. This gives a lower bound throughout the sector. The analogous estimate for~$r_P$ gives a lower bound~$r_*$ there. At an alignment the relative rate satisfies
+\begin{equation*}
+ \dot\Theta\le
+ \frac{\max\abs{\ell_P}}{(r_*\min\cos i_P)^2}
+ -\frac{\min\abs{\ell_N}\min\cos i_N}{(\max r_N)^2}\,.
+\end{equation*}
+The minima and maxima on the right can all be replaced by outward bounds.
+
+\newtopic{Counting alignments and changes of radial order}\label{sec:count}
+
+The conjunction test requires the upper bound on~$\dot\Theta$ at every zero modulo~$2\pi$ to be strictly negative. It also requires~$32W<0.2$ and~$32\max(u_N,u_P)<1$ in radians. If a conjunction occurs in an annual interval, both endpoint cosines must exceed~$1/2$. Any zero is a transverse crossing from positive to negative sine. There cannot be two such crossings in one year. Indeed, the angular variation precludes reaching any other multiple of~$\pi$, and two downward crossings would require an intervening zero without strictly negative derivative. Conversely, if both endpoint cosines exceed~$1/2$ and the sines have opposite signs, the intermediate value theorem and the variation bound give a conjunction. Interval signs must be definite at any possible endpoint alignment. These tests give an exact count.
+
+\paragraph{Radial order.} Whenever~$d\le0$, the nearest annual value is at most~$16V_d$. Restrict attention to all samples that may satisfy this inequality. The largest enclosed cosine on this set gives a lower bound on~$|\Theta|$ modulo~$2\pi$ after subtracting~$16W$ from the corresponding angle. For the height of Pluto above the ecliptic and the difference in the two heights, subtract the respective half-year changes from their smallest values at the same candidate samples.
+
+Each pair of opposite annual signs of~$d$ gives at least one reversal. To exclude other roots, differentiate~$r$ twice. Using the transverse speed~$\abs\ell/r$ gives
+\begin{equation*}
+ \ddot r=\frac{\gamma}{r^2}\left(\frac{\abs\ell^2}{\gamma r}-1\right)
+          +\frac{q\cdot p}{r},\qquad
+ |\ddot r|\le\frac{\gamma e}{r^2}+P\,.
+\end{equation*}
+Here~$\abs\ell^2/(\gamma r)-1$ is the radial component of~$\mathbf e$. Let~$D_2$ bound~$|\ddot d|$ by summing the two estimates. If~$|\dot d|>32D_2$ at either endpoint, the entire interval is strictly monotone. Otherwise the deviation of~$d$ from its chord is at most~$32^2D_2/8$, by applying convexity to~$\pm d+D_2\tau^2/2$. Equal endpoint signs with both magnitudes larger than this bound exclude a reversal. Section~\ref{sec:shallow} gives additional tests for shallow passages. We report an exact count only when no undecided intervals remain.
+
+\paragraph{Interpretation.} The projected alignment count uses geometric heliocentric positions. The resonance test uses osculating mean longitudes. Neither count describes a conjunction as observed from Earth. The radial-order test compares distances to the Sun. A radial-order reversal is compatible with a large mutual separation.

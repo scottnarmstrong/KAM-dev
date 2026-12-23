@@ -1,0 +1,193 @@
+\input{style}
+\newcommand{\shorttitle}{Kepler-47 \enspace / \enspace A five-body initial value problem}
+\hypersetup{pdftitle={Five separated orbits in the Kepler-47 model}}
+\newcommand{\AU}{\mathrm{AU}}
+\newcommand{\astar}{\mathrm A}
+\newcommand{\bstar}{\mathrm B}
+\newcommand{\cm}{\mathrm{cm}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Five separated orbits in the Kepler-47 model\par}
+\smallskip
+{\large A spatial calculation for a binary with three planets\par}
+\end{center}
+\section{How far apart are the orbits?}\label{sec:claim}
+
+A planet that passes in front of one of the stars can appear very close to it. In space the situation is different. In the following initial value problem even the \emph{complete} instantaneous Kepler ellipses of the five bodies occupy disjoint spherical shells about the stellar centre of mass.
+
+Use the five masses, positions and velocities printed in
+\href{https://arxiv.org/pdf/1904.07255\#page=53}{Orosz et al.\ (2019), Table~7}, at BJD~2454965.000. Treat these decimals as exact. Use Newton's law for point masses with all ten interactions. Subtract the position and velocity of star~A and use the units
+\begin{equation*}
+ \ell=\tfrac14\,\AU,\qquad
+ \sigma=\tfrac{1461}{1024}\ \text{days}=\tfrac1{256}\ \text{Julian year}.
+\end{equation*}
+Take the initial box of radius~$10^{-23}$ in each of the $24$ relative coordinates in units of~$\ell$ and~$\ell/\sigma$, keeping the masses fixed.
+
+\begin{prop}\label{prop:claim}
+For every initial state in this box, the solution exists and is unique through $250$ Julian years. At every date, the radii, semimajor axes~$a$, eccentricities~$e$ and inclinations~$i$ satisfy the bounds below. The last column gives the exact numbers of crossings of a fixed ray in projection.
+\end{prop}
+\begin{center}
+\small
+\begin{tabular}{@{}cllrrr@{}}
+\toprule
+Body & Radius in AU & $a$ in AU & $e$ below & $i$ below & Crossings\\
+\midrule
+B & $0.0788771$--$0.0839835$ & $0.08144241$--$0.08144250$ & $0.028774$ & $0.387^\circ$ & $12\,259$\\
+b & $0.2787457$--$0.2878326$ & $0.2845062$--$0.2888515$ & $0.034207$ & $0.557^\circ$ & $1\,902$\\
+d & $0.6794886$--$0.7159731$ & $0.6988778$--$0.6994455$ & $0.028435$ & $1.549^\circ$ & $490$\\
+c & $0.9196475$--$1.0063696$ & $0.9634927$--$0.9643906$ & $0.046196$ & $1.872^\circ$ & $302$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first row describes B relative to A. The other rows use the moving centre of mass of the two stars. The reference plane has coordinates~$(x,z)$ in the published frame and the ray is its positive $x$ axis. Both stars stay inside $0.062$~AU of their centre. The distance from either star to any planet exceeds $0.215$~AU. The distance between any two planets exceeds $0.2056$~AU.
+
+We prove the proposition by enclosing the continuous motion and then its observables. Section~\ref{sec:ellipse} gives the bounds on the full ellipses. All claims concern this Newtonian problem. The initial box is much smaller than the uncertainty in a fit to observations. The \href{https://arxiv.org/pdf/1904.07255\#page=22}{numerical stability study in the discovery paper} provides useful context for a different choice of parameters.
+
+\newtopic{The equations and the moving basis}\label{sec:ode}
+For each body $i$ of mass $m_i$ in solar masses put
+\begin{equation*}
+ \mu_i=k^2m_i\sigma^2/\ell^3,\qquad
+ k=0.01720209895,\qquad \kappa=\mu_{\astar},\qquad c_i=m_i/m_{\astar},
+\end{equation*}
+where the numerical values of $\sigma,\ell$ are in days and AU. We use the Gaussian constant of \href{https://arxiv.org/pdf/1904.07255\#page=13}{Orosz et al., p.~13}. Rotate the coordinates to $(x,z,-y)$ and write $q_i$ for the position of $i$ relative to A. Indices run over $\bstar,b,d,c$. In the scaled time~$\tau$, with $g(d)=\kappa d/|d|^3$, we have
+\begin{equation}\label{eq:ode}
+ \ddot q_i=A_i(q)=-g(q_i)-\sum_jc_jg(q_j)-\sum_{j\ne i}c_jg(q_i-q_j).
+\end{equation}
+The common sum subtracts the acceleration of~A. Put the system centre of mass at rest at the origin. Then $r_{\astar}=-\sum_j c_jq_j/(1+\sum_jc_j)$ and $r_i=r_{\astar}+q_i$ solve the inertial equations by antisymmetry of the pair forces. Translation and a common constant velocity recover any prescribed initial centre of mass and momentum.
+
+\paragraph{Force bounds.}
+Use component maxima and maximum absolute row sums for $\norm{\cdot}$, and Euclidean length for $|\cdot|$. Here $\kappa<0.04$ and $\sum c_j<\eta=0.36$. We distinguish the four pairs containing A from the six other pairs. The squared separations along a proposed polynomial are at least $0.092$ and $0.263$, respectively. In a box of radius $0.001$ about it the lengths are therefore at least $r_1=0.30$ and $r_2=0.50$. The losses in length are at most $0.002$ and $0.004$.
+
+For a unit vector $b$, put $n=d/|d|$ and $w=n\cdot b$. The Euclidean operator norm of $g'(d)$ is $2\kappa/|d|^3$, and
+\begin{equation*}
+ |g''(d)[b,b]|=\frac{\kappa}{|d|^4}|(15w^2-3)n-6wb|
+ \le\frac{6\kappa}{|d|^4}.
+\end{equation*}
+The squared factor is $45w^4-18w^2+9\le36$. Passing to component maxima, the difference of two inputs costs a factor two. Thus on this box
+\begin{align*}
+ \norm{A'}&\le\tfrac72(0.04)\big((1+\eta)/r_1^3+2\eta/r_2^3\big)<8,\\
+ \norm{A(q+z)-A(q)-A'(q)z}
+ &\le9(0.04)\big((1+\eta)/r_1^4+4\eta/r_2^4\big)\norm z^2
+ <80\norm z^2
+\end{align*}
+for nonzero $z$ with both endpoints in the box.
+
+\paragraph{Stored data.}
+At each vertex we use a state $s_j$ and a $24\times24$ matrix $F_j$ on grids $u=2^{-160}$ and $v=2^{-96}$, respectively. We round the initial state within $u$. Put $B=\max_j\norm{F_j}$ and $C=\max_j\norm{F_j^{-1}}$. The variable to be bounded at each vertex is $w_j=F_j^{-1}((q,\dot q)-s_j)$. We allow $w_j$ to vary even when $F_j$ is a good approximation to a fundamental matrix.
+
+\newtopic{The polynomial tests and the time bound}\label{sec:time}
+Set $K=24$, $N=12$, $H=1/4$ and $G=1-4H^2=3/4$. Each tick of $1/1024$ Julian year uses one step of length $H$ or two of length $H/2$ in~$\tau$. On a step of length $h$ the program constructs position polynomials $X$ and $Y$, of sizes $N$ and $N\times K$, with degrees at most $68$ and $38$. Their position rows start at the stored ones. The initial errors in the velocity rows are bounded by $8u$ and $8Kv$. At the right endpoint the polynomials and their derivatives give the next stored state and matrix exactly.
+
+\paragraph{Arithmetic.}
+Use the tests in Sections~4--9 of the companion note \file{validation.pdf} with the following changes. For the two groups of pairs require the constant coefficient of the squared distance polynomial minus the sum of magnitudes of its other coefficients to exceed $0.093$ and $0.264$, respectively. The sum is below three quarters of the constant coefficient. The error in the square, including the omitted products, is below $10^{-32}$. Thus use the floors $0.092,0.263$ in the reciprocal estimates and the radii of Section~\ref{sec:ode}. Since $0.04^2<64/32^3$, the initial inverse-cube weight is below eight. We have $0.04/r_1^2<5$ and $2(0.04)/r_1^3<64$.
+
+In the formulas for force and derivative, the weighted terms now number at most seven per entry. Use $\eta=0.36$, $N=12$ and $K=24$ in the sums, keeping the degree limits and arithmetic spacings. In particular, if $e_A$ bounds the error in one entry of the derivative and $D_0$ measures the residual against its polynomial approximation, use $D_0+8KNe_A$ for the variation residual. The integer range tests with larger dimensions still apply. For the proposed inverse $P_j$ we use $\norm{F_j^{-1}}\le\norm{P_j}/(1-d_j)$ with $d_j\ge\norm{I-P_j F_j}$ and $d_j<1$, restoring the effect of floors in the product and in the recorded norms.
+
+\paragraph{Values from the run.}
+The formulas in \file{proof.py} act on the extrema and tail exponents recorded in \file{results/250/run/run.log}. There are $250$ consecutive yearly blocks containing $256\,000$ full steps. Upward bounds for the whole interval are
+\begin{align*}
+ B&\le2.35,\qquad C\le1.16\cdot10^7,\qquad \max_j d_j<1.74\cdot10^{-8},\\
+ \norm{\ddot X-A(X)}&\le E=6.4\cdot10^{-39},\\
+ \norm{\ddot Y-A'(X)Y}&\le D=8.8\cdot10^{-18}.
+\end{align*}
+No condition on the numerical search for $F_0$ is needed after these tests.
+
+\paragraph{Existence on one step.}
+Suppose $\norm{w_j}\le R=1.5\cdot10^{-16}$. Write $z=q-X$ and use the state $(z,\dot z/3)$. On the ball of radius $0.001$ the right-hand side has norm at most $0.003$ and Lipschitz constant at most three. The initial norm is below $10^{-4}$. The integral map preserves the ball and contracts by at most $3H$. This gives a unique solution throughout the step.
+
+\newtopic{Propagation and the orbital quantities}\label{sec:observables}
+Two integrations of $\norm{\ddot z}\le8\norm z+E$ give
+\begin{align*}
+ \max\norm z&\le L=\frac{(1+H)BR+8Hu+H^2E/2}{G}<5.876\cdot10^{-16},\\
+ \max\norm{\dot z}&\le BR+8u+H(8L+E)<1.528\cdot10^{-15}.
+\end{align*}
+For $b=z-Yw_j$ we have $b(0)=0$, $\norm{\dot b(0)}\le d=8u+8KvR$ and $\norm{\ddot b}\le8\norm b+f$ with $f=E+DR+80L^2$. Thus $\max\norm b\le(hd+h^2 f/2)/G$ and $\norm{\dot b(h)}\le d+h(8\max\norm b+f)$. Since $1/8\le h\le1/4$, both right endpoint errors are bounded by $h(8d+f)/G$. Multiplying by the inverse of $F_{j+1}$ bounds the change in $w_j$. At $\rho=10^{-23}$ and $T=256\cdot250$, the comparison reads
+\begin{equation}\label{eq:cost}
+ C(\rho+u)+\frac{TC}{G}\left(E+64u+(D+64Kv)R+80L^2\right)<0.956 R.
+\end{equation}
+The left side bounds the initial error and the sum of all increments, so induction gives $\norm{w_j}\le R$. Uniqueness on the collision-free domain joins the solutions through $250$ years.
+
+\paragraph{Uniform polynomial enclosures.}
+For each scalar observable the program \file{bands.hpp} uses a degree-ten polynomial in $\xi=\tau_{\rm local}/h\in[0,1]$ and a uniform remainder. Put $\delta=2^{-50}$. An array $(a_0,\dots,a_{10},e_a)$ represents $\delta\sum a_j\xi^j$ with error at most $\delta e_a$. For positions and velocities, floor to the matrix grid before differentiation and then floor each output coefficient to the new grid. Add one unit per coefficient and the sum of the magnitudes of all discarded coefficients. The remaining error is covered by $16$ units since
+\begin{equation*}
+ 10^{-14}+69\cdot8\cdot68v<16\delta.
+\end{equation*}
+This covers both the true motion and the first flooring in the differentiated polynomial. For sums or differences add the two error bounds.
+
+For products write $A=\sum|a_i|+e_a$, $B'=\sum|b_i|+e_b$. Each retained coefficient is the floor of $\delta\sum_{i+j=n}a_ib_j$. A sufficient remainder in grid units is
+\begin{equation*}
+ \left\lfloor\delta\left(Ae_b+(B'-e_b)e_a+\sum_{i+j>10}|a_i b_j|\right)\right\rfloor+12.
+\end{equation*}
+The allowance covers eleven floors and the rounding of the omitted part. Sizes before multiplication are checked below $2^{61}$. The absolute sums in the products, including the omitted terms and remainders, are bounded by $AB'<2^{122}$. Signed $128$-bit accumulators suffice. Each stored coefficient and remainder is checked again after scaling.
+
+\newtopic{The five osculating ellipses}\label{sec:ellipse}
+
+Set $\alpha=m_{\bstar}/(m_{\astar}+m_{\bstar})$. Use $(p,v_p)=(q_{\bstar},\dot q_{\bstar})$ for the binary. For a planet $j$ subtract $\alpha(q_{\bstar},\dot q_{\bstar})$ from $(q_j,\dot q_j)$. Use the Kepler parameter $\gamma=\mu_{\astar}+\mu_{\bstar}$ for the binary and add $\mu_j$ for planet~$j$. In the grid arithmetic allow one unit for each of $\alpha$ and $1/\gamma$.
+
+\paragraph{Radius and energy.}
+Form $S=p\cdot p$ and $V=v_p\cdot v_p$. Check $S\ge1/16$ and take a proposed positive polynomial $r$ for the reciprocal radius. Its error follows directly from
+\begin{equation*}
+ |r-1/\sqrt S|=\frac{|Sr^2-1|}{\sqrt S(1+\sqrt S r)}
+ \le4|Sr^2-1|.
+\end{equation*}
+In particular the proposal method may use floating point. Form $h_p=p\times v_p$ and check $I=2/\sqrt S-V/\gamma>0$ and $h_{p,3}>0$ on the entire step. The osculating Kepler formulas give
+\begin{equation*}
+ a=\ell/I,\qquad e^2=1-|h_p|^2 I/\gamma,\qquad
+ \tan i=\frac{\sqrt{h_{p,1}^2+h_{p,2}^2}}{h_{p,3}}.
+\end{equation*}
+For the upper inclination in degrees use $57.30\tan i$. The annual extrema of these polynomial bounds give the table in Section~\ref{sec:claim}. For the ten actual pair separations the program also records squared distances along $X$ on the grid $2^{-48}$. Restore one unit at the upper end and allow $2\cdot10^{-11}$ on both sides. Indeed the polynomial displacement has length at most~$128$ and the error in that vector is at most~$4\cdot10^{-14}$.
+
+\paragraph{Arbitrary phases.}
+At any date each complete ellipse lies between $a(1-e)$ and $a(1+e)$ about its focus. For A and B multiply the relative binary ellipse by $-\alpha$ and $1-\alpha$, respectively. Place the common stellar centre at the origin when comparing different dates. The exact bounds in \file{results/ellipses250/exact.json} imply the following radial ranges in AU.
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Body & A & B & b & d & c\\
+\midrule
+Lower & $0.0208$ & $0.0582$ & $0.2747$ & $0.6790$ & $0.9189$\\
+Upper & $0.0221$ & $0.0618$ & $0.2988$ & $0.7194$ & $1.0090$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Using the unrounded endpoints, the reverse triangle inequality separates every point on the ellipse of d from every point on that of c by more than $0.1996$~AU. This comparison allows independent choices of dates and anomalies. Changing phases in the initial value problem would require a new dynamical calculation.
+
+\newtopic{Counting the crossings and checking the proof}\label{sec:checks}
+Let $(X_1,X_2)$ be the first two components of $p$ in the rotated axes. Positivity of $h_{p,3}$ implies that the projection never reaches the origin and its continuously lifted polar angle satisfies
+\begin{equation*}
+ \dot\theta=\frac{h_{p,3}}{X_1^2+X_2^2}>0.
+\end{equation*}
+At every step a strict sign for at least one of $X_1,X_2$ holds on the closed interval. Hence the projection lies in an open coordinate half-plane and the change in angle is less than $\pi$. The program also checks strict signs for $X_2$ at both ends using just the remainder at the specified endpoint. A crossing of the positive first axis occurs exactly when $X_2$ changes from negative to positive. In that case $X_1>0$ throughout the step, which the program checks separately. At the crossing, $\dot X_2=h_{p,3}/X_1>0$. Thus the counts in Section~\ref{sec:claim} include every crossing, each one transverse. This finishes the proof of Proposition~\ref{prop:claim}.
+
+\paragraph{Reproduction.}
+The directory \file{exoplanets/kepler47} contains the input table, the exact conversion, the source of the integrated tests and hashes for every yearly state and matrix. Use \file{reproduce.py} to regenerate the files. As a check on the units and body order, the initial Jacobi elements agree with \href{https://arxiv.org/pdf/1904.07255\#page=54}{Orosz et al., Table~8}, to $2\cdot10^{-13}$ for the axes in AU, the eccentricities and the inclinations in degrees. The elements in Section~\ref{sec:claim} use different origins and axes.
+
+The program \file{report.py} checks the logged estimates using rational arithmetic. The program \file{ellipse_bounds.py} checks the printed bounds, including~\eqref{eq:cost}. To repeat the arithmetic inside every step use \file{replay.py} with the option \texttt{-{}-all}. It regenerates the data from successive saved endpoints, checks all yearly extrema and counts, and compares the endpoint bytes including all $24$ columns of the frame.
+
+\paragraph{A separate result in Lean.}
+In \file{formal/k47} a second calculation tests polynomial data proposed by C++ and Rust. Compiled Lean checks the constraints on these data and the interval lengths. A theorem joins the resulting implications at identical states and matrices. The function \file{K47N.Stable} specifies existence and uniqueness in the inertial equations, zero system centre of mass and momentum, and continuous separation. Here the initial radius is $10^{-24}$ in quarter AU and quarter AU per Julian year. The stellar separation is between $0.077$ and $0.086$~AU. The three planetary radii from the stellar centre in AU lie in $(0.22,0.34)$, $(0.62,0.78)$ and $(0.86,1.07)$.
+
+The joined proof covers $250$ Julian years. See \file{formal/k47/README.md} for the statements and compiler assumptions. The finer estimates and orbital elements of Proposition~\ref{prop:claim} use the external arithmetic described above. Section~\ref{sec:lean} explains the separate proof of section counts.
+\newtopic{How Lean counts a section}\label{sec:lean}
+
+The formal calculation can also count crossings along a checked path. It reads only the stored states at the two ends of each step for this purpose. This gives another way to check the counts, using force bounds on the exact solution and no polynomial approximations to the observables.
+
+\paragraph{Projected acceleration.}
+Work in $\ell,\sigma$ as in Section~\ref{sec:ode}. For the binary take $q_{\bstar}$. For a planet take $q_j-\alpha q_{\bstar}$. Write $(X,Y,U,V)$ for the first two components of the chosen position and velocity. The Lean separation inequalities give $|q_{\bstar}|>0.31$, $|q_j|>1$ for planets and $|q_i-q_j|>0.79$ for distinct nonprimary bodies. The two sums in~\eqref{eq:ode} together have norm at most
+\begin{equation*}
+ 0.36\left(\frac{0.04}{0.31^2}+\frac{0.04}{0.79^2}\right)<0.174.
+\end{equation*}
+Adding the direct term gives an acceleration bound of $0.6$ for B. For each planet the corresponding bound relative to the stellar centre is $0.04+0.174+0.27\cdot0.6<0.4$. Write $A_*=0.6$ or $0.4$, respectively.
+
+\paragraph{Positive angular momentum.}
+Write $(x,y,u,v)$ for the corresponding stored quantities at a vertex. The tracking bound there, including the subtraction of the stellar centre, is at most $10^{-12}$ per component. The integer tests require $|u|,|v|<0.41$. Throughout the step the true speeds in either coordinate are at most $0.58$. At a date within $1/8$ of that vertex the position discrepancies are at most $0.073$ and the velocity discrepancies are at most $\delta_*=A_*/8+0.001$. The integer test
+\begin{equation*}
+ xv-yu > \delta_*(|x|+|y|)+0.085
+\end{equation*}
+then implies $XV-YU>0$ since $2\cdot0.073\cdot0.58<0.085$. Testing both ends covers the whole step.
+
+\paragraph{Transversality.}
+Require $|y|>10^{-10}$ at each vertex. The sign of the true height there is therefore known. During a step the projected position stays within $0.15$ per component of its stored left value. If $|y|>0.15$ or $x<-0.15$ at the left endpoint, the step misses the ray. In every remaining case the program requires $x>0.15$ and $v>0.160$ for B or $v>0.101$ for a planet. Since $A_*h+10^{-12}$ is strictly below these respective speed thresholds, the true height increases strictly throughout the step and $X>0$. A crossing occurs exactly when its endpoint signs go from negative to positive.
+
+The file \file{Turn/Crossings.lean} proves that the finite set so counted is the full set of crossing dates. The file \file{Turn/Result.lean} places the counts and the five radial bounds on the same unique trajectory. The first Julian year gives $49,7,2,1$ crossings in the order $\bstar,b,d,c$. See \file{formal/k47/README.md} for the joined calculations and the audit of the native decisions.
+\end{document}

@@ -1,0 +1,54 @@
+\newtopic{Locating the closest passage}\label{sec:near}
+
+Take~$d=q_P-q_N$ and~$s=\abs d^2$. To locate the global minimum of~$s$ we first exclude most years by interpolation. We then repeat the integration on the remaining sections and retain the position polynomials for those years.
+
+\paragraph{Derivatives.} Continue to use the notation of Section~\ref{sec:jacobi}. With~$d_{ij}=q_i-q_j$, the relative acceleration is
+\begin{equation*}
+ \ddot d_{ij}=-(m_i+m_j)f(d_{ij})-
+    \sum_{k\ne i,j}m_k\big(f(d_{ik})-f(d_{jk})\big)\,.
+\end{equation*}
+In particular the common acceleration of the Sun cancels. Set~$V_{ij}=V_i+V_j$ and
+\begin{equation*}
+ A_{ij}=\frac{m_i+m_j}{D_{ij}^2}
+       +\sum_{k\ne i,j} m_k\left(D_{ik}^{-2}+D_{jk}^{-2}\right)\,.
+\end{equation*}
+These bound the relative speed and acceleration. By Section~\ref{sec:local}, the first and second time derivatives of~$f(d_{ij})$ are bounded by
+\begin{equation*}
+ \frac{2V_{ij}}{D_{ij}^3},\qquad
+ \frac{2A_{ij}}{D_{ij}^3}+\frac{6V_{ij}^2}{D_{ij}^4}\,.
+\end{equation*}
+Sum these bounds with the absolute weights in the relative acceleration formula for Pluto and Neptune to obtain~$J,S$ bounding~$\abs{d^{(3)}},\abs{d^{(4)}}$. Let~$D,V,A$ bound~$\abs d,\abs{\dot d},\abs{\ddot d}$. Differentiation gives
+\begin{equation*}
+ |\ddot s|\le L_2=2(V^2+DA),\qquad
+ |s^{(4)}|\le L_4=6A^2+8VJ+2DS\,.
+\end{equation*}
+
+\paragraph{Annual interpolation.} With~$h_a=32$, linear interpolation between annual values of~$s$ costs at most~$L_2h_a^2/8$. Discard each year whose lower bound exceeds the smallest annual upper bound. On the surviving intervals interpolate~$s,\dot s$ at both ends by a cubic~$p$. At local time~$t$ its error is bounded by
+\begin{equation*}
+ |s(t)-p(t)|\le \frac{L_4}{24}t^2(h_a-t)^2\le\frac{L_4 h_a^4}{384}\,.
+\end{equation*}
+Indeed subtract a multiple of~$u^2(h_a-u)^2$ from~$s(u)-p(u)$ to make it vanish at~$u=t$. Rolle's theorem with the double zeros at the endpoints gives the estimate.
+
+\newtopic{Refinement on the surviving intervals}\label{sec:refine}
+
+In the Bernstein basis on the annual interval, the cubic has coefficients
+\begin{equation*}
+ s(0),\quad s(0)+h_a\dot s(0)/3,\quad
+ s(h_a)-h_a\dot s(h_a)/3,\quad s(h_a)\,.
+\end{equation*}
+The basis functions are nonnegative and sum to one. Subdivision at the midpoint uses repeated pairwise averages of neighboring coefficients. The first and last coefficients on each subinterval enclose the values of the cubic at its endpoints. The smallest lower bound among its four coefficients bounds the whole cubic from below. Restore the error in Section~\ref{sec:near} in both directions. Retain every subinterval whose lower bound is no larger than the smallest upper bound on a value seen so far. This test preserves all minimizing times, including ties.
+
+\paragraph{Repetition.} On each required section the program repeats the original calculation and compares both stored endpoints, the step summaries and the annual records. After each accepted step in a required year it writes the coefficients of~$X_P-X_N$ separately. The calculation in \file{validate/near_jets.py} uses these polynomials and the comparison of Section~\ref{sec:global}. For a single body's position the componentwise errors through the second derivative are bounded respectively by
+\begin{equation*}
+ L(R),\qquad BR+8u+H(8L(R)+E),\qquad 8L(R)+E\,.
+\end{equation*}
+The last estimate follows from the differential equation, and its integral proves the velocity estimate. Double these bounds for the difference of the two positions.
+
+\paragraph{Uniqueness.} Use interval evaluation on each remaining interval to enclose~$d,\dot d,\ddot d$ and then
+\begin{equation*}
+ \dot s=2d\cdot\dot d,\qquad
+ \ddot s=2(\dot d\cdot\dot d+d\cdot\ddot d)\,.
+\end{equation*}
+Bisect and discard each interval on which zero is excluded from~$\dot s$. Keep either endpoint of the whole integration separately if it survived the previous tests. Discard a remaining candidate only when its lower bound for~$s$ exceeds an upper bound attained somewhere. To conclude uniqueness it suffices to find a single possible time or to check~$\ddot s>0$ on the entire convex hull of all surviving candidates.
+
+For a final interval of length~$w$ in Julian years, bound~$s$ at the midpoint and enlarge the lower bound by subtracting~$16w\sup|\dot s|$. The smallest of the midpoint upper bounds bounds the global minimum from above. Integer square roots and outward rounding give the corresponding distance interval.

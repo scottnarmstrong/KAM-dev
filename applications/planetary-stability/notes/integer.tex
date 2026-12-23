@@ -1,0 +1,29 @@
+\newtopic{Fixed-point arithmetic}\label{sec:integer}
+
+The two signed formats have~$31$ magnitude bits before the point. Right shifts of signed integers round toward~$-\infty$. The formulas here describe the implementation in \file{validate/}. The file \file{validate/guards.py} checks the numerical range inequalities. We give more details in the accompanying arithmetic notes.
+
+\paragraph{Scalar products.} Decompose a state number as~$x=a2^{-32}+b2^{-96}+c2^{-160}$ with signed~$a$ and unsigned~$b,c$ of width~$64$. For a second number use digits~$d,e,f$. The product on the~$u$ grid has integer value
+\begin{equation*}
+ ad2^{96}+(ae+bd)2^{32}+
+ \frac{af+cd}{2^{32}}+\frac{be}{2^{32}}+
+ \frac{bf}{2^{96}}+\frac{ce}{2^{96}}+\frac{cf}{2^{160}}\,.
+\end{equation*}
+Floor the four middle fractions separately and omit the last, at a cost below~$5u$. A matrix number uses only the first two digits. On the~$v$ grid keep~$ad2^{32}$ and floor~$(ae+bd)/2^{32}$ and~$be/2^{96}$ separately. The error is below~$2v$.
+
+\paragraph{Fine-grid convolutions.} Use balanced digits~$a,b,c$ on grids~$2^{-50},2^{-110},2^{-160}$, so~$|b|\le2^{59}$ and~$|c|\le2^{49}$. The split is exact by successive rounding. With the same convention for the other factor, retain~$ad2^{60}+ae+bd$ in units of~$u$. Sum each of~$af+cd$ and~$be$ over the whole coefficient before shifting by~$50$ and~$60$ bits, respectively. The two shifts cost less than~$2u$. The discarded terms~$bf,ce,cf$ together cost less than~$u$ per product, giving~$(n+3)u$ at degree~$n$. The corresponding balanced matrix convolution uses grids~$2^{-48}$ and~$2^{-96}$. One shift and the omitted low products give a bound~$(n+2)v$.
+
+\paragraph{Ranges.} The fine-grid split is used for displacements bounded by~$128$, weights bounded by eight, and nonconstant coefficients~$S_k$ and~$k S_k$ bounded by~$16$ and~$1056$. The larger constant~$S_0$ is treated separately. The largest mixed sum is at most~$67(1057+9)2^{109}<2^{127}$. The low product sum is at most~$67\cdot2^{118}$. The other two sums and the recombination also fit in signed~$128$ bits before shifting the leading term into the full state format. The recurrence and tail bounds before each guard are below~$2^{28}$ in the original units. The large constant squared distances occur in the matrix split, where~$8193\cdot2^{48}<2^{63}$.
+
+\newtopic{Packed products and inverse tests}\label{sec:packed}
+
+\paragraph{Matrix transport.} In~$\mathcal A Y$ split an entry as~$a2^{-45}+b2^{-96}$ with~$|a|,|b|\le2^{50}$. This follows from the guards~$32$ on~$\mathcal A$ and~$16$ on~$Y$, and rounding to the nearest high digit. The high product is exact. Each omitted low product costs at most~$2^{-92}$. Omit a mixed product only if the magnitude of its high digit is below~$2^{13}$. The corresponding absolute error is below~$2^{13+50-141}=2^{-78}$. In one direction the rule tests the whole row. A bitwise disjunction below a power of two implies that every magnitude is below the same power.
+
+For signed digits~$a,y$, form the unsigned product~$|a|(2^{51}+\operatorname{sgn}(a)y)$ and subtract the known offset~$|a|2^{51}$ in the accumulated sum. A zero multiplier contributes zero. The packed instruction accumulates the two halves of the~$104$-bit high product separately. For a retained mixed term use only the upper~$52$ bits, with error below~$2^{52-141}=2^{-89}$. This explains the allowance~$p$ in Section~\ref{sec:variation}. There are at most~$27\cdot37=999$ products per coefficient and twice as many mixed terms. Even~$1998\cdot2^{52}<2^{64}$, so no lane loses a carry. Recombination and the offset correction use signed~$128$-bit arithmetic.
+
+\paragraph{Inverse matrices.} A floating calculation proposes~$P_0$ on grid~$2^{-29}$. Floor the stored frame~$F$ at~$57$ fractional bits to get~$\bar F$. Check the maximum absolute row sums of~$F,P_0$ and~$I-P_0\bar F$ with integers. The bounds~$\norm F\le64$ and~$\norm{P_0}\le2^{32}$ give the accumulator bound~$2^{86}+2^{61}(64\cdot2^{57}+K)<2^{127}$. Write~$c=\norm{P_0}$ and~$e=\norm{I-P_0\bar F}$. Then
+\begin{equation*}
+ \norm{I-P_0 F}\le d=e+Kc\,2^{-57},\qquad \norm{F^{-1}}\le\frac{c}{1-d}
+\end{equation*}
+when~$d<1$, by the geometric series for~$(P_0 F)^{-1}$. In each block the reported~$\norm F$ and~$e$ are floors at~$48$ fractional bits. The comparison adds one unit before use. The reported~$c$ is already exact on its grid.
+
+\paragraph{Replay.} The program records block extrema and occasional full endpoints. The log checks evaluate the scalar inequalities and verify endpoint identities between runs. Recovering all interior checks from the epoch requires replaying the integration. A successful summary check alone cannot establish that the interior operations took place.

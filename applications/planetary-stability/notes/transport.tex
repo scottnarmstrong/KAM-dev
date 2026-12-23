@@ -1,0 +1,26 @@
+\newtopic{One step in the moving basis}\label{sec:local}
+
+Set~$N=27$ and~$K=2N$. Use the maximum of the component magnitudes for vectors and the maximum absolute row sum for matrices, denoted by~$\norm{\cdot}$. The length of a step in~$\tau$ is~$h=1/4$ or~$1/8$. Let~$H=1/4$ and let~$u=2^{-160}$ and~$v=2^{-96}$ be the spacings of the two arithmetic grids.
+
+At a mesh point let~$s_j$ be the stored state and~$F_j$ the stored invertible~$K\times K$ matrix. Require~$\norm{F_j}\le B$ and~$\norm{F_j^{-1}}\le C$. On one step let~$X$ and~$Y$ be polynomials with values in~$\R^N$ and~$\R^{N\times K}$. They give the proposed position and the position rows of the transported basis. Measure time locally from the left endpoint. Require throughout the step
+\begin{equation}\label{eq:defect}
+  \norm{\ddot X-A(X)}\le E,\qquad
+  \norm{\ddot Y-A'(X)Y}\le D\,.
+\end{equation}
+At the left endpoint~$(X,\dot X)$ and~$(Y,\dot Y)$ agree with~$s_j$ and~$F_j$ in the position rows. The discrepancies in the velocity rows have norms at most~$8u$ and~$8Kv$. At the right endpoint they equal~$s_{j+1}$ and~$F_{j+1}$ exactly.
+
+\paragraph{Force bounds.} At every nominal position require squared distances of at least~$0.075$ to the Sun and~$0.0159$ between the other bodies. A displacement of norm at most~$0.001$ then leaves Euclidean distances at least~$r_s=0.27$ and~$r_p=0.12$, since each point moves by at most~$\sqrt3/1000$. On this neighborhood,
+\begin{equation}\label{eq:force}
+  \norm{A'(x)}\le 8,\qquad
+  \norm{A(x+z)-A(x)-A'(x)z}\le 80\norm{z}^2
+\end{equation}
+whenever the segment is contained in it. Indeed~$g'(d)=\kappa\abs d^{-3}(I-3nn^\top)$ with~$n=d/\abs d$. Its Euclidean operator norm is~$2\kappa/\abs d^3$. For a unit vector~$b$, put~$w=n\cdot b$. The second directional derivative is
+\begin{equation*}
+  g''(d)[b,b]=\frac{\kappa}{\abs d^4}\big((15w^2-3)n-6wb\big)\,.
+\end{equation*}
+The squared length of the parenthesis is~$45w^4-18w^2+9\le36$. Passing from component maxima to Euclidean lengths costs at most~$\sqrt3\le7/4$ for the first derivative and~$3$ for the second. Pair differences contribute factors two and four. With~$\kappa<0.04$ and~$\sum_i c_i<\eta=0.0014$, the two bounds follow from
+\begin{align*}
+ \tfrac72(0.04)\big((1+\eta)/r_s^3+2\eta/r_p^3\big)&<8\,,\\
+ 9(0.04)\big((1+\eta)/r_s^4+4\eta/r_p^4\big)&<80\,.
+\end{align*}
+The second estimate includes the factor~$1/2$ in Taylor's formula.

@@ -1,0 +1,43 @@
+\input{style}
+\newcommand{\shorttitle}{The ten-body integration \enspace / \enspace Error estimates}
+\hypersetup{pdftitle={The ten-body integration. Error estimates for SS9-1969}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Error estimates for a ten-body integration\par}
+\smallskip
+{\large SS9-1969 \quad Technical note\par}
+\end{center}
+\section{The initial value problem}\label{sec:model}
+
+A small error in the period of a planet accumulates into a large error in its orbital phase. To control this effect we transport a basis by the linearized equations. In this basis a step carries the old discrepancy forward with coefficient one. We have to pay for the error in the two differential equations and for the nonlinear part of the force.
+
+\paragraph{Data.} Use the nine archived geometric \href{https://ssd.jpl.nasa.gov/horizons/manual.html}{JPL Horizons} vectors relative to the Sun at JD~$2440400.5$ TDB. These are the DE441 system barycenters from Mercury through Pluto, in the ecliptic of J2000.0. Use the printed numbers as rationals in AU and AU per day. Multiply the velocities by~$365.25$ to use Julian years. Each system is one point mass. Use the \href{https://ssd.jpl.nasa.gov/astro_par.html}{DE440 gravitational parameters}, summing the Earth and Moon, and take one AU to be exactly~$149597870.7$ km. The file \file{inputs/model.json} gives all the resulting rationals. We study this autonomous Newtonian model with these masses fixed. It omits relativistic terms, resolved satellites and asteroids. The small boxes below describe perturbations of a mathematical initial value. They have no observational interpretation.
+
+\paragraph{Equations.} Write~$t$ for elapsed Julian years, $\tau=32t$ and~$\mu_i$ for the gravitational parameter of body~$i$ in AU and Julian years, with index zero for the Sun. Put~$\kappa=\mu_0/1024$, $c_i=\mu_i/\mu_0$, $\gamma_i=\kappa(1+c_i)$ and~$g(d)=\kappa d/\abs{d}^3$. Here~$\abs{\cdot}$ denotes Euclidean length. In heliocentric coordinates, with dots denoting derivatives in~$\tau$, we have
+\begin{equation}\label{eq:ode}
+  \ddot q_i=A_i(q)=-g(q_i)-\sum_{j=1}^9 c_jg(q_j)
+                      -\sum_{j\ne i} c_jg(q_i-q_j)\,.
+\end{equation}
+The common sum subtracts the solar acceleration. Conversely, put the system barycenter at rest at the origin and set~$r_0=-\sum_jc_jq_j/(1+\sum_jc_j)$, $r_i=r_0+q_i$. Antisymmetry of the pair forces in the mass-weighted sum gives~$\ddot r_0=\sum_j c_j g(q_j)$. Thus~\eqref{eq:ode} recovers all ten equations, including the gravitational effect of Pluto.
+
+\paragraph{Scope.} The estimates below give sufficient tests for a forward interval. They extend the moving-frame argument for the Sun, Jupiter, Saturn and Uranus to nine orbiting bodies, a shorter time unit and unequal steps. Lean checks the deduction of existence, uniqueness and separation from the local real-variable tests and the specified initial box. The construction of the polynomials, the estimates connecting integer operations to the local tests and the bounds on the orbital elements and angles use external calculations and the arguments here. Each time claim requires a complete run of that length.
+\input{transport}
+\input{comparison}
+\input{polynomials}
+\input{matrix}
+\input{integer}
+\input{elements}
+\input{angles}
+\input{jacobi}
+\input{near}
+\input{ordering}
+\input{block}
+\input{integrated}
+\input{linear}
+\input{sensitivity}
+\input{rational}
+\input{ellipses}
+\input{radial}
+\input{outer}
+\input{protection}
+\end{document}

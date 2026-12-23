@@ -1,0 +1,4 @@
+map 0, all 2916 entries, largest fourth-order finite difference error 5.520118e-14
+map 1, all 2916 entries, largest fourth-order finite difference error 1.042406e-13
+map 2, all 2916 entries, largest fourth-order finite difference error 3.229045e-13
+time reversal passed

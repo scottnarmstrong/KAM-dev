@@ -1,0 +1,384 @@
+module
+public import Annual
+import Mathlib.Tactic.NormNum
+
+/-!
+A conditional test for every possible production finish.
+Each h is a full 50,000-year arithmetic path, supplied as a premise.
+-/
+public section
+namespace StageTest
+open SS9 SS9L SS9L.Annual
+
+theorem prefix1 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 50000 := by
+  have H := h0.early (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix2 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 100000 := by
+  have H := (Size.Part.join h0 h1).early (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix3 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 150000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).early (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix4 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 200000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later h3 ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix5 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (h4 : Size.Part 25600000 32000000 (n 4) (a.enter 200000) (a.exit 250000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 250000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later (Size.Part.join h3 h4) ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix6 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (h4 : Size.Part 25600000 32000000 (n 4) (a.enter 200000) (a.exit 250000))
+    (h5 : Size.Part 32000000 38400000 (n 5) (a.enter 250000) (a.exit 300000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 300000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later (Size.Part.join h3 (Size.Part.join h4 h5)) ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix7 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (h4 : Size.Part 25600000 32000000 (n 4) (a.enter 200000) (a.exit 250000))
+    (h5 : Size.Part 32000000 38400000 (n 5) (a.enter 250000) (a.exit 300000))
+    (h6 : Size.Part 38400000 44800000 (n 6) (a.enter 300000) (a.exit 350000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 350000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later (Size.Part.join (Size.Part.join h3 h4) (Size.Part.join h5 h6)) ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix8 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (h4 : Size.Part 25600000 32000000 (n 4) (a.enter 200000) (a.exit 250000))
+    (h5 : Size.Part 32000000 38400000 (n 5) (a.enter 250000) (a.exit 300000))
+    (h6 : Size.Part 38400000 44800000 (n 6) (a.enter 300000) (a.exit 350000))
+    (h7 : Size.Part 44800000 51200000 (n 7) (a.enter 350000) (a.exit 400000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 400000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later (Size.Part.join (Size.Part.join h3 h4) (Size.Part.join h5 (Size.Part.join h6 h7))) ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix9 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (h4 : Size.Part 25600000 32000000 (n 4) (a.enter 200000) (a.exit 250000))
+    (h5 : Size.Part 32000000 38400000 (n 5) (a.enter 250000) (a.exit 300000))
+    (h6 : Size.Part 38400000 44800000 (n 6) (a.enter 300000) (a.exit 350000))
+    (h7 : Size.Part 44800000 51200000 (n 7) (a.enter 350000) (a.exit 400000))
+    (h8 : Size.Part 51200000 57600000 (n 8) (a.enter 400000) (a.exit 450000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 450000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later (Size.Part.join (Size.Part.join h3 (Size.Part.join h4 h5)) (Size.Part.join h6 (Size.Part.join h7 h8))) ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix10 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (h4 : Size.Part 25600000 32000000 (n 4) (a.enter 200000) (a.exit 250000))
+    (h5 : Size.Part 32000000 38400000 (n 5) (a.enter 250000) (a.exit 300000))
+    (h6 : Size.Part 38400000 44800000 (n 6) (a.enter 300000) (a.exit 350000))
+    (h7 : Size.Part 44800000 51200000 (n 7) (a.enter 350000) (a.exit 400000))
+    (h8 : Size.Part 51200000 57600000 (n 8) (a.enter 400000) (a.exit 450000))
+    (h9 : Size.Part 57600000 64000000 (n 9) (a.enter 450000) (a.exit 500000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 500000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later (Size.Part.join (Size.Part.join h3 (Size.Part.join h4 h5)) (Size.Part.join (Size.Part.join h6 h7) (Size.Part.join h8 h9))) ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix11 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (h4 : Size.Part 25600000 32000000 (n 4) (a.enter 200000) (a.exit 250000))
+    (h5 : Size.Part 32000000 38400000 (n 5) (a.enter 250000) (a.exit 300000))
+    (h6 : Size.Part 38400000 44800000 (n 6) (a.enter 300000) (a.exit 350000))
+    (h7 : Size.Part 44800000 51200000 (n 7) (a.enter 350000) (a.exit 400000))
+    (h8 : Size.Part 51200000 57600000 (n 8) (a.enter 400000) (a.exit 450000))
+    (h9 : Size.Part 57600000 64000000 (n 9) (a.enter 450000) (a.exit 500000))
+    (h10 : Size.Part 64000000 70400000 (n 10) (a.enter 500000) (a.exit 550000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 550000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later (Size.Part.join (Size.Part.join (Size.Part.join h3 h4) (Size.Part.join h5 h6)) (Size.Part.join (Size.Part.join h7 h8) (Size.Part.join h9 h10))) ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix12 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (h4 : Size.Part 25600000 32000000 (n 4) (a.enter 200000) (a.exit 250000))
+    (h5 : Size.Part 32000000 38400000 (n 5) (a.enter 250000) (a.exit 300000))
+    (h6 : Size.Part 38400000 44800000 (n 6) (a.enter 300000) (a.exit 350000))
+    (h7 : Size.Part 44800000 51200000 (n 7) (a.enter 350000) (a.exit 400000))
+    (h8 : Size.Part 51200000 57600000 (n 8) (a.enter 400000) (a.exit 450000))
+    (h9 : Size.Part 57600000 64000000 (n 9) (a.enter 450000) (a.exit 500000))
+    (h10 : Size.Part 64000000 70400000 (n 10) (a.enter 500000) (a.exit 550000))
+    (h11 : Size.Part 70400000 76800000 (n 11) (a.enter 550000) (a.exit 600000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 600000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later (Size.Part.join (Size.Part.join (Size.Part.join h3 h4) (Size.Part.join h5 h6)) (Size.Part.join (Size.Part.join h7 h8) (Size.Part.join h9 (Size.Part.join h10 h11)))) ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix13 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (h4 : Size.Part 25600000 32000000 (n 4) (a.enter 200000) (a.exit 250000))
+    (h5 : Size.Part 32000000 38400000 (n 5) (a.enter 250000) (a.exit 300000))
+    (h6 : Size.Part 38400000 44800000 (n 6) (a.enter 300000) (a.exit 350000))
+    (h7 : Size.Part 44800000 51200000 (n 7) (a.enter 350000) (a.exit 400000))
+    (h8 : Size.Part 51200000 57600000 (n 8) (a.enter 400000) (a.exit 450000))
+    (h9 : Size.Part 57600000 64000000 (n 9) (a.enter 450000) (a.exit 500000))
+    (h10 : Size.Part 64000000 70400000 (n 10) (a.enter 500000) (a.exit 550000))
+    (h11 : Size.Part 70400000 76800000 (n 11) (a.enter 550000) (a.exit 600000))
+    (h12 : Size.Part 76800000 83200000 (n 12) (a.enter 600000) (a.exit 650000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 650000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later (Size.Part.join (Size.Part.join (Size.Part.join h3 h4) (Size.Part.join h5 (Size.Part.join h6 h7))) (Size.Part.join (Size.Part.join h8 h9) (Size.Part.join h10 (Size.Part.join h11 h12)))) ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix14 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (h4 : Size.Part 25600000 32000000 (n 4) (a.enter 200000) (a.exit 250000))
+    (h5 : Size.Part 32000000 38400000 (n 5) (a.enter 250000) (a.exit 300000))
+    (h6 : Size.Part 38400000 44800000 (n 6) (a.enter 300000) (a.exit 350000))
+    (h7 : Size.Part 44800000 51200000 (n 7) (a.enter 350000) (a.exit 400000))
+    (h8 : Size.Part 51200000 57600000 (n 8) (a.enter 400000) (a.exit 450000))
+    (h9 : Size.Part 57600000 64000000 (n 9) (a.enter 450000) (a.exit 500000))
+    (h10 : Size.Part 64000000 70400000 (n 10) (a.enter 500000) (a.exit 550000))
+    (h11 : Size.Part 70400000 76800000 (n 11) (a.enter 550000) (a.exit 600000))
+    (h12 : Size.Part 76800000 83200000 (n 12) (a.enter 600000) (a.exit 650000))
+    (h13 : Size.Part 83200000 89600000 (n 13) (a.enter 650000) (a.exit 700000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 700000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later (Size.Part.join (Size.Part.join (Size.Part.join h3 h4) (Size.Part.join h5 (Size.Part.join h6 h7))) (Size.Part.join (Size.Part.join h8 (Size.Part.join h9 h10)) (Size.Part.join h11 (Size.Part.join h12 h13)))) ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix15 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (h4 : Size.Part 25600000 32000000 (n 4) (a.enter 200000) (a.exit 250000))
+    (h5 : Size.Part 32000000 38400000 (n 5) (a.enter 250000) (a.exit 300000))
+    (h6 : Size.Part 38400000 44800000 (n 6) (a.enter 300000) (a.exit 350000))
+    (h7 : Size.Part 44800000 51200000 (n 7) (a.enter 350000) (a.exit 400000))
+    (h8 : Size.Part 51200000 57600000 (n 8) (a.enter 400000) (a.exit 450000))
+    (h9 : Size.Part 57600000 64000000 (n 9) (a.enter 450000) (a.exit 500000))
+    (h10 : Size.Part 64000000 70400000 (n 10) (a.enter 500000) (a.exit 550000))
+    (h11 : Size.Part 70400000 76800000 (n 11) (a.enter 550000) (a.exit 600000))
+    (h12 : Size.Part 76800000 83200000 (n 12) (a.enter 600000) (a.exit 650000))
+    (h13 : Size.Part 83200000 89600000 (n 13) (a.enter 650000) (a.exit 700000))
+    (h14 : Size.Part 89600000 96000000 (n 14) (a.enter 700000) (a.exit 750000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 750000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later (Size.Part.join (Size.Part.join (Size.Part.join h3 (Size.Part.join h4 h5)) (Size.Part.join h6 (Size.Part.join h7 h8))) (Size.Part.join (Size.Part.join h9 (Size.Part.join h10 h11)) (Size.Part.join h12 (Size.Part.join h13 h14)))) ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix16 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (h4 : Size.Part 25600000 32000000 (n 4) (a.enter 200000) (a.exit 250000))
+    (h5 : Size.Part 32000000 38400000 (n 5) (a.enter 250000) (a.exit 300000))
+    (h6 : Size.Part 38400000 44800000 (n 6) (a.enter 300000) (a.exit 350000))
+    (h7 : Size.Part 44800000 51200000 (n 7) (a.enter 350000) (a.exit 400000))
+    (h8 : Size.Part 51200000 57600000 (n 8) (a.enter 400000) (a.exit 450000))
+    (h9 : Size.Part 57600000 64000000 (n 9) (a.enter 450000) (a.exit 500000))
+    (h10 : Size.Part 64000000 70400000 (n 10) (a.enter 500000) (a.exit 550000))
+    (h11 : Size.Part 70400000 76800000 (n 11) (a.enter 550000) (a.exit 600000))
+    (h12 : Size.Part 76800000 83200000 (n 12) (a.enter 600000) (a.exit 650000))
+    (h13 : Size.Part 83200000 89600000 (n 13) (a.enter 650000) (a.exit 700000))
+    (h14 : Size.Part 89600000 96000000 (n 14) (a.enter 700000) (a.exit 750000))
+    (h15 : Size.Part 96000000 102400000 (n 15) (a.enter 750000) (a.exit 800000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 800000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later (Size.Part.join (Size.Part.join (Size.Part.join h3 (Size.Part.join h4 h5)) (Size.Part.join h6 (Size.Part.join h7 h8))) (Size.Part.join (Size.Part.join h9 (Size.Part.join h10 h11)) (Size.Part.join (Size.Part.join h12 h13) (Size.Part.join h14 h15)))) ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix17 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (h4 : Size.Part 25600000 32000000 (n 4) (a.enter 200000) (a.exit 250000))
+    (h5 : Size.Part 32000000 38400000 (n 5) (a.enter 250000) (a.exit 300000))
+    (h6 : Size.Part 38400000 44800000 (n 6) (a.enter 300000) (a.exit 350000))
+    (h7 : Size.Part 44800000 51200000 (n 7) (a.enter 350000) (a.exit 400000))
+    (h8 : Size.Part 51200000 57600000 (n 8) (a.enter 400000) (a.exit 450000))
+    (h9 : Size.Part 57600000 64000000 (n 9) (a.enter 450000) (a.exit 500000))
+    (h10 : Size.Part 64000000 70400000 (n 10) (a.enter 500000) (a.exit 550000))
+    (h11 : Size.Part 70400000 76800000 (n 11) (a.enter 550000) (a.exit 600000))
+    (h12 : Size.Part 76800000 83200000 (n 12) (a.enter 600000) (a.exit 650000))
+    (h13 : Size.Part 83200000 89600000 (n 13) (a.enter 650000) (a.exit 700000))
+    (h14 : Size.Part 89600000 96000000 (n 14) (a.enter 700000) (a.exit 750000))
+    (h15 : Size.Part 96000000 102400000 (n 15) (a.enter 750000) (a.exit 800000))
+    (h16 : Size.Part 102400000 108800000 (n 16) (a.enter 800000) (a.exit 850000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 850000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later (Size.Part.join (Size.Part.join (Size.Part.join h3 (Size.Part.join h4 h5)) (Size.Part.join (Size.Part.join h6 h7) (Size.Part.join h8 h9))) (Size.Part.join (Size.Part.join h10 (Size.Part.join h11 h12)) (Size.Part.join (Size.Part.join h13 h14) (Size.Part.join h15 h16)))) ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix18 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (h4 : Size.Part 25600000 32000000 (n 4) (a.enter 200000) (a.exit 250000))
+    (h5 : Size.Part 32000000 38400000 (n 5) (a.enter 250000) (a.exit 300000))
+    (h6 : Size.Part 38400000 44800000 (n 6) (a.enter 300000) (a.exit 350000))
+    (h7 : Size.Part 44800000 51200000 (n 7) (a.enter 350000) (a.exit 400000))
+    (h8 : Size.Part 51200000 57600000 (n 8) (a.enter 400000) (a.exit 450000))
+    (h9 : Size.Part 57600000 64000000 (n 9) (a.enter 450000) (a.exit 500000))
+    (h10 : Size.Part 64000000 70400000 (n 10) (a.enter 500000) (a.exit 550000))
+    (h11 : Size.Part 70400000 76800000 (n 11) (a.enter 550000) (a.exit 600000))
+    (h12 : Size.Part 76800000 83200000 (n 12) (a.enter 600000) (a.exit 650000))
+    (h13 : Size.Part 83200000 89600000 (n 13) (a.enter 650000) (a.exit 700000))
+    (h14 : Size.Part 89600000 96000000 (n 14) (a.enter 700000) (a.exit 750000))
+    (h15 : Size.Part 96000000 102400000 (n 15) (a.enter 750000) (a.exit 800000))
+    (h16 : Size.Part 102400000 108800000 (n 16) (a.enter 800000) (a.exit 850000))
+    (h17 : Size.Part 108800000 115200000 (n 17) (a.enter 850000) (a.exit 900000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 900000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later (Size.Part.join (Size.Part.join (Size.Part.join h3 (Size.Part.join h4 h5)) (Size.Part.join (Size.Part.join h6 h7) (Size.Part.join h8 h9))) (Size.Part.join (Size.Part.join (Size.Part.join h10 h11) (Size.Part.join h12 h13)) (Size.Part.join (Size.Part.join h14 h15) (Size.Part.join h16 h17)))) ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix19 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (h4 : Size.Part 25600000 32000000 (n 4) (a.enter 200000) (a.exit 250000))
+    (h5 : Size.Part 32000000 38400000 (n 5) (a.enter 250000) (a.exit 300000))
+    (h6 : Size.Part 38400000 44800000 (n 6) (a.enter 300000) (a.exit 350000))
+    (h7 : Size.Part 44800000 51200000 (n 7) (a.enter 350000) (a.exit 400000))
+    (h8 : Size.Part 51200000 57600000 (n 8) (a.enter 400000) (a.exit 450000))
+    (h9 : Size.Part 57600000 64000000 (n 9) (a.enter 450000) (a.exit 500000))
+    (h10 : Size.Part 64000000 70400000 (n 10) (a.enter 500000) (a.exit 550000))
+    (h11 : Size.Part 70400000 76800000 (n 11) (a.enter 550000) (a.exit 600000))
+    (h12 : Size.Part 76800000 83200000 (n 12) (a.enter 600000) (a.exit 650000))
+    (h13 : Size.Part 83200000 89600000 (n 13) (a.enter 650000) (a.exit 700000))
+    (h14 : Size.Part 89600000 96000000 (n 14) (a.enter 700000) (a.exit 750000))
+    (h15 : Size.Part 96000000 102400000 (n 15) (a.enter 750000) (a.exit 800000))
+    (h16 : Size.Part 102400000 108800000 (n 16) (a.enter 800000) (a.exit 850000))
+    (h17 : Size.Part 108800000 115200000 (n 17) (a.enter 850000) (a.exit 900000))
+    (h18 : Size.Part 115200000 121600000 (n 18) (a.enter 900000) (a.exit 950000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 950000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later (Size.Part.join (Size.Part.join (Size.Part.join (Size.Part.join h3 h4) (Size.Part.join h5 h6)) (Size.Part.join (Size.Part.join h7 h8) (Size.Part.join h9 h10))) (Size.Part.join (Size.Part.join (Size.Part.join h11 h12) (Size.Part.join h13 h14)) (Size.Part.join (Size.Part.join h15 h16) (Size.Part.join h17 h18)))) ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+theorem prefix20 (a : Schedule) (n : ℕ → ℕ)
+    (h0 : Size.Part 0 6400000 (n 0) (a.enter 0) (a.exit 50000))
+    (h1 : Size.Part 6400000 12800000 (n 1) (a.enter 50000) (a.exit 100000))
+    (h2 : Size.Part 12800000 19200000 (n 2) (a.enter 100000) (a.exit 150000))
+    (h3 : Size.Part 19200000 25600000 (n 3) (a.enter 150000) (a.exit 200000))
+    (h4 : Size.Part 25600000 32000000 (n 4) (a.enter 200000) (a.exit 250000))
+    (h5 : Size.Part 32000000 38400000 (n 5) (a.enter 250000) (a.exit 300000))
+    (h6 : Size.Part 38400000 44800000 (n 6) (a.enter 300000) (a.exit 350000))
+    (h7 : Size.Part 44800000 51200000 (n 7) (a.enter 350000) (a.exit 400000))
+    (h8 : Size.Part 51200000 57600000 (n 8) (a.enter 400000) (a.exit 450000))
+    (h9 : Size.Part 57600000 64000000 (n 9) (a.enter 450000) (a.exit 500000))
+    (h10 : Size.Part 64000000 70400000 (n 10) (a.enter 500000) (a.exit 550000))
+    (h11 : Size.Part 70400000 76800000 (n 11) (a.enter 550000) (a.exit 600000))
+    (h12 : Size.Part 76800000 83200000 (n 12) (a.enter 600000) (a.exit 650000))
+    (h13 : Size.Part 83200000 89600000 (n 13) (a.enter 650000) (a.exit 700000))
+    (h14 : Size.Part 89600000 96000000 (n 14) (a.enter 700000) (a.exit 750000))
+    (h15 : Size.Part 96000000 102400000 (n 15) (a.enter 750000) (a.exit 800000))
+    (h16 : Size.Part 102400000 108800000 (n 16) (a.enter 800000) (a.exit 850000))
+    (h17 : Size.Part 108800000 115200000 (n 17) (a.enter 850000) (a.exit 900000))
+    (h18 : Size.Part 115200000 121600000 (n 18) (a.enter 900000) (a.exit 950000))
+    (h19 : Size.Part 121600000 128000000 (n 19) (a.enter 950000) (a.exit 1000000))
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Size.Detailed x₀ 1000000 := by
+  have H := (Size.Part.join h0 (Size.Part.join h1 h2)).later (Size.Part.join (Size.Part.join (Size.Part.join (Size.Part.join h3 h4) (Size.Part.join h5 h6)) (Size.Part.join (Size.Part.join h7 h8) (Size.Part.join h9 h10))) (Size.Part.join (Size.Part.join (Size.Part.join h11 h12) (Size.Part.join h13 h14)) (Size.Part.join (Size.Part.join h15 h16) (Size.Part.join h17 (Size.Part.join h18 h19))))) ⟨rfl,rfl,rfl,rfl⟩ (by decide) x₀ box
+  norm_num at H
+  exact H
+
+end StageTest
+end
+#print axioms StageTest.prefix1
+#print axioms StageTest.prefix2
+#print axioms StageTest.prefix3
+#print axioms StageTest.prefix4
+#print axioms StageTest.prefix5
+#print axioms StageTest.prefix6
+#print axioms StageTest.prefix7
+#print axioms StageTest.prefix8
+#print axioms StageTest.prefix9
+#print axioms StageTest.prefix10
+#print axioms StageTest.prefix11
+#print axioms StageTest.prefix12
+#print axioms StageTest.prefix13
+#print axioms StageTest.prefix14
+#print axioms StageTest.prefix15
+#print axioms StageTest.prefix16
+#print axioms StageTest.prefix17
+#print axioms StageTest.prefix18
+#print axioms StageTest.prefix19
+#print axioms StageTest.prefix20

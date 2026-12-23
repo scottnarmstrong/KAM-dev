@@ -1,0 +1,3 @@
+Completed K47Certified 256000 500
+Audited K47Certified 256000 500
+Independent import passed 256000 steps, 256000 ticks, 500 native decisions {'cpu': 2.7483, 'wall': 3.6327}

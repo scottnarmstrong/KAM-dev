@@ -1,0 +1,5 @@
+LongFrom2048To3200 1166 {"cpu": 0.3067, "wall": 0.333, "worker_peak_KiB": 316964, "scratch_bytes": 792822}
+LongFrom0To3200 3230 {"cpu": 0.3195, "wall": 0.3388, "worker_peak_KiB": 316964, "scratch_bytes": 794940}
+{"start": 0, "stop": 3200, "ticks": 3200, "years": 25.0, "unit": 128, "fanout": 16, "jobs": [25, 2, 1], "anchored": true, "steps": 3230, "records": 28, "native_decisions": 25, "shortened": 25, "recorded_cpu": 1091.575, "max_rss_KiB": 609920, "max_scratch_bytes": 281022250, "plan": "b19f2c295666d3bc4a8089c952923c7d19c820a36f114a4cadd957a8215a6cdc"}
+{"plans": ["b19f2c295666d3bc4a8089c952923c7d19c820a36f114a4cadd957a8215a6cdc"], "steps": 3230, "start": 0, "stop": 3200, "origin": "initial", "years": 25, "native_decisions": 25, "theorems": ["LongCertified.nearby", "LongCertified.epoch"], "import_stats": {"cpu": 1.8363, "wall": 2.0328}, "axioms": "6af3b49cd4e41daadeb4b30670282ece809f6ca35e97011885e9561f2ce50c32", "olean": "3ab16756bc760c5111e374223dfbadaae2493621a6549c0251b7a59299d42ea3"}
+Verified 25 years from the epoch, with all 25 annual decisions.

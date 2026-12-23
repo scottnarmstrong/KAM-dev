@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# No network or scheduler operations. See README.md for resource estimates.
+set -euo pipefail
+umask 077
+ulimit -c 0
+export LEAN_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+root=$(cd "$(dirname "$0")" && pwd -P)
+tmp=$(realpath "${TMPDIR:-/tmp}")
+export TMPDIR="$tmp"
+if [[ -n "${SS9_PACKAGES:-}" ]]; then
+    pkg=$(realpath "$SS9_PACKAGES")
+    export SS9_PACKAGES="$pkg"
+fi
+cd "$root"
+if [[ "${1:-}" = check ]];then sha256sum --quiet -c SHA256SUMS;fi
+exec python3 -B tools/dispatch.py "$@"

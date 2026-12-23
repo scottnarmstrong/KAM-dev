@@ -1,0 +1,18 @@
+\newtopic{A comparison with varying radii}\label{sec:blocks}
+
+The uniform argument in Section~\ref{sec:global} suffices for the primary test. This section explains an optional calculation that exploits smaller bounds in different parts of the trajectory.
+
+\paragraph{Force bounds.} Let~$r_s,r_p$ denote lower bounds on the solar and other distances in the tube of Section~\ref{sec:local}. One may take the smallest recorded squared distances of each kind, restore~$10^{-30}$ before taking the square root, then subtract~$0.002$ and~$0.004$, respectively. Call the resulting bounds on the first derivative and quadratic remainder from Section~\ref{sec:local}~$\ell$ and~$Q$, using the exact~$\kappa$ in place of~$0.04$. Require~$0<\ell\le8$ and~$0<Q\le80$. Put~$g=1-\ell H^2/2$. The argument in Section~\ref{sec:global} still works with~$g$ in place of~$G$ and~$Q$ in place of~$80$. Indeed the velocity estimate uses~$g/h+\ell H\le8$, by~$h\ge 1/8$ and~$H=1/4$. The local existence argument can keep the original bounds.
+
+\paragraph{One block.} In block~$k$, let~$B_k,C_k$ be verified frame bounds and~$t_k$ the duration in scaled units. The block may contain both kinds of steps. For a tentative radius~$r$ define
+\begin{align*}
+ L_k(r)&=\frac{(1+H)B_k r+8Hu+H^2E/2}{g}\,,\\
+ f_k(r)&=\frac{t_k C_k}{g}\left(E+64u+(D+64Kv)r+Q L_k(r)^2\right)\,.
+\end{align*}
+Start with~$r_0\ge C_0(\rho+u)$. If~$r_k+f_k(r_{k+1})\le r_{k+1}$, the argument of Section~\ref{sec:global} bounds every vertex in this block by~$r_{k+1}$ in moving coordinates. The last vertex is the first of the next block. In particular no new multiplication by a frame norm is needed at the join.
+
+\paragraph{Rounding the recurrence.} Use~$Z=2^{156}$, $P_0=2^{192}$ and write~$r_k=z_k/Z$. Round each coefficient of~$Z P_0 f_k(z/Z)$ up to an integer, obtaining~$a+bz+cz^2$. The required test is
+\begin{equation*}
+ a+bz_{k+1}+cz_{k+1}^2\le P_0(z_{k+1}-z_k)\,.
+\end{equation*}
+The code in \file{validate/propagate.py} checks this inequality on the proposed sequence, together with the restrictions on the maximum vertex and position errors. A failed trial supplies no upper bound on the size of the true set of stable initial conditions.

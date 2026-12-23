@@ -1,0 +1,8 @@
+'LocalCertified.nearby' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.LongFrom127999872To128000000.0.LongFrom127999872To128000000.passed._native.native_decide.ax_1_1]
+'LocalCertified.at_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.LongFrom127999872To128000000.0.LongFrom127999872To128000000.passed._native.native_decide.ax_1_1]

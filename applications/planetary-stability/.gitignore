@@ -1,0 +1,14 @@
+# This application builds its own disposable cache.
+/build/
+formal/.lake/
+formal/build/
+formal/lake-manifest.json
+notes/build/
+exoplanets/kepler47/build/
+exoplanets/kepler47/generated/
+exoplanets/kepler47/results/250/run/
+exoplanets/kepler47/view/q*.bin
+scout.so
+*.tar.gz
+*.tar.gz.sha256
+__pycache__/

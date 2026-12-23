@@ -1,0 +1,64 @@
+{
+  "calendar": {
+    "annual": 1000000,
+    "carried": 0,
+    "extra_years": 4500000,
+    "levels": [
+      40000,
+      62500,
+      3920,
+      260,
+      20
+    ],
+    "tasks": 106700
+  },
+  "files": {
+    "Annual.lean": "77ff7c6be7758cb8ef75d4277f9c942da64cb8902ddd0c9870202a2556845e98",
+    "Annual.log": "57831f3c87da9bda6b8f7136177597f5a07963450edec8b41617e128843df6ed",
+    "Annual.olean": "47fbc1a4247875798c81d512e72835e4bd085f0763f301081ccb0f58406e39f2",
+    "StageTest.lean": "bb55bc7bf84214df7ed35911b59ee97d22d4a2eb8ce643a9e410a07aacf47ffb",
+    "StageTest.log": "8a0a19b8e03238680c2fd335f853739cf6e7c9bffb7d8621156c68f45d5213a2",
+    "StageTest.olean": "1b64b0a1a5d719520b6fb09d8480f0342302de33feef278c212fd457332e5614"
+  },
+  "inputs": {
+    "driver": "36fde0e73db3b654eac1f53545cea2474e4490ff3517c813345b9ec9e1344efa",
+    "engine": "7eb739a958799ba2eaef5fd821d86d510db61e7784a44e0e04ae1d0c3195e490",
+    "goals": [
+      "SS9L.Annual.Schedule.covered",
+      "SS9L.Annual.million",
+      "SS9L.Annual.fallback",
+      "StageTest.prefix1",
+      "StageTest.prefix2",
+      "StageTest.prefix3",
+      "StageTest.prefix4",
+      "StageTest.prefix5",
+      "StageTest.prefix6",
+      "StageTest.prefix7",
+      "StageTest.prefix8",
+      "StageTest.prefix9",
+      "StageTest.prefix10",
+      "StageTest.prefix11",
+      "StageTest.prefix12",
+      "StageTest.prefix13",
+      "StageTest.prefix14",
+      "StageTest.prefix15",
+      "StageTest.prefix16",
+      "StageTest.prefix17",
+      "StageTest.prefix18",
+      "StageTest.prefix19",
+      "StageTest.prefix20"
+    ],
+    "rules": "a2a7448bc422f54f8ab414a87d676ddb9d24d36002f1842dfa23206664da95ce",
+    "statements": "cce4348b776aa352b651e73d90f4be597054a9ce3855914d2ed205b45bbb992e"
+  },
+  "stats": [
+    {
+      "cpu": 2.3301,
+      "wall": 2.9111
+    },
+    {
+      "cpu": 2.9127,
+      "wall": 3.6741
+    }
+  ]
+}

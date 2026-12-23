@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kepler-47 · Seeing a circumbinary orbit</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f6f1;--panel:#fff;--ink:#172e36;--muted:#486169;--axis:#c5cfcd;--line:#d6deda;--tint:#e7efec;--accent:#155b51;--btn:#fff;--A:#a34d12;--B:#736021;--b:#a9364e;--d:#007558;--c:#3159ae}
+@media(prefers-color-scheme:dark){:root{--paper:#0e191d;--panel:#15252a;--ink:#edf5ee;--muted:#b3c9c7;--axis:#496568;--line:#334c51;--tint:#233f40;--accent:#8bd8c2;--btn:#102628;--A:#ffad6f;--B:#eedc84;--b:#ff8ca3;--d:#63dbae;--c:#93baff}}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1170px,96%);margin:0 auto;padding:24px 12px}
+h1,h2,p{margin:0}
+header{margin-bottom:20px;display:flex;align-items:flex-end;justify-content:space-between;gap:26px}
+h1{font:normal clamp(39px,5.6vw,68px)/1.04 Georgia,serif;letter-spacing:-.04em}
+h2{font-size:18px;font-weight:650;letter-spacing:-.025em}
+.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:7px}
+.lead{max-width:530px;font-size:17px}
+.panel{border-radius:16px;border:1px solid var(--line);background:var(--panel);overflow:hidden}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+.side{display:flex;flex-direction:column;gap:16px}
+.content{padding:18px 20px}
+.controls{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+button,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--axis);border-radius:8px;cursor:pointer;padding:7px 12px;font-size:14px;min-height:37px}
+button:hover,select:hover{background:var(--tint)}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:disabled{opacity:.42;cursor:default}
+button[aria-pressed=true],button.key{background:var(--accent);color:var(--btn);border-color:var(--accent)}
+.switch{display:inline-flex;gap:4px}
+.switch button{padding:5px 11px;white-space:nowrap;min-height:34px}
+input[type=range]{width:100%;margin:0;accent-color:var(--accent);cursor:pointer;min-width:0;height:26px}
+.tilt{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:10px}
+small,.small,.muted{font-size:13px;color:var(--muted)}
+.plot{position:relative;flex:1;min-height:375px;height:clamp(375px,53vh,565px)}#map{position:absolute;inset:0}
+figure{margin:0;display:flex;flex-direction:column}
+svg{display:block;width:100%;height:100%;overflow:hidden}
+svg text{font:600 14px system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4;stroke-linejoin:round}
+svg .name{font-size:16px}
+svg .scale{font-size:12px;font-weight:500;fill:var(--muted)}
+.caption{padding:0 20px 14px;font-size:13px;color:var(--muted)}
+.ruler{border-top:1px solid var(--line);padding:14px 20px 16px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.time{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:9px 0}
+.time button{font-size:22px;padding:0;width:38px;line-height:1}
+time{font-weight:550}
+#align{font-size:13px;padding:6px 9px}
+#inset{height:166px;margin:5px 0}
+.spectrum{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:10px}
+.spectrum>div{border-left:3px solid var(--b);padding-left:12px}
+.spectrum output{font-size:clamp(19px,2.1vw,25px);display:block;letter-spacing:-.03em}
+#bars{height:104px}
+table{width:100%;font-size:14px;border-collapse:collapse}
+th,td{text-align:right;border-top:1px solid var(--line);padding:6px 0}
+th{font-size:12px;color:var(--muted);font-weight:500}
+th:first-child,td:first-child{text-align:left}
+tbody td:first-child{font-size:16px;font-weight:700}
+.note{margin-top:10px;color:var(--muted);font-size:13px}
+.foot{margin:16px 2px;color:var(--muted);font-size:14px}
+.foot p{margin:9px 0}
+summary{font-weight:600;cursor:pointer;color:var(--accent)}
+a{color:var(--accent)}
+@media(max-width:850px){main{width:100%;padding:16px}header{display:block}.lead{margin-top:10px;font-size:16px}.grid{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1.3fr}.plot{height:min(75vw,505px);flex:none}.content{padding:15px}.spectrum{margin-bottom:14px}}
+@media(max-width:690px){main{padding:14px 10px}.grid,.side{gap:12px}.side{display:contents}figure{order:1}.detail{order:2}.intervals{order:3}h2{font-size:16px}.controls{gap:6px}.content{padding:13px 14px}.caption{padding:0 14px 13px}.ruler{padding:13px 14px}.plot{min-height:283px;height:84vw}.switch button{font-size:13px;padding:5px 8px}#inset{height:166px}#align{padding:6px 8px}time{font-size:14px}.small{font-size:12px}#date{font-size:12px}}
+@media(max-width:385px){.timeRow{align-items:center;flex-wrap:wrap}.timeRow select{padding:5px 3px}.timeRow time{font-size:13px}.controls{grid-template-columns:1fr}#align{font-size:12px}th,td{font-size:12px}}
+</style></head>
+<body><main>
+<header>
+<div><div class="kicker">Circumbinary motion &nbsp; / &nbsp; Five-body model</div><h1>Kepler-47</h1></div>
+<p class="lead">Two stars, three planets. Switch to the sky view to see how planet b can appear beside star A while they are more than a quarter of an AU apart in space.</p>
+</header>
+<div class="grid">
+<figure class="panel">
+<div class="content" style="padding-bottom:0">
+<div class="controls"><h2>Orbital paths</h2><div class="switch">
+<button id="above" aria-pressed="true">From above</button><button id="sky" aria-pressed="false">Sky view</button></div></div>
+<div class="tilt"><label for="tilt" class="small">Viewing angle</label><input id="tilt" type="range" min="0" max="90" value="0" step="1"><output id="angle" for="tilt">0°</output></div>
+</div>
+<div class="plot"><svg id="map" role="img" aria-label="Projected motion of the stars and planets about the moving stellar centre of mass"></svg></div>
+<figcaption class="caption">Numerical illustration. The cross marks the stellar centre of mass. Dot sizes are symbolic. Each line connects positions at successive dates.</figcaption>
+<div class="ruler">
+<div class="line timeRow"><select id="year" aria-label="Year of the calculation"><option value="0">Year 1</option><option value="1">Year 250</option></select>
+<time id="day"></time><button id="align" title="Closest projected sample in this year">Align A &amp; b</button></div>
+<div class="time"><button id="back" aria-label="Previous sample">−</button><input id="dateSlider" aria-label="Time in the selected year" type="range" min="0" max="1024" value="281" step="1"><button id="forward" aria-label="Next sample">+</button></div>
+<div class="line"><small id="date"></small><small>Step of 0.357 days</small></div>
+</div>
+</figure>
+<div class="side">
+<div class="panel content detail">
+<div class="line"><h2>Inside the binary</h2><small>Same view and date</small></div>
+<div id="inset"><svg id="binary" role="img" aria-label="Larger view of the same two stellar tracks"></svg></div>
+<h2>Star A to planet b</h2>
+<div class="spectrum">
+<div><small>In this view</small><output id="projected"></output></div>
+<div><small>In space</small><output id="spatial"></output></div>
+</div>
+</div>
+<div class="panel content intervals">
+<h2>Three separate radial bands</h2>
+<p class="note">Distance from the stellar centre of mass in AU. Each shaded interval holds for all 250 years. The ticks show the selected date.</p>
+<svg id="bars" role="img" aria-label="Distances in three dimensions on one common scale, with a separate band for each planet"></svg>
+<table><thead><tr><th>Body</th><th>Now, AU</th><th>250-year bounds, AU</th></tr></thead><tbody id="values"></tbody></table>
+<p class="note">Both stars stay within 0.062 AU of their shared centre of mass. Rotating the view leaves all spatial distances unchanged.</p>
+</div>
+</div>
+</div>
+<div class="foot">
+<details><summary>What the calculation establishes</summary>
+<p>The initial data are the decimal values in <a href="https://arxiv.org/pdf/1904.07255#page=53" target="_blank" rel="noopener">Orosz et al. (2019), Table 7</a>, at BJD 2454965.000. All five bodies have mass and interact through Newtonian gravity. An AU is an astronomical unit. The system uses the paper’s names, with b, d and c ordered from inside out.</p>
+<p>The two displayed years each have 1,025 numerical positions, including both endpoints. The default plane shows the published x and z coordinates. Rotating by 90° shows x and y, the sky projection. The separate depth scale appears at viewing angles of 75° and above. It shows the missing component perpendicular to the displayed plane. The alignment button selects the smallest projected separation of A and b among these samples in the chosen year. A dot overlap alone cannot establish a transit.</p>
+<p>For the published initial state and a very small neighborhood, a separate calculation bounds the motion continuously between all 256,000 steps. The table shows outward-rounded spatial bounds from that calculation. The limits concern the Newtonian model. Current observations allow many more initial states.</p>
+</details>
+<p>Kepler-47 &nbsp; · &nbsp; Interactive figure for author review &nbsp; · &nbsp; All data included</p>
+</div>
+</main>
+<script>
+'use strict';
+const years=@@YEARS@@, samples=@@DATA@@, bands=@@BANDS@@;
+const id=x=>document.getElementById(x);
+const names=['A','B','b','d','c'];
+const tracks=samples.map(y=>y.map(v=>names.map((n,k)=>v.slice(k*3,k*3+3).map(u=>u*1e-8))));
+function delta(p,q){return p.map((x,j)=>x-q[j]);}
+function length(a){return Math.hypot(...a);}
+function proj(a,t){return [a[0],a[1]*Math.cos(t)+a[2]*Math.sin(t)];}
+function colour(i){return 'var(--'+names[i]+')';}
+function path(svg,tag,attrs,text){
+ const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));
+ if(text!==undefined)node.textContent=text;
+ svg.appendChild(node);return node;
+}
+function closest(y){
+ const dist=tracks[y].map(p=>length(proj(delta(p[0],p[2]),Math.PI/2)));
+ return dist.indexOf(Math.min(...dist));
+}
+function axes(svg){let {width:w,height:h}=svg.getBoundingClientRect();
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.replaceChildren();
+ return [w,h];
+}
+function chart(svg,tracks,tick,t,inset){
+ const [w,h]=axes(svg),mx=w/2,depthMode=!inset&&t>=75*Math.PI/180,my=h*(depthMode?.4:.5);
+ const scale=Math.min(w-46,h-39)/(inset?.126:2.023);
+ const screen=p=>{const [x,y]=proj(p,t);return [mx+scale*x,my-scale*y]};
+ const n=inset?2:5;
+ const pts=tracks[tick].slice(0,n).map(screen);
+ const line=(x,y,x2,y2,stroke,width=1)=>path(svg,'line',{x1:x,y1:y,x2,y2,stroke,'stroke-width':width});
+ const mark=inset?.02:.25,l=scale*mark;
+ const sx=12,sy=h-13;
+ line(sx,sy,sx+l,sy,'var(--muted)',1.3);line(sx,sy-3,sx,sy+3,'var(--muted)');
+ line(sx+l,sy-3,sx+l,sy+3,'var(--muted)');
+ path(svg,'text',{x:sx,y:sy-8,class:'scale'},mark+' AU');
+ for(let i=0;i<n;++i){
+  const seg=tracks.map((row,k)=>{let [x,y]=screen(row[i]);return (k?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)}).join('');
+  path(svg,'path',{d:seg,stroke:colour(i),fill:'none','stroke-width':inset?1.7:1.4,'stroke-opacity':inset?.65:.54,'stroke-linejoin':'round'});
+ }
+ line(mx-6,my,mx+6,my,'var(--ink)',1.15);line(mx,my-6,mx,my+6,'var(--ink)',1.15);
+ const occupied=[];
+ const merged=!inset&&Math.hypot(pts[0][0]-pts[2][0],pts[0][1]-pts[2][1])<10;
+ for(let i=0;i<n;++i){
+   const [x,y]=pts[i],r=i<2?(inset?(i===0?9:7):(i===0?5.8:4.7)):5.3;
+   path(svg,'circle',{cx:x,cy:y,r,fill:colour(i),stroke:'var(--panel)','stroke-width':1.5});
+   if(merged&&i===0)path(svg,'ellipse',{cx:x,cy:y,rx:9,ry:9,fill:'none',stroke:colour(0),'stroke-width':1.8});
+   if(i<2&&!inset&&!(merged&&i===0))continue;
+   let best=null,penalty=Infinity;
+   for(const k of [.25,.75,-.25,-.75,0,1,.5,-.5]){
+    const theta=k*Math.PI,dx=Math.cos(theta)*21,dy=Math.sin(theta)*21,tx=x+dx,ty=y+dy;
+    const block=tx<11||tx>w-11||ty<11||ty>h-10||(tx<72&&ty>h-38);
+    const near=pts.some(([a,b])=>Math.hypot(a-tx,b-ty)<17) ||occupied.some(([a,b])=>Math.hypot(a-tx,b-ty)<20);
+    const low=depthMode&&ty>Math.min(h-72,h*.76)-57;
+    const score=(block?1e6:0)+(near?1e4:0)+(low?5e3:0)+(t>1.47&&Math.abs(dy)<8?50:0)+Math.abs((tx-mx)**2+(ty-my)**2-(Math.hypot(x-mx,y-my)+19)**2)*.001;
+    if(score<penalty){best=[tx,ty];penalty=score}
+   }
+   const [tx,ty]=best;occupied.push(best);
+   line(x+.35*(tx-x),y+.35*(ty-y),x+.68*(tx-x),y+.68*(ty-y),colour(i),1);
+   path(svg,'text',{x:tx,y:ty+5,'text-anchor':'middle',class:'name',style:'fill:'+colour(i)},names[i]);
+ }
+ if(depthMode){
+  const pos=i=>{const [x,z,y]=tracks[tick][i];return z*Math.sin(t)-y*Math.cos(t)};
+  const mid=mx, band=y=>mid+y*(w-70)/.62;
+  const yy=Math.min(h-72,h*.76);
+  path(svg,'text',{x:mid,y:yy-34,'text-anchor':'middle',class:'scale'},'Depth along the viewing direction, AU');
+  line(band(-.3),yy,band(.3),yy,'var(--axis)',1.4);
+  for(const z of [-.3,0,.3]){
+   line(band(z),yy-5,band(z),yy+6,'var(--muted)');
+   path(svg,'text',{x:band(z),y:yy+22,'text-anchor':'middle',class:'scale'},z===0?'0':z>0?'+0.3':'−0.3');
+  }
+  for(const i of [0,2]){
+   const x=band(pos(i));
+   path(svg,'rect',{x:x-5,y:yy-5,width:10,height:10,rx:3,fill:colour(i),stroke:'var(--panel)'});
+   const gap=band(pos(2))-band(pos(0));
+   const shift=Math.max(0,20-Math.abs(gap))*.5*(gap>=0?1:-1)*(i===0?-1:1);
+   path(svg,'text',{x:x+shift,y:yy-12,'text-anchor':'middle',style:'fill:'+colour(i)},names[i]);
+  }
+  const msg='A and b in projection  ·  '+length(proj(delta(tracks[tick][0],tracks[tick][2]),t)).toFixed(4)+' AU';
+  path(svg,'text',{x:mx,y:h*.12,'text-anchor':'middle',style:w<360?'font-size:12px':''},msg);
+ }
+}
+function drawBands(points){
+ let svg=id('bars'),[w,h]=axes(svg);const px=v=>12+v*(w-24)/1.05;
+ const line=(x,y,x2,y2,c,weight)=>path(svg,'line',{x1:x,y1:y,x2,y2,stroke:c,'stroke-width':weight});
+ for(const v of [0,.25,.5,.75,1]){
+  line(px(v),15,px(v),76,'var(--line)',1);
+  path(svg,'text',{x:px(v),y:94,class:'scale','text-anchor':'middle'},String(v));
+ }
+ path(svg,'rect',{x:px(0),y:15,width:px(.062)-px(0),height:59,fill:'var(--B)',opacity:.2});
+ path(svg,'text',{x:0,y:0,transform:'translate('+(px(.031)+4)+' 45) rotate(-90)','text-anchor':'middle',class:'scale'},'Stars');
+ const body=id('values');body.replaceChildren();
+ for(let i=2;i<5;i++){
+  const name=names[i], [lo,hi]=bands[name],y=42, now=length(points[i]);
+  path(svg,'rect',{x:px(+lo),y:20,width:px(+hi)-px(+lo),height:47,fill:colour(i),opacity:.32,stroke:colour(i)});
+  line(px(now),16,px(now),71,colour(i),2.3);
+  path(svg,'text',{x:px(+lo)-9,y:y+6,'text-anchor':'end',style:'fill:'+colour(i)},name);
+  let row=body.insertRow();row.insertCell().textContent=name;row.firstChild.style.color=colour(i);
+  row.insertCell().textContent=now.toFixed(4);row.insertCell().textContent=lo+' – '+hi;
+ }
+}
+function draw(){
+ const y=+id('year').value,k=+id('dateSlider').value,a=+id('tilt').value,t=a*Math.PI/180;
+ const p=tracks[y][k],d=delta(p[0],p[2]),days=365.25*k/1024;
+ id('day').textContent='Day '+days.toFixed(2);
+ id('date').textContent='BJD '+(2454965+365.25*years[y]+days).toFixed(3);
+ id('back').disabled=k===0;id('forward').disabled=k===1024;
+ id('angle').textContent=a+'°';
+ id('sky').setAttribute('aria-pressed',String(a===90));id('above').setAttribute('aria-pressed',String(a===0));
+ id('projected').textContent=length(proj(d,t)).toFixed(4)+' AU';
+ id('spatial').textContent=length(d).toFixed(4)+' AU';
+ chart(id('map'),tracks[y],k,t,false);chart(id('binary'),tracks[y],k,t,true);drawBands(p);
+}
+for(const k of ['dateSlider','tilt'])id(k).oninput=draw;
+id('year').onchange=()=>{id('dateSlider').value=closest(+id('year').value);draw()};
+id('align').onclick=()=>{id('tilt').value=90;id('dateSlider').value=closest(+id('year').value);draw()};
+id('sky').onclick=()=>{id('tilt').value=90;draw()};
+id('above').onclick=()=>{id('tilt').value=0;draw()};
+id('back').onclick=()=>{id('dateSlider').stepDown();draw()};
+id('forward').onclick=()=>{id('dateSlider').stepUp();draw()};
+const watch=new ResizeObserver(()=>requestAnimationFrame(draw));
+for(const k of ['map','binary','bars'])watch.observe(id(k));
+draw();
+</script>
+</body></html>

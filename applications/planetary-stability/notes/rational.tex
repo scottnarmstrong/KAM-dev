@@ -1,0 +1,62 @@
+\newtopic{Direct tests on rational polynomials}\label{sec:rational}
+
+One can test the proposed polynomials without knowing how they were computed. This gives another sufficient condition for the conclusion of Section~\ref{sec:global}. Lean checks the implication from a finite collection of rational inequalities. A separate program evaluates these inequalities on selected steps.
+
+\paragraph{One pair.} For a polynomial~$f$ in the elapsed scaled time on~$[0,h]$ write
+\begin{equation*}
+  [f]_h=\sum_k\abs{f_k}h^k\,,\qquad
+  \lfloor f\rfloor_h=f_0-[f-f_0]_h\,.
+\end{equation*}
+The second expression is a lower bound. If the stored coefficients use time divided by~$h$, then~$[f]_h$ is the sum of their absolute values. Given a relative position polynomial~$d$, form~$S=\sum_i d_i^2$ exactly. Put~$l=\lfloor S\rfloor_h$. Require~$l\ge0.075$ for a solar pair and~$l\ge0.0159$ otherwise.
+
+Take a scalar polynomial~$W$ and a matrix polynomial~$J$ of any degrees. For~$e\ge0$ and~$\delta\ge40e$ require~$\lfloor W\rfloor_h\ge0$ and
+\begin{align*}
+  [S^3W^2-\kappa^2]_h&\le e\kappa l\,,\\
+  [S J_{ij}-(S\,\delta_{ij}-3d_i d_j)W]_h&\le(\delta-40e)l\,.
+\end{align*}
+Here~$\delta_{ij}$ is the Kronecker symbol. Write~$r=\abs d$. The first residual has magnitude~$\abs{\kappa/r^3-W}\,r^3(\kappa+Wr^3)$. Since~$r^2\ge l$, we obtain~$\abs{\kappa/r^3-W}\,r\le e$. Thus~$Wd$ gives each force component with error at most~$e$. For the derivative, divide the second residual by~$S$. The remaining error in replacing~$W$ by~$\kappa/r^3$ is at most~$4e/r\le40e$ per entry. This proves~$\abs{J_{ij}-g'(d)_{ij}}\le\delta$.
+
+\paragraph{Assembly.} Use subscripts~$s,p$ for solar and other pairs. Assemble the polynomial acceleration~$A_W$ with the exact rational ratios in~\eqref{eq:ode}. Similarly, use~$J$ in the derivative to form~$A_J$. Require the componentwise bounds
+\begin{equation*}
+ [\ddot X-A_W]_h\le e_0\,,\qquad
+ [\ddot Y-A_J Y]_h\le d_0\,,\qquad [Y]_h\le8\,.
+\end{equation*}
+Every entry of a difference of two position rows of~$Y$ is bounded by~$16$. With~$\eta=7/5000$, the following inequalities suffice for~\eqref{eq:defect}.
+\begin{align*}
+  (1+\eta)e_s+\eta e_p+e_0&\le E\,,\\
+  54\big(24(1+\eta)\delta_s+48\eta\delta_p+d_0\big)&\le D\,.
+\end{align*}
+
+\newtopic{A finite hypothesis for the inertial motion}\label{sec:inertial}
+
+\paragraph{The time mesh.} Specify rational times~$0=\tau_0<\cdots<\tau_n=32T$ with~$1/8\le\tau_{j+1}-\tau_j\le1/4$. The first numerical state is the dyadic rounding of the data in Section~\ref{sec:model}. At each time give a rational state, a basis~$F$, a matrix~$P$ and a number~$0\le d<1$. Require
+\begin{equation*}
+ \norm F\le B\,,\qquad \norm{I-PF}\le d\,,\qquad
+ \norm P\le C(1-d)\,.
+\end{equation*}
+Then~$F$ is invertible with~$\norm{F^{-1}}\le C$. Check the polynomials of Section~\ref{sec:rational} between successive times. Require the endpoint conditions of Section~\ref{sec:local}, with left velocity errors at most~$8u$ for the state and~$8v$ per matrix entry. Each right endpoint is tested exactly, including its velocity.
+
+\paragraph{Two sets of bounds.} The columns below give sufficient constants. In each column the first seven rows specify bounds to be checked on the proposed data. The resulting~$E,D$ and the last two rows satisfy~\eqref{eq:sum}.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+$T$ in Julian years & $125\,000$ & $1\,000\,000$\\
+\midrule
+$e_s$ & $5\cdot10^{-38}$ & $10^{-39}$\\
+$e_p$ & $5\cdot10^{-35}$ & $10^{-36}$\\
+$\delta_s$ & $7\cdot10^{-20}$ & $10^{-21}$\\
+$\delta_p$ & $7\cdot10^{-17}$ & $10^{-19}$\\
+$e_0$ & $10^{-37}$ & $3\cdot10^{-39}$\\
+$d_0$ & $2\cdot10^{-18}$ & $7\cdot10^{-20}$\\
+$(B,C)$ & $(3,8\cdot10^7)$ & $(4,10^9)$\\
+\midrule
+$(E,D)$ & $(3\cdot10^{-37},5\cdot10^{-16})$ & $(6\cdot10^{-39},8\cdot10^{-18})$\\
+$R$ & $2\cdot10^{-19}$ & $2\cdot10^{-21}$\\
+$\rho$ & $10^{-27}$ & $4\cdot10^{-31}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Conclusion.} Under these tests the heliocentric solution exists uniquely throughout~$[0,T]$ for every initial condition within~$\rho$ of the exact data in physical units. Section~\ref{sec:model} gives an inertial solution with center of mass and momentum zero. Any competing inertial solution with the same initial state has the same relative motion by uniqueness. Its ten accelerations thus agree with the first solution's. Integrating twice gives equality.
+
+The Lean files~\file{SS9/Trace.lean} and~\file{SS9/TenBody.lean} prove these implications. The program~\file{validate/rational.py} tests selected arcs, including both halves of a subdivided step. The full integration uses the external arithmetic estimates in Sections~\ref{sec:polynomial}--\ref{sec:packed}. A check on selected arcs has no bearing on the untested arcs.

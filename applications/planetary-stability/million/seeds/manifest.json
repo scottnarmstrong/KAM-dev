@@ -1,0 +1,117 @@
+{
+  "model": "SS9-1969",
+  "coordinates": 54,
+  "scale": [
+    160,
+    96
+  ],
+  "survey": "1a3097e68540d0b6143543eb0fc10bc4beeb54435791a9a514c9a52e4978d8c8",
+  "cases_sha256": "435a23e59e416aac4c41619c238632c2a2d21f2d6ca86e31dd3cfc1ba8993b78",
+  "records": [
+    {
+      "file": "early-250.txt",
+      "origin": "early",
+      "year": 250,
+      "checkpoint_sha256": "fed8beb588aed9a441084b07625c3fddc875f1a3b99a932b1030639acc0a7c15",
+      "text_sha256": "2218747256348a6f3af1acc9a70cc77f989b624ff229d8218d50bfcf70b5fbe1"
+    },
+    {
+      "file": "early-125000.txt",
+      "origin": "early",
+      "year": 125000,
+      "checkpoint_sha256": "20cce94ad8e43611821e66e2d286780b871e93ce151e55ce3d9c9a2cdc6820fb",
+      "text_sha256": "94fdd489c0a5b7f811b6ba1c620054fef71aee0ca2d271d95f1299c4b98dca98"
+    },
+    {
+      "file": "early-149750.txt",
+      "origin": "early",
+      "year": 149750,
+      "checkpoint_sha256": "13d1888878b8b9547cfd750d8baf76d7883a556a3516f3fc6d68ccbc43698e9f",
+      "text_sha256": "79d7470476e4c09aad1835b54a90d80c18f94609c5571df280e4ae7d35c41a4b"
+    },
+    {
+      "file": "early-150000.txt",
+      "origin": "early",
+      "year": 150000,
+      "checkpoint_sha256": "0adee1791f1c7f6b8d6cfaf521f991ad942bca01eb4ad6024a033b007e4c0f3c",
+      "text_sha256": "77190aad2de5eb980ec47d1c5e41e13ecff256e6d90232e9a8af0706640c7b54"
+    },
+    {
+      "file": "later-150000.txt",
+      "origin": "later",
+      "year": 150000,
+      "checkpoint_sha256": "71ffd5bbbf847a0dc529a6074efdc10082e671d5f6d7ac1bd30adbb73d0f4c47",
+      "text_sha256": "102c6f527c119ebe0bf2d929f39116b28d2775df4da4c88a5eb6eb0fd98f167c"
+    },
+    {
+      "file": "later-170000.txt",
+      "origin": "later",
+      "year": 170000,
+      "checkpoint_sha256": "5ac5dad00d07dc76faeb6a0b2ff72f07d9524688134b50c6e185aa7423a2cb6e",
+      "text_sha256": "d07a32b614240bfc66d634a1b305d835a204765cfe44b3abd8e47c6200e42e84"
+    },
+    {
+      "file": "later-200000.txt",
+      "origin": "later",
+      "year": 200000,
+      "checkpoint_sha256": "d1261741555ccb848532f244aa47a5feaac890ed219fcc3e262b55f26c66c52d",
+      "text_sha256": "140829e53d0f03f576f6c4c011a6eff52e73110179b0cb409d164b8ab5a1814d"
+    },
+    {
+      "file": "independent-500000.txt",
+      "origin": "independent",
+      "year": 500000,
+      "checkpoint_sha256": "cbea5974d3a04b3338ff496ab4aa62bea82963cd5e346ab977fe955038871b92",
+      "text_sha256": "7783f1db0facc5010548867bd8253771beafc189c8664539f61e90ed64fccf7e"
+    },
+    {
+      "file": "independent-575000.txt",
+      "origin": "independent",
+      "year": 575000,
+      "checkpoint_sha256": "368492ecc0a6b8acb57cc1be9e7a00094ee203aaf9d6f5e8ce9b08f3bf9fdb2b",
+      "text_sha256": "85d69e03b4d166e1e72b46717fcadcdba3cde22373cd7912a0846e7a22833be2"
+    },
+    {
+      "file": "independent-658750.txt",
+      "origin": "independent",
+      "year": 658750,
+      "checkpoint_sha256": "b7f1b010fdf9480b42d439947291baf257fe468f3a930db30b49dbbfb70ab50c",
+      "text_sha256": "bd85016ddabc5abd1fd2186177f9fe0a4fd90525318edce43e4f46c66c57e65a"
+    },
+    {
+      "file": "independent-750000.txt",
+      "origin": "independent",
+      "year": 750000,
+      "checkpoint_sha256": "69110cf39eb5de922c3818fc34ccc998135e1810987e3f7734bae8a44eb3d028",
+      "text_sha256": "71e7ec3c0bf8083edb6e701ca94eff847fdf235df11ee8d1b58163bba8d2d5ec"
+    },
+    {
+      "file": "independent-959000.txt",
+      "origin": "independent",
+      "year": 959000,
+      "checkpoint_sha256": "1c4cd858171c31e952d39882f8823f435cbf18b215d8e4175dd5019edd7fd03d",
+      "text_sha256": "79e1650a83ed464b8788d8b992d619ca9d20120bc4de06fb48faff3c2f67e564"
+    },
+    {
+      "file": "independent-963250.txt",
+      "origin": "independent",
+      "year": 963250,
+      "checkpoint_sha256": "8c83491c40e2872397b5fff8123a6cc264455f6b6bb6f6c462b79e9a77a12976",
+      "text_sha256": "bc46db1550f1fa055c139b8a02636a7beeff8f61dcdc7d5a3aedbdfa6961e3a0"
+    },
+    {
+      "file": "independent-999250.txt",
+      "origin": "independent",
+      "year": 999250,
+      "checkpoint_sha256": "c309445951fb595e8ffc35f5dbea9ba48c65d004f96cfed9ee4ca64f918c646b",
+      "text_sha256": "cc274982a32df034a2b26d7336f61a52232c186bf05a81140c7ace102792b7eb"
+    },
+    {
+      "file": "independent-999750.txt",
+      "origin": "independent",
+      "year": 999750,
+      "checkpoint_sha256": "f7873dbe9b74a1fba15efdb7d21ef4cc9b08d922e828440440998a75efd314f9",
+      "text_sha256": "e4a488b63ee941d53bd7792effaa6dffca52d58a8be18864ce76e1e9fe94d1ac"
+    }
+  ]
+}

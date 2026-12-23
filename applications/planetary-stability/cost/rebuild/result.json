@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "LongCertified.lean": "dc9f5cf51550a1783bf6c28a39c88d05f19cd395a915a8713e22f9e55a813f94",
+    "LongCertified.log": "6af3b49cd4e41daadeb4b30670282ece809f6ca35e97011885e9561f2ce50c32",
+    "LongCertified.olean": "3ab16756bc760c5111e374223dfbadaae2493621a6549c0251b7a59299d42ea3"
+  },
+  "identity": {
+    "native_decisions": 25,
+    "origin": "initial",
+    "plans": [
+      "b19f2c295666d3bc4a8089c952923c7d19c820a36f114a4cadd957a8215a6cdc"
+    ],
+    "start": 0,
+    "steps": 3230,
+    "stop": 3200,
+    "years": 25
+  },
+  "stats": {
+    "cpu": 2.0427,
+    "wall": 2.2983
+  }
+}

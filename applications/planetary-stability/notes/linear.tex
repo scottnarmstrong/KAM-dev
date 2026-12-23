@@ -1,0 +1,26 @@
+\newtopic{Keeping the initial displacement through a change of basis}\label{sec:split}
+
+A single scalar radius can be wasteful at a join. It allows the initial displacement to point in a new direction at every change of basis. Instead, let~$z$ denote the actual displacement in the scaled coordinates at the epoch, relative to the stored center. The same vector occurs in all subsequent steps. Write~$\Delta=\rho+u$, so~$\norm z\le\Delta$.
+
+\paragraph{Between joins.} Choose one rational matrix~$Q$ at the start of each interval with no change of basis. In the moving coordinates of Section~\ref{sec:local}, write
+\begin{equation*}
+ w=Qz+e\,, \qquad \norm e\le l\,, \qquad \norm w\le b+l\,,\qquad b=\norm Q\Delta\,.
+\end{equation*}
+The endpoint argument of Section~\ref{sec:global} bounds~$\norm{w_{\rm end}-w_{\rm start}}$ on each step. The same holds for the integral estimate of Section~\ref{sec:integral}. Thus the entire increase in the bound goes to~$l$, while~$b$ stays fixed. If the total radius increases from~$r$ to~$r'$ over a group of steps, with~$r\ge b+l$, we can take~$r'-b$ for the new remainder bound.
+
+\paragraph{At a join.} Use~$F,J,P_*,d$ of Section~\ref{sec:rebase}. Choose a new rational matrix~$Q'$ and put
+\begin{equation*}
+ k=\frac{\norm{P_*F}}{1-d}\,,\qquad
+ \eta=\frac{\norm{P_*(FQ-JQ')}}{1-d}\,.
+\end{equation*}
+For the new error~$e'=J^{-1}Fw-Q'z$ we have
+\begin{equation*}
+ P_*Je'=P_*Fe + P_*(FQ-JQ')z\,.
+\end{equation*}
+Since~$\norm{P_*Je'}\ge (1-d)\norm{e'}$, the new radius can be taken to be
+\begin{equation*}
+ r_{\rm new}=\norm{Q'}\Delta+k l+\eta\Delta\,.
+\end{equation*}
+The potentially large factor~$k$ multiplies only the bound on the remainder. For the epoch use~$J=F_0$, take~$FQ=I$ and put~$l=0$. When there is no change of basis one can use~$k=1$ and~$\eta=0$.
+
+\paragraph{Arithmetic.} The program~\file{validate/correlated.py} checks the two products in the numerators using signed integers. It rounds the norm estimates upwards and checks the resulting block inequalities by substitution. In exact arithmetic a poor choice of~$Q'$ can only increase the required bound. The Lean module~\file{SS9/LinearPart.lean} proves the two remainder estimates and the deduction of existence, uniqueness and separation for this comparison from the local hypotheses. The tests on the stored matrices are external.

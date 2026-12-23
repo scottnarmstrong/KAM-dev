@@ -1,0 +1,21 @@
+{
+  "audit": "a75367e19675b44526525c4962fbe5e2cee400a777bba7233ce3ff061d377147",
+  "census": "a0c01e90044976e6cdce18362354a2438c622a310e82c497574c46c38d33e00e",
+  "crossings": 4212,
+  "decisions": 40,
+  "driver_sha": "b8b4a6b54f0a5f6024fcb273206c8d8a6db14828f64a13e0d09b440b6d1cea3a",
+  "engine": "757cc6cc7f2898cab240eb435726c52190f12f7cd13b2c3211c5f874ba67c459",
+  "result": "ee09fd64ce2c78412c3495bc5176fd25234e85bb29e651e004081cb9b22d4358",
+  "rules_sha": {
+    "YearNodes": "08e357b8f1437aad88aa66af05842bf45393951ebbe0d1713b474877206de27f",
+    "YearPaths": "47fb28d847a2604f708948e85303363dd10a2420faa58cdd83729eb5a7b80e6b",
+    "YearResult": "0728051a4cf48122030c3cc340a6534ed76bbe224c67135029185274733a7537",
+    "YearSeries": "eb876550b7668dc1ddb07370698aaa0552f36796cc37bab7866525f3a4b9403e"
+  },
+  "targets": [
+    "FullCensus.nearby",
+    "FullCensus.epoch"
+  ],
+  "type": "conditional on annual paths and the change of basis for a long integration",
+  "years": 1000000
+}

@@ -1,0 +1,49 @@
+\newtopic{Shallow passages across Neptune's solar radius}\label{sec:shallow}
+
+Two crossings can occur between successive positive observations of~$d=r_P-r_N$. Here are sufficient conditions for counting them. Write~$h_a$ for the observation interval in scaled time and continue to use~$D_2$ as in Section~\ref{sec:count}.
+
+\paragraph{Monotonicity and curvature.} If~$|\dot d(0)+\dot d(h_a)|>D_2 h_a$, then~$\dot d$ never vanishes. Indeed~$|2\dot d(t)-\dot d(0)-\dot d(h_a)|\le D_2 h_a$. For intervals that may contain a turning point put
+\begin{equation*}
+   M_P=\max(r_P(0),r_P(h_a))+\frac{h_a^2}{8}\sup|\ddot r_P|\,.
+\end{equation*}
+The chord estimate gives~$r_P\le M_P$. Near perihelion we often have~$(\min\abs{\ell_P})^2>\gamma_P M_P$. In this case, Section~\ref{sec:count} gives
+\begin{equation*}
+ \ddot d\ \ge\
+ m=\frac{(\min\abs{\ell_P})^2-\gamma_P M_P}{M_P^3}
+              -P_P-\sup|\ddot r_N|\,.
+\end{equation*}
+When~$m>0$ the function is strictly convex. Opposite endpoint signs imply exactly one crossing and two negative signs exclude a crossing. For two positive signs, it suffices to decide the sign of the interior minimum or to show that the curve is increasing from one end to the other.
+
+\paragraph{Two positive endpoints.} Measure~$t$ from either endpoint into the interval. Write~$x,v$ for the value and inward derivative at that endpoint. Then
+\begin{equation*}
+ x+vt+mt^2/2\le d\le x+vt+D_2t^2/2\,.
+\end{equation*}
+If~$v\ge0$ or~$2mx>v^2$, the lower bound is positive. If~$-D_2 h_a<v<0$ and~$2D_2 x<v^2$, the upper bound is negative at~$t=-v/D_2$, proving exactly two crossings.
+
+\paragraph{Cubic interpolation.} With~$F$ an upper bound on~$|d^{(4)}|$, the method in Sections~\ref{sec:near} and~\ref{sec:refine} also applies to~$d$. On each subdivision add and subtract~$Fh_a^4 u^2(1-u)^2/24$ at the worst normalized time~$u$ in that subdivision. A strictly positive lower bound everywhere gives no crossing. A negative upper bound at one interior point and strict convexity give exactly two. Retain every undecided interval for finer tests.
+
+\newtopic{Fourth derivatives of solar distances}\label{sec:radialfour}
+
+For one body put~$r=\abs q$, $v=\dot q$, $f(q)=q/r^3$ and~$\ddot q=-\gamma f(q)+b$. Here~$b$ is its perturbing acceleration. Differentiating~$r^2=q\cdot q$ gives
+\begin{align*}
+ r\ddot r+\dot r^2&=\abs v^2-\gamma/r+q\cdot b\,,\\
+ r r^{(3)}+3\dot r\ddot r&=-\gamma\dot r/r^2+3v\cdot b+q\cdot\dot b\,,\\
+ r r^{(4)}+4\dot r r^{(3)}+3\ddot r^2
+  &=-\gamma(\ddot r/r^2-2\dot r^2/r^3)\\
+  &\qquad+3\ddot q\cdot b+4v\cdot\dot b+q\cdot\ddot b\,.
+\end{align*}
+Consequently it suffices to bound the first two derivatives of~$b$. For the direct interactions use Section~\ref{sec:near} on each difference~$q_i-q_j$. For the indirect interactions it is useful to exploit the near circularity of Jupiter's orbit.
+
+\paragraph{A sharper estimate for the indirect terms.} Write~$n=q/r$ and~$v_\perp=v-\dot r n$. The derivative of~$f$ has eigenvalue~$-2/r^3$ on the radial direction and~$1/r^3$ on its orthogonal complement. Thus
+\begin{equation*}
+ \abs{\tfrac{d}{d\tau}f(q)}=\frac{\sqrt{\abs v^2+3\dot r^2}}{r^3}\,.
+\end{equation*}
+Use the second derivative in Section~\ref{sec:local} and~$\abs v^2=\gamma(2/r-1/a)$ to find
+\begin{equation*}
+ \frac{d^2}{d\tau^2} f(q)=
+ \frac{(3\gamma/a-4\gamma/r+9\dot r^2)n-6\dot r\,v_\perp}{r^4}
+ +f'(q)b\,.
+\end{equation*}
+Bound the two orthogonal terms in the numerator separately and take the square root of the sum of their squared bounds. For the last term use~$2P/r^3$. Sum these estimates with the absolute mass weights in the equation of each body. In the two radial derivative formulas divide by a lower bound on~$r$, using~$\abs{q\cdot z}/r\le\abs z$ for the last term in each equation.
+
+\paragraph{Counting.} In the six-body problem~\file{outer/radial.py} applies these inequalities to the remaining intervals of five years. If needed, repeat the tests on ten intervals of half a year. All endpoints are tested for strict radial signs before the counts are added. An interval whose signs still allow a tangency contributes just the minimum count implied by the sampled signs.

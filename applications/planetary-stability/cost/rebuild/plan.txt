@@ -1,0 +1,1 @@
+{"start": 0, "stop": 3200, "ticks": 3200, "years": 25.0, "unit": 128, "fanout": 16, "jobs": [25, 2, 1], "anchored": true}

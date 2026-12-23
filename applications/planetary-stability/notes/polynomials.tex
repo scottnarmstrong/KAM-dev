@@ -1,0 +1,40 @@
+\newtopic{Polynomial tests on a closed step}\label{sec:polynomial}
+
+Write~$\xi=\tau/h\in[0,1]$ in local time and use primes for derivatives in~$\xi$. Set~$P=66$ and~$M=36$. The position polynomials~$X$ and~$Y$ have degrees at most~$P+2$ and~$M+2$, respectively. The coefficients of degrees zero and one come from the stored left endpoint, with a floor when multiplying the velocities by~$h$. This costs at most~$u/h\le8u$ or~$v/h\le8v$ per velocity component. Exact sums at~$\xi=1$ give the next position and velocity, using the integer factors~$n/h$ in the derivative. Each tick of~$1/128$ year consists of one accepted step or two accepted half steps. A rejected proposal changes no endpoint.
+
+\paragraph{Finite products.} For scalar polynomials~$a,b$ put
+\begin{equation*}
+  T_p(a,b)=\sum_{i+j>p}|a_i||b_j|\,.
+\end{equation*}
+This bounds the omitted part of their product on the whole interval. We can replace the magnitudes by common upper bounds at each degree. The program sums the suffix of~$b$ for each~$i$, multiplies by the envelope of~$a_i$ and adds the appropriate rounding allowance. It forms separate envelopes for the Mercury--Sun pair, the other eight solar pairs, the eight planetary pairs involving Mercury and the remaining~$28$ pairs. A maximum over the first two or last two groups suffices in the estimates below. On the fine grid the convolution error through degree~$P$ is bounded at each degree~$n$ by~$(n+3)u$ and in total by~$U=\sum_{n=0}^P(n+3)u$. Section~\ref{sec:integer} gives the arithmetic details.
+
+\paragraph{Separation.} Let~$d=X_i$ or~$X_i-X_j$ be the polynomial displacement of one pair. Its true squared length along the polynomial is~$S_*=\abs d^2$. Form~$S$ by summing the three fine-grid squares through degree~$P$. Write~$t_s$ for the bound on each~$T_P(d_a,d_a)$. Then
+\begin{equation}\label{eq:s}
+  |S_*-S|\le e_s=3(U+t_s)\le5.52\cdot10^{-40}\,.
+\end{equation}
+The test requires~$S_0>1/32$, $\sigma=\sum_{n=1}^P|S_n|<3S_0/4$ and~$S_0-\sigma>0.076$ for solar pairs or~$0.016$ otherwise. This implies the squared-distance conditions of Section~\ref{sec:local}. Put~$s=0.075$ or~$0.015$ and~$r=0.27$ or~$0.12$, in the same order. Both~$S$ and~$S_*$ are at least~$s>r^2$. Also~$\max S/\min S\le7$, $S_0/\min S\le4$ and~$\abs d\le1.01\sqrt S\le128$ by~$S_0<8192$.
+
+\newtopic{The inverse cube and the acceleration}\label{sec:radial}
+
+Let~$W$ be the polynomial of degree at most~$P$ proposed for~$W_*=\kappa S_*^{-3/2}$. The initial reciprocal square root~$z\in(0,6)$ satisfies
+\begin{equation*}
+ |S_0 z^2-1|\le \zeta=2^{-142}+(8192+1)5u\,.
+\end{equation*}
+The right side restores two scalar product errors. Since~$\kappa/S_0^{3/2}<8$ and~$|(1+x)^{3/2}-1|\le2|x|$ for~$|x|\le\zeta$, we get~$|W_0-\kappa S_0^{-3/2}|\le e_0=16\zeta+300u$. The last term covers rounding~$\kappa$ and the three products forming~$W_0$, using~$z<6$.
+
+\paragraph{Radial equation.} For~$\mathcal R=2SW'+3S'W$, the coefficient of degree~$n-1$ is~$\sum_{k=0}^n(2n+k)S_k W_{n-k}$. For~$1\le n\le P$ the check permits a residual below~$2^{-136}$ after rounding. The term~$k=0$ costs at most~$2n\cdot5u$. The other two convolutions, with inputs~$S_k$ and~$kS_k$ for~$k>0$, cost~$(2n+1)(n+3)u$. Integrating absolute values divides by~$n$. The omitted terms have~$(2n+k)/n\le3$, so with~$t_w\ge T_P(S,W)$,
+\begin{equation*}
+ \int_0^1|\mathcal R|\,d\xi\le Z=
+ \sum_{n=1}^P\left(\frac{2^{-136}}{n}+10u+
+ \left(2+\frac1n\right)(n+3)u\right)+3t_w\,.
+\end{equation*}
+Integrate~$(S^{3/2}W)'=\sqrt S\,\mathcal R/2$ and use the ratios of Section~\ref{sec:polynomial}. Replacing~$S$ by~$S_*$ in the exact inverse cube costs at most~$0.06e_s/(s^2r)$ by differentiation. To estimate the force, multiply the integral by~$\abs d\le1.01\sqrt S$ before taking the maximum. In the replacement term use~$\abs d\le1.01\sqrt{\min(S,S_*)}$. With~$t_g$ bounding~$T_P(d_a,W)$ and~$G_a$ the computed product through degree~$P$, this gives
+\begin{align*}
+ |W-W_*|&\le e_w=8e_0+1.5Z/s+0.06e_s/(s^2r)\,,\\
+ |G_a-d_a W_*|&\le e_g=128\cdot8e_0+1.6Z/r+0.07e_s/s^2+U+t_g\,.
+\end{align*}
+
+\paragraph{Assembly.} Use subscripts~$s,p$ to distinguish solar and planetary estimates. Each acceleration row has nine weighted solar contributions and eight weighted pair contributions. Every mass ratio is rounded within~$u$, and~$\abs{g(d)}\le5$. The second derivative test compares~$(n+1)(n+2)X_{n+2}/h^2$ to the computed acceleration coefficient within~$2^{-140}$. Hence the first residual in~\eqref{eq:defect} is at most
+\begin{equation*}
+ (1+\eta)e_{g,s}+\eta e_{g,p}+17(5(P+1)+5)u+(P+1)2^{-140}\,.
+\end{equation*}

@@ -1,0 +1,48 @@
+\newtopic{Separation of the osculating ellipses}\label{sec:ellipses}
+
+Freeze the motion at any one time. How close can two points on the two heliocentric Kepler ellipses be if we choose their anomalies independently? For most pairs we can separate the radial intervals~$[a_{\min}(1-e_{\max}),a_{\max}(1+e_{\max})]$. The radial intervals overlap for Neptune and Pluto. We use both orbital planes to estimate the distance for that pair.
+
+\paragraph{The geometry.} Write~$h_i=q_i\times\dot q_i$, $n_i=h_i/\abs{h_i}$ and~$p_i=\abs{h_i}^2/\gamma_i$. Here~$p_i$ denotes a semilatus rectum. Write~$e_i$ for the eccentricity vector. A point~$x$ on the osculating ellipse of Pluto satisfies
+\begin{equation*}
+ n_P\cdot x=0\,,\qquad \abs x+e_P\cdot x=p_P\,.
+\end{equation*}
+Use~$y$ for a point on Neptune's ellipse. Set~$d=e_P-e_N$, $s=\abs{n_P\times n_N}>0$ and~$\ell=(n_P\times n_N)/s$. Decompose
+\begin{equation*}
+ d=u+\alpha n_P+\beta n_N\,,\qquad u=(d\cdot\ell)\ell\,.
+\end{equation*}
+Projection onto the plane perpendicular to~$n_N$ gives~$\abs\alpha\le\abs{d-u}/s$. The vector~$w=e_P-\alpha n_P=e_N+u+\beta n_N$ then satisfies
+\begin{equation*}
+ p_P-p_N=\left(\frac{x+y}{\abs x+\abs y}+w\right)\cdot(x-y)+u\cdot y\,.
+\end{equation*}
+
+\begin{prop}\label{prop:conic}
+Suppose~$\abs{u}\le K$, $\abs{d-u}\le Ls$, $\abs{e_P}\le E$, $\abs{e_N}\le F$ and~$\abs{y}\le R_N$. Then
+\begin{equation}\label{eq:ellipse}
+   \abs{x-y}\ \ge\
+   \frac{p_P-p_N-KR_N}{\sqrt{1+E^2+L^2+2\max(E,F+K)}}\,.
+\end{equation}
+\end{prop}
+\begin{proof}
+We have~$\abs w^2=\abs{e_P}^2+\alpha^2$, $w\cdot x\le E\abs x$ and~$w\cdot y\le(F+K)\abs y$. Expand the square of the norm in parentheses. Its first term is at most one by the triangle inequality and the mixed term is at most~$2\max(E,F+K)$. The result follows by Cauchy--Schwarz.
+\end{proof}
+
+Lean proves this pointwise inequality in~\file{SS9/Conic.lean} and derives the version with~$K,L$ bounded by scalar products in~\file{SS9/NodeLine.lean}. The estimates that follow extend these bounds to the intervals between samples.
+
+\newtopic{The motion of the orbital planes}\label{sec:node}
+
+Let~$b_i$ be the perturbing acceleration in Section~\ref{sec:rates} and~$P_i$ its norm bound. Let~$r_i^-,r_i^+$ bound~$\abs{q_i}$, let~$s_i^+$ bound the sine of the inclination and let~$r_{ij}$ be a lower bound on the pair distance. The normal component of~$q_j-q_i$ equals that of~$q_j$. Since~$q_j$ lies in its own plane, this component is bounded by~$\abs{q_j}\min(1,s_i^++s_j^+)$. Indeed, decompose one unit normal into its vertical and horizontal parts and project onto the other plane. The two force terms have opposite signs in the normal direction, giving
+\begin{equation*}
+ \abs{n_i\cdot b_i}\le P_i^\perp=
+ \min\left(P_i,\sum_{j\ne i}\kappa c_j\min(1,s_i^++s_j^+)
+              \max\left(\frac{r_j^+}{r_{ij}^3},\frac1{(r_j^-)^2}\right)\right)\,.
+\end{equation*}
+
+\paragraph{Drift from a sample.} Write~$H_i=\sqrt{\gamma_i a_i^+}$ with~$a_i^+$ an upper bound on the semimajor axis. We have~$\abs{h_i}\le\abs{q_i}\abs{\dot q_i}\le H_i$ by the energy identity. Put~$h_i^-=\sqrt{\gamma_i a_i^-(1-(e_i^+)^2)}$ with~$e_i^+$ an upper bound on the eccentricity. For a scaled duration~$\Delta$ the changes of~$n_i,e_i,p_i$ are bounded respectively by
+\begin{equation*}
+   D_i=\frac{\Delta r_i^+ P_i^\perp}{h_i^-}\,,\qquad
+   A_i=\frac{2\Delta H_i P_i}{\gamma_i}\,,\qquad
+   B_i=\frac{2\Delta H_i r_i^+ P_i}{\gamma_i}\,.
+\end{equation*}
+In fact~$\dot h_i=q_i\times b_i$, and only the component of~$b_i$ normal to the plane changes the direction of~$h_i$. For the second estimate, differentiate~$e_i=\dot q_i\times h_i/\gamma_i-q_i/\abs{q_i}$ and cancel the central acceleration.
+
+\paragraph{Application to the two planes.} Use~$\Delta$ equal to half the sampling interval and sum~$D_i,A_i,B_i$ over Neptune and Pluto to get~$D,A,B$. The product~$n_P\times n_N$ varies by at most~$D$. Subtract~$D$ from the least sampled lower bound on~$s$ to obtain~$s_*>0$. The integrated speed of~$\ell$ is at most~$D/s_*$. The derivative of~$\ell\ell^\top$ has norm~$\abs{\dot\ell}$ since~$\ell\cdot\dot\ell=0$. Hence the changes in~$u$ and~$d-u$ are bounded by~$Z=A+(E+F)D/s_*$. Enlarge the sampled upper bounds for their lengths by~$Z$ and divide the latter by~$s_*$ to obtain~$K,L$. Apply~\eqref{eq:ellipse} first with the actual~$\abs{u}$ at each time. The program~\file{validate/ellipses.py} subtracts~$B+ZR_N$ from the least sampled value of~$p_P-p_N-\abs{u}R_N$. If this is positive, divide it by the upper bound on the denominator using~$K,L$. Otherwise use zero.

@@ -1,0 +1,28 @@
+module
+public import YearSeries
+public import RadialTable
+
+public section
+noncomputable section
+namespace FullCensus
+open SS9 SS9L SS9L.Census
+open SS9.Wide (Node)
+
+theorem nearby {a b d e : Node}
+    (l : Interval RadialTable.rows 0 150000 a b)
+    (r : Interval RadialTable.rows 150000 850000 d e) (j : Interface a b d)
+    (x₀ : State 3) (box : ‖x₀ - initial‖ ≤ 1/10^32) :
+    Outcome x₀ 1000000 4212 :=
+  SS9L.Census.actual RadialTable.verified l r j x₀ box
+
+theorem epoch {a b d e : Node}
+    (l : Interval RadialTable.rows 0 150000 a b)
+    (r : Interval RadialTable.rows 150000 850000 d e) (j : Interface a b d) :
+    Outcome initial 1000000 4212 :=
+  nearby l r j initial (by simp)
+
+#print axioms nearby
+#print axioms epoch
+end FullCensus
+end
+end
