@@ -1,6 +1,6 @@
 # SJSU HQ · Sun, Jupiter, Saturn and Uranus
 
-**Updated 22 Dec 2026 at 09:27 UTC** · [Update history](https://github.com/scottnarmstrong/KAM-dev/commits/main/docs/SJSU.md) · [Research note](explorations/sjsu-full-validated-integration.md) · [Lean application](../applications/sjsu/validated/README.md) · [Native proofs and cluster guide](../applications/sjsu/native/README.md) · [Campaign HQ](../README.md)
+**Updated 23 Dec 2026 at 21:37 UTC** · [Update history](https://github.com/scottnarmstrong/KAM-dev/commits/main/docs/SJSU.md) · [Research note](explorations/sjsu-full-validated-integration.md) · [Literature review](explorations/sjsu-literature.md) · [Lean application](../applications/sjsu/validated/README.md) · [Native proofs and cluster guide](../applications/sjsu/native/README.md) · [Campaign HQ](../README.md)
 
 **The [Lean certificate](../applications/sjsu/native/recorded/README.md) covers one million years in each direction for the full planar Newtonian system.** The Sun moves and all six pairs of bodies interact. Throughout the interval the bodies remain separated and the three planets’ semimajor axes and eccentricities stay [within explicit bounds](#what-stability-means-here).
 
