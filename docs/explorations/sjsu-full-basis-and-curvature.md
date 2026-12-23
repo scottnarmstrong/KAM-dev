@@ -142,8 +142,8 @@ The fit bounds the inverse on the samples: at $8.00\,T$ for $10^8$ years. Betwee
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | $10^{8}$ | forward | 0.961 to 1.068 | 2.3994 | 9.1320 | 21.91 | 2.3972 | 8.5481 | **20.49** | 20.50 |
 | $10^{8}$ | backward | 0.960 to 1.078 | 2.4224 | 9.1884 | 22.26 | 2.4085 | 8.5251 | **20.53** | 20.53 |
-| $10^{9}$ | forward | 0.938 to 1.079 | 3.2965 | 7.0522 | 23.25 | 3.2891 | 6.5418 | **21.52** | not run |
-| $10^{9}$ | backward | 0.963 to 1.031 | 3.3034 | 6.7055 | 22.15 | 3.3155 | 6.5148 | **21.60** | not run |
+| $10^{9}$ | forward | 0.938 to 1.079 | 3.2965 | 7.0522 | 23.25 | 3.2891 | 6.5418 | **21.52** | 21.64 |
+| $10^{9}$ | backward | 0.963 to 1.031 | 3.3034 | 6.7055 | 22.15 | 3.3155 | 6.5148 | **21.60** | 21.62 |
 
 **At $10^8$ years the product falls to 20.5 in both directions.** The inverse falls by 6.4% and 7.2%, to the values the rule predicted: $8.5481\,T$ forward and $8.5239\,T$ backward. The frame norm does not rise. It falls by 0.1% and 0.6%.
 
@@ -160,6 +160,8 @@ The fit bounds the inverse on the samples: at $8.00\,T$ for $10^8$ years. Betwee
 **The monitor finds the predicted inverse.** Its largest inverse row sum is $8.5488\,T$. The symplectic flow gave $8.5481\,T$ at a half-year step and $8.5496\,T$ at a quarter-year step for the whole run. The frame norm on the gaps is the same as that of the stored basis after its adjustment, and the inverse is 11% lower. No gap was used here: the factors come from the every-step maxima of the symplectic flow over the whole run.
 
 **At $10^9$ years the product falls to 21.5 forward and 21.6 backward**, from 23.2 and 22.2, at every half-year step of the whole run. The inverse falls by 7.2% forward and 2.8% backward, to $6.542\cdot10^9$ and $6.515\cdot10^9$. The rule predicted $6.533\cdot10^9$ and $6.502\cdot10^9$. The twelve rows of the inverse now peak within 0.8% of one another, where the rule makes them equal. Differences of that size are expected: the binary64 defect of these two runs is $1.5\cdot10^{-2}$ and $1.3\cdot10^{-2}$. The frame norm falls by 0.2% forward and rises by 0.4% backward.
+
+**A quarter-year step over the whole run gives 21.64 forward and 21.62 backward.** The frame norm agrees with the half-year run to $2\cdot10^{-4}$ forward and $3\cdot10^{-5}$ backward. The inverse is 0.56% larger forward, $6.579\cdot10^9$, and 0.08% larger backward, $6.520\cdot10^9$. Both differences are within the binary64 defect of the runs. The forward one is nine times that of the unadjusted basis, 0.06%, for a reason that the row maxima show. Between the two steps single rows of the unadjusted forward inverse move by up to 1.4%, and the row that sets $C$ happens to move by 0.06%. The adjustment makes the twelve maxima equal on the half-year run, so at another step whichever row rises most sets $C$: row 1 forward, 0.7% above the other rows.
 
 **On the gap monitor the adjusted billion-year forward basis gives 19.47**: a frame of at most 3.009 and an inverse of at most $6.469\cdot10^9$. The unadjusted basis gives 3.039 and $6.092\cdot10^9$ on the same gaps, a product of 18.51. The 13 gaps lie in the first tenth of the run. The adjustment raises the inverse there and lowers it at the late peak near 983 million years, which no gap covers. No gap value exceeds the every-step maximum of the 50,000-year block around it in the run of this note by more than 0.2%.
 
@@ -347,7 +349,7 @@ With `--sensitivity`, `designs.py` raises and lowers each measured norm by 5% an
 
 ## Proposed next work
 
-1. **Finish the runs under way**: the Taylor pilot from both billion-year bases, the charts of the adjusted billion-year bases at every step, and the test of those bases at a quarter-year step.
+1. **Finish the runs under way**: the Taylor pilot from both billion-year bases and the charts of the adjusted billion-year bases at every step.
 2. **Prepare correction runs from the billion-year bases** with `--cache` on the saved Taylor pilots of SJSU HQ, which has inspected the bases there. The norms leave a factor of 1.5 below the caps of `Giga.billion`.
 3. **Try the charts fitted over the whole billion years in the Lean trial of `1000staged`**, which so far uses the charts of $10^8$ years.
 4. **Fit the chart by its largest row sum** in the parallel driver, or test the least-squares chart against the cap before a long run. At $10^9$ years forward least squares gives 0.71 where 0.58 is reachable.
