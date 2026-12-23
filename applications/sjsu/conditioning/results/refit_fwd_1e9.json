@@ -1,0 +1,54 @@
+{
+ "model": "planar SLG Table 1, Poincare reading",
+ "log10_years": 9,
+ "years": 1000000000.0,
+ "direction": 1,
+ "samples_of": "basis_fwd_1e9_fit.json",
+ "samples": 20001,
+ "scheme": 864,
+ "h": 0.5,
+ "bases": [
+  {
+   "basis": "basis_fwd_1e9.json",
+   "same_frame_as_samples": true,
+   "sampled_B": 3.194240019771319,
+   "first_pass_sampled_H": 8.314938184912657,
+   "fit_sampled_H_least_squares": 0.7057074859902378,
+   "fit_sampled_H": 0.582101910132935,
+   "fit_sampled_H_at_years": 600000.0,
+   "fit_sampled_H_by_tenth_of_run": [
+    0.582101910132935,
+    0.538800006457531,
+    0.5259255941902208,
+    0.5062893292899243,
+    0.5417146945599252,
+    0.557522816878048,
+    0.552213260176813,
+    0.5632091738111678,
+    0.5472243333491146,
+    0.5563616473673805
+   ]
+  },
+  {
+   "basis": "adjusted_fwd_1e9.json",
+   "same_frame_as_samples": false,
+   "sampled_B": 3.1882439294416636,
+   "first_pass_sampled_H": 8.484757227252697,
+   "fit_sampled_H_least_squares": 0.7199830546277618,
+   "fit_sampled_H": 0.5932918420775954,
+   "fit_sampled_H_at_years": 600000.0,
+   "fit_sampled_H_by_tenth_of_run": [
+    0.5932918420775954,
+    0.5465010572307049,
+    0.5285749098430929,
+    0.5228904253222061,
+    0.5568204219523605,
+    0.5682863439883802,
+    0.5607732031637133,
+    0.5686115560741626,
+    0.5501993163228294,
+    0.5685977281124425
+   ]
+  }
+ ]
+}

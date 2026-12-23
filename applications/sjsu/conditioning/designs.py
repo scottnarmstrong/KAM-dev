@@ -12,6 +12,11 @@ For each result it prints
   the largest physical radius the same scalar test admits when the measured norms, with a
   stated safety factor, replace the caps (residual bounds of the design unchanged). This
   column is left empty for the staged designs, whose test has several stages.
+Bases whose column lengths adjust.py changed (results/adjusted_*.json) get rows of their own.
+
+`--sensitivity` adds, for the designs with a single scalar test, how that largest radius responds
+to each norm: the change of its logarithm per unit change of log B, log C and log H, from the
+radius at the norm raised and lowered by 5%.
 
 Usage: python3 designs.py [--results results] [--budget ../native/quadratic/budget.py] [--safety 1.02]
 """
@@ -94,6 +99,18 @@ def largest_radius(budget, case, B, C, H):
                 passed=all(res['tests'].values()), used=float(res['used']), rate=float(res['rate']))
 
 
+def sensitivity(budget, case, B, C, H, step=1.05):
+    """d log(largest radius) / d log of B, C and H, by central differences."""
+    out = []
+    for i in range(3):
+        up, down = [B, C, H], [B, C, H]
+        up[i] *= step
+        down[i] /= step
+        r = [largest_radius(budget, case, *v) for v in (up, down)]
+        out.append(None if None in r else math.log(r[0]['radius'] / r[1]['radius']) / (2 * math.log(step)))
+    return out
+
+
 def sci(x, digits=1):
     m, e = ('%.*e' % (digits, x)).split('e')
     return '$%s\\cdot10^{%d}$' % (m, int(e))
@@ -106,16 +123,21 @@ def main():
     ap.add_argument('--safety', type=float, default=1.02, help='factor applied to measured B, C and H')
     ap.add_argument('--assume-ratio', type=float, default=None,
                     help='where no chart was measured, assume H = ratio * B^2')
+    ap.add_argument('--sensitivity', action='store_true',
+                    help='also print how the largest radius responds to B, C and H')
     args = ap.parse_args()
     budget, stages = load_budget(args.budget)
     load = lambda pat: [json.load(open(f)) for f in sorted(glob.glob(os.path.join(args.results, pat)))]
-    curv = {(d['log10_years'], d['direction']): d['rounds'][-1]['H'] for d in load('curvature_*.json')}
-    bases = sorted(load('basis_*.json'), key=lambda d: (d['log10_years'], -d['direction']))
+    key = lambda rows: tuple(int(x) for row in rows for x in row)       # a chart belongs to one basis
+    curv = {key(d['basis_integers']): d['rounds'][-1]['H'] for d in load('curvature_*.json')}
+    bases = sorted(load('basis_*.json') + load('adjusted_*.json'),
+                   key=lambda d: (d['log10_years'], -d['direction'], 'adjusted' in d))
     print('Measured norms against the designs of native/quadratic (safety factor %.2f in the radius column)\n'
           % args.safety)
     print('| Years | Direction | $B$ | $C/T$ | $H$ | Design | Caps $B$, $C/T$, $H$ | Scale window | Largest $H$ the caps allow '
           '| Fits | Design radius | Largest radius, same test |')
     print('|---|---|---:|---:|---:|---|---|---|---:|---|---:|---:|')
+    sens = []
     for d in bases:
         k = d['log10_years']
         checks = d['checks'] + d.get('checks_unfinished', [])   # an interrupted check covers part of the run
@@ -123,7 +145,7 @@ def main():
             continue
         fine = [c for c in checks if c['h'] <= 0.5]            # every step, accurate flows only
         B, C = max(c['B'] for c in fine), max(c['C'] for c in fine)
-        H = curv.get((k, d['direction']))
+        H = curv.get(key(d['integers']))
         assumed = H is None and args.assume_ratio is not None
         if assumed:
             H = args.assume_ratio * B * B
@@ -134,7 +156,8 @@ def main():
             p = stages.settings(case)[2] if staged else budget.settings(case)
             lo, hi = Q(rational(C)) / Q(p['peak']), p['frame'] / rational(B)
             hmax = float(p['bend']) / float(lo) ** 2
-            cells = ['$10^{%d}$' % k, NAME[d['direction']] + ('' if d['checks'] else ' (part of the run)'),
+            cells = ['$10^{%d}$' % k, NAME[d['direction']] + (', adjusted' if 'adjusted' in d else '')
+                     + ('' if d['checks'] else ' (part of the run)'),
                      '%.3f' % B, '%.3f' % (C / d['years']),
                      ('%.3f%s' % (H, ' (assumed)' if assumed else '')) if H else 'not measured', '`%s`' % case,
                      '%g, %g, %g' % (float(p['frame']), p['peak'] / d['years'], float(p['bend'])),
@@ -145,9 +168,19 @@ def main():
                 best = None if staged else largest_radius(budget, case, args.safety * B, args.safety * C, args.safety * H)
                 cells += [sci(float(p['radius']), 0),
                           '' if staged else (sci(best['radius']) + ('' if best['passed'] else ' (not confirmed)')) if best else 'none']
+                if args.sensitivity and best and not staged and not assumed:
+                    e = sensitivity(budget, case, args.safety * B, args.safety * C, args.safety * H)
+                    sens.append(cells[:2] + ['`%s`' % case, '%.3g' % best['radius']]
+                                + ['none' if x is None else '%.2f' % x for x in e])
             else:
                 cells += ['open' if lo <= hi else 'no', sci(float(p['radius']), 0), '']
             print('| ' + ' | '.join(cells) + ' |')
+    if sens:
+        print('\nResponse of the largest radius to each norm: change of log radius per unit of log norm\n')
+        print('| Years | Direction | Design | Largest radius | to $B$ | to $C$ | to $H$ |')
+        print('|---|---|---|---:|---:|---:|---:|')
+        for row in sens:
+            print('| ' + ' | '.join(row) + ' |')
 
 
 if __name__ == '__main__':

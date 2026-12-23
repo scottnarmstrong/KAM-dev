@@ -81,18 +81,27 @@ def main():
     print('| Years | Direction | $B$ | $C/T$ | $H$ every step | $H/B^2$ | Sampled $H$ the fit predicted | $H$ by tenths of the run |')
     print('|---|---|---:|---:|---:|---:|---:|---|')
     every_step = {(b['log10_years'], b['direction']): b['checks'][0]['C'] for b in bases if b['checks']}
-    for d in load('curvature_*.json'):
+    adj = lambda d: d['basis'].startswith('adjusted')                       # chart of an adjusted basis
+    name = lambda d: NAME[d['direction']] + (', adjusted' if adj(d) else '')
+    charts = sorted(load('curvature_*.json'), key=lambda d: (d['log10_years'], -d['direction'], adj(d)))
+    for d in charts:
         r = d['rounds'][-1]
-        C = every_step.get((d['log10_years'], d['direction']), d['C'])      # C at every step of the same flow
+        # C at every step of the same flow
+        C = d['C'] if adj(d) else every_step.get((d['log10_years'], d['direction']), d['C'])
         fits = [x['fit_sampled_H'] for x in d['rounds'] if 'fit_sampled_H' in x]
+        if not fits and 'fit_sampled_H' in d.get('records', {}):
+            fits = [d['records']['fit_sampled_H']]
         print('| $10^{%d}$ | %s | %.3f | %.3f | **%.3f** | %.4f | %s | %s |' % (
-            d['log10_years'], NAME[d['direction']], r['B'], C / d['years'], r['H'], r['H'] / r['B'] ** 2,
+            d['log10_years'], name(d), r['B'], C / d['years'], r['H'], r['H'] / r['B'] ** 2,
             '%.3f' % fits[-1] if fits else '', ' '.join('%.2f' % x for x in r['H_by_tenth_of_run'])))
     print()
-    for d in load('curvature_*.json'):
-        print('  $10^{%d}$ %s, $H$ of each pass: ' % (d['log10_years'], NAME[d['direction']])
-              + ', '.join('%.4g' % x['H'] for x in d['rounds'])
-              + (' (first pass from the tensor of %s)' % d['init'] if d.get('init') else ' (first pass from zero)'))
+    for d in charts:
+        if 'records' in d:
+            how = ' (in pieces from the first pass of %s, tensor refitted in the new frame)' % d['records']['basis']
+        else:
+            how = ' (first pass from the tensor of %s)' % d['init'] if d.get('init') else ' (first pass from zero)'
+        print('  $10^{%d}$ %s, $H$ of each pass: ' % (d['log10_years'], name(d))
+              + ', '.join('%.4g' % x['H'] for x in d['rounds']) + how)
 
 
 if __name__ == '__main__':
