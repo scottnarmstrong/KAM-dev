@@ -6,7 +6,7 @@ Research note, 21 December 2026. Project baseline `c5d613edf`. It continues [the
 
 ## Summary
 
-1. **A proposed basis for each direction at $10^9$ years.** Fitted with `balance.fit` on the whole run. At every half-year step of the whole run the frame row sum is at most 3.30 in both directions. The exact inverse is at most $7.05\cdot10^9$ forward and $6.71\cdot10^9$ backward. So $BC/T$ is **23.2 forward and 22.2 backward**. The Lean plan allows 6, $1.1\cdot10^{10}$ and 66. A quarter-year step over the whole run gives the same two products to 0.05%. The Taylor pilot has covered the first 340 million years and agrees. That run continues.
+1. **A proposed basis for each direction at $10^9$ years.** Fitted with `balance.fit` on the whole run. At every half-year step of the whole run the frame row sum is at most 3.30 in both directions. The exact inverse is at most $7.05\cdot10^9$ forward and $6.71\cdot10^9$ backward. So $BC/T$ is **23.2 forward and 22.2 backward**. The Lean plan allows 6, $1.1\cdot10^{10}$ and 66. A quarter-year step over the whole run gives the same two products to 0.05%. **The Taylor pilot of the checkpoint tools, run from both bases for the whole $10^9$ years, gives 23.3 and 22.2.** Its frame norm is the same to 9 parts per million forward and 0.6 backward. Its frame, inverted directly at every quarter-year vertex of the blocks that can hold a maximum, has an inverse of at most $7.07\cdot10^9$ and $6.71\cdot10^9$. Late in the run neither program fixes the inverse to better than about 1%.
 2. **The proposal does not depend on the flow once the flow is accurate.** At $10^8$ years a basis fitted with a half-year step gives the same $B$ and $C$ to four digits at a quarter-year step. The Taylor pilot of the checkpoint tools, run from the same basis, gives the same largest frame row sum over all its quarter-year ticks: 2.3994 forward and 2.4216 backward, against 2.3994 and 2.4224 here.
 3. **One initial chart serves a whole run.** With a single fitted tensor per horizon, the curvature norm $H$ at every step is 0.15 over $10^6$ years, 0.28 forward and 0.47 backward over $10^7$, and 0.28 and 0.32 over $10^8$. In the scale-free form $H/B^2$ it does not grow with the horizon. **Over $10^9$ years it is 0.62 forward and 0.55 backward at every step.** With the adjusted column lengths of item 8 it is 0.63 and 0.53.
 4. **The measured norms fit the quadratic designs.** The tight designs `10` and `100` cap the frame at 2.5, the proposed inverse at $9.99\,T$ and the curvature at 0.5. The bases and charts for $10^7$ and $10^8$ years meet all three as they stand, in both directions. So they also meet the staged designs, whose caps are 3 and 1. At $10^9$ years the frame exceeds both frame caps. A scalar factor between 0.71 and 0.91 brings frame and inverse under the caps of `1000staged` in both directions, which then allow a curvature between 1.2 and 2.0 in the unscaled frame. For `1000` the factor is 0.71 to 0.76 and the curvature allowed 0.87 to 1.0. The billion-year values of item 3 lie below both limits, and below the 1.35 that the scale chosen by SJSU HQ allows.
@@ -94,9 +94,13 @@ The last column is the largest entry of $F^{-1}F-I$ for the transported pair. It
 | $10^{9}$ | forward | ABA(8,6,4), half a year | every step | 3.2960 | 7.0522 | 23.24 |
 | $10^{9}$ | forward | ABA(8,6,4), quarter of a year | every step | 3.2965 | 7.0478 | 23.23 |
 | $10^{9}$ | forward | ABA(8,6,4), half a year | 20001 samples | 3.1943 | 6.0000 | 19.17 |
+| $10^{9}$ | forward | Taylor pilot | 20001 samples | 3.1942 | 6.0893 | 19.45 |
+| $10^{9}$ | forward | Taylor pilot | every quarter-year tick | 3.2965 | | |
 | $10^{9}$ | backward | ABA(8,6,4), half a year | every step | 3.3033 | 6.7047 | 22.15 |
 | $10^{9}$ | backward | ABA(8,6,4), quarter of a year | every step | 3.3034 | 6.7055 | 22.15 |
 | $10^{9}$ | backward | ABA(8,6,4), half a year | 20001 samples | 3.1922 | 6.0000 | 19.15 |
+| $10^{9}$ | backward | Taylor pilot | 20001 samples | 3.1922 | 6.1380 | 19.59 |
+| $10^{9}$ | backward | Taylor pilot | every quarter-year tick | 3.3034 | | |
 
 **A quarter-year step changes nothing.** At $10^8$ years the frame norm agrees to six digits forward and to $2\cdot10^{-4}$ backward, and the inverse norm to $10^{-4}$ and $7\cdot10^{-4}$. At $10^9$ years, over the whole run, the frame norm agrees to $2\cdot10^{-4}$ forward and $4\cdot10^{-5}$ backward, and the inverse norm to $6\cdot10^{-4}$ and $1.3\cdot10^{-4}$. The late forward peak of the inverse is there at both steps, near 983.5 million years.
 
@@ -104,7 +108,59 @@ The last column is the largest entry of $F^{-1}F-I$ for the transported pair. It
 
 **The Taylor pilot agrees.** Run from the same basis for $10^8$ years, it reports the largest frame row sum over all $4\cdot10^8$ quarter-year ticks: 2.399391 forward and 2.421577 backward. This program gives 2.399391 and 2.422409 at a quarter-year step. The backward difference, $3\cdot10^{-4}$, occurs at the end of the run and has the size of the binary64 defect there. On the pilot's 20,001 samples the exact inverse of the frame, computed from the sampled matrices in 60-digit arithmetic, has norm $8.0025\cdot10^8$ forward and $8.0068\cdot10^8$ backward. The fit had placed it at $8.0000\cdot10^8$ on the samples of the symplectic flow. The pilot transports no inverse, so it gives no value of $C$ between samples. The gap monitor below does.
 
-**At $10^9$ years the comparison with the Taylor pilot is still running.** The pilot, run from the two bases, has covered 450 million years each way. Its largest frame row sums over all quarter-year ticks are 3.2965 forward and 3.3034 backward, the same four digits as here at a quarter-year step. SJSU HQ [restarted its own pilot](../../applications/sjsu/native/checkpoints/basis/billion/README.md#direct-checks-near-the-predicted-peaks) near the dates of these peaks, with a direct inverse at every quarter year. It finds the forward frame peak within 9.3 parts per million of the value here, the backward frame peak within 0.6 and the backward inverse peak within 3.1. The forward inverse peak near 983 million years lies beyond its saved calculations.
+**At $10^9$ years the Taylor pilot gives the same frame norm.** Run from the two bases for the whole $10^9$ years, it reports the largest frame row sum over all $4\cdot10^9$ quarter-year ticks: 3.296526 forward, at 12.73 million years, and 3.303443 backward, at 6.58 million years. This program gives 3.296495 and 3.303442 at a quarter-year step, 9 and 0.6 parts per million away. SJSU HQ [restarted its own pilot](../../applications/sjsu/native/checkpoints/basis/billion/README.md#direct-checks-near-the-predicted-peaks) near the dates of these peaks, with a direct inverse at every quarter year. It finds the forward frame peak within 9.3 parts per million of the value here, the backward frame peak within 0.6 and the backward inverse peak within 3.1. The forward inverse peak near 983 million years lies beyond its saved calculations. The pilot records of this note reach it, in the next section.
+
+**On the pilot's samples the inverse is 1.5% forward and 2.3% backward above the fit.** The sampled frame norm is 3.1942 and 3.1922, as on the symplectic flow. The exact inverse of the sampled frames has norm $6.089\cdot10^9$ and $6.138\cdot10^9$, both in the last tenth of the run. In the first tenth it is $6.001\cdot10^9$ and $6.002\cdot10^9$. The fit had held it at $6.000\cdot10^9$ on its own samples. Late in the run the two programs pass a given date at different points of the torus, as the next section shows, and the fit lowered the inverse at the points of its own samples.
+
+### The billion-year bases on the Taylor pilot, vertex by vertex
+
+[taylorcheck.py](../../applications/sjsu/conditioning/taylorcheck.py) runs the compiled [gap monitor](../../applications/sjsu/native/checkpoints/basis/watch/README.md) of SJSU HQ on the pilot records of this note. For each block of 50,000 years it restarts the pilot from the saved record, inverts the frame directly at every quarter-year vertex, and requires the next saved record byte for byte. The records come from the pilot that started from the proposed basis, so no change of basis enters. On this machine the monitor computes in binary64. Its values at the block maxima agree with the exact rational values that `watch.py` computes there to $2\cdot10^{-7}$.
+
+| Direction | Basis | Blocks of 50,000 years | $B$ | at year | $C/T$ | at year | $BC/T$ | Symplectic flow, same blocks: $B$ | $C/T$ | its largest $C/T$ in the other blocks |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| forward | as fitted | 630 of 20000 | 3.2965 | 12727669.25 | 7.0708 | 983347889.25 | **23.31** | 3.2965 | 7.0478 | 6.5124 |
+| backward | as fitted | 1188 of 20000 | 3.3034 | 6583709.25 | 6.7060 | 6203736.75 | **22.15** | 3.3034 | 6.7055 | 6.3860 |
+
+**Forward: a frame of 3.2965 and an inverse of $7.071\cdot10^9$, a product of 23.31.** The frame peak is the early one. The inverse peak is the late one, at 983.35 million years, which the saved calculations of SJSU HQ do not reach. The symplectic flow gave $7.048\cdot10^9$ there at a quarter-year step and $7.052\cdot10^9$ at a half-year step, 0.3% less.
+
+**Backward: 3.3034 and $6.706\cdot10^9$, a product of 22.15.** Both peaks are early, at 6.58 and 6.20 million years. The inverse agrees with the symplectic flow to $6\cdot10^{-5}$: 6.70596 against 6.70554.
+
+**The blocks checked are the ones that can hold a maximum.** They are the blocks in which the symplectic flow, at either step, comes within 5% of the largest inverse or within 3% of the largest frame norm, the first ten million years, the blocks of the pilot's largest samples, and a few dozen that an interrupted pass over the whole run had finished. That is 630 blocks forward and 1,188 backward, 364 million vertices. In the blocks left out the symplectic flow has an inverse of at most $6.51\,T$ forward and $6.39\,T$ backward and a frame of at most 3.20. To reach the maxima there, the pilot would have to exceed the symplectic flow by 8.6% forward and 5.0% backward in the inverse, or by 3% in the frame. In the blocks checked it never exceeds it by more than 0.7% and 0.3%.
+
+**Late in the run the two programs are at different points of the torus.** The positions of the planets agree to $2\cdot10^{-4}$ AU at $10^7$ years and to 0.01 AU at $10^8$. They differ by 0.2 to 0.3 AU at $5\cdot10^8$ years and by 0.8 to 1.0 AU at $10^9$, in both directions and at both step sizes. The difference grows like $t^2$. The symplectic program loses energy at a constant rate: $3.7\cdot10^{-11}$ of it after $10^8$ years and $3.6\cdot10^{-10}$ after $10^9$ at a half-year step, and $5\cdot10^{-10}$ after $10^9$ at a quarter-year step. More steps lose more, so this is a bias of binary64 rounding and not an error of the scheme. A mean motion that drifts at a constant rate displaces a planet by an amount proportional to $t^2$. For Jupiter the measured loss gives 0.14 radians at $10^9$ years, or 0.7 AU. The Taylor pilot holds the state in 96-bit fixed point. Its records have the same energy at six dates between the epoch and $10^9$ years to $5\cdot10^{-16}$, the accuracy of that comparison. The two binary64 programs of this note with the same scheme and step, the one for the bases and the one for the charts, end 0.04 to 0.07 AU apart.
+
+**So the frames can be compared block by block and not date by date.** On a common date the two frames differ by 0.14% of the frame norm in the first tenth of the run and by up to 13% forward and 14% backward in the last. Over a block of 50,000 years both programs cover the same part of the torus. The next table gives the ratio of the block maxima, pilot over symplectic flow at a quarter-year step, for the tenths of the run with at least 20 blocks checked.
+
+| Direction | Basis | Tenth of the run | Blocks | $B$ | $C$ |
+|---|---|---:|---:|---|---|
+| forward | as fitted | 1 | 353 | 1.0000 1.0000 1.0001 | 0.9999 1.0000 1.0004 |
+| forward | as fitted | 10 | 271 | 0.9924 0.9958 0.9980 | 0.9898 1.0042 1.0072 |
+| backward | as fitted | 1 | 440 | 0.9997 1.0000 1.0000 | 0.9999 1.0001 1.0003 |
+| backward | as fitted | 9 | 172 | 0.9956 1.0001 1.0020 | 0.9887 0.9938 0.9980 |
+| backward | as fitted | 10 | 553 | 0.9894 0.9954 1.0011 | 0.9877 0.9944 1.0041 |
+
+**Late in the run the inverse is known to about 1%.** The monitor can also form the inverse from the symplectic form, as $K^{-1}F^{\mathsf T}\Omega$ with the constant matrix $K=F^{\mathsf T}\Omega F$ of the epoch. For an exactly transported frame the two inverses are equal. On the frame of the pilot they are not:
+
+| Direction | Block from year | $C/T$, direct inverse | $C/T$, inverse from the symplectic form | Largest relative difference of the two norms | Largest norm of the difference of the two inverses, over $C$ | Relative defect of $F^{\mathsf T}\Omega F$ |
+|---|---:|---:|---:|---:|---:|---:|
+| forward | 0 | 6.2905 | 6.2905 | $6.7\cdot10^{-6}$ | $7.7\cdot10^{-6}$ | $1.4\cdot10^{-9}$ |
+| forward | 100000000 | 6.1026 | 6.1001 | $4.6\cdot10^{-4}$ | $5.3\cdot10^{-4}$ | $5.1\cdot10^{-8}$ |
+| forward | 200000000 | 5.9757 | 5.9685 | $1.6\cdot10^{-3}$ | $2.3\cdot10^{-3}$ | $1.6\cdot10^{-7}$ |
+| forward | 400000000 | 5.8414 | 5.8304 | $4.1\cdot10^{-3}$ | $4.9\cdot10^{-3}$ | $2.0\cdot10^{-7}$ |
+| forward | 600000000 | 5.8405 | 5.8210 | $4.5\cdot10^{-3}$ | $8.7\cdot10^{-3}$ | $3.4\cdot10^{-7}$ |
+| forward | 800000000 | 5.7131 | 5.7208 | $9.8\cdot10^{-3}$ | $1.1\cdot10^{-2}$ | $4.8\cdot10^{-7}$ |
+| forward | 983300000 | 7.0708 | 7.0175 | $9.3\cdot10^{-3}$ | $1.2\cdot10^{-2}$ | $5.4\cdot10^{-7}$ |
+| forward | 999950000 | 6.3769 | 6.3748 | $6.3\cdot10^{-3}$ | $1.2\cdot10^{-2}$ | $5.5\cdot10^{-7}$ |
+| backward | 0 | 6.2959 | 6.2959 | $2.7\cdot10^{-6}$ | $8.2\cdot10^{-6}$ | $1.2\cdot10^{-9}$ |
+| backward | 6200000 | 6.7060 | 6.7056 | $6.2\cdot10^{-5}$ | $6.3\cdot10^{-5}$ | $9.2\cdot10^{-9}$ |
+| backward | 100000000 | 6.0795 | 6.0781 | $2.4\cdot10^{-4}$ | $2.4\cdot10^{-4}$ | $6.0\cdot10^{-8}$ |
+| backward | 200000000 | 6.0015 | 5.9996 | $3.5\cdot10^{-4}$ | $5.9\cdot10^{-4}$ | $8.1\cdot10^{-8}$ |
+| backward | 400000000 | 5.9336 | 5.9305 | $6.0\cdot10^{-4}$ | $1.6\cdot10^{-3}$ | $7.1\cdot10^{-8}$ |
+| backward | 600000000 | 6.0517 | 6.0536 | $7.3\cdot10^{-4}$ | $2.6\cdot10^{-3}$ | $9.2\cdot10^{-8}$ |
+| backward | 800000000 | 6.1495 | 6.1498 | $1.1\cdot10^{-3}$ | $3.6\cdot10^{-3}$ | $1.1\cdot10^{-7}$ |
+| backward | 999950000 | 6.1874 | 6.1916 | $1.3\cdot10^{-3}$ | $4.0\cdot10^{-3}$ | $1.9\cdot10^{-7}$ |
+
+In the first block the two inverses agree to $8\cdot10^{-6}$, the accuracy of a binary64 inversion of these matrices. The difference then grows with time, to 1.2% of $C$ forward and 0.4% backward. At the late forward peak the direct inverse has norm $7.071\,T$ and the inverse from the form $7.018\,T$. The symplectic program, which transports the inverse itself, gave $7.048\,T$. A change of $10^{-12}$ in the frame moves an inverse of norm $7\cdot10^9$ by 1%, and both programs carry the tangent map in binary64, the pilot with a compensated sum and the symplectic program without. The defect $10^{-2}$ of $F^{-1}F-I$ in the first table is the same effect. **So the forward inverse lies between $7.02\,T$ and $7.07\,T$, and the product between 23.1 and 23.3.** The backward maximum is early, where all values agree to $6\cdot10^{-5}$. Late in the backward run both programs stay below $6.63\,T$. A sharper value late in the run needs a tangent map in extended precision.
 
 ### On the gap monitor of SJSU HQ
 
@@ -349,17 +405,17 @@ With `--sensitivity`, `designs.py` raises and lowers each measured norm by 5% an
 
 ## Limits of these experiments
 
-- **Arithmetic.** Binary64 throughout. The defect of $F^{-1}F-I$ grows like $T^{3/2}$: $3\cdot10^{-7}$ at $10^6$ years, $10^{-5}$ at $10^7$, $3\cdot10^{-4}$ at $10^8$ and $10^{-2}$ at $10^9$. At that rate it would be of order one before $10^{10}$ years. The ten-billion-year target needs compensated or extended arithmetic in the tangent map of any pilot that stores the frame in binary64.
-- **Vertices.** The bases were tested at half-year vertices, and at quarter-year vertices where a quarter-year row is shown. The charts were measured at half-year vertices. The Lean tests work at quarter-year vertices, and the second-variation residual must hold at all real times.
-- **The inverse.** $C$ here is the row sum of the exact inverse transported by the symplectic form. The Lean test bounds a proposed inverse and checks that it is close to an inverse.
+- **Arithmetic.** Binary64 throughout. The defect of $F^{-1}F-I$ grows like $T^{3/2}$: $3\cdot10^{-7}$ at $10^6$ years, $10^{-5}$ at $10^7$, $3\cdot10^{-4}$ at $10^8$ and $10^{-2}$ at $10^9$. At that rate it would be of order one before $10^{10}$ years. At $10^9$ years it already limits the inverse late in the run to about 1%, in this program and in the Taylor pilot. The state of the symplectic program loses energy at a constant rate, $4\cdot10^{-10}$ of it in $10^9$ years, and ends about 1 AU from the Taylor pilot along the orbits. The ten-billion-year target needs compensated or extended arithmetic in the tangent map of any pilot that stores the frame in binary64.
+- **Vertices.** The bases were tested at half-year vertices, and at quarter-year vertices where a quarter-year row is shown. On the Taylor pilot the billion-year bases were tested at the quarter-year vertices of the blocks listed, not of the whole run. The charts were measured at half-year vertices of the symplectic flow only: the gap monitor carries no chart. The Lean tests work at quarter-year vertices, and the second-variation residual must hold at all real times.
+- **The inverse.** $C$ here is the row sum of the exact inverse transported by the symplectic form. On the Taylor pilot it is the direct inverse of the pilot's frame. The Lean test bounds a proposed inverse and checks that it is close to an inverse.
 - **Not the same trajectory.** The designs require the frame and the chart on the trajectory that the checker follows. A separate pilot can only suggest starting values.
 - **Scope.** Planar Table 1 orbit only.
 
 ## Proposed next work
 
-1. **Finish the runs under way**: the Taylor pilot from both billion-year bases and the charts of the adjusted billion-year bases at every step.
+1. **Run the gap monitor over every block of the two billion-year pilots.** `taylorcheck.py` without a list of blocks takes about 15 core-hours per direction. It would replace the selection of blocks by a maximum over all $4\cdot10^9$ vertices. Its row maxima also give the inverse of every rescaling of the columns.
 2. **Prepare correction runs from the billion-year bases** with `--cache` on the saved Taylor pilots of SJSU HQ, which has inspected the bases there. The norms leave a factor of 1.5 below the caps of `Giga.billion`.
 3. **Try the charts fitted over the whole billion years in the Lean trial of `1000staged`**, which so far uses the charts of $10^8$ years.
 4. **Fit the chart by its largest row sum** in the parallel driver, or test the least-squares chart against the cap before a long run. At $10^9$ years forward least squares gives 0.71 where 0.58 is reachable.
-5. **For ten billion years, improve the arithmetic of the tangent map** before fitting a basis.
+5. **Improve the arithmetic.** Compensated sums for the state of the symplectic program would remove its loss of energy. A frame in extended precision is needed for an inverse better than 1% at $10^9$ years, and for any basis at $10^{10}$.
 6. **A fit of the column directions for $BC$ needs denser data.** At every step $BC/T$ is 21% above its sampled value forward and 16% backward. The adjusted column lengths lowered it by 7% and 2.5%. A fit on one sample per 50,000 years follows the sampled dates. The frame near the dates of the peaks, or a far denser sampling, would be needed to gain more.

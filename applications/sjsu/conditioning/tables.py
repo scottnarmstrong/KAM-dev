@@ -63,6 +63,41 @@ def main():
                     c['samples'], c['B'], c['C'] / d['years'], c['BC_over_T']))
                 if c.get('B_every_quarter_year_tick'):
                     print(tag + '| Taylor pilot | every quarter-year tick | %.4f | | |' % c['B_every_quarter_year_tick'])
+    taylor = sorted(load('taylor_*.json'), key=lambda d: (-d['direction'], 'adjusted' in d['axes'], d.get('mode', 'direct')))
+    direct = [d for d in taylor if d.get('mode', 'direct') == 'direct']
+    if direct:
+        print('\nThe billion-year bases on the Taylor pilot, direct inverse at every quarter-year vertex (taylorcheck.py)\n')
+        print('| Direction | Basis | Blocks of 50,000 years | $B$ | at year | $C/T$ | at year | $BC/T$ | Symplectic flow, same blocks: $B$ | $C/T$ | its largest $C/T$ in the other blocks |')
+        print('|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|')
+        for d in direct:
+            T, o = d['years'], d.get('symplectic_flow')
+            print('| %s | %s | %d of %d | %.4f | %.2f | %.4f | %.2f | **%.2f** | %s |' % (
+                NAME[d['direction']], 'adjusted' if 'adjusted' in d['axes'] else 'as fitted', d['blocks_checked'],
+                d['blocks_in_run'], d['B'], d['B_year'], d['C'] / T, d['C_year'], d['BC_over_T'],
+                '%.4f | %.4f | %s' % (o['B_same_blocks'], o['C_same_blocks'] / T,
+                                      '%.4f' % (o['C_other_blocks'] / T) if o['C_other_blocks'] else '') if o else ' | | '))
+        print('\nRatio of the block maxima, Taylor pilot over symplectic flow: smallest, median, largest\n')
+        print('| Direction | Basis | Tenth of the run | Blocks | $B$ | $C$ |')
+        print('|---|---|---:|---:|---|---|')
+        for d in direct:
+            for t in d.get('symplectic_flow', {}).get('ratio_of_block_maxima_by_tenth_of_run', []):
+                if t['blocks'] >= 20:
+                    print('| %s | %s | %d | %d | %s | %s |' % (
+                        NAME[d['direction']], 'adjusted' if 'adjusted' in d['axes'] else 'as fitted', t['tenth'], t['blocks'],
+                        ' '.join('%.4f' % x for x in t['B_ratio']), ' '.join('%.4f' % x for x in t['C_ratio'])))
+    both = [d for d in taylor if d.get('mode') == 'both']
+    if both:
+        print('\nThe two inverses of the gap monitor on the frame of the Taylor pilot (taylorcheck.py --mode both)\n')
+        print('| Direction | Block from year | $C/T$, direct inverse | $C/T$, inverse from the symplectic form | Largest relative difference of the two norms | Largest norm of the difference of the two inverses, over $C$ | Relative defect of $F^{\\mathsf T}\\Omega F$ |')
+        print('|---|---:|---:|---:|---:|---:|---:|')
+        for d in both:
+            T = d['years']
+            top = max(d['blocks'], key=lambda r: r['C'])['start']
+            for r in d['blocks']:
+                if r['start'] % (T // 5) == 0 or r['start'] in (top, T // 10, T - d['span']):
+                    print('| %s | %d | %.4f | %.4f | %s | %s | %s |' % (
+                        NAME[d['direction']], r['start'], r['C'] / T, r['G'] / T, sci(r['norm_gap'], 1), sci(r['inverse_gap'], 1),
+                        sci(r['skew_gap'], 1)))
     adjusted = load('adjusted_*.json')
     if adjusted:
         print('\nColumn lengths adjusted on the every-step row maxima of the inverse (adjust.py)\n')
