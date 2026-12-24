@@ -456,9 +456,34 @@ Every join fits after five passes, in both directions. From the second pass to t
 | forward | 0.041 | 0.165 | 0.368 | 0.658 | 1.03 | 1.49 | 2.02 | 2.64 | 3.36 | 4.13 |
 | backward | 0.041 | 0.165 | 0.371 | 0.659 | 1.03 | 1.47 | 2.01 | 2.64 | 3.34 | 4.13 |
 
-The correction grows like $t^2$. Over $10^7$ years it was $3.5\cdot10^{-13}$ AU, which predicts $3.5\cdot10^{-9}$. **The norms of this note should carry over to the corrected orbit.** The two programs above end 1 AU apart, and their block maxima still agree to about 1%. A displacement of $4\cdot10^{-9}$ AU is far smaller. The later passes renew the derivatives.
+The correction grows like $t^2$. Over $10^7$ years it was $3.5\cdot10^{-13}$ AU, which predicts $3.5\cdot10^{-9}$. **The norms of this note should carry over to the corrected orbit.** The two programs above end 1 AU apart, and their block maxima still agree to about 1%. A displacement of $4\cdot10^{-9}$ AU is far smaller.
+
+**The second pass, with renewed derivatives, is complete too.** Its largest state gap is $1.06\cdot10^{-14}$ forward and $1.07\cdot10^{-14}$ backward. The largest move of a start in position, in units of $10^{-15}$ AU:
+
+| Tenth of the run | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| forward | 0.00017 | 0.0028 | 0.014 | 0.044 | 0.108 | 0.225 | 0.417 | 0.717 | 1.17 | 1.81 |
+| backward | 0.00017 | 0.0028 | 0.014 | 0.044 | 0.109 | 0.223 | 0.417 | 0.718 | 1.16 | 1.81 |
+
+This move grows like $t^4$, as the square of the first one should. Scaling the run over $10^7$ years had predicted a gap of $1.1\cdot10^{-14}$ and a move of $1.6\cdot10^{-15}$ AU. The same scaling puts the third pass near $5\cdot10^{-28}$ AU, and every join within its tolerance after the fifth. The third pass is running.
 
 Everything in this section is a proposal. A small gap says that the stored starts are consistent. Only the Lean replay of the blocks and of their joins can prove a bound.
+
+### The proof jobs on whole nodes
+
+**A rehearsal of the whole chain passed over 240,000 years each way.** It took the first 96 blocks per direction of the finished $10^7$-year table, which starts from the adjusted bases, at the settings of the design `1000` with `--method c --batched`. All 192 blocks were proved at the first attempt, then the 14 joins and the final statement `SJSUNative.Bound1000At960000`, and the audit accepted the 207 records. Its assumptions are the three standard axioms and the 192 compiled decisions. This is a small test of the procedure with these bases. It says nothing about later times.
+
+**Open files were the obstacle on a large node.** A Lean process that checks a block keeps about 6,000 library files mapped, and Linux counts each one as open. The nodes used here allow 131,072 for the whole machine, so about 22 processes fit on 96 cores, and further ones fail with "Too many open files in system". `cat /proc/sys/fs/file-max` shows the limit of a node. Raising it is the clean solution where the site agrees. Otherwise [fewmaps.c](../../applications/sjsu/conditioning/fewmaps.c) can be preloaded. It refuses to map files below a chosen size, and Lean then reads them into ordinary memory through its own fallback. With a limit of 400,000 bytes, 96 processes kept 37,000 files open. The library alters no data. Of the blocks, 22 were also proved without it, and the sources, compiled proofs, reports and proposal digests agreed byte for byte.
+
+| 96 processes on a node with 96 cores (Intel Xeon Max 9468) | |
+|---|---:|
+| CPU time per block, generator and Lean | 289 s |
+| Wall time for 192 blocks | 612 s |
+| Memory in use, with the temporary files in memory | 320 GB |
+| Largest memory in use, when all blocks end together | 349 GB |
+| CPU time per join of 16 | 4.5 s |
+
+At that rate the 800,000 blocks of $10^9$ years need about 710 node-hours, or 68,000 core-hours.
 
 ## Limits of these experiments
 

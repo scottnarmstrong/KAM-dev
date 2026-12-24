@@ -30,6 +30,8 @@ Floating-point experiments for [the conditioning note](../../../docs/exploration
 | [taylorcheck.py](taylorcheck.py) | Runs the compiled gap monitor on the records of a Taylor pilot that started from a proposed basis: frame and directly inverted frame at every quarter-year vertex of each block of 50,000 years. With `--mode both` also the inverse from the symplectic form and the monitor's consistency diagnostics. |
 | [starts.py](starts.py) | Turns the records of a finished Taylor pilot into the first table of start states for the [correction passes](../native/checkpoints/shooting.py) of the checkpoint tools. With `restart` it writes a new table from the states that a pass has corrected, so that the next pass renews the derivatives. |
 | [passrun.py](passrun.py) | Runs one correction pass on any number of whole cluster nodes, for sites that allow few jobs, and reports gaps and corrections by tenth of the run. |
+| [proofrun.py](proofrun.py) | Runs one stage of a prepared [proof plan](../native/README.md) on any number of whole nodes. Each slot goes through `native/jobs.py`. |
+| [fewmaps.c](fewmaps.c) | A small library to preload on nodes with a low limit on open files. It makes Lean read small library files instead of keeping each one mapped. |
 | [chartbound.py](chartbound.py) | A floor for the sampled $H$ of any chart tensor: the exact minimum on a subset of the sampled rows, by linear programming. Needs scipy. |
 | [directions.py](directions.py) | Tests on the kept samples of a chart pass whether other column directions of the frame would do better. It fits a matrix near the identity together with the chart tensor by linear programming, and repeats the fit with every second sample held out. Needs scipy. |
 | [export_pin.py](export_pin.py) | Writes a proposed frame and chart in the input format of the quadratic driver. |
@@ -116,6 +118,13 @@ python3 passrun.py work --native ../native --tools $T --out $W/S/full-fwd --pass
 python3 ../native/checkpoints/shooting.py merge --tools $T --out $W/S/full-fwd --pass 0 --group 16
 python3 passrun.py report --native ../native --tools $T --out $W/S/full-fwd --pass 0 --group 16
 python3 starts.py restart --native ../native --tools $T --from $W/S/full-fwd --pass 0 --out $W/S/full2-fwd
+```
+
+One stage of a proof plan on whole nodes. `$PLAN` is a directory made by `sjsu.py prepare`. Every node runs the same command, stage after stage, and `sjsu.py audit` ends the run. The [note](../../../docs/explorations/sjsu-full-basis-and-curvature.md#the-proof-jobs-on-whole-nodes) explains the preloaded library and gives the memory needed. `/tmp` counts as memory on nodes without disks.
+
+```sh
+gcc -O2 -shared -fPIC -o $W/fewmaps.so fewmaps.c -ldl
+LD_PRELOAD=$W/fewmaps.so FEWMAPS_BYTES=400000 python3 proofrun.py --native ../native --out $PLAN --stage 0 --jobs 96
 ```
 
 Each check in a basis file holds the largest row sum of every row of the frame and of the inverse over every step, as `frame_row_max` and `inverse_row_max`. `adjust.py` reads the second list. It multiplies column $j$ of the frame by the maximum of row $j$ of the inverse, divided by the geometric mean of the twelve maxima. Every row of the inverse then has the same maximum, which is the smallest $C$ for the given column directions and frame scale. The new frame needs its own run of `basis.py` for $B$.
