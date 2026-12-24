@@ -27,6 +27,11 @@ Floating-point experiments for [the conditioning note](../../../docs/exploration
 | [refit.py](refit.py) | Fits the chart of another basis on the kept samples of a first chart pass, without integrating again. |
 | [export_axes.py](export_axes.py) | Writes a proposed basis as the plain matrix that `checkpoints/axes.py` reads, and runs the exact test of that tool on its stored samples. |
 | [watchcheck.py](watchcheck.py) | Runs the [gap monitor](../native/checkpoints/basis/watch/README.md) of the checkpoint tools on a proposed basis and on the two bases stored there. |
+| [taylorcheck.py](taylorcheck.py) | Runs the compiled gap monitor on the records of a Taylor pilot that started from a proposed basis: frame and directly inverted frame at every quarter-year vertex of each block of 50,000 years. With `--mode both` also the inverse from the symplectic form and the monitor's consistency diagnostics. |
+| [starts.py](starts.py) | Turns the records of a finished Taylor pilot into the first table of start states for the [correction passes](../native/checkpoints/shooting.py) of the checkpoint tools. With `restart` it writes a new table from the states that a pass has corrected, so that the next pass renews the derivatives. |
+| [passrun.py](passrun.py) | Runs one correction pass on any number of whole cluster nodes, for sites that allow few jobs, and reports gaps and corrections by tenth of the run. |
+| [proofrun.py](proofrun.py) | Runs one stage of a prepared [proof plan](../native/README.md) on any number of whole nodes. Each slot goes through `native/jobs.py`. |
+| [fewmaps.c](fewmaps.c) | A small library to preload on nodes with a low limit on open files. It makes Lean read small library files instead of keeping each one mapped. |
 | [chartbound.py](chartbound.py) | A floor for the sampled $H$ of any chart tensor: the exact minimum on a subset of the sampled rows, by linear programming. Needs scipy. |
 | [directions.py](directions.py) | Tests on the kept samples of a chart pass whether other column directions of the frame would do better. It fits a matrix near the identity together with the chart tensor by linear programming, and repeats the fit with every second sample held out. Needs scipy. |
 | [export_pin.py](export_pin.py) | Writes a proposed frame and chart in the input format of the quadratic driver. |
@@ -85,8 +90,13 @@ python3 export_axes.py --check ../native --basis results/basis_fwd_1e8.json
 python3 watchcheck.py --native ../native --work $W/watch --axes results/axes_fwd_1e8.txt --out results/watch_fwd_1e8.json
 python3 watchcheck.py --native ../native --work $W/watch --axes results/axes_fwd_1e8_adjusted.txt --out results/watch_fwd_1e8_adjusted.json
 python3 watchcheck.py --native ../native --work $W/watch --axes results/axes_fwd_1e9_adjusted.txt --design-years 1e9 --out results/watch_fwd_1e9_adjusted.json
+(cd ../native && python3 checkpoints/watch.py build --out $W/watch/bin)
+python3 taylorcheck.py --native ../native --build $W/watch/bin --snaps $W/P/fwd9 --basis results/basis_fwd_1e9.json --axes results/axes_fwd_1e9.txt --jobs 4 --out $W/TC/taylor_fwd_1e9.json --summary results/taylor_fwd_1e9.json --own $W/G/basis_fwd_T9_s864_h0.25_on_s864_h0.25.blocks.txt --rescaled results/adjusted_fwd_1e9.json
+python3 taylorcheck.py --native ../native --build $W/watch/bin --snaps $W/P/fwd9 --basis results/basis_fwd_1e9.json --axes results/axes_fwd_1e9.txt --list $W/TC/list_fwd_form.txt --mode both --out $W/TC/taylor_fwd_1e9_form.json --summary results/taylor_fwd_1e9_form.json
+python3 taylorcheck.py --native ../native --build $W/watch/bin --snaps $W/P/fwd9 --basis results/basis_fwd_1e9.json --axes results/axes_fwd_1e9_adjusted.txt --list $W/TC/list_fwd_adjusted.txt --jobs 4 --out $W/TC/taylor_fwd_1e9_adjusted.json --summary results/taylor_fwd_1e9_adjusted.json --own $W/GA/basis_fwd_T9_s864_h0.5_on_s864_h0.25.blocks.txt
 python3 refit.py --result $W/Z/curvature_fwd_1e8.json --samples $W/Z/first_pass_samples_fwd.bin --basis results/basis_fwd_1e8.json --basis results/adjusted_fwd_1e8.json --out results/refit_fwd_1e8.json
 python3 curvature.py --work $W/ZA --basis results/adjusted_fwd_1e8.json --records $W/Z/curv_fwd_T8_s864_h0.5_r0 --records-result $W/Z/curvature_fwd_1e8.json --records-samples $W/Z/first_pass_samples_fwd.bin --passes 2 --jobs 2 --out results/curvature_fwd_1e8_adjusted.json
+python3 curvature.py --work $W/ZA9 --basis results/adjusted_fwd_1e9.json --records $W/Z/curv_fwd_T9_s864_h0.5_r0 --records-result results/curvature_fwd_1e9.json --records-samples $W/Z/first_pass_samples_fwd.bin --passes 2 --blocks 20000 --jobs 1 --efficiency-jobs 2 --out results/curvature_fwd_1e9_adjusted.json
 python3 chartbound.py --result $W/Z/curvature_fwd_1e8.json --samples $W/Z/first_pass_samples_fwd.bin --basis results/basis_fwd_1e8.json --rows 250 --out results/chartbound_fwd_1e8.json
 python3 designs.py --sensitivity
 python3 directions.py --result results/curvature_fwd_1e9.json --samples $W/Z/first_pass_samples_fwd.bin --weights 1.27 1.59 0.13 --elasticities -1.27 -1.59 -0.13 --holdout --out results/directions_fwd_1e9.json
@@ -95,6 +105,27 @@ python3 export_pin.py --basis results/basis_fwd_1e8.json --chart results/curvatu
 ```
 
 The bases at $10^6$ and $10^7$ years use the same commands with `--k 6` and `--k 7`, and the backward charts the backward basis files. With `--segments` the first pass of `curvature.py` leaves restart records, and with `--jobs` every later pass runs as that many pieces side by side. A test with an unchanged chart reproduced the sequential pass bit for bit. The `refit.py` and `--records` commands above need a first pass of `curvature.py` made with `--segments 40`, and a hard link to its `.samples.bin` made while that pass runs. With `--records`, `--records-result` and `--records-samples` a run takes the restart records and the kept samples of the first pass of another run, also for a basis whose columns were rescaled by `adjust.py`. Over $10^6$ years the pieces for a rescaled basis agreed with a sequential pass of the same tensor to $2\cdot10^{-7}$ in $H$. That holds when the first pass started from a fitted tensor. When it started from zero, where its chart reaches $3\cdot10^5$, the pieces differed from the sequential pass by up to 6% in $H$ over a tenth of the run. The pieces inherit the rounding errors of the first pass, which grow with the size of its chart. A basis file holds the frame as integers times $2^{60}$ in the coordinates $(q,v)$, which is the `axes` array of `coarse.py`, and a second copy with the velocity rows negated for the backward direction as the checkpoint tables store it. `export_axes.py` writes the first form as 12 rows of 12 integers.
+
+`taylorcheck.py` needs the 100 pieces that `crosscheck.py run` leaves, about 17 hours of one core for each direction, and a build of the gap monitor by `watch.py build`. A block of 50,000 years takes three to six seconds of one core. The whole run took 31 core-hours forward and 33 backward, on all cores of a laptop at once. Where a stored summary covers selected blocks, `block_starts` lists them. `--own` names the per-block file that the quarter-year test of `basis.py` leaves in its work folder. An existing output file is extended, so the same command resumes an interrupted run.
+
+The first table of start states for a proof plan of $10^9$ years, one correction pass, and a table with renewed derivatives. `$T` holds the compiled proposal tools that [checkpoints/tools.py](../native/checkpoints/README.md) builds. The passes need a cluster: one takes about 4,500 core-hours for both directions together. Every node runs the same `work` command.
+
+```sh
+python3 starts.py states --run $W/P/fwd9 --out $W/S/states_fwd.bin
+python3 starts.py fill --pilot $P/pilot --states $W/S/states_fwd.bin --side F --out $W/S/dense_fwd.bin
+python3 starts.py table --native ../native --tools $T --side F --million-years 1000 --states $W/S/dense_fwd.bin --axes results/axes_fwd_1e9_adjusted.txt --out $W/S/full-fwd
+python3 passrun.py work --native ../native --tools $T --out $W/S/full-fwd --pass 0 --group 16
+python3 ../native/checkpoints/shooting.py merge --tools $T --out $W/S/full-fwd --pass 0 --group 16
+python3 passrun.py report --native ../native --tools $T --out $W/S/full-fwd --pass 0 --group 16
+python3 starts.py restart --native ../native --tools $T --from $W/S/full-fwd --pass 0 --out $W/S/full2-fwd
+```
+
+One stage of a proof plan on whole nodes. `$PLAN` is a directory made by `sjsu.py prepare`. Every node runs the same command, stage after stage, and `sjsu.py audit` ends the run. The [note](../../../docs/explorations/sjsu-full-basis-and-curvature.md#the-proof-jobs-on-whole-nodes) explains the preloaded library and gives the memory needed. `/tmp` counts as memory on nodes without disks.
+
+```sh
+gcc -O2 -shared -fPIC -o $W/fewmaps.so fewmaps.c -ldl
+LD_PRELOAD=$W/fewmaps.so FEWMAPS_BYTES=400000 python3 proofrun.py --native ../native --out $PLAN --stage 0 --jobs 96
+```
 
 Each check in a basis file holds the largest row sum of every row of the frame and of the inverse over every step, as `frame_row_max` and `inverse_row_max`. `adjust.py` reads the second list. It multiplies column $j$ of the frame by the maximum of row $j$ of the inverse, divided by the geometric mean of the twelve maxima. Every row of the inverse then has the same maximum, which is the smallest $C$ for the given column directions and frame scale. The new frame needs its own run of `basis.py` for $B$.
 
@@ -123,6 +154,8 @@ One pass over $10^9$ years with a frame costs about 0.6 CPU hours at a one-year 
 | `basis_fwd_1e*.json`, `basis_bwd_1e*.json` | Proposed bases: the frame as integers, the sampled fit, and the norms at every step on each flow tested. |
 | `crosscheck_*.json` | The same bases on the Taylor pilot of the checkpoint tools. |
 | `crosscheck_fwd_1e8_seedframe.json` | An earlier run of the Taylor pilot from another frame, on whose samples the same basis was evaluated. |
+| `taylor_fwd_1e9.json`, `taylor_bwd_1e9.json`, `taylor_*_1e9_adjusted.json` | The billion-year bases, as fitted and adjusted, on the Taylor pilot at every quarter-year vertex, by `taylorcheck.py`: of the whole run for the fitted bases, and of selected blocks for the adjusted ones. They hold the largest norms, the maxima of the twelve rows of the inverse, the start years of the blocks checked as `block_starts`, and the maxima of the symplectic flow over the same blocks and over the others. These are the summaries. The record of every block stays in the work folder. |
+| `taylor_fwd_1e9_form.json`, `taylor_bwd_1e9_form.json` | 26 blocks of each pilot run with both inverses of the gap monitor, the direct one and the one from the symplectic form, and its consistency diagnostics for each block. |
 | `curvature_*.json` | The quadratic chart on those bases: the norm $H$ of each pass and the fitted initial tensor. The two for $10^9$ years ran before the every-step test of their bases had finished. Their `C` and the two radii derived from it were afterwards set from that test, and the value used at run time is kept as `C_sampled_at_run_time`. |
 | `axes_*.txt` | The same bases as plain matrices for `checkpoints/axes.py`. |
 | `watch_fwd_1e8.json` | The forward basis of $10^8$ years on the 13 gaps of the gap monitor, with the two stored bases and the symplectic flow over the same years. |
@@ -134,6 +167,6 @@ One pass over $10^9$ years with a frame costs about 0.6 CPU hours at a one-year 
 | `refit_*.json` | Sampled $H$ of the chart fitted by `refit.py` for the unadjusted and the adjusted basis, from the samples of one first pass. Those for $10^9$ years use 20,001 samples, one per 50,000 years. |
 | `chartbound_*.json` | The reweighted fit of the chart beside a floor that holds for every tensor on the same samples. |
 | `directions_*.json` | The test of other column directions by `directions.py`: the three sampled norms before and after the fit, on the fitted samples and on the samples held out. |
-| `curvature_*_adjusted.json`, `chart_*_adjusted.pin` | The chart of an adjusted basis measured at every step, in pieces from the first pass of the unadjusted basis, and the same chart for the quadratic driver. |
+| `curvature_*_adjusted.json`, `chart_*_adjusted.pin` | The chart of an adjusted basis measured at every step, in pieces from the first pass of the unadjusted basis, and the same chart for the quadratic driver. In the two files for $10^9$ years `records` names the stored files that hold the same basis and first-pass tensor; the names used at run time are kept under `names_at_run_time`. The last of the 40 pieces of each of those two passes was computed by a second process from the same input file with the same program. |
 | `pieces_check_1e8.json` | The chart runs of $10^8$ years repeated with the second pass in 40 pieces, beside the stored sequential runs. |
 | `chart_*.pin` | The frames and charts for $10^7$, $10^8$ and $10^9$ years as starting points for the quadratic driver. Proposals only. The two for $10^9$ years hold the tensor fitted on the samples of the first pass, which the second pass then measured at every step. |
