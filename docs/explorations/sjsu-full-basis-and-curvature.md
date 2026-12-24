@@ -465,7 +465,23 @@ The correction grows like $t^2$. Over $10^7$ years it was $3.5\cdot10^{-13}$ AU,
 | forward | 0.00017 | 0.0028 | 0.014 | 0.044 | 0.108 | 0.225 | 0.417 | 0.717 | 1.17 | 1.81 |
 | backward | 0.00017 | 0.0028 | 0.014 | 0.044 | 0.109 | 0.223 | 0.417 | 0.718 | 1.16 | 1.81 |
 
-This move grows like $t^4$, as the square of the first one should. Scaling the run over $10^7$ years had predicted a gap of $1.1\cdot10^{-14}$ and a move of $1.6\cdot10^{-15}$ AU. The same scaling puts the third pass near $5\cdot10^{-28}$ AU, and every join within its tolerance after the fifth. The third pass is running.
+This move grows like $t^4$, as the square of the first one should. Scaling the run over $10^7$ years had predicted a gap of $1.1\cdot10^{-14}$ and a move of $1.6\cdot10^{-15}$ AU.
+
+**The third pass is complete. Its gap was as predicted, its move was not.** The derivatives were renewed again before it. The largest state gap is $2.02\cdot10^{-27}$ forward and $2.04\cdot10^{-27}$ backward. The first two passes give a gap of 627 times the square of the move before it, which predicts $2.1\cdot10^{-27}$. An earlier version of this note scaled the move in the same way and expected $5\cdot10^{-28}$ AU. The largest move of a start in position, in AU, is far larger late in the run:
+
+| Tenth of the run | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| forward | $6.6\cdot10^{-27}$ | $7.4\cdot10^{-24}$ | $4.3\cdot10^{-22}$ | $7.7\cdot10^{-21}$ | $7.2\cdot10^{-20}$ |
+| backward | $6.7\cdot10^{-27}$ | $7.3\cdot10^{-24}$ | $4.3\cdot10^{-22}$ | $7.7\cdot10^{-21}$ | $7.2\cdot10^{-20}$ |
+
+| Tenth of the run | 6 | 7 | 8 | 9 | 10 |
+|---|---:|---:|---:|---:|---:|
+| forward | $4.5\cdot10^{-19}$ | $2.1\cdot10^{-18}$ | $7.9\cdot10^{-18}$ | $2.6\cdot10^{-17}$ | $7.4\cdot10^{-17}$ |
+| backward | $4.4\cdot10^{-19}$ | $2.1\cdot10^{-18}$ | $7.9\cdot10^{-18}$ | $2.6\cdot10^{-17}$ | $7.4\cdot10^{-17}$ |
+
+This move grows like $t^{10}$. A likely reason, not tested separately: a small part of each gap is not undone at the next join and adds up along the orbit. The gaps grow like the square of the second move, $t^8$, and a constant push along the orbit adds a factor $t^2$. The first move is almost a solution of the linear equation, a slow drift along the orbit, so its square left no such part. The second move is not of that kind. The third one is again.
+
+**Every join should still fit after the fifth pass.** The fourth pass keeps the derivatives of the third. With a third of its batches done, the largest state gap in samples of them is $6\cdot10^{-43}$ in the first tenth of the run and $1.2\cdot10^{-30}$ in the last, below the $3.4\cdot10^{-30}$ that the factor 627 gives. The frame gaps are $4\cdot10^{-19}$ and $6.5\cdot10^{-14}$. If the fourth move follows the pattern of the second, it is about $6\cdot10^{-31}$ AU, and the fifth pass then leaves state gaps near $5\cdot10^{-44}$, four orders of magnitude inside the tolerance. The fifth pass will measure this.
 
 Everything in this section is a proposal. A small gap says that the stored starts are consistent. Only the Lean replay of the blocks and of their joins can prove a bound.
 
@@ -484,6 +500,16 @@ Everything in this section is a proposal. A small gap says that the stored start
 | CPU time per join of 16 | 4.5 s |
 
 At that rate the 800,000 blocks of $10^9$ years need about 710 node-hours, or 68,000 core-hours.
+
+**Other nodes cost about the same per block.** Two to four full rounds of blocks on each of three kinds of node, with every process busy:
+
+| Node | Processes | CPU time per block | Wall time per block | Blocks per hour | Core-hours for 800,000 blocks |
+|---|---:|---:|---:|---:|---:|
+| 96 cores, 384 GB (Intel Xeon Max 9468) | 96 | 286 s | 292 s | 1,180 | 65,000 |
+| 96 cores, 256 GB (AMD Milan) | 70 | 228 s | 234 s | 1,080 | 71,000 |
+| 40 cores, 192 GB | 40 | 304 s | 313 s | 460 | 69,000 |
+
+Memory allows only 70 processes on the second kind, and each of them is faster in return. These costs leave out the time lost at the end of a job, when a block no longer fits. By estimate that is a fifth to a third with 30-minute jobs and less than a tenth with two-hour jobs. Limits of 200,000 and 400,000 bytes for `fewmaps.c` gave the same speed. The lower one keeps 53,000 instead of 28,000 files open with 70 processes and saves 7 GB.
 
 ## Limits of these experiments
 
