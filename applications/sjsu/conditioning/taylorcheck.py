@@ -222,7 +222,8 @@ def main():
             short.update(mode='both', G=out['G'], **{k: out[k] for k in watch.DIAGNOSTICS},
                          blocks=[dict(start=a, B=g[a]['B'], C=g[a]['C'], G=g[a]['G'], **{k: g[a][k] for k in watch.DIAGNOSTICS})
                                  for a in sorted(g)])
-        short.update(blocks_checked=len(g), blocks_in_run=T // args.span, block_starts=sorted(g),
+        short.update(blocks_checked=len(g), blocks_in_run=T // args.span,
+                     block_starts='all' if out['complete'] else sorted(g),
                      blocks_by_hundredth_of_run=count,
                      B_by_hundredth_of_run=by_part(lambda r: r['B']), C_by_hundredth_of_run=by_part(lambda r: r['C']),
                      largest_inverse=[{'start': a, 'B': g[a]['B'], 'C': g[a]['C'], 'C_year': g[a]['C_quarter'] / 4.0}
