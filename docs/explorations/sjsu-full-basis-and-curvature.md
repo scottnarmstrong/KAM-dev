@@ -2,7 +2,7 @@
 
 Research note, 21 December 2026. Project baseline `c5d613edf`. It continues [the conditioning note](sjsu-full-conditioning-ladder.md) and addresses two open points of [SJSU HQ](../SJSU.md). For a billion years the outlook asks for an adequate basis. For the [quadratic designs](../../applications/sjsu/native/quadratic/README.md), the [driver's page](../../applications/sjsu/native/tensor/README.md) says that no estimate guarantees that a single initial chart will fit an entire long trajectory. The programs and result files are in [applications/sjsu/conditioning](../../applications/sjsu/conditioning/README.md).
 
-**Everything here is binary64 arithmetic with a symplectic splitting method.** The fits use [balance.py](../../applications/sjsu/native/checkpoints/balance.py) of the checkpoint tools. The comparisons read the output of their [pilot](../../applications/sjsu/native/checkpoints/pilot.cpp), the calculators of the [tight](../../applications/sjsu/native/quadratic/budget.py) and [staged](../../applications/sjsu/native/quadratic/stages.py) quadratic designs, the [test of a supplied basis](../../applications/sjsu/native/checkpoints/basis/README.md) with its [gap monitor](../../applications/sjsu/native/checkpoints/basis/watch/README.md), and the stored 32-year example of the [quadratic driver](../../applications/sjsu/native/tensor/README.md). This note changes no theorem, frozen statement or trust policy, and it proves nothing.
+**Everything here is binary64 arithmetic with a symplectic splitting method, except the correction passes and the Lean proofs.** The fits use [balance.py](../../applications/sjsu/native/checkpoints/balance.py) of the checkpoint tools. The comparisons read the output of their [pilot](../../applications/sjsu/native/checkpoints/pilot.cpp), the calculators of the [tight](../../applications/sjsu/native/quadratic/budget.py) and [staged](../../applications/sjsu/native/quadratic/stages.py) quadratic designs, the [test of a supplied basis](../../applications/sjsu/native/checkpoints/basis/README.md) with its [gap monitor](../../applications/sjsu/native/checkpoints/basis/watch/README.md), and the stored 32-year example of the [quadratic driver](../../applications/sjsu/native/tensor/README.md). This note changes no theorem, frozen statement or trust policy, and it proves nothing.
 
 ## Summary
 
@@ -15,6 +15,7 @@ Research note, 21 December 2026. Project baseline `c5d613edf`. It continues [the
 7. **The bases as matrices for `axes.py`.** The files `results/axes_*.txt` have the format of the [supplied-basis test](../../applications/sjsu/native/checkpoints/basis/README.md). SJSU HQ [applied the billion-year bases](../../applications/sjsu/native/checkpoints/basis/billion/README.md) to its saved Taylor calculations and restarted its pilot near the peaks found here. The forward and backward frame peaks and the backward inverse peak agree with the quarter-year values of this note to within 10 parts per million. **Lean then checked the first 2,500 years in each direction from the two bases.**
 8. **Column lengths adjusted on every-step maxima lower the product further.** Rescaling the columns so that every row of the inverse has the same largest row sum over every step brings $BC/T$ at $10^8$ years from 21.9 and 22.3 to **20.5 in both directions**, confirmed at every step. At $10^9$ years it brings the product from 23.2 and 22.2 to **21.5 forward and 21.6 backward**, at every half-year step of the whole run, and to 21.6 in both directions at a quarter-year step. On the Taylor pilot the adjusted bases give 21.59 and 21.71. The curvature of the adjusted bases is 0.63 and 0.53 at every step, and the largest radius of design `1000` rises by 11% forward and 5% backward.
 9. **The largest radius of a design follows $B$ and $C$, and hardly $H$.** In the scalar test of the tight designs it falls roughly as $B^{1.3}C^{1.6}$, and halving $H$ raises it by 7%. A fit of the column directions on the billion-year samples lowers $H$ by 15% to 24% on samples held out of the fit and leaves $BC$ within 2% there. So it would enlarge the radius by 2% to 5%, and the bases stand as fitted.
+10. **Lean has proved confinement of the full planar system for $10^7$ years in each direction.** The proof starts from tables built with the adjusted column lengths of item 8. Its 8,000 blocks rely on compiled evaluation, as in the million-year certificate, and it has not been rerun independently. See [the proof jobs](#the-proof-jobs-on-whole-nodes).
 
 ## A more accurate symplectic pilot
 
@@ -465,13 +466,47 @@ The correction grows like $t^2$. Over $10^7$ years it was $3.5\cdot10^{-13}$ AU,
 | forward | 0.00017 | 0.0028 | 0.014 | 0.044 | 0.108 | 0.225 | 0.417 | 0.717 | 1.17 | 1.81 |
 | backward | 0.00017 | 0.0028 | 0.014 | 0.044 | 0.109 | 0.223 | 0.417 | 0.718 | 1.16 | 1.81 |
 
-This move grows like $t^4$, as the square of the first one should. Scaling the run over $10^7$ years had predicted a gap of $1.1\cdot10^{-14}$ and a move of $1.6\cdot10^{-15}$ AU. The same scaling puts the third pass near $5\cdot10^{-28}$ AU, and every join within its tolerance after the fifth. The third pass is running.
+This move grows like $t^4$, as the square of the first one should. Scaling the run over $10^7$ years had predicted a gap of $1.1\cdot10^{-14}$ and a move of $1.6\cdot10^{-15}$ AU.
+
+**The third pass is complete. Its gap was as predicted, its move was not.** The derivatives were renewed again before it. The largest state gap is $2.02\cdot10^{-27}$ forward and $2.04\cdot10^{-27}$ backward. The first two passes give a gap of 627 times the square of the move before it, which predicts $2.1\cdot10^{-27}$. An earlier version of this note scaled the move in the same way and expected $5\cdot10^{-28}$ AU. The largest move of a start in position, in AU, is far larger late in the run:
+
+| Tenth of the run | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| forward | $6.6\cdot10^{-27}$ | $7.4\cdot10^{-24}$ | $4.3\cdot10^{-22}$ | $7.7\cdot10^{-21}$ | $7.2\cdot10^{-20}$ |
+| backward | $6.7\cdot10^{-27}$ | $7.3\cdot10^{-24}$ | $4.3\cdot10^{-22}$ | $7.7\cdot10^{-21}$ | $7.2\cdot10^{-20}$ |
+
+| Tenth of the run | 6 | 7 | 8 | 9 | 10 |
+|---|---:|---:|---:|---:|---:|
+| forward | $4.5\cdot10^{-19}$ | $2.1\cdot10^{-18}$ | $7.9\cdot10^{-18}$ | $2.6\cdot10^{-17}$ | $7.4\cdot10^{-17}$ |
+| backward | $4.4\cdot10^{-19}$ | $2.1\cdot10^{-18}$ | $7.9\cdot10^{-18}$ | $2.6\cdot10^{-17}$ | $7.4\cdot10^{-17}$ |
+
+This move grows like $t^{10}$. A likely reason, not tested separately: a small part of each gap is not undone at the next join and adds up along the orbit. The gaps grow like the square of the second move, $t^8$, and a constant push along the orbit adds a factor $t^2$. The first move is almost a solution of the linear equation, a slow drift along the orbit, so its square left no such part. The second move is not of that kind. By that reasoning the fourth move should have been small again. It was not, as shown next, so this explanation is at best incomplete.
+
+**The fourth pass is complete. Again its gap was as predicted and its move was not.** It kept the derivatives of the third. The largest state gap is $3.35\cdot10^{-30}$ forward and $3.41\cdot10^{-30}$ backward, where the factor 627 predicts $3.4\cdot10^{-30}$. In the first three tenths the state gaps are inside their tolerance. The frame gaps are about twice their tolerance there, as in the shorter run, and $1.1\cdot10^{-13}$ at the end. An earlier version of this note expected a move of $6\cdot10^{-31}$ AU, by the pattern of the second pass. The largest move in position, in AU, from every 25th start and the last 200, is up to 3,000 times that:
+
+| Tenth of the run | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| forward | $9.4\cdot10^{-37}$ | $8.0\cdot10^{-36}$ | $9.4\cdot10^{-34}$ | $3.1\cdot10^{-32}$ | $4.5\cdot10^{-31}$ |
+| backward | $3.6\cdot10^{-36}$ | $8.4\cdot10^{-36}$ | $9.0\cdot10^{-34}$ | $3.1\cdot10^{-32}$ | $4.3\cdot10^{-31}$ |
+
+| Tenth of the run | 6 | 7 | 8 | 9 | 10 |
+|---|---:|---:|---:|---:|---:|
+| forward | $4.0\cdot10^{-30}$ | $2.4\cdot10^{-29}$ | $1.3\cdot10^{-28}$ | $5.3\cdot10^{-28}$ | $1.8\cdot10^{-27}$ |
+| backward | $3.9\cdot10^{-30}$ | $2.5\cdot10^{-29}$ | $1.2\cdot10^{-28}$ | $5.0\cdot10^{-28}$ | $1.8\cdot10^{-27}$ |
+
+The moves of these passes have now been forecast wrongly twice. The gaps have followed their formula every time, so only the gaps are forecast below.
+
+**Every join should fit after the fifth pass, with little to spare.** That pass still uses the derivatives of the third, taken before the third move. Its gap is then about $2\cdot627$ times the product of the third and fourth moves, $1.7\cdot10^{-40}$ at the end of the run. The tolerance is $7.3\cdot10^{-40}$. In the run over $10^7$ years with fixed derivatives, the same formula gives $6\cdot10^{-36}$ for the fourth pass, and $9\cdot10^{-36}$ was measured. If some joins miss the tolerance, a sixth pass follows.
 
 Everything in this section is a proposal. A small gap says that the stored starts are consistent. Only the Lean replay of the blocks and of their joins can prove a bound.
 
 ### The proof jobs on whole nodes
 
 **A rehearsal of the whole chain passed over 240,000 years each way.** It took the first 96 blocks per direction of the finished $10^7$-year table, which starts from the adjusted bases, at the settings of the design `1000` with `--method c --batched`. All 192 blocks were proved at the first attempt, then the 14 joins and the final statement `SJSUNative.Bound1000At960000`, and the audit accepted the 207 records. Its assumptions are the three standard axioms and the 192 compiled decisions. This is a small test of the procedure with these bases. It says nothing about later times.
+
+**The whole run over $10^7$ years is proved in both directions.** It uses the complete table of that run, 4,000 blocks of 2,500 years per direction, at the settings of the design `1000`. All 8,000 blocks, the joins and the final statement `SJSUNative.Bound1000At40000000` are checked, 8,535 records in total. The audit of 24 December found none missing and none failed. The theorem gives confinement of the full planar system for $10^7$ years in each direction, for the exact Table 1 orbit and for every initial state in a physical box of half-width $10^{-31}$ around it. It also gives the no-crossing conclusion for that box. The six final `#print axioms` reports each list the three standard axioms and the 8,000 compiled decisions, and nothing else. The blocks and joins took 603 core-hours.
+
+**What this does and does not show.** The trust is that of the [million-year certificate](../../applications/sjsu/native/recorded/README.md): every block relies on compiled Lean evaluation. The proof has not been rerun independently, and no kernel replay was made. The tables and proof files are not in the repository. The [receipt](../../applications/sjsu/conditioning/results/proof_1e7.json) gives their digests. The settings are those of the billion-year plan, so the chain from table to audit has now worked once on a complete run. It says nothing about times beyond $10^7$ years.
 
 **Open files were the obstacle on a large node.** A Lean process that checks a block keeps about 6,000 library files mapped, and Linux counts each one as open. The nodes used here allow 131,072 for the whole machine, so about 22 processes fit on 96 cores, and further ones fail with "Too many open files in system". `cat /proc/sys/fs/file-max` shows the limit of a node. Raising it is the clean solution where the site agrees. Otherwise [fewmaps.c](../../applications/sjsu/conditioning/fewmaps.c) can be preloaded. It refuses to map files below a chosen size, and Lean then reads them into ordinary memory through its own fallback. With a limit of 400,000 bytes, 96 processes kept 37,000 files open. The library alters no data. Of the blocks, 22 were also proved without it, and the sources, compiled proofs, reports and proposal digests agreed byte for byte.
 
@@ -484,6 +519,16 @@ Everything in this section is a proposal. A small gap says that the stored start
 | CPU time per join of 16 | 4.5 s |
 
 At that rate the 800,000 blocks of $10^9$ years need about 710 node-hours, or 68,000 core-hours.
+
+**Other nodes cost about the same per block.** Two to four full rounds of blocks on each of three kinds of node, with every process busy:
+
+| Node | Processes | CPU time per block | Wall time per block | Blocks per hour | Core-hours for 800,000 blocks |
+|---|---:|---:|---:|---:|---:|
+| 96 cores, 384 GB (Intel Xeon Max 9468) | 96 | 286 s | 292 s | 1,180 | 65,000 |
+| 96 cores, 256 GB (AMD Milan) | 70 | 228 s | 234 s | 1,080 | 71,000 |
+| 40 cores, 192 GB | 40 | 304 s | 313 s | 460 | 69,000 |
+
+Memory allows only 70 processes on the second kind, and each of them is faster in return. These costs leave out the time lost at the end of a job, when a block no longer fits. By estimate that is a fifth to a third with 30-minute jobs and less than a tenth with two-hour jobs. Limits of 200,000 and 400,000 bytes for `fewmaps.c` gave the same speed. The lower one keeps 53,000 instead of 28,000 files open with 70 processes and saves 7 GB.
 
 ## Limits of these experiments
 

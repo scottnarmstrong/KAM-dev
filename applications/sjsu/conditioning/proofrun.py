@@ -47,12 +47,13 @@ def names(folder):
 
 
 def todo(a, plan, stale):
-    """Slots with no published proof, no recorded failure and no claim younger than `stale` seconds.
+    """Slots with no published proof, no recorded failure and no claim younger than `stale` seconds,
+    and the number of slots left out for a young claim.
 
     One listing per directory, instead of several file tests per slot and process.
     """
     claims, failed = (names(plan.home/f"{n}-{a.stage}") for n in ("claims", "failed"))
-    listed, out = {}, array("L")  # an array is shared by the forked processes, a list is not
+    busy, listed, out = 0, {}, array("L")  # an array is shared by the forked processes, a list is not
     for slot in range(a.start, plan.shape.jobs[a.stage] if a.stop is None else a.stop, a.step):
         f = plan.folder(plan.shape.part(a.stage, slot))
         if f.parent not in listed:
@@ -62,11 +63,12 @@ def todo(a, plan, stale):
         if str(slot) in claims:
             try:
                 if time.time()-(plan.home/f"claims-{a.stage}"/str(slot)).stat().st_mtime < stale:
+                    busy += 1
                     continue
             except FileNotFoundError:
                 pass
         out.append(slot)
-    return out
+    return out, busy
 
 
 def worker(a, plan, slots, k, deadline):
@@ -76,7 +78,7 @@ def worker(a, plan, slots, k, deadline):
     first = me*n//(a.ranks*a.jobs)
     slowest, done, cpu, bad, began = 0.0, 0, 0.0, 0, time.time()
     for i in range(n):
-        if time.time()+1.3*slowest > deadline or a.limit and done >= a.limit:
+        if time.time()+1.15*slowest > deadline or a.limit and done >= a.limit:
             break
         slot = slots[(first+i) % n]
         if plan.folder(plan.shape.part(a.stage, slot)).exists() or not take(claims, slot, 60*a.stale):
@@ -106,7 +108,7 @@ def main():
     p.add_argument("--step", type=int, default=1, help="run every step-th slot only")
     p.add_argument("--jobs", type=int, default=1, help="processes on this node")
     p.add_argument("--left", action="store_true",
-                   help="only print how many slots have no proof, and how many of them failed")
+                   help="only print how many slots have no proof, are free to take, and have failed")
     p.add_argument("--limit", type=int, help="slots per process, for timing")
     p.add_argument("--rank", type=int, default=0)
     p.add_argument("--ranks", type=int, default=1)
@@ -122,11 +124,11 @@ def main():
     sys.path.insert(0, str(a.native))
     from plan import Plan
     plan = Plan(a.out)
+    slots, busy = todo(a, plan, 60*a.stale)
     if a.left:
         bad = len(names(a.out/f"failed-{a.stage}"))
-        print(len(todo(a, plan, 0))+bad, bad)
+        print(len(slots)+busy+bad, len(slots), bad)
         return
-    slots = todo(a, plan, 60*a.stale)
     print(f"stage {a.stage}: {len(slots)} slots free", flush=True)
     pool = [Process(target=worker, args=(a, plan, slots, k, deadline)) for k in range(a.jobs)]
     for q in pool:
