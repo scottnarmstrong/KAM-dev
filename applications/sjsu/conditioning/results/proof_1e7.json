@@ -1,0 +1,47 @@
+{
+ "statement": "SJSUNative.Bound1000At40000000",
+ "years_each_way": 10000000,
+ "audit": "2026-12-24",
+ "theorems": {
+  "physical": "Region 40000000 (1/10^31)",
+  "exactOrbit": "Method.Result (years 40000000) (fromPhysical l ν c PlanarModel.center)",
+  "canonical": "all z with ‖z-fromPhysical l ν c PlanarModel.center‖ ≤ (1/10^31)/139",
+  "joint": "SJSULP.Joint on [-years 40000000, years 40000000]",
+  "separated": "no crossing for all z in the physical region"
+ },
+ "axioms": {
+  "standard": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "compiled_decisions": 8000,
+  "reports": 6
+ },
+ "records": {
+  "blocks": 8000,
+  "joins_and_final": 535,
+  "missing": 0,
+  "failed": 0
+ },
+ "cost": {
+  "cpu_hours": 602.9,
+  "longest_block_cpu_seconds": 517
+ },
+ "plan": {
+  "design": "1000",
+  "command": "sjsu.py prepare --million-years 1000 --pieces 4000 --method c --batched --forward F --backward B",
+  "id": "84cd4b9409646ef6bf3dad9fb37480bbbe447814af61e76d1d6664c883d5ed8a",
+  "repository_commit": "da144960d996ea43ee4661d1c97c958f5f15e928",
+  "project": "c9cf319d2fbe218697aed22743f79808e532445d3693549f42f490c08d84f350"
+ },
+ "sha256": {
+  "F.bin": "021dbc9e78f1fec967dcb3c13a9450b610959dceb587db8edc93efc0c49c5377",
+  "F.idx": "530d04ab364e21bfbd966237012a97e997faa48b7f3df5ff94d8c3be969f4138",
+  "B.bin": "fba58055a55077e4240923d15dff50283b6908ae3fda528636a97f2162ef0fd1",
+  "B.idx": "5c31914134bcace6d6ffff5c335bd24d91c040cd65ddaf102e199922be8327eb",
+  "Proof.lean": "1990cc75cc483ffc873fa3ad69f4eac80466721e03a0d2b6a47b5ca3b557131e",
+  "report.log": "cf0b72e4f0faed565882f896b094dc4c75168b29b6e16a4db0d618bf960eca0d",
+  "proof.olean": "b600bb94726d3c40827acad8885166cd01ebf4a1397d0d1159f8f31eb2b81efe"
+ }
+}
