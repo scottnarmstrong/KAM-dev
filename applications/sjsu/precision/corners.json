@@ -1,0 +1,345 @@
+{
+  "status": "Binary64 samples only. No interval bound, no proof for the box.",
+  "years_forward": 1000000,
+  "integrator": "ABA(8,6,4)",
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0",
+  "flags": [
+    "-O3",
+    "-std=c++17",
+    "-DDIM=2",
+    "-ffp-contract=off"
+  ],
+  "sha256": {
+    "sjsu_tangent.cpp": "32ac052a33c71b5e772fd7c4a0be0b75ad79c4f90b48b689b549c1db3603ad24",
+    "pilot.py": "193721f5455a46e48e32beace451d7eb236c446c63d4e44467642cae61690956"
+  },
+  "planet_order": [
+    "Jupiter",
+    "Saturn",
+    "Uranus"
+  ],
+  "physical_half_width_m": 1000,
+  "velocity_half_width_m_s": 0.001,
+  "signs_in_order": "Jx Jy Sx Sy Ux Uy, then velocities in the same order",
+  "step_years": {
+    "0.5": {
+      "center": {
+        "steps": 2000000,
+        "max_fraction_of_input_width_lost_to_rounding": 0.0,
+        "planet_min_a_max_a_min_e_max_e_min_r": [
+          [
+            5.20113649562,
+            5.20469675512,
+            0.0259891919883,
+            0.0618673119468,
+            4.88068362517
+          ],
+          [
+            9.51256238784,
+            9.5921486462,
+            0.00745524356286,
+            0.0898010704532,
+            8.71097971291
+          ],
+          [
+            19.1036573299,
+            19.324284906,
+            0.00277734216018,
+            0.0669347033611,
+            18.0208912139
+          ]
+        ],
+        "min_distance_au_JS_JU_SU": [
+          3.68010166124,
+          12.5859648371,
+          7.69381606274
+        ],
+        "all_sampled_axis_and_eccentricity_in_bands": true,
+        "smallest_axis_margin_au": 0.011136495619999742,
+        "smallest_eccentricity_margin": 0.0009891919882999978,
+        "peak_relative_energy_error_every_100_years": 1.25956e-12
+      },
+      "plus": {
+        "steps": 2000000,
+        "max_fraction_of_input_width_lost_to_rounding": 2.423999505448982e-09,
+        "planet_min_a_max_a_min_e_max_e_min_r": [
+          [
+            5.20113487464,
+            5.20469795244,
+            0.0259885661227,
+            0.0618630980096,
+            4.88087466702
+          ],
+          [
+            9.51258542135,
+            9.59218932931,
+            0.0074275962231,
+            0.0898190953666,
+            8.71104760098
+          ],
+          [
+            19.1034969632,
+            19.3242591778,
+            0.00278518479084,
+            0.0669428820045,
+            18.0208924859
+          ]
+        ],
+        "min_distance_au_JS_JU_SU": [
+          3.68000857318,
+          12.5885970058,
+          7.68233838165
+        ],
+        "all_sampled_axis_and_eccentricity_in_bands": true,
+        "smallest_axis_margin_au": 0.011134874639999737,
+        "smallest_eccentricity_margin": 0.0009885661226999992,
+        "peak_relative_energy_error_every_100_years": 1.090375e-12,
+        "endpoint_longitude_change_deg": [
+          7.73303574125269,
+          -6.028340755275959,
+          2.09011444619597
+        ],
+        "endpoint_displacement_au": [
+          0.7011022971925749,
+          0.9338745118493755,
+          0.7117282233146892
+        ],
+        "max_displacement_au_every_100_years": [
+          0.7864608596784237,
+          1.2947743322054566,
+          0.7324021116515581
+        ]
+      },
+      "minus": {
+        "steps": 2000000,
+        "max_fraction_of_input_width_lost_to_rounding": 2.423999505448982e-09,
+        "planet_min_a_max_a_min_e_max_e_min_r": [
+          [
+            5.20113710859,
+            5.20469779383,
+            0.0260009977046,
+            0.0618655195868,
+            4.88092947468
+          ],
+          [
+            9.5125762908,
+            9.59214418663,
+            0.00742328774057,
+            0.0897816465393,
+            8.71105738943
+          ],
+          [
+            19.1038588633,
+            19.3240700044,
+            0.00277569972138,
+            0.0669203993551,
+            18.0209683228
+          ]
+        ],
+        "min_distance_au_JS_JU_SU": [
+          3.68006086478,
+          12.5919132317,
+          7.70136247002
+        ],
+        "all_sampled_axis_and_eccentricity_in_bands": true,
+        "smallest_axis_margin_au": 0.011137108589999833,
+        "smallest_eccentricity_margin": 0.0010009977045999999,
+        "peak_relative_energy_error_every_100_years": 1.226383e-12,
+        "endpoint_longitude_change_deg": [
+          -7.920693289139958,
+          6.5593088392887875,
+          -2.0975331879040504
+        ],
+        "endpoint_displacement_au": [
+          0.7147096802344592,
+          1.012879267267939,
+          0.714514254604044
+        ],
+        "max_displacement_au_every_100_years": [
+          0.7808510864695045,
+          1.2798645169416312,
+          0.7383846560809312
+        ]
+      }
+    },
+    "0.25": {
+      "center": {
+        "steps": 4000000,
+        "max_fraction_of_input_width_lost_to_rounding": 0.0,
+        "planet_min_a_max_a_min_e_max_e_min_r": [
+          [
+            5.20113594716,
+            5.2046967885,
+            0.0259891920781,
+            0.0618677922996,
+            4.88068362506
+          ],
+          [
+            9.51256238805,
+            9.59216286819,
+            0.00744666077525,
+            0.0898036471934,
+            8.71097971015
+          ],
+          [
+            19.1036573306,
+            19.3242849064,
+            0.00277734214325,
+            0.0669347034955,
+            18.0208912127
+          ]
+        ],
+        "min_distance_au_JS_JU_SU": [
+          3.68010164866,
+          12.5846024758,
+          7.69347327213
+        ],
+        "all_sampled_axis_and_eccentricity_in_bands": true,
+        "smallest_axis_margin_au": 0.01113594715999966,
+        "smallest_eccentricity_margin": 0.0009891920780999985,
+        "peak_relative_energy_error_every_100_years": 6.858171e-13
+      },
+      "plus": {
+        "steps": 4000000,
+        "max_fraction_of_input_width_lost_to_rounding": 2.423999505448982e-09,
+        "planet_min_a_max_a_min_e_max_e_min_r": [
+          [
+            5.2011325731,
+            5.20469795244,
+            0.0259877012634,
+            0.0618630982516,
+            4.88087466965
+          ],
+          [
+            9.51258542172,
+            9.59218932737,
+            0.00742323622851,
+            0.089824334783,
+            8.71104760303
+          ],
+          [
+            19.103496964,
+            19.3242591788,
+            0.00278518478059,
+            0.0669428821382,
+            18.020798809
+          ]
+        ],
+        "min_distance_au_JS_JU_SU": [
+          3.67951351852,
+          12.5885970029,
+          7.68233838456
+        ],
+        "all_sampled_axis_and_eccentricity_in_bands": true,
+        "smallest_axis_margin_au": 0.011132573099999377,
+        "smallest_eccentricity_margin": 0.0009877012634000003,
+        "peak_relative_energy_error_every_100_years": 7.325286e-13,
+        "endpoint_longitude_change_deg": [
+          7.73301891268714,
+          -6.028324432849154,
+          2.0901130731236766
+        ],
+        "endpoint_displacement_au": [
+          0.7011007611444081,
+          0.933871980199755,
+          0.711727755573947
+        ],
+        "max_displacement_au_every_100_years": [
+          0.7864591116171759,
+          1.2947707509196862,
+          0.7324016322491623
+        ]
+      },
+      "minus": {
+        "steps": 4000000,
+        "max_fraction_of_input_width_lost_to_rounding": 2.423999505448982e-09,
+        "planet_min_a_max_a_min_e_max_e_min_r": [
+          [
+            5.20113657291,
+            5.20469779382,
+            0.0260009979022,
+            0.0618661462501,
+            4.88092947253
+          ],
+          [
+            9.51257297728,
+            9.59216245358,
+            0.00742328724898,
+            0.0897816468939,
+            8.71105738832
+          ],
+          [
+            19.1036591868,
+            19.3240779823,
+            0.00277134088367,
+            0.0669203992694,
+            18.0209522955
+          ]
+        ],
+        "min_distance_au_JS_JU_SU": [
+          3.67929623217,
+          12.5906191981,
+          7.69679950483
+        ],
+        "all_sampled_axis_and_eccentricity_in_bands": true,
+        "smallest_axis_margin_au": 0.01113657290999992,
+        "smallest_eccentricity_margin": 0.0010009979021999987,
+        "peak_relative_energy_error_every_100_years": 9.3423e-13,
+        "endpoint_longitude_change_deg": [
+          -7.920707210874812,
+          6.5592978246876426,
+          -2.0975304329590787
+        ],
+        "endpoint_displacement_au": [
+          0.7147109217251785,
+          1.0128775752511903,
+          0.7145133157493536
+        ],
+        "max_displacement_au_every_100_years": [
+          0.7808523317239904,
+          1.2798622645375461,
+          0.7383836856801195
+        ]
+      }
+    }
+  },
+  "target": {
+    "planet": "Jupiter",
+    "signs": [
+      1,
+      1,
+      1,
+      -1,
+      1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1
+    ],
+    "linear_longitude_change_deg": [
+      7.7969948968124685,
+      -6.192344436178982,
+      2.0978030046434184
+    ]
+  },
+  "max_step_halving_distance_au_every_100_years": {
+    "center": [
+      1.5568279632244783e-06,
+      2.192799245313335e-06,
+      1.1325580790653745e-06
+    ],
+    "plus": [
+      3.3023848422048755e-06,
+      3.5136122035377867e-06,
+      5.098494956014282e-07
+    ],
+    "minus": [
+      2.7386650431341443e-06,
+      3.935487702492099e-06,
+      1.7997828635142315e-06
+    ]
+  }
+}
