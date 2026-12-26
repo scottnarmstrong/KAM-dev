@@ -1,0 +1,52 @@
+{
+ "statement": "SJSUNative.Bound1000At400000000",
+ "years_each_way": 100000000,
+ "audit": "2026-12-26",
+ "theorems": {
+  "physical": "Region 400000000 (1/10^31)",
+  "exactOrbit": "Method.Result (years 400000000) (fromPhysical l ν c PlanarModel.center)",
+  "canonical": "all z with ‖z-fromPhysical l ν c PlanarModel.center‖ ≤ (1/10^31)/139",
+  "joint": "SJSULP.Joint on [-years 400000000, years 400000000]",
+  "separated": "no crossing for all z in the physical region"
+ },
+ "axioms": {
+  "standard": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "compiled_decisions": 80000,
+  "reports": 6
+ },
+ "records": {
+  "blocks": 80000,
+  "joins_and_final": 5337,
+  "missing": 0,
+  "failed": 0
+ },
+ "cost": {
+  "cpu_hours": 6680.6,
+  "longest_block_cpu_seconds": 588
+ },
+ "plan": {
+  "design": "1000",
+  "command": "shorter.py prepare --native ../native --plan LONG --pieces 40000 --out PLAN",
+  "id": "0ccaefefd98413a535efc814dd28f3e93d918d6178b85946407eeaad8f7ad961",
+  "longer_plan": {
+   "command": "sjsu.py prepare --million-years 1000 --pieces 400000 --method c --batched --forward F --backward B",
+   "id": "9f2b9e1fea176168e14b9b54d1686dffb0b58e7a99fe29f96699099b6807ce4d"
+  },
+  "repository_commit": "da144960d996ea43ee4661d1c97c958f5f15e928",
+  "project": "c9cf319d2fbe218697aed22743f79808e532445d3693549f42f490c08d84f350"
+ },
+ "sha256": {
+  "F.bin": "edc6fa0b4b1c5ef4c039b047f9b8a35da954df39ce0a72bacfca59cea55f8f1b",
+  "F.idx": "1214e3d205ebc01a4ae47dc04f50272138c2048ee788bb3c70bcc1e8fb78890e",
+  "B.bin": "fb5b81c0ff205f31b3b97634f9a3430b6197e455c0966edda83b81b75bb6fb14",
+  "B.idx": "8f65774fd057fd71428b9ced6d3fef15fb20dd8e95de28e7b4545ee3a4a0c18a",
+  "Proof.lean": "56c51eaef13f06af021947528b49fbb86777ca9c23596809ef548301f71322a3",
+  "report.log": "c6b8cc48ab787cc1aee7c65b4fe92317aa284e65f145879c2e7008c6e0e8b1d4",
+  "proof.olean": "2320dcb4ddb7ffd110460716534e3f6668c81bbcbf24203abe935fa27de6064a",
+  "all proof files (tar)": "bc31de1927f68bdb2158beb291072a34030129a4195295fa4d8133de09e22089"
+ }
+}

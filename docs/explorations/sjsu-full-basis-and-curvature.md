@@ -15,7 +15,8 @@ Research note, 21 December 2026. Project baseline `c5d613edf`. It continues [the
 7. **The bases as matrices for `axes.py`.** The files `results/axes_*.txt` have the format of the [supplied-basis test](../../applications/sjsu/native/checkpoints/basis/README.md). SJSU HQ [applied the billion-year bases](../../applications/sjsu/native/checkpoints/basis/billion/README.md) to its saved Taylor calculations and restarted its pilot near the peaks found here. The forward and backward frame peaks and the backward inverse peak agree with the quarter-year values of this note to within 10 parts per million. **Lean then checked the first 2,500 years in each direction from the two bases.**
 8. **Column lengths adjusted on every-step maxima lower the product further.** Rescaling the columns so that every row of the inverse has the same largest row sum over every step brings $BC/T$ at $10^8$ years from 21.9 and 22.3 to **20.5 in both directions**, confirmed at every step. At $10^9$ years it brings the product from 23.2 and 22.2 to **21.5 forward and 21.6 backward**, at every half-year step of the whole run, and to 21.6 in both directions at a quarter-year step. On the Taylor pilot the adjusted bases give 21.59 and 21.71. The curvature of the adjusted bases is 0.63 and 0.53 at every step, and the largest radius of design `1000` rises by 11% forward and 5% backward.
 9. **The largest radius of a design follows $B$ and $C$, and hardly $H$.** In the scalar test of the tight designs it falls roughly as $B^{1.3}C^{1.6}$, and halving $H$ raises it by 7%. A fit of the column directions on the billion-year samples lowers $H$ by 15% to 24% on samples held out of the fit and leaves $BC$ within 2% there. So it would enlarge the radius by 2% to 5%, and the bases stand as fitted.
-10. **Lean has proved confinement of the full planar system for $10^7$ years in each direction.** The proof starts from tables built with the adjusted column lengths of item 8. Its 8,000 blocks rely on compiled evaluation, as in the million-year certificate, and it has not been rerun independently. See [the proof jobs](#the-proof-jobs-on-whole-nodes).
+10. **Lean has proved confinement of the full planar system for $10^8$ years in each direction**, after $10^7$ years two days before. The proof starts from tables built with the adjusted column lengths of item 8. Its 80,000 blocks rely on compiled evaluation, as in the million-year certificate, and it has not been rerun independently. See [the proof jobs](#the-proof-jobs-on-whole-nodes).
+11. **Tables for the whole $10^9$ years now satisfy every join test.** After five [correction passes](#correction-passes-over-the-whole-run) the start states of 400,000 blocks per direction join within 7.5% of the tolerance of the design `1000`. This is not a proof for $10^9$ years. The Lean check of the 800,000 blocks began on 25 December. The first tenth is complete and gives item 10.
 
 ## A more accurate symplectic pilot
 
@@ -496,7 +497,15 @@ This move grows like $t^{10}$. A likely reason, not tested separately: a small p
 
 The moves of these passes have now been forecast wrongly twice. The gaps have followed their formula every time, so only the gaps are forecast below.
 
-**Every join should fit after the fifth pass, with little to spare.** That pass still uses the derivatives of the third, taken before the third move. Its gap is then about $2\cdot627$ times the product of the third and fourth moves, $1.7\cdot10^{-40}$ at the end of the run. The tolerance is $7.3\cdot10^{-40}$. In the run over $10^7$ years with fixed derivatives, the same formula gives $6\cdot10^{-36}$ for the fourth pass, and $9\cdot10^{-36}$ was measured. If some joins miss the tolerance, a sixth pass follows.
+**The fifth pass is complete, and every join fits in both directions.** It still used the derivatives of the third, taken before the third move. Its gap should then be about $2\cdot627$ times the product of the third and fourth moves. The largest state gap at a join, in units of its tolerance $7.3\cdot10^{-40}$:
+
+| Tenth of the run | 1 to 7 | 8 | 9 | 10 |
+|---|---:|---:|---:|---:|
+| forward | 0.0010 | 0.0012 | 0.0076 | 0.075 |
+| backward | 0.0010 | 0.0011 | 0.0071 | 0.071 |
+| formula | below 0.0001 | 0.0018 | 0.024 | 0.23 |
+
+In the first seven tenths the gaps are at the rounding level of the integration. In the last two they are a third of the formula. The largest frame gap is $4.9\cdot10^{-23}$, a factor 4,400 inside its tolerance. The comparison of `shooting.py` covers all 399,999 joins in each direction. The [record of the tables](../../applications/sjsu/conditioning/results/tables_1e9.json) gives their digests. No sixth pass is needed.
 
 Everything in this section is a proposal. A small gap says that the stored starts are consistent. Only the Lean replay of the blocks and of their joins can prove a bound.
 
@@ -530,6 +539,14 @@ At that rate the 800,000 blocks of $10^9$ years need about 710 node-hours, or 68
 
 Memory allows only 70 processes on the second kind, and each of them is faster in return. These costs leave out the time lost at the end of a job, when a block no longer fits. By estimate that is a fifth to a third with 30-minute jobs and less than a tenth with two-hour jobs. Limits of 200,000 and 400,000 bytes for `fewmaps.c` gave the same speed. The lower one keeps 53,000 instead of 28,000 files open with 70 processes and saves 7 GB.
 
+**The proof of $10^9$ years is running.** The plan was prepared on 25 December from the tables of the fifth pass, with the settings and the engine of the $10^7$-year proof. It has 800,000 blocks. The first 734 were proved at the first attempt, in 279 s of CPU time on average. `proofrun.py --chunk` takes the blocks outward from the epoch in groups of 80,000, so the first $10^8$ years in each direction are complete first.
+
+**Finished blocks are now kept in one file per node.** On the afternoon of 25 December nine of the fifteen nodes in use stood still: each of their processes was waiting for the shared file system to create a folder for a finished block, and none came back. The finished blocks were not affected. Since then the processes of a node publish into node-local storage and append to one file ([packs.py](../../applications/sjsu/conditioning/packs.py)). The joins and the audit take the blocks from there and check them as before.
+
+**The first $10^8$ years are proved in both directions.** They use the first 40,000 blocks per direction of the billion-year plan, joined as described in the next paragraph. All 80,000 blocks, the 5,336 joins and the final statement `SJSUNative.Bound1000At400000000` are checked, 85,337 records in total. The audit of 26 December found none missing and none failed. The theorem gives confinement of the full planar system for $10^8$ years in each direction, for the exact Table 1 orbit and for every initial state in a physical box of half-width $10^{-31}$ around it, and the no-crossing conclusion for that box. The six final `#print axioms` reports each list the three standard axioms and 80,000 compiled decisions, and nothing else. The cost was 6,681 core-hours, and the longest block took 588 s. The joins took 33 minutes and the audit 4 minutes on one node with 96 cores. The [receipt](../../applications/sjsu/conditioning/results/proof_1e8.json) gives the digests. The limits stated above for $10^7$ years hold here as well: the proof relies on compiled evaluation, it has not been rerun independently, and the tables and proof files are not in the repository.
+
+**A shorter duration can be joined on its own.** The Lean source of a block names its two end states and its dates, not the duration of the run. [shorter.py](../../applications/sjsu/conditioning/shorter.py) writes the plan of a shorter run from the first rows of the same tables and copies the finished blocks there. Each copy is checked against the source that the shorter plan asks for. The joins and the audit are the usual ones. As a test, the first 400 blocks per direction of the $10^7$-year proof gave `SJSUNative.Bound1000At4000000`, one million years, and the audit accepted its 857 records.
+
 ## Limits of these experiments
 
 - **Arithmetic.** Binary64 throughout. The defect of $F^{-1}F-I$ grows like $T^{3/2}$: $3\cdot10^{-7}$ at $10^6$ years, $10^{-5}$ at $10^7$, $3\cdot10^{-4}$ at $10^8$ and $10^{-2}$ at $10^9$. At that rate it would be of order one before $10^{10}$ years. At $10^9$ years it already limits the inverse late in the run to about 1%, in this program and in the Taylor pilot. The state of the symplectic program loses energy at a constant rate, $4\cdot10^{-10}$ of it in $10^9$ years, and ends about 1 AU from the Taylor pilot along the orbits. The ten-billion-year target needs compensated or extended arithmetic in the tangent map of any pilot that stores the frame in binary64.
@@ -540,7 +557,7 @@ Memory allows only 70 processes on the second kind, and each of them is faster i
 
 ## Proposed next work
 
-1. **Finish the correction passes of the whole run** and prepare the proof plan from their tables. The section above gives the state of that work.
+1. **Finish the Lean proof of the whole run.** The first $10^8$ years are proved. The section above gives the state of that work.
 2. **Try the charts fitted over the whole billion years in the Lean trial of `1000staged`**, which so far uses the charts of $10^8$ years.
 3. **Fit the chart by its largest row sum** in the parallel driver, or test the least-squares chart against the cap before a long run. At $10^9$ years forward least squares gives 0.71 where 0.58 is reachable.
 4. **Improve the arithmetic.** Compensated sums for the state of the symplectic program would remove its loss of energy. A frame in extended precision is needed for an inverse better than 1% at $10^9$ years, and for any basis at $10^{10}$.

@@ -1,0 +1,82 @@
+{
+ "what": "final tables of the correction passes over 10^9 years, input of the proof plan. A proposal, not a proof.",
+ "date": "2026-12-25",
+ "design": "1000",
+ "blocks_each_way": 400000,
+ "years_per_block": 2500,
+ "passes": 5,
+ "tolerance_units": {
+  "state": 1073741824,
+  "frame": 17179869184,
+  "state_unit": "2^-160",
+  "frame_unit": "2^-96"
+ },
+ "forward": {
+  "bad_joins": 0,
+  "largest_state_gap": 80489244,
+  "worst_state_join": 399829,
+  "largest_frame_gap": 3895088,
+  "worst_frame_join": 399651,
+  "state_gap_over_tolerance_by_tenth": [
+   0.00088,
+   0.00093,
+   0.00096,
+   0.00093,
+   0.00084,
+   0.00089,
+   0.00087,
+   0.0012,
+   0.0076,
+   0.075
+  ],
+  "frame_gap_over_tolerance_by_tenth": [
+   6.3e-05,
+   6.6e-05,
+   6.5e-05,
+   7e-05,
+   6.1e-05,
+   6.2e-05,
+   6.5e-05,
+   5.9e-05,
+   8.8e-05,
+   0.00023
+  ],
+  "table_sha256": "766845a85fdcda986ed2e4136e5384718bc28dd763325764cabbe1ae1631747b"
+ },
+ "backward": {
+  "bad_joins": 0,
+  "largest_state_gap": 76403587,
+  "worst_state_join": 399906,
+  "largest_frame_gap": 3400717,
+  "worst_frame_join": 397663,
+  "state_gap_over_tolerance_by_tenth": [
+   0.00086,
+   0.00096,
+   0.00095,
+   0.00083,
+   0.00086,
+   0.00085,
+   0.00083,
+   0.0011,
+   0.0071,
+   0.071
+  ],
+  "frame_gap_over_tolerance_by_tenth": [
+   6.2e-05,
+   6.1e-05,
+   6.2e-05,
+   7.2e-05,
+   5.9e-05,
+   5.8e-05,
+   5.9e-05,
+   6.5e-05,
+   8.1e-05,
+   0.0002
+  ],
+  "table_sha256": "9020aebaeb6fd34e1913d0005c14aceb5146e524b254885e9ed65b5dc880e5dd"
+ },
+ "plan": {
+  "id": "9f2b9e1fea176168e14b9b54d1686dffb0b58e7a99fe29f96699099b6807ce4d",
+  "command": "sjsu.py prepare --million-years 1000 --pieces 400000 --method c --batched --forward F --backward B"
+ }
+}
