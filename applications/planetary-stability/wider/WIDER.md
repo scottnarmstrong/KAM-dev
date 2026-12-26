@@ -13,6 +13,10 @@ may vary independently and simultaneously. The horizon is one million years forw
 [Assumptions printed by Lean](evidence/implication.txt) ·
 [Model and physical bounds](../README.md#the-ten-body-claim)
 
+For a different strategy, see [testing a 1 km and 1 mm/s box](PHASE.md).
+Lean proves the initial safety check and a reduction to orbital bounds.
+The long-time estimates for that benchmark remain open.
+
 ## What can be claimed
 
 The [original theorem](https://github.com/zkomargo/KAM-dev/blob/7cf6caf6722f980b0e721102595a431e915a4a8c/applications/planetary-stability/cluster/results/1000000/LongCertified.lean)

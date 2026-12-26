@@ -1,0 +1,74 @@
+{
+  "status": "Numerical stress test at integer dates, two opposite corners only.",
+  "method": "Fourth-order Jacobi Wisdom-Holman splitting",
+  "archive_sha256": "a958fe6a09c2e3f9ecf38612040b24045d964c1612ce8798929262719a06e91e",
+  "scout_sha256": "d2191456644305405954f9eb56019b8b949f50ee53c8c93c6ac459cac6540bf8",
+  "target": {
+    "year": 1000,
+    "observable": "size",
+    "body": "Neptune",
+    "row": 7,
+    "fraction": 0.00014923791981293985,
+    "value": -0.003750584652073563,
+    "linear_change": 9.326497465716011e-07,
+    "signs": "-+++---++---++---+--+++-+-----++----++--+-+------++-+-"
+  },
+  "starting_widths": {
+    "position_m": 1000,
+    "velocity_m_per_s": 0.001
+  },
+  "order": [
+    "epoch",
+    "plus",
+    "minus"
+  ],
+  "samples_per_trajectory": 1001,
+  "runs": {
+    "128": {
+      "nominal_max_coordinate_error_at_end": 5.9370937552302716e-05,
+      "nominal_selected_value_at_end": -0.003750584629035547,
+      "finite_changes_at_end": [
+        9.326762421268953e-07,
+        -9.326233932904771e-07
+      ],
+      "ratios_to_signed_linear_change": [
+        1.0000284089020466,
+        0.9999717436462928
+      ],
+      "even_part_over_prediction": 2.8332627876905452e-05,
+      "peak_fractions_of_nominal_margin": {
+        "size": 0.00019476226066664917,
+        "shape": 3.504637485384422e-05,
+        "outer": 2.703910313196718e-05
+      },
+      "minimum_guard_margins_over_all_three": {
+        "size": 0.003600203305319174,
+        "shape": 0.0017606015459386655,
+        "outer_au": 6.376602250967078
+      }
+    },
+    "256": {
+      "nominal_max_coordinate_error_at_end": 3.6959384834174547e-06,
+      "nominal_selected_value_at_end": -0.0037505846504826135,
+      "finite_changes_at_end": [
+        9.326760634920106e-07,
+        -9.326236547479994e-07
+      ],
+      "ratios_to_signed_linear_change": [
+        1.0000282173672446,
+        0.9999720239846762
+      ],
+      "even_part_over_prediction": 2.809669128410672e-05,
+      "peak_fractions_of_nominal_margin": {
+        "size": 0.00019476233911088246,
+        "shape": 3.5046353839016745e-05,
+        "outer": 2.703910093504667e-05
+      },
+      "minimum_guard_margins_over_all_three": {
+        "size": 0.0036002032960075116,
+        "shape": 0.001760601546284937,
+        "outer_au": 6.376602250941712
+      }
+    }
+  }
+}

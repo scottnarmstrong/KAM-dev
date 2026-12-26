@@ -131,7 +131,7 @@ def read_environment(formal, kit):
     return lean, version, env, paths
 
 
-def modules():
+def modules(elements=False):
     found = set()
 
     def visit(mod):
@@ -145,6 +145,8 @@ def modules():
 
     yield from visit("SS9Wide.Result")
     yield from visit("SS9Wide.Baseline")
+    if elements:
+        yield from visit("SS9Wide.Benchmark")
 
 
 def run(args):
@@ -193,12 +195,17 @@ def run(args):
         print(f"{name} checked in {stats[name]['seconds']:.1f} s", flush=True)
         return obj
 
-    for mod, src in modules():
+    for mod, src in modules(args.elements):
         check(mod, src)
     guard = check("Implication", BASE / "tests/Implication.lean", TARGETS, {})
     check("ImportImplication", BASE / "tests/ImportImplication.lean", ["WideCheck.fromParts"],
           {"Implication": guard})
     print("Generic implications verified using only the three standard axioms.", flush=True)
+    if args.elements:
+        names = ["Guard.bands", "Guard.within", "energy_derivative", "eccentricity_derivative",
+                 "Benchmark.safe", "million_if_controlled"]
+        check("Elements", BASE / "tests/Elements.lean", ["SS9Wide.Elements." + k for k in names])
+        print("Element reduction checked. The long-time control hypothesis remains open.", flush=True)
     if roots:
         total = REC["native_decisions"]
         proof = check("LongRelaxed", BASE / "LongRelaxed.lean", ["LongRelaxed.all"], roots, total)
@@ -224,6 +231,7 @@ if __name__ == "__main__":
     source = p.add_mutually_exclusive_group(required=True)
     source.add_argument("--formal", type=Path, help="already built planetary-stability/formal directory")
     source.add_argument("--kit", type=Path, help="original unpacked kit with its work/certified1000000")
+    p.add_argument("--elements", action="store_true", help="also check the orbital-element reduction")
     p.add_argument("--preflight", action="store_true", help="check the environment and inputs only")
     p.add_argument("--output", type=Path, default=Path.cwd(), help="parent for a new check directory")
     run(p.parse_args())

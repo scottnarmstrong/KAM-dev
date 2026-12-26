@@ -1,0 +1,6 @@
+'SS9Wide.Elements.Guard.bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS9Wide.Elements.Guard.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS9Wide.Elements.energy_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS9Wide.Elements.eccentricity_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS9Wide.Elements.Benchmark.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS9Wide.Elements.million_if_controlled' depends on axioms: [propext, Classical.choice, Quot.sound]

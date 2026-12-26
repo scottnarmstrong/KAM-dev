@@ -1,0 +1,181 @@
+{
+  "status": "First-order numerical estimates only. No enclosure or nonlinear bound.",
+  "model_sha256": "806079470f76e1c59358f027b8b846d6ede6f9fb85c36b7e4c63674dcd5d5e45",
+  "archive_sha256": "a958fe6a09c2e3f9ecf38612040b24045d964c1612ce8798929262719a06e91e",
+  "physical_input": "one metre per position component, one metre per Julian year per velocity component",
+  "linear_response_units": "metres for position, radial and pair. Fraction of reference semimajor axis for axis.",
+  "join_relative_row_norm_error": 3.9799190510460594e-17,
+  "archive": {
+    "dates": 1001,
+    "start_year": 0,
+    "end_year": 250000,
+    "peak": {
+      "position": {
+        "year": 205000,
+        "gain": 27580241.703501433,
+        "row": 1,
+        "body": "Mercury",
+        "linear_response_to_one_metre_in_each_input": 27580241.703501433
+      },
+      "radial": {
+        "year": 220500,
+        "gain": 3951077.132102218,
+        "row": 0,
+        "body": "Mercury",
+        "linear_response_to_one_metre_in_each_input": 3951077.132102218
+      },
+      "pair": {
+        "year": 245500,
+        "gain": 32134322.52174598,
+        "row": 0,
+        "bodies": [
+          "Mercury",
+          "Venus"
+        ],
+        "linear_response_to_one_metre_in_each_input": 32134322.52174598
+      },
+      "axis": {
+        "year": 218750,
+        "gain": 2952.819586903272,
+        "row": 8,
+        "body": "Pluto",
+        "linear_response_to_one_metre_in_each_input": 1.973837978499564e-08
+      }
+    },
+    "terminal": {
+      "position": 19399299.877718817,
+      "radial": 3048854.0805760003,
+      "pair": 29543219.6325483,
+      "axis": 1988.0845902109852
+    },
+    "worst_fraction_of_local_margin": {
+      "radial": {
+        "year": 199000,
+        "row": 0,
+        "slack": 0.07813679661214318,
+        "fraction": 0.0002893906543635443
+      },
+      "pair": {
+        "year": 248750,
+        "row": 0,
+        "slack": 0.2310530291649628,
+        "fraction": 0.000796280491811487
+      },
+      "axis": {
+        "year": 241750,
+        "row": 8,
+        "slack": 0.021868527683426037,
+        "fraction": 8.044637409143337e-07
+      }
+    },
+    "phase_removed_peaks": {
+      "transverse": 33511.242083173405,
+      "speed": 16108.925691982233,
+      "raw_speed": 861048454.9172387
+    },
+    "identity_error": 5.726376229348096e-15
+  },
+  "pilot": {
+    "dates": 1001,
+    "start_year": 0.0,
+    "end_year": 1000000.0,
+    "peak": {
+      "position": {
+        "year": 980000.0,
+        "gain": 136486185.61175427,
+        "row": 0,
+        "body": "Mercury",
+        "linear_response_to_one_metre_in_each_input": 136486185.61175427
+      },
+      "radial": {
+        "year": 992000.0,
+        "gain": 21843351.94145423,
+        "row": 0,
+        "body": "Mercury",
+        "linear_response_to_one_metre_in_each_input": 21843351.94145423
+      },
+      "pair": {
+        "year": 981000.0,
+        "gain": 158040749.1753931,
+        "row": 0,
+        "bodies": [
+          "Mercury",
+          "Venus"
+        ],
+        "linear_response_to_one_metre_in_each_input": 158040749.1753931
+      },
+      "axis": {
+        "year": 954000.0,
+        "gain": 12075.013979661846,
+        "row": 8,
+        "body": "Pluto",
+        "linear_response_to_one_metre_in_each_input": 8.071648294965903e-08
+      }
+    },
+    "terminal": {
+      "position": 85866705.40202346,
+      "radial": 16253396.672156943,
+      "pair": 130966234.4878624,
+      "axis": 8136.636601642924
+    },
+    "worst_fraction_of_local_margin": {
+      "radial": {
+        "year": 910000.0,
+        "row": 0,
+        "slack": 0.05922901891833654,
+        "fraction": 0.0018394979155279309
+      },
+      "pair": {
+        "year": 983000.0,
+        "row": 0,
+        "slack": 0.30508957038784745,
+        "fraction": 0.0028071637121566463
+      },
+      "axis": {
+        "year": 975000.0,
+        "row": 8,
+        "slack": 0.02139747741687778,
+        "fraction": 3.455921065342037e-06
+      }
+    },
+    "phase_removed_peaks": {
+      "transverse": 138492.9020815099,
+      "speed": 84232.18015879078,
+      "raw_speed": 4451621673.118949
+    },
+    "identity_error": 8.358016008943834e-08
+  },
+  "pilot_files": [
+    {
+      "file": "t1000000.npz",
+      "sha256": "c4dce74da664ce1e9e061b0dd86af007c28206aa29578eab00da3d0736956ba6"
+    },
+    {
+      "file": "path1000000.npz",
+      "sha256": "e494b2cfe761aa210d3b588fcd34d57f112a1119daa2be63a291e06d9a1109ec"
+    }
+  ],
+  "comparison": {
+    "shared_dates": 49,
+    "through": 248000.0,
+    "relative_discrepancy": {
+      "position": [
+        0.0016740044267042299,
+        212000.0
+      ],
+      "radial": [
+        0.01189976006513787,
+        176000.0
+      ],
+      "pair": [
+        0.003047420934480401,
+        200000.0
+      ],
+      "axis": [
+        0.0015282456255408588,
+        120000.0
+      ]
+    },
+    "max_absolute_state_difference": 0.01834200122801377
+  }
+}

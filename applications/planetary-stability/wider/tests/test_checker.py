@@ -88,7 +88,7 @@ class CheckerTest(unittest.TestCase):
         self.assertTrue(check.NATIVE.fullmatch(annual(999999)))
 
     def test_complete_source_tree(self):
-        files = [src for _, src in check.modules()]
+        files = [src for _, src in check.modules(elements=True)]
         self.assertCountEqual(files, (check.BASE / "SS9Wide").glob("*.lean"))
 
 
