@@ -2,6 +2,12 @@
 
 Research note, 20 December 2026. Updated 22 December 2026. Project baseline `b6af80d73`. [SJSU HQ](../SJSU.md) tracks the [Lean proofs](../../applications/sjsu/validated/README.md), the [compiled checks](../../applications/sjsu/native/README.md) and the plans for longer intervals. The original external trajectory checker and long traces are kept separately. Under [D78](../DECISIONS.md#L679-L691), compiler-assisted proofs live in this repository in an opt-in library. The frozen statements and sealed proof standard are unchanged.
 
+> **26 December update.** [The later cluster audits](sjsu-full-basis-and-curvature.md#the-proof-jobs-on-whole-nodes)
+> report ten and one hundred million years in each direction, both at physical half-width $10^{-31}$.
+> [The physical comparison](../../applications/sjsu/precision/PRECISION.md) explains the initial conditions,
+> the shorter-duration error budgets and the different trust levels. The original methods and timings below
+> retain their experimental context.
+
 ## Why reconsider direct integration?
 
 The [research plan, §3.7](sjsu-full-research-plan.md) set aside direct integration because of shear, repeated enclosure of the trajectory in boxes and the cost of formal verification. The [subsequent tests](sjsu-full-gates.md) also found large retained resonant terms in the averaging approach. For example, charging the reported sampled rate of $9.7\cdot10^{-10}$ per year for $\Lambda_U$ over a million years would cost $9.7\cdot10^{-4}$, about 19 times the proposed allowance of $5\cdot10^{-5}$. This illustrates the cost of an absolute bound. It gives no evidence for a drift of that size.
@@ -294,7 +300,7 @@ Under the ten-million-year integer condition above, [the corresponding conclusio
 
 ## Is a billion years plausible?
 
-**The longest completed planar Lean certificate remains [one million years each way](../../applications/sjsu/native/recorded/README.md).** Zohar Komargodski’s [numerical experiments](sjsu-full-conditioning-ladder.md) now reach a billion years both ways. His [proposed bases](sjsu-full-basis-and-curvature.md) kept the frame and inverse within the linear design limits at the simulation steps. With these bases, the [first Lean tests](../../applications/sjsu/native/checkpoints/basis/billion/README.md) cover 2,500 years each way. They leave the later blocks and their joins open.
+**The first tenth of the billion-year plan has a [two-sided proof receipt](../../applications/sjsu/conditioning/results/proof_1e8.json).** The [billion-year tables](../../applications/sjsu/conditioning/results/tables_1e9.json) passed their proposed endpoint comparisons after five correction passes. The 100-million-year proof uses the first 40,000 blocks per side and a physical half-width of $10^{-31}$. It retains 80,000 compiled assumptions and awaits independent replay. Extending it to a billion years requires proof of the other blocks and the final assembly.
 
 There is a concrete conditional calculation. Suppose that a single appropriately scaled basis on a time interval of length $T$ years has $B=O(1)$ and $C=O(T)$. The quadratic cost over $O(T)$ steps is $O(T^2 R^2)$. Keeping this small compared with $R$ suggests $R=O(T^{-2})$ and physical starting radius $O(T^{-3})$. The corresponding state and variation defect targets scale as $T^{-4}$ and $T^{-2}$. These are sufficient scales for this particular estimate.
 
@@ -361,7 +367,7 @@ The [ten-billion-year Lean test](../../applications/sjsu/validated/SJSUFull/TenG
 ## Proposed next work
 
 1. **Replicate the million-year computation.** Run the public generator on an independent machine and audit all 800 decisions and the final statements. Compare with the cost of replacing further blocks by kernel proofs.
-2. **Prepare a cluster run at ten and one hundred million years.** Generate candidate checkpoints, test discontinuities, and assign independent ranges to workers. Reject failed joins and audit the exact list of compiler decisions at assembly. The kernel method remains an option for selected blocks.
+2. **Replay the ten- and hundred-million-year proofs.** Audit the actual objects independently of the recorded digests. Apply the [shorter error budgets](../../applications/sjsu/precision/ShortPlan.lean) to the original checked paths and check the resulting assumption lists.
 3. **Check the proposed bases on the proof trajectory.** Compare against the [numerical peaks](sjsu-full-basis-and-curvature.md#bases-fitted-with-the-checkpoint-routine), especially the forward inverse near year 983 million. Check the residuals and inverse errors along the entire trajectory. A numerical maximum alone cannot establish the required uniform bound.
 4. **Keep the large-region question separate.** A wider family over a million years will need further control of the nonlinear terms or a different argument. For an averaging proof, verify divisors on the transformed action domain and include the inverse change to physical observables. A pointwise estimate of the full pulled-back bracket, with all retained terms included, is a useful early test.
 

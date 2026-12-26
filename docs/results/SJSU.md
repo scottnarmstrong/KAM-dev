@@ -7,9 +7,10 @@ with frozen data `KAM.EffectiveStability.sjsu18O2` · axioms: standard only (`pr
 `Quot.sound`) · independent kernel replay: every module replayed and accepted except the parent module `Ham.Hw`, whose
 submodules all pass (see below)
 
-> **Looking for the full four-body result?** The [million-year Lean certificate](../../applications/sjsu/native/recorded/README.md)
-> treats the unaveraged planar Newtonian equations for one million years in each direction. It uses
-> `native_decide`. [SJSU HQ](../SJSU.md#what-stability-means-here) gives its initial conditions and orbital bounds.
+> **Looking for the full four-body result?** See the [million-year Lean certificate](../../applications/sjsu/native/recorded/README.md)
+> and the [100-million-year audit](../../applications/sjsu/conditioning/results/proof_1e8.json) for the unaveraged
+> planar Newtonian equations, each in both time directions. Both use `native_decide` and assume fixed masses.
+> [SJSU HQ](../SJSU.md) compares their [initial boxes](../../applications/sjsu/precision/PRECISION.md).
 > The five-billion-year theorem below concerns the averaged polynomial.
 
 ## In brief

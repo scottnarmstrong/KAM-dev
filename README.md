@@ -8,11 +8,12 @@ Diophantine frequencies, as soon as f is small enough.
 **Authors:** Scott Armstrong and Zohar Komargodski. Public development repository.
 
 <!-- AUTO:updated -->
-**[SJSU HQ](docs/SJSU.md) · Million-year certificate for the full planar four-body system** (21 Dec 2026)
+**[SJSU HQ](docs/SJSU.md) · Full planar Sun–Jupiter–Saturn–Uranus system** (26 Dec 2026)
 
-Lean has [proved confinement](applications/sjsu/native/recorded/README.md) for the Sun, Jupiter, Saturn and
-Uranus under the unaveraged Newtonian equations for **one million years in each direction**. The proof
-covers a small box of initial conditions at fixed masses and uses `native_decide`.
+The [million-year Lean certificate](applications/sjsu/native/recorded/README.md) covers both time directions.
+A [new audit](applications/sjsu/conditioning/results/proof_1e8.json) reports **100 million years each way**
+with 80,000 `native_decide` checks. Both results use fixed masses and exceptionally small initial boxes.
+The [position half-widths](applications/sjsu/precision/PRECISION.md) are 10⁻²¹ AU and 10⁻³¹ AU respectively.
 
 > **Campaign statistics as of 2026-11-25 16:00 UTC** · **frozen statements proved: 77 / 77** · **6,078,872 lines of hand-written Lean** (plus 4,097,429 lines of generated certificate data) · **in progress:** LG00 (side) 97 %, HD 11964 (side) 51 %; every other subproject is complete. Details: [progress by subproject](#progress-by-subproject).
 <!-- /AUTO:updated -->
@@ -264,9 +265,17 @@ and runtime arithmetic. Under [D78](docs/DECISIONS.md#L679-L691) this proof live
 `SJSUNative` and is outside the sealed count. A [separate proof](docs/SJSU.md#the-million-year-run) using
 only the standard axioms reaches 2,500 years each way.
 
+**Longer intervals at a smaller radius.** Zohar Komargodski’s
+[10-million-year](applications/sjsu/conditioning/results/proof_1e7.json) and
+[100-million-year](applications/sjsu/conditioning/results/proof_1e8.json) audits report 8,000 and
+80,000 compiled checks, respectively. Both use a half-width of 10⁻³¹ AU per initial position component
+and 10⁻³¹ AU/year per velocity component. The saved proofs are off-repository and await independent
+replay. [These boxes](applications/sjsu/precision/PRECISION.md) give no guarantee at observational
+precision. The billion-year proof is open.
+
 [How the proof works](docs/explorations/sjsu-full-validated-integration.md) ·
 [How to replay it](applications/sjsu/native/recorded/README.md#independently-check-the-same-conclusion) ·
-[Longer numerical experiments](docs/explorations/sjsu-full-basis-and-curvature.md)
+[Longer runs and audits](docs/explorations/sjsu-full-basis-and-curvature.md#the-proof-jobs-on-whole-nodes)
 
 ## Compiled checks for the secular model
 
