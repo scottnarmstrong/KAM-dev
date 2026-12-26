@@ -1,0 +1,256 @@
+{
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "modules": {
+    "Implication": {
+      "cpu_seconds": 4.076,
+      "log": "ebe226eb0fb7a174a3b43af65ce611b24617eea96a62c0b465ed107efc14a063",
+      "native_per_target": 0,
+      "olean": "942440a90a8644eb74c83e5e40f99c1a9f1625e70397092211797c886ce9668f",
+      "seconds": 4.835,
+      "source": "a4c8e6994aeb52b5f8592f5a40dff41834c60a02fe440f95f43dbd153e9e71f8"
+    },
+    "ImportImplication": {
+      "cpu_seconds": 3.244,
+      "log": "0c316d7d67ea6fc898355958f3db975a52c9bf04d81ae2f06cc4a159a699f4af",
+      "native_per_target": 0,
+      "olean": "c2d93a2c4194f5f8d24d67960280bba0b4a2f9da8e39f1f5fd8ac2ecb9d88c65",
+      "seconds": 3.719,
+      "source": "d65ed9cfa3368f2b284c6ea70d4f1f3ba0d52c89247897fd2b57a02b8268018b"
+    },
+    "SS9Wide.AbsoluteSum": {
+      "cpu_seconds": 3.516,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "fb2100df7063c472248b47a5aadcbe3b05703a7c7c2f2468545939fc17986a86",
+      "seconds": 3.773,
+      "source": "63d4039d3a99c456a945f297449c247ba9f3d5d7de988815cba16f29a4fb661c"
+    },
+    "SS9Wide.Baseline": {
+      "cpu_seconds": 5.377,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "1d208c3bafced0cf057647a18bc34c42e9df847a6ffa7ab1a2e86a6897830c9b",
+      "seconds": 6.07,
+      "source": "2b7e274084b59b1d7ab5e38032471f6d353fb2b1c2851d2e96e1da1fd65ea7b5"
+    },
+    "SS9Wide.ColumnRate": {
+      "cpu_seconds": 4.381,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "76f157940f6fd58f4f379fd4e0f4679fa4bbcf34e8accadb6c88060b7a5697d6",
+      "seconds": 4.69,
+      "source": "dde064d456b1177d93a51d13c82be1b919590dadb28ca89f0d5c24e612c4e273"
+    },
+    "SS9Wide.Distance": {
+      "cpu_seconds": 5.723,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "950e5ffc6fad93c86da9b2ad86135ec9952ae83ed811922e8a7f714bbf2b89be",
+      "seconds": 6.361,
+      "source": "b053101d2f8d492c9ee308ca797f938b0820ac75ffbc1775f470691e56644da0"
+    },
+    "SS9Wide.Endpoint": {
+      "cpu_seconds": 4.508,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "06cd4b37e21f841ed11f3e2764b00587e01a9ad0675c4bf2b856eb0d7d85d36c",
+      "seconds": 4.729,
+      "source": "0e49446bc308371f5e8a8a6a5b2bc535e7db14b7387f21f1defcb8c61819b4a6"
+    },
+    "SS9Wide.Entry": {
+      "cpu_seconds": 6.22,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "83dc6bdac7d0264241f23b547b3e2730dda2ade638c043e80141d60a89c981ba",
+      "seconds": 6.565,
+      "source": "c23da41c1f45c5d498b2d93695c5826cedac61974779d43a4673ed6b722ed7ce"
+    },
+    "SS9Wide.Envelope": {
+      "cpu_seconds": 6.285,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "284fc9b086abf96f4816155e4b82c28ef7ae8084f7d152914909d077edf7698f",
+      "seconds": 6.977,
+      "source": "f93a5566a95403eb9b3dbad823917ca0ff5a2a5e5a3ae2c66ce9d876ce99e7a8"
+    },
+    "SS9Wide.Family": {
+      "cpu_seconds": 4.936,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "522cbb20a655c30d69a2caf4cfc1611b032036906c93872f5e313633045c22ae",
+      "seconds": 5.492,
+      "source": "2f1f22087f18a3b5c9ce2694c3e64677788fe29b74a23c0740bedd81ff7716de"
+    },
+    "SS9Wide.Full": {
+      "cpu_seconds": 6.045,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "75ec130869d650f51d9907026c8f2399f5ba353a8150b7e275e1eada2c33fd78",
+      "seconds": 6.306,
+      "source": "4a2a6e0625aa1a7524320aab431304dea46891420a8042a386635555afba1e5c"
+    },
+    "SS9Wide.Gauge": {
+      "cpu_seconds": 6.953,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "392d8e031beba3f5f2000405332a0f07d9b17f07aa51d70fcaa27887ebb87e3f",
+      "seconds": 7.951,
+      "source": "f818d30e4a7a7b971b08b9dcaae01056b985572a7258c7fe0526b20f2277c76d"
+    },
+    "SS9Wide.Independent": {
+      "cpu_seconds": 3.976,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "2b9a0c12118c2b9f99954fd447ece32362dfc3b85b7fd4ef5436a643e73ba333",
+      "seconds": 4.264,
+      "source": "fdb254bfe7635b4505da5046ee1ef1c5cd7a05fe621daff898d0c99f40bc3e4f"
+    },
+    "SS9Wide.Interpolation": {
+      "cpu_seconds": 3.972,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "3379814af293d2fe80098d7d56419ac88baee203e8b5b204246d766a72955aa6",
+      "seconds": 4.18,
+      "source": "2b45a578ee9dadc2232db5a6ac99eda38ef5f918b0d0947859de588e966b507e"
+    },
+    "SS9Wide.Inverse": {
+      "cpu_seconds": 2.74,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "57435c845e5e3edcf6e83283f0ade992dd913d0d3e683145e846b0570ea21bb6",
+      "seconds": 2.951,
+      "source": "96e088c4482843e0978b8951339868361307547f1e1af9403e7ee8733c973ebe"
+    },
+    "SS9Wide.InverseOK": {
+      "cpu_seconds": 37.756,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "a35be79818889ed1229185420f6d382b3f22d4cbf888011639465fa214af4cba",
+      "seconds": 39.88,
+      "source": "eeb231bb67802debeb9eb04c1aaa4d88c079185995223e9ee80aa12ed118f732"
+    },
+    "SS9Wide.Limit": {
+      "cpu_seconds": 4.793,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "ab734a56685fa6df37547fcbd7f79360ac88461bca5407f191bc0bbfc78203bd",
+      "seconds": 4.894,
+      "source": "fb8d9d1ed35c23da13197aedcd80681e47c6bba99243419ae093e97d6ac71854"
+    },
+    "SS9Wide.Plan": {
+      "cpu_seconds": 5.215,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "d87af7ac6a9050a131d762ed426467451636ef9ed3484c9f492a7b252df7106c",
+      "seconds": 5.504,
+      "source": "79a610cfe1814ab6b1fb6cb890071b6290b81fca6f935cf7264a88f0de1652b9"
+    },
+    "SS9Wide.Rate": {
+      "cpu_seconds": 3.588,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "6dbae0cadce73ffe95cf84c23df148bfb9e0b65754c4a7fcb6dea5394ef900b7",
+      "seconds": 3.905,
+      "source": "fc980aed4f6d39d610a995145c7441521585831ca3ca78e6d00ba891fbfe5667"
+    },
+    "SS9Wide.Refined": {
+      "cpu_seconds": 4.647,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "fdaedaf295fdd0e46cd0b3fdd3888135ca12d65f2353ec1c2fed51407a36f1c1",
+      "seconds": 4.886,
+      "source": "84f3681a3fa09ca11e9b23b030211c55417fe759c42b964432c7196251dd95d7"
+    },
+    "SS9Wide.Result": {
+      "cpu_seconds": 3.329,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "f2aeac1074a4fec8d7463b28d4e743c819555f529aef9c4a037c0b10ab89b813",
+      "seconds": 3.64,
+      "source": "087d89eee5b3dba8b9faf7a4e39e79fbe149b332a9175aaf3e656373e5145038"
+    },
+    "SS9Wide.RowBounds": {
+      "cpu_seconds": 7.963,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "1117bb68039ceaaf70d9d54cdc135cc4a76a585258fcc4365cfe190849cc0f07",
+      "seconds": 8.11,
+      "source": "23e590ec5eafeeaf17f10ebd36ae02175990b852e302a90e4406f2a333520787"
+    },
+    "SS9Wide.Similarity": {
+      "cpu_seconds": 4.631,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "633acf6cdba1c097c217780d25096936f748a267ab1f23bf3b5a995d9065e904",
+      "seconds": 5.202,
+      "source": "c96a76fdc9761e22eeb48df3f4c61c341f8567e065afba6a41b28ceb1dff973b"
+    },
+    "SS9Wide.Slack": {
+      "cpu_seconds": 4.28,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "1321da7485c3b8a68964e3cfc19e127eb0af2bb3919def98d53fd833e28ba84b",
+      "seconds": 4.516,
+      "source": "e26c631cd1f1bf9706ecb2cb5318be2e2f0fe6d73d25eab1ba336c1e36b683e6"
+    },
+    "SS9Wide.SumEntry": {
+      "cpu_seconds": 4.535,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "2f735ba7797dfa5db64a77d6bd651a87fc3bfeaa907e6d000300cc02316559ac",
+      "seconds": 4.762,
+      "source": "3b2b9b207de63d00cdf739f7330f05d86ecb24f91580db1cf8f769530636bb54"
+    },
+    "SS9Wide.Tables": {
+      "cpu_seconds": 0.729,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "b667428d54a447c1e5b403c31daed6add3a049206ca282e267862463437c7032",
+      "seconds": 0.759,
+      "source": "34e491bcc3bcb27728952d42475ebdfd78176381643c1fb0e8e770eea7dc8371"
+    },
+    "SS9Wide.Tight": {
+      "cpu_seconds": 4.84,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "be5ba2384401e5e8e2463d1e03b3516125982510aa59cd31f9ffaf5353db3c3f",
+      "seconds": 5.161,
+      "source": "5d4163f3a758957fb3a3cb39a1cc67e59f52430736008c12ed5b35b4b85e5ff0"
+    },
+    "SS9Wide.Totals": {
+      "cpu_seconds": 3.845,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "cff0b84ec4ce9f1a5f778b38eed340f4d26439eadc9955aa14bf742520555075",
+      "seconds": 4.115,
+      "source": "47de1a027323160bd21b0fbbbed1b3c9b4556902e0fee5c82d1a887fa30ad263"
+    },
+    "SS9Wide.Uniform": {
+      "cpu_seconds": 4.29,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "6b18816a2f5d01ec6d08d2b27fe29e47853aca3a620c47bdb553bb1e78f0d085",
+      "seconds": 4.476,
+      "source": "2fe4800bfc645786cd7af2c585357ac5e243591dea5bd95c7c90644393f97ba3"
+    },
+    "SS9Wide.Unique": {
+      "cpu_seconds": 4.791,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "72db457e0427696ebb0f97a401e5ea40ec7599421524cc80918a85994b093b19",
+      "seconds": 5.366,
+      "source": "9f7e7ef542e22598178ae1be20cba5a6ed620461e890b6646c96e212e2fd7801"
+    },
+    "SS9Wide.Weights": {
+      "cpu_seconds": 3.381,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_per_target": 0,
+      "olean": "536630813a5351ce1f124f5d82c1534d8ec290a4e36330ccf921b23d26eb3fcf",
+      "seconds": 3.641,
+      "source": "bdb37982040d7bf8abd775b6db2f8451fffbdd91fdbd9e184050de0ba6f3c049"
+    }
+  },
+  "original": null,
+  "production_roots_applied": false
+}
